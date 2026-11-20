@@ -14,4 +14,15 @@ class LocateTest {
         assertEquals(10_000L, locateTimeoutMs(patient = false, network = false))
         assertEquals(10_000L, locateTimeoutMs(patient = false, network = true))
     }
+
+    // Fused startade aldrig GPS:en utan nätverksplats (GrapheneOS, 2026-11-20).
+    @Test
+    fun utan_natverksplats_fragar_appen_gps_direkt() {
+        val all = listOf("fused", "gps", "passive")
+        assertEquals("gps", locateProvider(all, network = false))
+        assertEquals("fused", locateProvider(listOf("fused", "network", "gps", "passive"), network = true))
+        // Utan GPS heller: som förut, aldrig passive.
+        assertEquals("fused", locateProvider(listOf("fused", "passive"), network = false))
+        assertEquals(null, locateProvider(listOf("passive"), network = false))
+    }
 }

@@ -8,7 +8,9 @@ import android.content.pm.PackageManager
 import android.location.Address
 import android.location.Geocoder
 import android.location.Location
+import android.location.LocationListener
 import android.location.LocationManager
+import android.location.LocationRequest
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.Handler
@@ -303,18 +305,27 @@ class HimlaActivity : FlutterActivity() {
 
     @Suppress("MissingPermission", "DEPRECATION")
     private fun current(patient: Boolean = false, done: (Location?) -> Unit) {
-        val provider = providers().firstOrNull { it != LocationManager.PASSIVE_PROVIDER }
-            ?: return done(last())
+        val network = networkLocation()
+        val provider = locateProvider(providers(), network) ?: return done(last())
+        val wait = locateTimeoutMs(patient, network)
+        val cancel = CancellationSignal()
         var finished = false
         val finish = { location: Location? ->
             if (!finished) {
                 finished = true
+                cancel.cancel()
                 done(location ?: last())
             }
         }
-        val cancel = CancellationSignal()
-        handler.postDelayed({ cancel.cancel(); finish(null) }, locateTimeoutMs(patient, networkLocation()))
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        handler.postDelayed({ cancel.cancel(); finish(null) }, wait)
+        if (wait > 30_000L && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // getCurrentLocation slutar efter högst 30 s (Androids tak), så
+            // den långa väntan på GPS:en som en prenumeration på en position.
+            val listener = LocationListener { finish(it) }
+            cancel.setOnCancelListener { manager.removeUpdates(listener) }
+            val request = LocationRequest.Builder(1_000L).setMaxUpdates(1).setDurationMillis(wait).build()
+            manager.requestLocationUpdates(provider, request, mainExecutor, listener)
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             manager.getCurrentLocation(provider, cancel, mainExecutor) { finish(it) }
         } else {
             manager.requestSingleUpdate(provider, { finish(it) }, Looper.getMainLooper())
@@ -381,3 +392,17 @@ class HimlaActivity : FlutterActivity() {
  */
 internal fun locateTimeoutMs(patient: Boolean, network: Boolean): Long =
     if (patient && !network) HimlaActivity.PATIENT_MS else HimlaActivity.TIMEOUT_MS
+
+/**
+ * Vilken leverantör appen frågar ([enabled] i ordningen från providers(),
+ * fused först). Utan nätverksplats GPS direkt: fused ger en grov position
+ * bara ur nätverket och startade aldrig GPS:en, så en GrapheneOS-telefon
+ * fick ingen position på en hel dag (2026-11-20). Android gör GPS:ens
+ * position grov ändå, appen har bara ACCESS_COARSE_LOCATION.
+ */
+internal fun locateProvider(enabled: List<String>, network: Boolean): String? =
+    if (!network && LocationManager.GPS_PROVIDER in enabled) {
+        LocationManager.GPS_PROVIDER
+    } else {
+        enabled.firstOrNull { it != LocationManager.PASSIVE_PROVIDER }
+    }
