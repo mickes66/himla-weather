@@ -1,0 +1,45 @@
+# Sources and their terms
+
+Where Himla Weather's data comes from, under which license, and the limits the app keeps to. The app shows the sources under **About the app**.
+
+## Forecasts
+
+- **Open-Meteo** (CC BY 4.0), with models from ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA and CMA. Free for non-commercial use (no ads or subscriptions); 10,000 calls a day, counted per IP address, so per phone. Commercial use needs a paid plan. The phones ask Open-Meteo directly: through the server, all users would share one limit.
+- **Pollen and UV index:** CAMS (Copernicus Atmosphere Monitoring Service) via Open-Meteo.
+- **History** (Open-Meteo's archived forecasts) is fetched once a day per place.
+
+## Right now
+
+- **SMHI** open data (CC BY 4.0), no key and no stated limit: measurements in Sweden, cached for 20 minutes. The correction costs one extra Open-Meteo call (the models at the stations), cached for an hour.
+- **MET Norway (Frost), FMI and DMI** (CC BY 4.0): cloud cover right now in Norway, Finland and Denmark, fetched by the server per country (without a position) and cached for 10 minutes.
+
+## Rain radar
+
+- **MET Norway** nowcast (CC BY 4.0) in the Nordics. At most 20 calls per second for the whole app (all phones together), a User-Agent with contact details, and answers kept until they expire (`Expires`), then asked again with `If-Modified-Since`. The server caches the answers per area of about 1 km.
+- Elsewhere in Europe: Open-Meteo's 15-minute forecast.
+
+## Weather warnings
+
+- **SMHI** (CC BY 4.0): all of Sweden's warnings at once (about 19 kB compressed), without a position, asked with ETag.
+- **MET Norway (MetAlerts) and FMI** (CC BY 4.0): fetched by the server at most every 15 minutes with ETag and shared with all phones.
+- **DMI via MeteoAlarm** (EUMETNET, CC BY 4.0 with MeteoAlarm's extra terms): the warning keeps DMI's own title and text unchanged next to any translation, names DMI, says when it was issued, links to www.meteoalarm.org and shows MeteoAlarm's disclaimer. The server asks every 4 minutes. The areas (`worker/data/meteoalarm-dk.json`) come from MeteoAlarm's geocodes via [NiklasJordan/meteoalarm](https://github.com/NiklasJordan/meteoalarm) (MIT, see `worker/data/NOTICE.md`).
+- **Country outlines** for the warnings: Natural Earth (public domain).
+
+## Road weather
+
+- **Trafikverket** (Swedish Transport Administration), open data. No quota; the key is on the server, not in the app.
+
+## Place names
+
+- The phone's own geocoder (Android's `Geocoder`).
+- Otherwise **OpenStreetMap Nominatim** (data © OpenStreetMap contributors, ODbL): at most one call per second for the whole app, so only as a fallback, through the server, which caches the answers for 30 days.
+
+## Sky and calendar
+
+- **Northern lights:** NOAA Space Weather Prediction Center.
+- **Eclipses:** USNO (US Naval Observatory), free and without a key: the year's solar eclipses once a year, the local circumstances only on the day. Also NASA's eclipse tables.
+
+## In the app itself
+
+- **Font:** Nunito (SIL Open Font License 1.1).
+- **Flutter and its packages:** their own licenses, listed under About the app → Licences.

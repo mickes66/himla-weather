@@ -1,0 +1,20 @@
+Himla Vær veier sammen opptil 13 værmodeller i stedet for å stole på én enkelt, og sjekker været akkurat nå mot værstasjoner i nærheten. Den tegnede himmelen følger været, tiden på døgnet og årstidene.
+
+Gratis og åpen kildekode. Ingen reklame, ingen konto, ingen sporing.
+
+• Prognose fra opptil 13 værmodeller, veid etter vår egen test mot målinger
+• 48 timer og 10 døgn, med sjanse for regn, vind og hvor sikker prognosen er
+• Regnradar to timer fram i Norden: «Lett regn om 15 min». I resten av Europa en prognose i kvarterssteg
+• Farevarsler fra SMHI, MET Norway, FMI og DMI: gult, oransje og rødt, i appen og som varsel
+• Temperaturen akkurat nå, justert med værstasjoner i nærheten, pluss pollen, UV-indeks, luftfuktighet, føles som, sol og måne
+• Fem moduler på startskjermen, alle kan endre størrelse
+• Varsler: farevarsler, regn på vei, regnet slutter snart, dagens vær om morgenen, midt på dagen og om kvelden
+• Veivær i Sverige (Trafikverket): glatte veier i nærheten
+• Hverdagstips når de passer: vinterdekk og sommerdekk, frost, nordlys, soppvær
+• Dagens ekstra: høytider, fullmåne, meteorsvermer, formørkelser og årets første frost
+• Din posisjon, lagrede steder og søk, hvert i sin egen tidssone
+• Svensk, engelsk, norsk, dansk og finsk
+
+Personvern: bare omtrentlig posisjon, avrundet til omtrent én kilometer før den forlater telefonen. Ingen Google Play-tjenester trengs.
+
+Koden er LGPL-3.0. Appikonet, værikonene og de tegnede himlene er grafikk med alle rettigheter forbeholdt.

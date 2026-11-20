@@ -1,0 +1,28 @@
+# Ord som den danska ordlistan (da_DK) inte känner: namn, förkortningar och
+# lånord. Se test/spelling_test.dart.
+Brrr
+Eskilstuna
+Himla
+Kp
+Norway
+FMI
+Open-Meteo
+SMHI
+Trafikverket
+Trafikverkets
+Widgets
+widgets
+widgetten
+api
+ca
+dp
+himlaweather
+kl
+# Länkarna på Om appen (2026-11-14)
+Buy
+Me
+Runebergs
+Vappu
+Vappuaften
+runebergkage
+vappu

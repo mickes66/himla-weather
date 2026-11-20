@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Svenska. Grundtexterna (values/) är engelska sedan 2026-11-01:
+     telefoner på språk appen saknar får engelska (TODO.md, Språk). -->
+<resources>
+    <!-- Namnet under ikonen, efter telefonens språk. "Himla" är varumärket,
+         ordet för väder översätts (appName i lib/l10n/app_*.arb). Läggs in
+         i values-<språk>/ först när språket är färdigt (TODO.md, Språk),
+         så att ikonen inte heter "Himla Weather" medan appen är svensk.
+         Paketnamnet (com.himlaweather.app) är fast och ändras aldrig. Samma
+         namn i ios/Runner/Info.plist (CFBundleDisplayName). -->
+    <string name="app_name">Himla Väder</string>
+    <!-- Hemskärmens widgetar (HomeWidgets.kt): namn och beskrivning i listan. -->
+    <string name="widget_small">Liten</string>
+    <string name="widget_small_desc">Vädret nu och nästa regn</string>
+    <string name="widget_strip">Smal rad</string>
+    <string name="widget_strip_desc">Vädret nu på en rad</string>
+    <string name="widget_medium">Mellan</string>
+    <string name="widget_medium_desc">Vädret nu och de närmaste timmarna</string>
+    <string name="widget_large">Stor</string>
+    <string name="widget_large_desc">Nu, timmarna och tre dygn framåt</string>
+    <string name="widget_days">Mellan med dygn</string>
+    <string name="widget_days_desc">Nu, timmarna och två dygn, tätare</string>
+    <!-- Notiskanalerna (RainCheck, WarningCheck, DailyNotice): namn och
+         beskrivning i telefonens notisinställningar. Språket väljs av Lang.kt. -->
+    <string name="channel_rain">Regnvarning</string>
+    <string name="channel_rain_desc">När radarn (utomlands prognosen) ser regn på väg där du senast öppnade appen</string>
+    <string name="channel_stop">Snart uppehåll</string>
+    <string name="channel_stop_desc">När regnet slutar inom en halvtimme</string>
+    <string name="channel_remind">Påminnelser</string>
+    <string name="channel_remind_desc">Däckbyte en vecka innan reglerna gäller</string>
+    <string name="channel_warnings">Vädervarningar</string>
+    <string name="channel_warnings_desc">När vädertjänsten varnar (gul, orange eller röd) där du är i Sverige, Norge eller Finland</string>
+    <string name="channel_daily">Dagens väder</string>
+    <string name="channel_daily_desc">Förmiddag, eftermiddag och kväll: temperatur och väder</string>
+    <string name="channel_daily_quiet">Dagens väder, tyst på natten</string>
+    <string name="channel_daily_quiet_desc">Samma notis under Tyst på natten, utan ljud och vibration</string>
+    <!-- Notiserna och widgetarna (steg 2, TODO.md Språk). Väderorden som
+         Look i appen (lib/l10n, look*). -->
+    <string name="now">Nu</string>
+    <string name="tomorrow">Imorgon</string>
+    <string name="example">Exempel</string>
+    <string name="chart_light">lätt</string>
+    <string name="chart_heavy">kraftigt</string>
+    <string name="tyres_spring_title">Dags för sommardäcken snart</string>
+    <string name="tyres_spring_text">Från 16 april ska dubbdäcken vara av, om det inte är vinterväglag.</string>
+    <string name="tyres_winter_title">Dags för vinterdäcken snart</string>
+    <string name="tyres_winter_text">Från 1 december krävs vinterdäck när det är vinterväglag.</string>
+    <string name="tyres_winter_text_no">Från 1 november är dubbdäck tillåtna, och däcken ska ha minst 3 mm mönster.</string>
+    <string name="tyres_spring_text_no">Från måndagen efter annandag påsk ska dubbdäcken vara av, om inte väglaget kräver dem.</string>
+    <string name="tyres_winter_text_nonorth">Från 16 oktober är dubbdäck tillåtna, och däcken ska ha minst 3 mm mönster.</string>
+    <string name="tyres_spring_text_nonorth">Från 1 maj ska dubbdäcken vara av, om inte väglaget kräver dem.</string>
+    <string name="tyres_winter_text_dk">Från 1 november är dubbdäck tillåtna. Vinterdäck krävs inte, men däcken får inte vara uppenbart olämpliga för väglaget.</string>
+    <string name="tyres_spring_text_dk">Från 16 april ska dubbdäcken vara av.</string>
+    <string name="tyres_winter_text_fi">Från 1 november krävs vinterdäck när vädret eller väglaget kräver det, och dubbdäck är tillåtna.</string>
+    <string name="tyres_spring_text_fi">Från 1 april ska dubbdäcken vara av, om inte vädret eller väglaget kräver dem.</string>
+    <string name="warning_yellow">Gul varning</string>
+    <string name="warning_orange">Orange varning</string>
+    <string name="warning_red">Röd varning</string>
+    <string name="warning_demo_event">Snöfall</string>
+    <string name="warning_demo_text">Det här är ett exempel. Under eftermiddagen snöar det 10–15 cm och det kan bli halt på vägarna.</string>
+    <string name="widget_open_app">Öppna appen</string>
+    <string name="look_thunder_showers">Åskskurar</string>
+    <string name="look_thunder">Åska</string>
+    <string name="look_fog">Dimma</string>
+    <string name="look_starry">Stjärnklart</string>
+    <string name="look_sun">Sol</string>
+    <string name="look_partly">Halvklart</string>
+    <string name="look_mostly_cloudy">Mest moln</string>
+    <string name="look_overcast">Mulet</string>
+    <string name="look_light_showers">Lätta skurar</string>
+    <string name="look_drizzle">Duggregn</string>
+    <string name="look_rain_showers">Regnskurar</string>
+    <string name="look_rain">Regn</string>
+    <string name="look_sleet">Snöblandat</string>
+    <string name="look_snow_showers">Snöbyar</string>
+    <string name="look_snow">Snö</string>
+    <!-- Regnets meningar (RainCheck.text, stopText): samma som nc* i
+         lib/l10n/app_sv.arb, appens regnradarruta. Ändra båda. -->
+    <string name="nc_light_rain">Lätt regn</string>
+    <string name="nc_rain">Regn</string>
+    <string name="nc_heavy_rain">Kraftigt regn</string>
+    <string name="nc_light_sleet">Lätt snöblandat regn</string>
+    <string name="nc_sleet">Snöblandat regn</string>
+    <string name="nc_light_snow">Lätt snöfall</string>
+    <string name="nc_snow">Snöfall</string>
+    <string name="nc_heavy_snow">Kraftigt snöfall</string>
+    <string name="nc_now_lasting">%1$s nu, ser ut att hålla i sig</string>
+    <string name="nc_stops_soon_rain">Regnet slutar strax</string>
+    <string name="nc_stops_soon_sleet">Det snöblandade regnet slutar strax</string>
+    <string name="nc_stops_soon_snow">Snöfallet slutar strax</string>
+    <string name="nc_stops_in_rain">Regnet slutar om ca %1$d min</string>
+    <string name="nc_stops_in_sleet">Det snöblandade regnet slutar om ca %1$d min</string>
+    <string name="nc_stops_in_snow">Snöfallet slutar om ca %1$d min</string>
+    <string name="nc_stops_forecast_rain">Regnet slutar runt %1$s (prognos)</string>
+    <string name="nc_stops_forecast_sleet">Det snöblandade regnet slutar runt %1$s (prognos)</string>
+    <string name="nc_stops_forecast_snow">Snöfallet slutar runt %1$s (prognos)</string>
+    <string name="nc_but_more_rain">%1$s, men nytt regn %2$s</string>
+    <string name="nc_but_more_snow">%1$s, men nytt snöfall %2$s</string>
+    <string name="nc_now_stops">%1$s nu, uppehåll %2$s</string>
+    <string name="nc_lasting">%1$s %2$s, verkar ihållande</string>
+    <string name="nc_shower_rain">Kortare skur %1$s, varar ca %2$d min</string>
+    <string name="nc_shower_sleet">Kort snöblandad skur %1$s, varar ca %2$d min</string>
+    <string name="nc_shower_snow">Kortare snöby %1$s, varar ca %2$d min</string>
+    <string name="nc_lasts">%1$s %2$s, varar ca %3$d min</string>
+    <string name="nc_lasts_until">%1$s %2$s, varar till runt %3$s</string>
+    <string name="nc_soon">strax</string>
+    <string name="nc_in_minutes">om %1$d min</string>
+    <string name="nc_around">runt %1$s</string>
+    <string name="nc_fc_now">%1$s nu (prognos)</string>
+    <string name="nc_fc_now_stop">%1$s nu, uppehåll runt %2$s (prognos)</string>
+    <string name="nc_fc_at">%1$s runt %2$s (prognos)</string>
+    <string name="nc_fc_at_stop">%1$s runt %2$s, uppehåll runt %3$s (prognos)</string>
+    <!-- Varningarnas tider (WarningCheck.timeText, som warningTime i appen),
+         widgetens regnrad (wl_*) och Dagens väder (dn_*). clock_hour är
+         timmen i "kl. 15"; ändras för 12/24 h (TODO.md, Språk). -->
+    <string name="clock_hour">%1$d</string>
+    <string name="day_today">idag</string>
+    <string name="day_tomorrow">imorgon</string>
+    <string name="warn_until_further">Gäller tills vidare</string>
+    <string name="warn_now_until">Gäller nu till %1$s</string>
+    <string name="warn_from">Från %1$s</string>
+    <string name="warn_day_time">%1$s %2$s</string>
+    <string name="warn_range_same_day">%1$s–%2$s</string>
+    <string name="warn_range">%1$s – %2$s</string>
+    <string name="wl_rain">Regn</string>
+    <string name="wl_sleet">Snöblandat</string>
+    <string name="wl_snow">Snö</string>
+    <string name="wl_now">%1$s nu</string>
+    <string name="wl_soon">%1$s strax</string>
+    <string name="wl_in">%1$s om %2$d min</string>
+    <string name="wl_around">%1$s runt %2$s</string>
+    <string name="wl_dry">Uppehåll</string>
+    <string name="wl_dry_in">Uppehåll om %1$d min</string>
+    <string name="wl_dry_around">Uppehåll runt %1$s</string>
+    <string name="wl_at_hour">%1$s kl. %2$s</string>
+    <string name="wl_at_midnight">%1$s vid midnatt</string>
+    <string name="wl_at_night">%1$s inatt kl. %2$s</string>
+    <string name="wl_at_tomorrow">%1$s imorgon kl. %2$s</string>
+    <string name="dn_period_morning">Förmiddag</string>
+    <string name="dn_period_midday">Eftermiddag</string>
+    <string name="dn_period_evening">Kväll</string>
+    <string name="dn_title">%1$s %2$s</string>
+    <string name="dn_warmer">Varmare än igår</string>
+    <string name="dn_colder">Kallare än igår</string>
+    <string name="dn_cold_morning">Kall förmiddag</string>
+    <string name="dn_cool_morning">Sval förmiddag</string>
+    <string name="dn_mild_morning">Mild förmiddag</string>
+    <string name="dn_warm_morning">Varm förmiddag</string>
+    <string name="dn_cold_midday">Kall eftermiddag</string>
+    <string name="dn_cool_midday">Sval eftermiddag</string>
+    <string name="dn_mild_midday">Mild eftermiddag</string>
+    <string name="dn_warm_midday">Varm eftermiddag</string>
+    <string name="dn_cold_evening">Kall kväll</string>
+    <string name="dn_cool_evening">Sval kväll</string>
+    <string name="dn_mild_evening">Mild kväll</string>
+    <string name="dn_warm_evening">Varm kväll</string>
+    <string name="dn_main">%1$s, %2$s och %3$s.</string>
+    <string name="dn_w_sun">sol</string>
+    <string name="dn_w_clear">klart</string>
+    <string name="dn_w_partly">halvklart</string>
+    <string name="dn_w_mostly">mest moln</string>
+    <string name="dn_w_overcast">mulet</string>
+    <string name="dn_w_fog">dimma</string>
+    <string name="dn_w_thunder">åska</string>
+    <string name="dn_w_snow">snö</string>
+    <string name="dn_w_sleet">snöblandat</string>
+    <string name="dn_w_rain">regn</string>
+    <string name="dn_w_from">%1$s från kl. %2$s</string>
+    <string name="dn_w_until">%1$s till kl. %2$s</string>
+    <string name="dn_later_rain">Regn från kl. %1$s.</string>
+    <string name="dn_later_snow">Snö från kl. %1$s.</string>
+    <string name="dn_later_thunder">Åska från kl. %1$s.</string>
+    <string name="dn_gusts_hard">Hårda vindbyar, upp till %1$s.</string>
+    <string name="dn_gusts">Blåsigt, byar upp till %1$s.</string>
+    <string name="dn_slippery">Risk för halka.</string>
+    <string name="dn_frost_was">Var frost inatt.</string>
+    <string name="dn_aurora">Chans till norrsken inatt (Kp %1$d).</string>
+    <string name="dn_slippery_tonight">Risk för halka inatt.</string>
+    <string name="dn_frost_tonight">Risk för frost inatt.</string>
+    <string name="dn_full_moon">Fullmåne ikväll.</string>
+    <string name="dn_new_moon">Nymåne ikväll.</string>
+    <string name="dn_tomorrow">Imorgon %1$s och %2$s.</string>
+</resources>

@@ -1,0 +1,275 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:vader/data/language.dart';
+import 'package:vader/data/roads.dart';
+
+/// Ett svar som Trafikverkets, med [roads] och [stations].
+String response(List<Map> roads, List<Map> stations) => jsonEncode({
+  'RESPONSE': {
+    'RESULT': [
+      {'RoadCondition': roads},
+      {'WeatherMeasurepoint': stations},
+    ],
+  },
+});
+
+Map road(
+  String number,
+  String location,
+  int code,
+  String text, {
+  String? warning,
+}) => {
+  'RoadNumber': number,
+  'LocationText': '$number $location',
+  'ConditionCode': code,
+  'ConditionText': text,
+  'Warning': ?warning,
+};
+
+Map station(
+  String name,
+  double lon,
+  double lat,
+  double air,
+  double surface,
+  double dew, {
+  String precipitation = 'no',
+}) => {
+  'Name': name,
+  'Geometry': {'WGS84': 'POINT ($lon $lat)'},
+  'Observation': {
+    'Air': {
+      'Temperature': {'Value': air},
+      'Dewpoint': {'Value': dew},
+    },
+    'Surface': {
+      'Temperature': {'Value': surface},
+    },
+    'Weather': {'Precipitation': precipitation},
+  },
+};
+
+void main() {
+  test('riktigt svar en oktoberkväll: normalt, inget att varna för', () {
+    final r = RoadReport.parse(
+      File('test/fixtures/trafikverket.json').readAsStringSync(),
+      59.37,
+      16.51,
+    );
+    expect(r.stretches, isEmpty);
+    expect(r.stations.length, greaterThan(3));
+    expect(r.warns, isFalse);
+    expect(r.measured, startsWith('Vägbanan '));
+  });
+
+  test('besvärligt väglag: rubrik, värst först, vägnamn utan mellanslag', () {
+    final r = RoadReport.parse(
+      response(
+        [
+          road(
+            'E 20',
+            'Eskilstuna - Kungsör',
+            2,
+            'Besvärligt (risk för)',
+            warning: 'Halka',
+          ),
+          road('Väg 56', 'Kvicksund - Eskilstuna', 3, 'Mycket besvärligt'),
+          road('Väg 53', 'Eskilstuna - Malmköping', 1, 'Normalt'),
+        ],
+        [station('Höksta', 16.4, 59.4, 1.2, -0.6, -1.5)],
+      ),
+      59.37,
+      16.51,
+    );
+    expect(r.warns, isTrue);
+    expect(r.severe, isTrue);
+    expect(r.headline, 'Mycket besvärligt på vägarna');
+    expect(r.stretches.map((s) => s.road), [
+      'Väg56'.replaceAll('Väg56', 'Väg 56'),
+      'E20',
+    ]);
+    expect(r.stretches.last.place, 'Eskilstuna – Kungsör');
+    expect(r.stretches.last.warning, 'Halka');
+    expect(r.measured, 'Vägbanan −1°, luften +1° (Höksta)');
+  });
+
+  test('halkrisk från stationen: kallt och fuktigt, eller nederbörd', () {
+    // Vägbanan −1°, daggpunkt −0,5°: rimfrost.
+    final frost = RoadReport.parse(
+      response([], [station('Höksta', 16.4, 59.4, 2, -1, -0.5)]),
+      59.37,
+      16.51,
+    );
+    expect(frost.warns, isTrue);
+    expect(frost.headline, 'Risk för halka: vägbanan −1°');
+    // Vägbanan +3°: ingen risk, inte heller med regn.
+    final mild = RoadReport.parse(
+      response([], [
+        station('Höksta', 16.4, 59.4, 4, 3, 2, precipitation: 'rain'),
+      ]),
+      59.37,
+      16.51,
+    );
+    expect(mild.warns, isFalse);
+    // Vägbanan 0° och snö.
+    final snow = RoadReport.parse(
+      response([], [
+        station('Höksta', 16.4, 59.4, 0, 0, -3, precipitation: 'snow'),
+      ]),
+      59.37,
+      16.51,
+    );
+    expect(snow.warns, isTrue);
+  });
+
+  // Trafikverket svarar bara på svenska: kända texter översätts, okända
+  // visas som de kom.
+  test('engelska: väglagets texter', () {
+    Language.force('en');
+    addTearDown(() => Language.force('sv'));
+    final r = RoadReport.parse(
+      jsonEncode({
+        'RESPONSE': {
+          'RESULT': [
+            {
+              'RoadCondition': [
+                {
+                  ...road('E 4', 'Luleå - Piteå', 2, 'Besvärligt (risk för)'),
+                  'Warning': ['Risk för halka'],
+                  'Cause': ['Fallande temperatur', 'Frost', 'Något nytt'],
+                },
+              ],
+            },
+            {'WeatherMeasurepoint': []},
+          ],
+        },
+      }),
+      65.58,
+      22.15,
+    );
+    final s = r.stretches.single;
+    expect(r.headline, 'Risk of slippery roads');
+    expect(s.text, 'Difficult (risk)');
+    expect(s.warning, 'Risk of slippery roads');
+    expect(s.cause, 'Falling temperature, Frost, Något nytt');
+  });
+  // Sträckorna från orten skrivs från den, och kommer först bland lika svåra.
+  // 2026-11-07: "Besvärligt (risk för) · Risk för halka" på varje rad.
+  // Nivån står bara kvar när den säger något orsaken inte gör.
+  test('sträckans rad: "risk för" bara utan orsak', () {
+    final r = RoadReport.parse(
+      response([
+        road('E 20', 'Eskilstuna - Kungsör', 2, 'Besvärligt (risk för)',
+            warning: 'Risk för halka'),
+        road('56', 'Kungsör - Stora Sundby', 2, 'Besvärligt (risk för)'),
+        road('53', 'Malmköping - Eskilstuna', 3, 'Mycket besvärligt',
+            warning: 'Halka'),
+        road('230', 'Eskilstuna - Torshälla', 4, 'Is- och snövägbana'),
+      ], []),
+      59.37,
+      16.51,
+    );
+    final labels = {for (final s in r.stretches) s.road: s.label};
+    expect(labels['E20'], isNull);
+    expect(labels['56'], 'Risk för besvärligt väglag');
+    expect(labels['53'], 'Mycket besvärligt väglag');
+    expect(labels['230'], 'Is- och snövägbana');
+  });
+
+  test('sträckorna sedda från orten', () {
+    final r = RoadReport.parse(
+      response([
+        road('E 20', 'Eskilstuna - Kungsör', 2, 'Besvärligt (risk för)'),
+        road('56', 'Kungsör - Stora Sundby', 2, 'Besvärligt (risk för)'),
+        road('E 20', 'Strängnäs - Eskilstuna', 2, 'Besvärligt (risk för)'),
+        road('230', 'Eskilstuna norra - Torshälla', 2, 'Besvärligt (risk för)'),
+        road('53', 'Malmköping - Eskilstuna', 3, 'Mycket besvärligt'),
+      ], []),
+      59.37,
+      16.51,
+    );
+    expect(
+      [for (final s in r.stretchesFrom('Eskilstuna')) s.place],
+      [
+        'Eskilstuna – Malmköping',
+        'Eskilstuna – Kungsör',
+        'Eskilstuna – Strängnäs',
+        'Eskilstuna norra – Torshälla',
+        'Kungsör – Stora Sundby',
+      ],
+    );
+    // Från Torshälla vänds bara den egna; okänd ort ändrar ingenting.
+    expect(
+      r.stretchesFrom('Torshälla').map((s) => s.place),
+      contains('Torshälla – Eskilstuna norra'),
+    );
+    expect(
+      [for (final s in r.stretchesFrom('Göteborg')) s.place],
+      [for (final s in r.stretches) s.place],
+    );
+  });
+
+  // 2026-11-03 kl. 14: Väg 56 Västerås–Kvicksund stod kvar som "risk för"
+  // sedan 06:26, med vägbanorna +4–8° runt Eskilstuna.
+  test('gammal "risk för" döljs när vägbanorna är varma', () {
+    Map since(Map r, String t) => {...r, 'StartTime': t};
+    String raw(double surface, {String precipitation = 'no'}) => response(
+      [
+        since(
+          road(
+            'Väg 56',
+            'Västerås Västjädra - Kvicksund',
+            2,
+            'Besvärligt (risk för)',
+            warning: 'Risk för halka',
+          ),
+          '2026-11-03T06:26:28.717+01:00',
+        ),
+        road('E 20', 'Eskilstuna - Arboga', 3, 'Mycket besvärligt'),
+      ],
+      [
+        station(
+          'Gröndal',
+          16.5,
+          59.37,
+          8,
+          surface,
+          2,
+          precipitation: precipitation,
+        ),
+        station('Höksta', 16.4, 59.4, 8, 7.6, 2),
+      ],
+    );
+    final warm = RoadReport.parse(raw(3.8), 59.37, 16.51);
+    expect(warm.stretches.map((s) => s.road), ['E20']);
+    // Utan "Mycket besvärligt" försvinner rutan helt.
+    final onlyRisk = RoadReport.parse(
+      response(
+        [
+          road(
+            'Väg 56',
+            'Västerås Västjädra - Kvicksund',
+            2,
+            'Besvärligt (risk för)',
+          ),
+        ],
+        [station('Gröndal', 16.5, 59.37, 8, 3.8, 2)],
+      ),
+      59.37,
+      16.51,
+    );
+    expect(onlyRisk.warns, isFalse);
+    // Kall vägbana eller nederbörd: kvar, med tiden.
+    final cold = RoadReport.parse(raw(2.4), 59.37, 16.51);
+    expect(cold.stretches, hasLength(2));
+    expect(
+      cold.stretches.last.since,
+      DateTime.parse('2026-11-03T06:26:28.717+01:00').toLocal(),
+    );
+    final wet = RoadReport.parse(raw(5, precipitation: 'rain'), 59.37, 16.51);
+    expect(wet.stretches, hasLength(2));
+  });
+}

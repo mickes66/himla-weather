@@ -1,0 +1,20 @@
+Himla Weather blends up to 13 weather models instead of trusting a single one, and checks the weather right now against nearby weather stations. Its illustrated sky follows the weather, the time of day and the seasons.
+
+Free and open source. No ads, no account, no tracking.
+
+• Forecast from up to 13 weather models, weighted by our own test against observations
+• 48 hours and 10 days, with chance of rain, wind and how certain the forecast is
+• Rain radar two hours ahead in the Nordics: "Light rain in 15 min". Elsewhere in Europe, a forecast every 15 minutes
+• Weather warnings from SMHI, MET Norway, FMI and DMI: yellow, orange and red, in the app and as a notification
+• The temperature right now, corrected with nearby weather stations, plus pollen, UV index, humidity, feels like, sun and moon
+• Five home-screen widgets, all resizable
+• Notifications: warnings, rain on its way, rain stopping soon, the day's weather in the morning, at midday and in the evening
+• Road weather in Sweden (Trafikverket): slippery roads nearby
+• Everyday tips when they fit: winter and summer tyres, frost, northern lights, mushroom weather
+• Today's extras: holidays, full moon, meteor showers, eclipses and the year's first frost
+• Your location, saved places and search, each in its own time zone
+• Swedish, English, Norwegian, Danish and Finnish
+
+Privacy: approximate location only, rounded to about 1 km before it leaves the phone. No Google Play services needed.
+
+The code is LGPL-3.0. The app icon, the weather icons and the illustrated skies are artwork with all rights reserved.

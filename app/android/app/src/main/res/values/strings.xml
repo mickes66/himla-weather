@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Engelska: grundtexterna, för engelska och för telefoner på språk
+     appen saknar (sedan 2026-11-01). Svenska i values-sv/, övriga
+     values-<språk>/. Kommentarerna gäller alla språkens filer. -->
+<resources>
+    <!-- Namnet under ikonen, efter telefonens språk. "Himla" är varumärket,
+         ordet för väder översätts (appName i lib/l10n/app_*.arb). Läggs in
+         i values-<språk>/ först när språket är färdigt (TODO.md, Språk),
+         så att ikonen inte heter "Himla Weather" medan appen är svensk.
+         Paketnamnet (com.himlaweather.app) är fast och ändras aldrig. Samma
+         namn i ios/Runner/Info.plist (CFBundleDisplayName). -->
+    <string name="app_name">Himla Weather</string>
+    <!-- Hemskärmens widgetar (HomeWidgets.kt): namn och beskrivning i listan. -->
+    <string name="widget_small">Small</string>
+    <string name="widget_small_desc">The weather now and the next rain</string>
+    <string name="widget_strip">Slim row</string>
+    <string name="widget_strip_desc">The weather now on one line</string>
+    <string name="widget_medium">Medium</string>
+    <string name="widget_medium_desc">The weather now and the next few hours</string>
+    <string name="widget_large">Large</string>
+    <string name="widget_large_desc">Now, the hours and three days ahead</string>
+    <string name="widget_days">Medium with days</string>
+    <string name="widget_days_desc">Now, the hours and two days, more compact</string>
+    <!-- Notiskanalerna (RainCheck, WarningCheck, DailyNotice): namn och
+         beskrivning i telefonens notisinställningar. Språket väljs av Lang.kt. -->
+    <string name="channel_rain">Rain alert</string>
+    <string name="channel_rain_desc">When the radar (abroad, the forecast) sees rain coming where you last opened the app</string>
+    <string name="channel_stop">Rain stopping soon</string>
+    <string name="channel_stop_desc">When the rain stops within half an hour</string>
+    <string name="channel_remind">Reminders</string>
+    <string name="channel_remind_desc">Tyre change a week before the rules apply</string>
+    <string name="channel_warnings">Weather warnings</string>
+    <string name="channel_warnings_desc">When the weather service issues a warning (yellow, orange or red) where you are in Sweden, Norway or Finland</string>
+    <string name="channel_daily">Today\'s weather</string>
+    <string name="channel_daily_desc">Morning, afternoon and evening: temperature and weather</string>
+    <string name="channel_daily_quiet">Today\'s weather, quiet at night</string>
+    <string name="channel_daily_quiet_desc">The same notification during Quiet at night, without sound or vibration</string>
+    <!-- Notiserna och widgetarna (steg 2, TODO.md Språk). Väderorden som
+         Look i appen (lib/l10n, look*). -->
+    <string name="now">Now</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="example">Example</string>
+    <string name="chart_light">light</string>
+    <string name="chart_heavy">heavy</string>
+    <string name="tyres_spring_title">Time for summer tyres soon</string>
+    <string name="tyres_spring_text">From 16 April studded tyres must come off, unless there are winter road conditions.</string>
+    <string name="tyres_winter_title">Time for winter tyres soon</string>
+    <string name="tyres_winter_text">From 1 December winter tyres are required in winter road conditions.</string>
+    <string name="tyres_winter_text_no">From 1 November studded tyres are allowed, and tyres must have at least 3 mm of tread.</string>
+    <string name="tyres_spring_text_no">From the Monday after Easter Monday studded tyres must come off, unless the road conditions call for them.</string>
+    <string name="tyres_winter_text_nonorth">From 16 October studded tyres are allowed, and tyres must have at least 3 mm of tread.</string>
+    <string name="tyres_spring_text_nonorth">From 1 May studded tyres must come off, unless the road conditions call for them.</string>
+    <string name="tyres_winter_text_dk">From 1 November studded tyres are allowed. Winter tyres are not required, but tyres must not be clearly unsuitable for the road conditions.</string>
+    <string name="tyres_spring_text_dk">From 16 April studded tyres must come off.</string>
+    <string name="tyres_winter_text_fi">From 1 November winter tyres are required when the weather or road conditions call for them, and studded tyres are allowed.</string>
+    <string name="tyres_spring_text_fi">From 1 April studded tyres must come off, unless the weather or road conditions call for them.</string>
+    <string name="warning_yellow">Yellow warning</string>
+    <string name="warning_orange">Orange warning</string>
+    <string name="warning_red">Red warning</string>
+    <string name="warning_demo_event">Snowfall</string>
+    <string name="warning_demo_text">This is an example. In the afternoon 10–15 cm of snow falls and the roads may become slippery.</string>
+    <string name="widget_open_app">Open the app</string>
+    <string name="look_thunder_showers">Thundershowers</string>
+    <string name="look_thunder">Thunder</string>
+    <string name="look_fog">Fog</string>
+    <string name="look_starry">Clear</string>
+    <string name="look_sun">Sunny</string>
+    <string name="look_partly">Partly cloudy</string>
+    <string name="look_mostly_cloudy">Mostly cloudy</string>
+    <string name="look_overcast">Overcast</string>
+    <string name="look_light_showers">Light showers</string>
+    <string name="look_drizzle">Drizzle</string>
+    <string name="look_rain_showers">Rain showers</string>
+    <string name="look_rain">Rain</string>
+    <string name="look_sleet">Sleet</string>
+    <string name="look_snow_showers">Snow showers</string>
+    <string name="look_snow">Snow</string>
+    <!-- Regnets meningar (RainCheck.text, stopText): samma som nc* i
+         lib/l10n/app_sv.arb, appens regnradarruta. Ändra båda. -->
+    <string name="nc_light_rain">Light rain</string>
+    <string name="nc_rain">Rain</string>
+    <string name="nc_heavy_rain">Heavy rain</string>
+    <string name="nc_light_sleet">Light sleet</string>
+    <string name="nc_sleet">Sleet</string>
+    <string name="nc_light_snow">Light snow</string>
+    <string name="nc_snow">Snow</string>
+    <string name="nc_heavy_snow">Heavy snow</string>
+    <string name="nc_now_lasting">%1$s now, looks set to continue</string>
+    <string name="nc_stops_soon_rain">The rain stops shortly</string>
+    <string name="nc_stops_soon_sleet">The sleet stops shortly</string>
+    <string name="nc_stops_soon_snow">The snow stops shortly</string>
+    <string name="nc_stops_in_rain">The rain stops in about %1$d min</string>
+    <string name="nc_stops_in_sleet">The sleet stops in about %1$d min</string>
+    <string name="nc_stops_in_snow">The snow stops in about %1$d min</string>
+    <string name="nc_stops_forecast_rain">The rain stops around %1$s (forecast)</string>
+    <string name="nc_stops_forecast_sleet">The sleet stops around %1$s (forecast)</string>
+    <string name="nc_stops_forecast_snow">The snow stops around %1$s (forecast)</string>
+    <string name="nc_but_more_rain">%1$s, but more rain %2$s</string>
+    <string name="nc_but_more_snow">%1$s, but more snow %2$s</string>
+    <string name="nc_now_stops">%1$s now, stops %2$s</string>
+    <string name="nc_lasting">%1$s %2$s, looks set to last</string>
+    <string name="nc_shower_rain">Short shower %1$s, lasts about %2$d min</string>
+    <string name="nc_shower_sleet">Short sleet shower %1$s, lasts about %2$d min</string>
+    <string name="nc_shower_snow">Short snow shower %1$s, lasts about %2$d min</string>
+    <string name="nc_lasts">%1$s %2$s, lasts about %3$d min</string>
+    <string name="nc_lasts_until">%1$s %2$s, lasts until around %3$s</string>
+    <string name="nc_soon">shortly</string>
+    <string name="nc_in_minutes">in %1$d min</string>
+    <string name="nc_around">around %1$s</string>
+    <string name="nc_fc_now">%1$s now (forecast)</string>
+    <string name="nc_fc_now_stop">%1$s now, stops around %2$s (forecast)</string>
+    <string name="nc_fc_at">%1$s around %2$s (forecast)</string>
+    <string name="nc_fc_at_stop">%1$s around %2$s, stops around %3$s (forecast)</string>
+    <!-- Varningarnas tider (WarningCheck.timeText, som warningTime i appen),
+         widgetens regnrad (wl_*) och Dagens väder (dn_*). clock_hour är
+         timmen i "kl. 15"; ändras för 12/24 h (TODO.md, Språk). -->
+    <string name="clock_hour">%1$d:00</string>
+    <string name="day_today">today</string>
+    <string name="day_tomorrow">tomorrow</string>
+    <string name="warn_until_further">In effect until further notice</string>
+    <string name="warn_now_until">In effect now until %1$s</string>
+    <string name="warn_from">From %1$s</string>
+    <string name="warn_day_time">%1$s %2$s</string>
+    <string name="warn_range_same_day">%1$s–%2$s</string>
+    <string name="warn_range">%1$s – %2$s</string>
+    <string name="wl_rain">Rain</string>
+    <string name="wl_sleet">Sleet</string>
+    <string name="wl_snow">Snow</string>
+    <string name="wl_now">%1$s now</string>
+    <string name="wl_soon">%1$s shortly</string>
+    <string name="wl_in">%1$s in %2$d min</string>
+    <string name="wl_around">%1$s around %2$s</string>
+    <string name="wl_dry">Dry</string>
+    <string name="wl_dry_in">Dry in %1$d min</string>
+    <string name="wl_dry_around">Dry around %1$s</string>
+    <string name="wl_at_hour">%1$s at %2$s</string>
+    <string name="wl_at_midnight">%1$s at midnight</string>
+    <string name="wl_at_night">%1$s overnight at %2$s</string>
+    <string name="wl_at_tomorrow">%1$s tomorrow at %2$s</string>
+    <string name="dn_period_morning">Morning</string>
+    <string name="dn_period_midday">Afternoon</string>
+    <string name="dn_period_evening">Evening</string>
+    <string name="dn_title">%1$s %2$s</string>
+    <string name="dn_warmer">Warmer than yesterday</string>
+    <string name="dn_colder">Colder than yesterday</string>
+    <string name="dn_cold_morning">Cold morning</string>
+    <string name="dn_cool_morning">Cool morning</string>
+    <string name="dn_mild_morning">Mild morning</string>
+    <string name="dn_warm_morning">Warm morning</string>
+    <string name="dn_cold_midday">Cold afternoon</string>
+    <string name="dn_cool_midday">Cool afternoon</string>
+    <string name="dn_mild_midday">Mild afternoon</string>
+    <string name="dn_warm_midday">Warm afternoon</string>
+    <string name="dn_cold_evening">Cold evening</string>
+    <string name="dn_cool_evening">Cool evening</string>
+    <string name="dn_mild_evening">Mild evening</string>
+    <string name="dn_warm_evening">Warm evening</string>
+    <string name="dn_main">%1$s, %2$s and %3$s.</string>
+    <string name="dn_w_sun">sunny</string>
+    <string name="dn_w_clear">clear</string>
+    <string name="dn_w_partly">partly cloudy</string>
+    <string name="dn_w_mostly">mostly cloudy</string>
+    <string name="dn_w_overcast">overcast</string>
+    <string name="dn_w_fog">foggy</string>
+    <string name="dn_w_thunder">thunder</string>
+    <string name="dn_w_snow">snow</string>
+    <string name="dn_w_sleet">sleet</string>
+    <string name="dn_w_rain">rain</string>
+    <string name="dn_w_from">%1$s from %2$s</string>
+    <string name="dn_w_until">%1$s until %2$s</string>
+    <string name="dn_later_rain">Rain from %1$s.</string>
+    <string name="dn_later_snow">Snow from %1$s.</string>
+    <string name="dn_later_thunder">Thunder from %1$s.</string>
+    <string name="dn_gusts_hard">Strong gusts, up to %1$s.</string>
+    <string name="dn_gusts">Windy, gusts up to %1$s.</string>
+    <string name="dn_slippery">Risk of slippery roads.</string>
+    <string name="dn_frost_was">There was frost overnight.</string>
+    <string name="dn_aurora">Chance of northern lights tonight (Kp %1$d).</string>
+    <string name="dn_slippery_tonight">Risk of slippery roads tonight.</string>
+    <string name="dn_frost_tonight">Risk of frost tonight.</string>
+    <string name="dn_full_moon">Full moon tonight.</string>
+    <string name="dn_new_moon">New moon tonight.</string>
+    <string name="dn_tomorrow">Tomorrow %1$s and %2$s.</string>
+</resources>

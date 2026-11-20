@@ -1,0 +1,53 @@
+import 'language.dart';
+
+import 'app_update.dart' show testerBuild;
+
+export 'app_update.dart' show testerBuild;
+
+/// Byggvarianterna:
+///
+/// - **Testarnas** (`scripts/bygg-testversion.sh`, [testerBuild]): letar
+///   efter nya versioner, har Feedback i menyn och säger "testversion" i
+///   välkomsten.
+/// - **Den offentliga** (GitHub, F-Droid; ett vanligt release-bygge): ingen
+///   uppdateringskoll och ingen Feedback; i stället Hjälp och support
+///   (hemsidans supportsida) och länkarna på Om appen.
+/// - **Play** (`--dart-define=PLAY=true`): som den offentliga, men utan
+///   kaffelänken (Googles regler för betalningar).
+const playBuild = bool.fromEnvironment('PLAY');
+
+/// Kaffelänken: inte i Play-bygget.
+const showCoffee = !playBuild;
+
+/// Hemsidan på appens språk: svenska sidor på svenska, annars engelska
+/// (hemsidan finns bara på de två).
+String _page(String sv, String en) =>
+    '$_site/${Language.current == 'sv' ? sv : en}';
+
+/// Hemsidan och källkoden är ute (himlaweather.com och det offentliga
+/// GitHub-förrådet publiceras samtidigt, se TODO). Innan dess döljs
+/// länkarna dit i testarnas bygge, så att de inte får en sida som inte
+/// finns, och det offentliga bygget går till testsidan (samma sidor, se
+/// site/testsida.sh). Sätt true när hemsidan publiceras.
+const siteLive = false;
+
+/// Länkarna till hemsidan, supporten, integriteten och koden på Om appen:
+/// alltid i de offentliga byggena (så ser de ut vid släppet), hos testarna
+/// först när hemsidan är ute.
+const showSiteLinks = siteLive || !testerBuild;
+
+const _site = siteLive
+    ? 'https://himlaweather.com'
+    : 'https://himlaweather-test.mickes66.workers.dev';
+
+String get websiteUrl => _page('sv/', '');
+String get supportUrl => _page('sv/support/', 'support/');
+String get privacyUrl => _page('sv/integritet/', 'privacy/');
+
+const sourceUrl = 'https://github.com/mickes66/himla-weather';
+const coffeeUrl = 'https://buymeacoffee.com/himlaweather';
+
+/// Bakom versionsnumret på Om appen och längst ner, så att det alltid syns
+/// vilket bygge som är installerat: "1.8.3-alpha (test)", "(Play)"; det
+/// offentliga har inget tillägg.
+const variantSuffix = testerBuild ? ' (test)' : (playBuild ? ' (Play)' : '');

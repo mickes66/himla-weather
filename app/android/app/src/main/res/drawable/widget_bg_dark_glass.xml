@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hemskärmens widgetar (HomeWidgets.kt): bakgrunden i mörkt, glas. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#E01A2142" />
+    <corners android:radius="24dp" />
+</shape>

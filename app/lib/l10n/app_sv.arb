@@ -1,0 +1,3182 @@
+{
+  "@@locale": "sv",
+  "menuPlaces": "Platser",
+  "@menuPlaces": {
+    "description": "Menyn och sidrubriken: sparade platser och sök."
+  },
+  "menuPlacesHint": "Sök ort, eller spara hem, jobb och stuga",
+  "@menuPlacesHint": {
+    "description": "Raden under Platser i menyn."
+  },
+  "menuSettings": "Inställningar",
+  "@menuSettings": {
+    "description": "Menyn och sidrubriken."
+  },
+  "menuSettingsHint": "Notiser, tema och enheter",
+  "@menuSettingsHint": {
+    "description": "Raden under Inställningar i menyn."
+  },
+  "menuWidgets": "Widgetar",
+  "@menuWidgets": {
+    "description": "Menyn och sidrubriken: hemskärmens widgetar."
+  },
+  "menuWidgetsHint": "Vädret på hemskärmen",
+  "@menuWidgetsHint": {
+    "description": "Raden under Widgetar i menyn."
+  },
+  "menuFeedback": "Feedback",
+  "@menuFeedback": {
+    "description": "Menyn och sidrubriken."
+  },
+  "menuFeedbackHint": "Tyck till om appen, fel eller idéer",
+  "@menuFeedbackHint": {
+    "description": "Raden under Feedback i menyn."
+  },
+  "settingsLanguage": "Språk",
+  "@settingsLanguage": {
+    "description": "Inställningar: rubriken och valet."
+  },
+  "settingsLanguageHint": "Appens språk",
+  "@settingsLanguageHint": {
+    "description": "Raden under Språk."
+  },
+  "settingsLanguageSystem": "Som telefonen",
+  "@settingsLanguageSystem": {
+    "description": "Valet som följer telefonens språk."
+  },
+  "settingsLanguageTrial": "Översättningen är på prov: säg gärna till under Feedback om något låter fel.",
+  "@settingsLanguageTrial": {
+    "description": "Raden under Språk när språket är på prov (Language.trial, i dag finskan): ingen med språket som modersmål har granskat det."
+  },
+  "cancel": "Avbryt",
+  "@cancel": {
+    "description": "Knapp i dialoger."
+  },
+  "notNow": "Inte nu",
+  "@notNow": {
+    "description": "Knapp i dialoger."
+  },
+  "openSettings": "Öppna inställningar",
+  "@openSettings": {
+    "description": "Knapp: telefonens inställningar."
+  },
+  "setIconDialogTitle": "Byta appikon?",
+  "@setIconDialogTitle": {
+    "description": "Dialog innan appikonen byts."
+  },
+  "setIconDialogText": "På en del telefoner försvinner ikonen från hemskärmen när den byts. Den finns kvar bland apparna och kan läggas dit igen. Appen kan också stängas en gång. Widgetarna påverkas inte.",
+  "@setIconDialogText": {
+    "description": "Dialogens text."
+  },
+  "setIconDialogChange": "Byt",
+  "@setIconDialogChange": {
+    "description": "Knapp: byt appikon."
+  },
+  "setExactDialogTitle": "Notisen på minuten?",
+  "@setExactDialogTitle": {
+    "description": "Dialog: tillstånd för exakta larm."
+  },
+  "setExactDialogText": "För Dagens väder behöver appen tillståndet Alarm och påminnelser (i telefonens inställningar), så att notiserna kommer på tiden. Utan det kommer de inom en timme efter tiden.",
+  "@setExactDialogText": {
+    "description": "Dialogens text. Namnet på tillståndet som i telefonens inställningar."
+  },
+  "setNotificationsHeading": "Notiser",
+  "@setNotificationsHeading": {
+    "description": "Rubrik (visas med versaler)."
+  },
+  "setNotificationsAndroidOnly": "Notiser finns än så länge bara på Android.",
+  "@setNotificationsAndroidOnly": {
+    "description": "iPhone saknar notiser än."
+  },
+  "setNotificationsOff": "Notiser är avstängda för appen",
+  "@setNotificationsOff": {
+    "description": "När telefonen inte tillåter notiser."
+  },
+  "setNotificationsOffHint": "Tryck för att slå på dem i telefonens inställningar",
+  "@setNotificationsOffHint": {
+    "description": "Raden under."
+  },
+  "setWarnings": "Vädervarningar",
+  "@setWarnings": {
+    "description": "Notis: SMHI:s varningar."
+  },
+  "setWarningsHint": "När vädertjänsten varnar där du är (Sverige, Norge, Finland, Danmark): gul, orange eller röd varning",
+  "@setWarningsHint": {
+    "description": "Raden under."
+  },
+  "setRain": "Regnvarning",
+  "@setRain": {
+    "description": "Notis: regn på väg."
+  },
+  "setRainHint": "När radarn ser regn på väg",
+  "@setRainHint": {
+    "description": "Raden under."
+  },
+  "setStop": "Snart uppehåll",
+  "@setStop": {
+    "description": "Notis: regnet slutar."
+  },
+  "setStopHint": "När regnet håller på att sluta",
+  "@setStopHint": {
+    "description": "Raden under."
+  },
+  "setLead": "Hur långt innan",
+  "@setLead": {
+    "description": "Val: minuter innan regnet."
+  },
+  "setLeadHint": "Ungefär så långt innan regnet kommer eller slutar",
+  "@setLeadHint": {
+    "description": "Raden under."
+  },
+  "setLeadHour": "1 timme",
+  "@setLeadHour": {
+    "description": "Valet 60 minuter."
+  },
+  "setSensitivity": "Känslighet",
+  "@setSensitivity": {
+    "description": "Val: vilket regn som räknas."
+  },
+  "setSensitivityLight": "Varnar även för lätt regn och dugg",
+  "@setSensitivityLight": {
+    "description": "Förklaring när Även dugg är valt."
+  },
+  "setSensitivityRain": "Varnar bara när det blir riktigt regn",
+  "@setSensitivityRain": {
+    "description": "Förklaring när Bara regn är valt."
+  },
+  "setSensitivityLightOption": "Även dugg",
+  "@setSensitivityLightOption": {
+    "description": "Knapp."
+  },
+  "setSensitivityRainOption": "Bara regn",
+  "@setSensitivityRainOption": {
+    "description": "Knapp."
+  },
+  "setDaily": "Dagens väder",
+  "@setDaily": {
+    "description": "Notisen morgon, middag och kväll."
+  },
+  "setDailyHint": "En kort notis med temperatur, väder och en väderbild. Under Tyst på natten kommer den utan ljud.",
+  "@setDailyHint": {
+    "description": "Raden under. \"Tyst på natten\" = setQuiet."
+  },
+  "setDailyMorning": "Förmiddag",
+  "@setDailyMorning": {
+    "description": "Dagens väder: morgonens notis."
+  },
+  "setDailyMorningHint": "Förmiddagen, och regn senare på dagen",
+  "@setDailyMorningHint": {
+    "description": "Raden under."
+  },
+  "setDailyMidday": "Eftermiddag",
+  "@setDailyMidday": {
+    "description": "Dagens väder: middagens notis."
+  },
+  "setDailyMiddayHint": "Eftermiddagen, och regn ikväll",
+  "@setDailyMiddayHint": {
+    "description": "Raden under."
+  },
+  "setDailyEvening": "Kväll",
+  "@setDailyEvening": {
+    "description": "Dagens väder: kvällens notis."
+  },
+  "setDailyEveningHint": "Kvällen, natten och imorgon, månen",
+  "@setDailyEveningHint": {
+    "description": "Raden under."
+  },
+  "setDailyEveningHintAurora": "Kvällen, natten och imorgon, månen och norrsken",
+  "@setDailyEveningHintAurora": {
+    "description": "Raden under, när tipset Norrsken är på."
+  },
+  "setNotExact": "Kommer inom en timme efter tiden",
+  "@setNotExact": {
+    "description": "När exakta larm inte är tillåtna."
+  },
+  "setNotExactHint": "Tryck för att låta appen ställa larm på minuten",
+  "@setNotExactHint": {
+    "description": "Raden under."
+  },
+  "setBattery": "Notiserna kan bli sena",
+  "@setBattery": {
+    "description": "Notiser: syns när telefonen batterioptimerar appen, så att bakgrundsjobben kan hållas tillbaka."
+  },
+  "setBatteryHint": "Telefonen sparar batteri på appen. Tryck och sätt appens batteriförbrukning till Obegränsad",
+  "@setBatteryHint": {
+    "description": "Raden under; öppnar appinformationen. Obegränsad = Androids ord för läget."
+  },
+  "setTyres": "Däckbyte",
+  "@setTyres": {
+    "description": "Notis: påminnelse om däckbyte."
+  },
+  "setTyresHint": "{region, select, se{En vecka innan: 9 april (dubbdäcken av) och 24 november (vinterdäck krävs)} no{En vecka innan: 25 oktober (dubbdäck tillåtna) och annandag påsk (dubbdäcken av en vecka senare)} noNorth{En vecka innan: 9 oktober (dubbdäck tillåtna) och 24 april (dubbdäcken av)} dk{En vecka innan: 25 oktober (dubbdäck tillåtna) och 9 april (dubbdäcken av)} fi{En vecka innan: 25 oktober (vinterdäck krävs) och 25 mars (dubbdäcken av)} other{Bara i Sverige, Norge, Danmark och Finland}}",
+  "@setTyresHint": {
+    "description": "Däckpåminnelsen efter landet där man är; region = se, no (södra Norge), noNorth (Nordland, Troms och Finnmark), dk, fi eller other.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "setHolidaysHeading": "Högtider",
+  "@setHolidaysHeading": {
+    "description": "Rubrik i Inställningar."
+  },
+  "setHolidaysHere": "Landet där du är",
+  "@setHolidaysHere": {
+    "description": "Högtiderna i landet där telefonen är."
+  },
+  "setHolidaysHereHint": "Högtiderna byter till landet där du är. Just nu: {country, select, se{Sverige} no{Norge} dk{Danmark} fi{Finland} newYear{{name} (nyår)} other{{name} (jul, påsk och nyår)}}{abroad, select, yes{ (telefonens region, du är utomlands)} other{}}",
+  "@setHolidaysHereHint": {
+    "description": "country = se, no, dk, fi, newYear (ett annat land där bara nyåret visas) eller other (ett annat land: jul, påsk och nyår); name = det landets namn (\"Nederländerna\", eller setHolidaysOtherCountry); abroad = yes när positionen är utanför Norden men telefonens region nordisk (landet är då regionens).",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "abroad": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setHolidaysOtherCountry": "ett annat land",
+  "@setHolidaysOtherCountry": {
+    "description": "I setHolidaysHereHint när Android inte gav landets namn."
+  },
+  "setHolidaysAlso": "Även",
+  "@setHolidaysAlso": {
+    "description": "Rubrik för de ikryssade länderna."
+  },
+  "setHolidaysAlsoHint": "Fler länders högtider, till exempel hemlandets när du bor någon annanstans",
+  "countryName": "{country, select, se{Sverige} no{Norge} dk{Danmark} fi{Finland} other{?}}",
+  "@countryName": {
+    "description": "Landets namn; country = se, no, dk eller fi.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeDays": "Temadagar",
+  "setThemeDaysHint": "{where, select, nordic{Alla hjärtans dag, våffeldagen och kanelbullens dag} other{Alla hjärtans dag}}",
+  "@setThemeDaysHint": {
+    "description": "where = nordic (ett nordiskt land visas) eller other (bara utanför Norden: alla hjärtans dag).",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "setQuiet": "Tyst på natten",
+  "@setQuiet": {
+    "description": "Inga notiser under natten."
+  },
+  "setQuietOn": "Inga notiser {from}–{to}",
+  "@setQuietOn": {
+    "description": "Klockslagen.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "setQuietOff": "Notiser dygnet runt",
+  "@setQuietOff": {
+    "description": "När Tyst på natten är av."
+  },
+  "setQuietFrom": "Från",
+  "@setQuietFrom": {
+    "description": "Tyst från klockslaget."
+  },
+  "setQuietTo": "Till",
+  "@setQuietTo": {
+    "description": "Tyst till klockslaget."
+  },
+  "setDemo": "Visa en exempelnotis",
+  "@setDemo": {
+    "description": "Knapp."
+  },
+  "setNotificationsAbout": "Notiserna gäller platsen där du senast öppnade appen. Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.",
+  "@setNotificationsAbout": {
+    "description": "Förklaring under notiserna."
+  },
+  "setRoadsHeading": "Vägar",
+  "@setRoadsHeading": {
+    "description": "Rubrik (versaler)."
+  },
+  "setRoads": "Vägväder",
+  "@setRoads": {
+    "description": "Trafikverkets vägväder."
+  },
+  "setRoadsHint": "Varnar för halka och besvärligt väglag i närheten",
+  "@setRoadsHint": {
+    "description": "Raden under."
+  },
+  "setTipsHeading": "Vardagstips",
+  "@setTipsHeading": {
+    "description": "Rubrik (versaler)."
+  },
+  "setTipCar": "Bilen",
+  "@setTipCar": {
+    "description": "Tips om bilen."
+  },
+  "setTipCarHint": "När det är dags att byta till vinter- eller sommardäck",
+  "@setTipCarHint": {
+    "description": "Raden under."
+  },
+  "setTipGarden": "Trädgården",
+  "@setTipGarden": {
+    "description": "Tips om trädgården."
+  },
+  "setTipGardenHint": "Beskärning av äppelträd och frost som kan ta plantorna",
+  "@setTipGardenHint": {
+    "description": "Raden under."
+  },
+  "setTipAurora": "Norrsken",
+  "@setTipAurora": {
+    "description": "Tips om norrsken."
+  },
+  "setTipAuroraHint": "När det är klart och chans till norrsken på natten",
+  "@setTipAuroraHint": {
+    "description": "Raden under."
+  },
+  "setTipMushroom": "Svampväder",
+  "@setTipMushroom": {
+    "description": "Tips om svamp."
+  },
+  "setTipMushroomHint": "Efter regn och milt väder på sensommaren och hösten",
+  "@setTipMushroomHint": {
+    "description": "Raden under."
+  },
+  "setLookHeading": "Utseende",
+  "@setLookHeading": {
+    "description": "Rubrik (versaler)."
+  },
+  "setTheme": "Tema",
+  "@setTheme": {
+    "description": "Val: ljust eller mörkt."
+  },
+  "setThemeSkyHint": "Ljust på dagen, mörkt på natten",
+  "@setThemeSkyHint": {
+    "description": "Förklaring."
+  },
+  "setThemeLightHint": "Alltid ljust",
+  "@setThemeLightHint": {
+    "description": "Förklaring."
+  },
+  "setThemeDarkHint": "Alltid mörkt",
+  "@setThemeDarkHint": {
+    "description": "Förklaring."
+  },
+  "setThemeSky": "Följer dygnet",
+  "@setThemeSky": {
+    "description": "Knapp."
+  },
+  "setThemeLight": "Ljust",
+  "@setThemeLight": {
+    "description": "Knapp."
+  },
+  "setThemeDark": "Mörkt",
+  "@setThemeDark": {
+    "description": "Knapp."
+  },
+  "setMotion": "Rörlig himmel",
+  "@setMotion": {
+    "description": "Himlen animeras."
+  },
+  "setMotionOn": "Moln, regn och stjärnor rör sig",
+  "@setMotionOn": {
+    "description": "Förklaring."
+  },
+  "setMotionOff": "Himlen står still (sparar lite batteri)",
+  "@setMotionOff": {
+    "description": "Förklaring."
+  },
+  "setFigures": "Årstidsfigurer",
+  "@setFigures": {
+    "description": "Figurerna på himlen."
+  },
+  "setFiguresHint": "Höstlöv, vårfåglar, sommaräng och snödrivor",
+  "@setFiguresHint": {
+    "description": "Förklaring."
+  },
+  "setIcon": "Appikon",
+  "@setIcon": {
+    "description": "Val: ljus eller mörk ikon."
+  },
+  "setIconDarkHint": "Mörk himmel, passar mörka teman",
+  "@setIconDarkHint": {
+    "description": "Förklaring."
+  },
+  "setIconLightHint": "Ljus himmel",
+  "@setIconLightHint": {
+    "description": "Förklaring."
+  },
+  "setIconLight": "Ljus",
+  "@setIconLight": {
+    "description": "Knapp."
+  },
+  "setIconDark": "Mörk",
+  "@setIconDark": {
+    "description": "Knapp."
+  },
+  "setUnitsHeading": "Enheter",
+  "@setUnitsHeading": {
+    "description": "Rubrik (versaler)."
+  },
+  "setWind": "Vind",
+  "@setWind": {
+    "description": "Val: vindenhet."
+  },
+  "setWindHint": "Vindstyrka och byar",
+  "@setWindHint": {
+    "description": "Förklaring."
+  },
+  "aboutRights": "{copyright}. Alla rättigheter förbehållna.",
+  "@aboutRights": {
+    "description": "Licenssidan.",
+    "placeholders": {
+      "copyright": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutTitle": "Om {app}",
+  "@aboutTitle": {
+    "description": "Sidrubrik.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "Under appnamnet.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutHeading": "Om appen",
+  "@aboutHeading": {
+    "description": "Rubrik (versaler)."
+  },
+  "aboutText": "{app} väger ihop upp till 13 vädermodeller i stället för att lita på en enda, och visar regnradarn de närmaste två timmarna. Hur modellerna vägs ihop bygger på ett eget test mot SMHI:s mätningar i Eskilstuna, Göteborg och Stockholm.",
+  "@aboutText": {
+    "description": "Om appen.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutFeaturesHeading": "Det här kan appen",
+  "@aboutFeaturesHeading": {
+    "description": "Rubrik (versaler)."
+  },
+  "aboutRadar": "Regnradar.",
+  "@aboutRadar": {
+    "description": "Funktion: fet början, texten fortsätter i aboutRadarText."
+  },
+  "aboutRadarText": "Regnet de närmaste två timmarna: \"Lätt regn om 15 min\". Utanför Norden en prognos i kvartssteg i stället.",
+  "@aboutRadarText": {
+    "description": "Fortsättning."
+  },
+  "aboutWarnings": "Vädervarningar",
+  "@aboutWarnings": {
+    "description": "Funktion: fet början av meningen."
+  },
+  "aboutWarningsText": "från SMHI, MET Norway, FMI och DMI där du är i Sverige, Norge, Finland och Danmark: gul, orange och röd, med hela texten ett tryck bort.",
+  "@aboutWarningsText": {
+    "description": "Fortsättning av meningen."
+  },
+  "aboutNotifications": "Notiser",
+  "@aboutNotifications": {
+    "description": "Funktion: fet början av meningen."
+  },
+  "aboutNotificationsText": "vid vädervarningar, när regnet är på väg eller snart slutar och när det är dags att byta däck. Tyst på natten.",
+  "@aboutNotificationsText": {
+    "description": "Fortsättning."
+  },
+  "aboutDaily": "Dagens väder",
+  "@aboutDaily": {
+    "description": "Funktion: fet början av meningen."
+  },
+  "aboutDailyText": "som notis för förmiddagen, eftermiddagen och kvällen, med väderbild: temperatur och väder, frost och halka, och chans till norrsken på kvällen.",
+  "@aboutDailyText": {
+    "description": "Fortsättning."
+  },
+  "aboutRoads": "Vägväder",
+  "@aboutRoads": {
+    "description": "Funktion: fet början av meningen."
+  },
+  "aboutRoadsText": "från Trafikverkets stationer: halka och besvärligt väglag i närheten.",
+  "@aboutRoadsText": {
+    "description": "Fortsättning."
+  },
+  "aboutTips": "Vardagstips",
+  "@aboutTips": {
+    "description": "Funktion: fet början av meningen."
+  },
+  "aboutTipsText": "som dyker upp när de passar: vinterdäck och sommardäck, beskära äppelträden, täcka plantorna, norrsken och svampväder.",
+  "@aboutTipsText": {
+    "description": "Fortsättning."
+  },
+  "aboutExtra": "Dagens extra",
+  "@aboutExtra": {
+    "description": "Funktion: fet början av meningen."
+  },
+  "aboutExtraText": "på själva dagen: högtider, fullmåne, meteorregn, förmörkelser och årets första frost eller sommardag.",
+  "@aboutExtraText": {
+    "description": "Fortsättning."
+  },
+  "aboutTemperature": "Temperaturen just nu",
+  "@aboutTemperature": {
+    "description": "Funktion: fet början av meningen."
+  },
+  "aboutTemperatureText": "rättad med SMHI:s stationer i närheten, plus pollen, luftfuktighet, känns som, sol och måne.",
+  "@aboutTemperatureText": {
+    "description": "Fortsättning."
+  },
+  "aboutWidgets": "Widgetar",
+  "@aboutWidgets": {
+    "description": "Funktion: fet början av meningen."
+  },
+  "aboutWidgetsText": "på hemskärmen i fem varianter, med vädret nu, nästa regn, timmarna och dygnen.",
+  "@aboutWidgetsText": {
+    "description": "Fortsättning."
+  },
+  "aboutPlaces": "Platser:",
+  "@aboutPlaces": {
+    "description": "Funktion: fet början."
+  },
+  "aboutPlacesText": "din position, sparade platser och sök efter ort.",
+  "@aboutPlacesText": {
+    "description": "Fortsättning."
+  },
+  "aboutFeedback": "Feedback:",
+  "@aboutFeedback": {
+    "description": "Funktion: fet början."
+  },
+  "aboutFeedbackText": "skriv vad du tycker direkt från menyn.",
+  "@aboutFeedbackText": {
+    "description": "Fortsättning."
+  },
+  "aboutSettings": "Inställningar:",
+  "@aboutSettings": {
+    "description": "Funktion: fet början."
+  },
+  "aboutSettingsText": "allt ovan går att slå av eller ändra, liksom tema och rörlig himmel.",
+  "@aboutSettingsText": {
+    "description": "Fortsättning."
+  },
+  "aboutPrivacyHeading": "Integritet",
+  "@aboutPrivacyHeading": {
+    "description": "Rubrik (versaler)."
+  },
+  "aboutPrivacy": "Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna från MET Norway, FMI och DMI, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.",
+  "@aboutPrivacy": {
+    "description": "Integritet."
+  },
+  "aboutSourcesHeading": "Källor",
+  "@aboutSourcesHeading": {
+    "description": "Rubrik (versaler)."
+  },
+  "aboutSources": "Prognoser: Open-Meteo (CC BY 4.0), med modeller från ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA och CMA. Mätningar: SMHI (CC BY 4.0). Vädervarningar: SMHI, MET Norway och FMI (CC BY 4.0). Molnen just nu i grannländerna: DMI, FMI och MET Norway (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utanför Norden Open-Meteos kvartsprognos. Pollen: CAMS via Open-Meteo. Vägväder: Trafikverket. Norrsken: NOAA Space Weather Prediction Center. Förmörkelser: USNO och NASA. Ortnamn: telefonens egen tjänst, annars OpenStreetMap.",
+  "@aboutSources": {
+    "description": "Källor och licenser; namnen oförändrade."
+  },
+  "aboutNews": "Nytt i appen",
+  "@aboutNews": {
+    "description": "Ändringsloggen."
+  },
+  "aboutNewsHint": "Vad som ändrats i varje version",
+  "@aboutNewsHint": {
+    "description": "Raden under."
+  },
+  "aboutLicenses": "Licenser",
+  "@aboutLicenses": {
+    "description": "Licenssidan."
+  },
+  "aboutLicensesHint": "Typsnittet och de öppna paket appen bygger på",
+  "@aboutLicensesHint": {
+    "description": "Raden under."
+  },
+  "footerText": "{app} väger ihop upp till 13 vädermodeller efter en egen formel för temperatur, vind och nederbörd.",
+  "@footerText": {
+    "description": "Längst ner på startsidan.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "footerMore": "Läs mer om {app}",
+  "@footerMore": {
+    "description": "Knapp längst ner.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "moonNew": "Nymåne",
+  "@moonNew": {
+    "description": "Månens fas."
+  },
+  "moonWaxingCrescent": "Tilltagande skära",
+  "@moonWaxingCrescent": {
+    "description": "Månens fas."
+  },
+  "moonFirstQuarter": "Första kvarteret",
+  "@moonFirstQuarter": {
+    "description": "Månens fas."
+  },
+  "moonWaxingGibbous": "Tilltagande måne",
+  "@moonWaxingGibbous": {
+    "description": "Månens fas."
+  },
+  "moonFull": "Fullmåne",
+  "@moonFull": {
+    "description": "Månens fas."
+  },
+  "moonWaningGibbous": "Avtagande måne",
+  "@moonWaningGibbous": {
+    "description": "Månens fas."
+  },
+  "moonLastQuarter": "Sista kvarteret",
+  "@moonLastQuarter": {
+    "description": "Månens fas."
+  },
+  "moonWaningCrescent": "Avtagande skära",
+  "@moonWaningCrescent": {
+    "description": "Månens fas."
+  },
+  "detPrecipitation": "Nederbörd",
+  "@detPrecipitation": {
+    "description": "Rutans rubrik."
+  },
+  "detDry": "Torrt",
+  "@detDry": {
+    "description": "Inget regn."
+  },
+  "detPrecipitationChance": "närmaste dygnet, risk upp till {percent}%",
+  "@detPrecipitationChance": {
+    "description": "Under mängden.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "detNoRain": "inget regn närmaste dygnet",
+  "@detNoRain": {
+    "description": "Under Torrt."
+  },
+  "detModels": "Modellerna",
+  "@detModels": {
+    "description": "Rutans rubrik: hur överens modellerna är."
+  },
+  "detModelsAgree": "Överens",
+  "@detModelsAgree": {
+    "description": "Värdet."
+  },
+  "detModelsMostlyAgree": "Ganska överens",
+  "@detModelsMostlyAgree": {
+    "description": "Värdet."
+  },
+  "detModelsDisagree": "Oense",
+  "@detModelsDisagree": {
+    "description": "Värdet."
+  },
+  "detModelsSay": "{count} modeller säger {temperature} just nu",
+  "@detModelsSay": {
+    "description": "Temperaturen är t.ex. \"7°\" eller \"6–8°\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "temperature": {
+        "type": "String"
+      }
+    }
+  },
+  "detHumidity": "Luftfuktighet",
+  "@detHumidity": {
+    "description": "Rutans rubrik."
+  },
+  "detPullToRefresh": "dra nedåt för att hämta",
+  "@detPullToRefresh": {
+    "description": "När värdet saknas."
+  },
+  "detMuggy": "kvavt",
+  "@detMuggy": {
+    "description": "Hur luften känns."
+  },
+  "detSlightlyMuggy": "lite kvavt",
+  "@detSlightlyMuggy": {
+    "description": "Hur luften känns."
+  },
+  "detVeryHumid": "mycket fuktig luft",
+  "@detVeryHumid": {
+    "description": "Hur luften känns."
+  },
+  "detHumid": "fuktig luft",
+  "@detHumid": {
+    "description": "Hur luften känns."
+  },
+  "detPleasant": "behaglig luft",
+  "@detPleasant": {
+    "description": "Hur luften känns."
+  },
+  "detDryAir": "torr luft",
+  "@detDryAir": {
+    "description": "Hur luften känns."
+  },
+  "detDewPoint": "{feel}, daggpunkt {dew}°",
+  "@detDewPoint": {
+    "description": "feel = ett av orden ovan.",
+    "placeholders": {
+      "feel": {
+        "type": "String"
+      },
+      "dew": {
+        "type": "int"
+      }
+    }
+  },
+  "detFeelsLike": "Känns som",
+  "@detFeelsLike": {
+    "description": "Rutans rubrik."
+  },
+  "detFeelsColder": "blåsten gör att det känns {degrees}° kallare",
+  "@detFeelsColder": {
+    "description": "Under värdet.",
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "detFeelsWarmer": "fukten gör att det känns {degrees}° varmare",
+  "@detFeelsWarmer": {
+    "description": "Under värdet.",
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "detFeelsSame": "precis som termometern visar",
+  "@detFeelsSame": {
+    "description": "Under värdet."
+  },
+  "uvLow": "Låg",
+  "@uvLow": {
+    "description": "UV-nivå (WHO)."
+  },
+  "uvModerate": "Måttlig",
+  "@uvModerate": {
+    "description": "UV-nivå."
+  },
+  "uvHigh": "Hög",
+  "@uvHigh": {
+    "description": "UV-nivå."
+  },
+  "uvVeryHigh": "Mycket hög",
+  "@uvVeryHigh": {
+    "description": "UV-nivå."
+  },
+  "uvExtreme": "Extrem",
+  "@uvExtreme": {
+    "description": "UV-nivå."
+  },
+  "uvIndex": "UV-index",
+  "@uvIndex": {
+    "description": "Rutans rubrik."
+  },
+  "detCouldNotFetch": "kunde inte hämta",
+  "@detCouldNotFetch": {
+    "description": "När data saknas."
+  },
+  "uvNoSun": "ingen sol att tala om",
+  "@uvNoSun": {
+    "description": "UV utan sol."
+  },
+  "uvPeakNoProtection": "högst runt kl. {time} {day, select, tomorrow{imorgon} other{idag}}, inget solskydd behövs",
+  "@uvPeakNoProtection": {
+    "description": "day = today eller tomorrow.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "uvProtection": "solskydd rekommenderas kl. {from}–{to} {day, select, tomorrow{imorgon} other{idag}}",
+  "@uvProtection": {
+    "description": "Timmar (clockHour); day = today eller tomorrow.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "detWind": "Vind",
+  "@detWind": {
+    "description": "Rutans rubrik."
+  },
+  "detGusts": "byar upp till {speed}",
+  "@detGusts": {
+    "description": "speed med enhet, \"12 m/s\".",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "detSunMoon": "Sol och måne",
+  "@detSunMoon": {
+    "description": "Rutans rubrik."
+  },
+  "detPolarNight": "Polarnatt",
+  "@detPolarNight": {
+    "description": "Ingen soluppgång."
+  },
+  "detMidnightSun": "Midnattssol",
+  "@detMidnightSun": {
+    "description": "Ingen solnedgång."
+  },
+  "detDayLength": "dagen är {hours} h {minutes} min",
+  "@detDayLength": {
+    "description": "Dagens längd.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "moonUpAllDay": "Uppe hela dygnet",
+  "@moonUpAllDay": {
+    "description": "Månen."
+  },
+  "moonSets": "Ner {time}",
+  "@moonSets": {
+    "description": "Månen går ner.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moonNotToday": "Syns inte idag",
+  "@moonNotToday": {
+    "description": "Månen."
+  },
+  "moonRises": "Upp {time}",
+  "@moonRises": {
+    "description": "Månen går upp.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moonFullest": "som fullast {days, plural, =0{inatt} =1{imorgon} other{om {days} dagar}}",
+  "@moonFullest": {
+    "description": "Efter fasnamnet: \"Fullmåne, som fullast inatt\".",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "moonDarkest": "som mörkast {days, plural, =0{inatt} =1{imorgon} other{om {days} dagar}}",
+  "@moonDarkest": {
+    "description": "Efter fasnamnet.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "moonNextFull": "fullmåne {days, plural, =0{inatt} =1{imorgon} other{om {days} dagar}}",
+  "@moonNextFull": {
+    "description": "Efter fasnamnet: \"Tilltagande måne, fullmåne om 3 dagar\".",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "moonNextNew": "nymåne {days, plural, =0{inatt} =1{imorgon} other{om {days} dagar}}",
+  "@moonNextNew": {
+    "description": "Efter fasnamnet.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pollen": "Pollen",
+  "@pollen": {
+    "description": "Rutans rubrik."
+  },
+  "pollenLow": "Låga halter",
+  "@pollenLow": {
+    "description": "Pollennivå."
+  },
+  "pollenModerate": "Måttliga halter",
+  "@pollenModerate": {
+    "description": "Pollennivå."
+  },
+  "pollenHigh": "Höga halter",
+  "@pollenHigh": {
+    "description": "Pollennivå."
+  },
+  "pollenVeryHigh": "Mycket höga halter",
+  "@pollenVeryHigh": {
+    "description": "Pollennivå."
+  },
+  "pollenMissing": "Saknas",
+  "@pollenMissing": {
+    "description": "Pollen kunde inte hämtas."
+  },
+  "pollenCouldNotFetch": "kunde inte hämta pollenprognosen",
+  "@pollenCouldNotFetch": {
+    "description": "Under."
+  },
+  "pollenNone": "Ingen pollen",
+  "@pollenNone": {
+    "description": "Inga halter."
+  },
+  "pollenNoneHint": "inga halter att tala om idag",
+  "@pollenNoneHint": {
+    "description": "Under."
+  },
+  "widgetSmall": "Liten",
+  "@widgetSmall": {
+    "description": "Widgetens namn (samma som i Android)."
+  },
+  "widgetSmallText": "Vädret nu, dagens högsta och lägsta och nästa regn.",
+  "@widgetSmallText": {
+    "description": "Beskrivning."
+  },
+  "widgetStrip": "Smal rad",
+  "@widgetStrip": {
+    "description": "Widgetens namn."
+  },
+  "widgetStripText": "Samma på en rad, med vinden. Tar minst plats.",
+  "@widgetStripText": {
+    "description": "Beskrivning."
+  },
+  "widgetMedium": "Mellan",
+  "@widgetMedium": {
+    "description": "Widgetens namn."
+  },
+  "widgetMediumText": "Vädret nu och de fem närmaste timmarna.",
+  "@widgetMediumText": {
+    "description": "Beskrivning."
+  },
+  "widgetDays": "Mellan med dygn",
+  "@widgetDays": {
+    "description": "Widgetens namn."
+  },
+  "widgetDaysText": "Som Stor fast tätare: nu, timmarna och två dygn framåt.",
+  "@widgetDaysText": {
+    "description": "Beskrivning; \"Stor\" = widgetLarge."
+  },
+  "widgetLarge": "Stor",
+  "@widgetLarge": {
+    "description": "Widgetens namn."
+  },
+  "widgetLargeText": "Nu, timmarna och tre dygn framåt.",
+  "@widgetLargeText": {
+    "description": "Beskrivning."
+  },
+  "widgetCannotAdd": "Hemskärmen kan inte ta emot widgetar från appen. Lägg till den från hemskärmen i stället.",
+  "@widgetCannotAdd": {
+    "description": "När launchern inte stöder att appen lägger till widgetar."
+  },
+  "widgetIntro": "Lägg vädret på hemskärmen. Alla fem går att dra större eller mindre, och visar då mer eller mindre. De uppdateras av sig själva.",
+  "@widgetIntro": {
+    "description": "Sidans inledning."
+  },
+  "widgetLook": "Utseende",
+  "@widgetLook": {
+    "description": "Val för widgetarna."
+  },
+  "widgetBackground": "Bakgrund",
+  "@widgetBackground": {
+    "description": "Val för widgetarna."
+  },
+  "widgetSolidHint": "Täcker helt",
+  "@widgetSolidHint": {
+    "description": "Förklaring."
+  },
+  "widgetGlassHint": "Som frostat glas",
+  "@widgetGlassHint": {
+    "description": "Förklaring."
+  },
+  "widgetClearHint": "Bakgrundsbilden syns igenom",
+  "@widgetClearHint": {
+    "description": "Förklaring."
+  },
+  "widgetSolid": "Tät",
+  "@widgetSolid": {
+    "description": "Knapp."
+  },
+  "widgetGlass": "Glas",
+  "@widgetGlass": {
+    "description": "Knapp."
+  },
+  "widgetClear": "Genomskinlig",
+  "@widgetClear": {
+    "description": "Knapp."
+  },
+  "widgetExample": "Exempel på widgeten {name}",
+  "@widgetExample": {
+    "description": "Skärmläsaren.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetAdd": "Lägg till",
+  "@widgetAdd": {
+    "description": "Knapp."
+  },
+  "widgetFromHome": "Från hemskärmen",
+  "@widgetFromHome": {
+    "description": "Rubrik."
+  },
+  "widgetFromHomeText": "Håll fingret på en tom yta på hemskärmen, välj Widgetar och leta upp {app}.",
+  "@widgetFromHomeText": {
+    "description": "Androids menyval heter Widgetar/Widgets.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Spara",
+  "@save": {
+    "description": "Knapp."
+  },
+  "undo": "Ångra",
+  "@undo": {
+    "description": "Knapp i snackbar."
+  },
+  "placesNameHint": "Till exempel Hem",
+  "@placesNameHint": {
+    "description": "Namnfältet."
+  },
+  "placesNoPosition": "Hittar ingen position just nu",
+  "@placesNoPosition": {
+    "description": "Snackbar."
+  },
+  "placesSaveHere": "Spara min position",
+  "@placesSaveHere": {
+    "description": "Knapp och dialogrubrik."
+  },
+  "placesSaveHereHint": "Till exempel som Hem eller Jobb",
+  "@placesSaveHereHint": {
+    "description": "Raden under."
+  },
+  "placesSearch": "Sök ort",
+  "@placesSearch": {
+    "description": "Sökfältet."
+  },
+  "placesClear": "Rensa",
+  "@placesClear": {
+    "description": "Rensa sökningen."
+  },
+  "placesNotFound": "Hittar ingen ort som heter så.",
+  "@placesNotFound": {
+    "description": "Tomt sökresultat."
+  },
+  "placesMyPosition": "Min position",
+  "@placesMyPosition": {
+    "description": "Där telefonen är."
+  },
+  "placesMyPositionHint": "Där du är just nu",
+  "@placesMyPositionHint": {
+    "description": "Raden under."
+  },
+  "placesSaved": "Sparade platser",
+  "@placesSaved": {
+    "description": "Rubrik (versaler)."
+  },
+  "placesRemove": "Ta bort {name}",
+  "@placesRemove": {
+    "description": "Knappens beskrivning.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesRemoved": "{name} borttagen",
+  "@placesRemoved": {
+    "description": "Snackbar.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesRename": "Döp om",
+  "@placesRename": {
+    "description": "Dialogrubrik."
+  },
+  "placesAbout": "Tryck på en plats för att se vädret där, håll inne för att döpa om den. Notiserna gäller alltid där du är, även när du tittar på en sparad plats.",
+  "@placesAbout": {
+    "description": "Förklaring längst ner."
+  },
+  "now": "Nu",
+  "@now": {
+    "description": "Första timmen i listor."
+  },
+  "hourlyHint": "visar timmarna framåt",
+  "@hourlyHint": {
+    "description": "Skärmläsarens tips på rutorna."
+  },
+  "hourlyPullToRefresh": "Dra nedåt på startsidan för att hämta.",
+  "@hourlyPullToRefresh": {
+    "description": "När data saknas."
+  },
+  "hourlyRainAbout": "Närmaste dygnet. Stapeln visar risken för regn, siffran hur mycket.",
+  "@hourlyRainAbout": {
+    "description": "Timvyn för nederbörd."
+  },
+  "hourlyUvAbout": "Timmarna med sol närmaste dygnet. Från UV 3 rekommenderas solskydd.",
+  "@hourlyUvAbout": {
+    "description": "Timvyn för UV."
+  },
+  "hourlyAbout": "Närmaste dygnet, timme för timme",
+  "@hourlyAbout": {
+    "description": "Timvyn."
+  },
+  "hourlyGusts": "byar {speed}",
+  "@hourlyGusts": {
+    "description": "Kort, i en smal kolumn.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "hourlyDewPoint": "dp {dew}°",
+  "@hourlyDewPoint": {
+    "description": "Daggpunkt, förkortad (smal kolumn).",
+    "placeholders": {
+      "dew": {
+        "type": "int"
+      }
+    }
+  },
+  "hourlyFeelsColder": "Blåsten gör att det känns {span} kallare än termometern visar.",
+  "@hourlyFeelsColder": {
+    "description": "span = \"2°\" eller \"1–3°\".",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "hourlyFeelsWarmer": "Fukten gör att det känns {span} varmare.",
+  "@hourlyFeelsWarmer": {
+    "description": "span = \"2°\" eller \"1–3°\".",
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "hourlyFeelsSame": "Det känns som termometern visar närmaste dygnet.",
+  "@hourlyFeelsSame": {
+    "description": "Ingen skillnad."
+  },
+  "hourlyLegendFeels": "känns som",
+  "@hourlyLegendFeels": {
+    "description": "Diagrammets förklaring."
+  },
+  "hourlyLegendThermometer": "termometern",
+  "@hourlyLegendThermometer": {
+    "description": "Diagrammets förklaring."
+  },
+  "lookThunderShowers": "Åskskurar",
+  "@lookThunderShowers": {
+    "description": "Vädret i ett ord eller två."
+  },
+  "lookThunder": "Åska",
+  "@lookThunder": {
+    "description": "Vädret."
+  },
+  "lookFog": "Dimma",
+  "@lookFog": {
+    "description": "Vädret."
+  },
+  "lookStarry": "Stjärnklart",
+  "@lookStarry": {
+    "description": "Klart på natten."
+  },
+  "lookSun": "Sol",
+  "@lookSun": {
+    "description": "Klart på dagen."
+  },
+  "lookPartly": "Halvklart",
+  "@lookPartly": {
+    "description": "Vädret."
+  },
+  "lookMostlyCloudy": "Mest moln",
+  "@lookMostlyCloudy": {
+    "description": "Vädret."
+  },
+  "lookOvercast": "Mulet",
+  "@lookOvercast": {
+    "description": "Vädret."
+  },
+  "lookLightShowers": "Lätta skurar",
+  "@lookLightShowers": {
+    "description": "Vädret."
+  },
+  "lookDrizzle": "Duggregn",
+  "@lookDrizzle": {
+    "description": "Vädret."
+  },
+  "lookRainShowers": "Regnskurar",
+  "@lookRainShowers": {
+    "description": "Vädret."
+  },
+  "lookRain": "Regn",
+  "@lookRain": {
+    "description": "Vädret."
+  },
+  "lookSleet": "Snöblandat",
+  "@lookSleet": {
+    "description": "Vädret."
+  },
+  "lookSnowShowers": "Snöbyar",
+  "@lookSnowShowers": {
+    "description": "Vädret."
+  },
+  "lookSnow": "Snö",
+  "@lookSnow": {
+    "description": "Vädret."
+  },
+  "windCalm": "Lugnt",
+  "@windCalm": {
+    "description": "Vindstyrka (SMHI:s skala)."
+  },
+  "windLight": "Svag vind",
+  "@windLight": {
+    "description": "Vindstyrka."
+  },
+  "windModerate": "Måttlig vind",
+  "@windModerate": {
+    "description": "Vindstyrka."
+  },
+  "windFresh": "Frisk vind",
+  "@windFresh": {
+    "description": "Vindstyrka."
+  },
+  "windStrong": "Hård vind",
+  "@windStrong": {
+    "description": "Vindstyrka."
+  },
+  "windStorm": "Storm",
+  "@windStorm": {
+    "description": "Vindstyrka."
+  },
+  "windHurricane": "Orkan",
+  "@windHurricane": {
+    "description": "Vindstyrka."
+  },
+  "menu": "Meny",
+  "@menu": {
+    "description": "Menyknappen (skärmläsaren)."
+  },
+  "menuAboutHint": "Version, källor, integritet och licenser",
+  "@menuAboutHint": {
+    "description": "Raden under Om i menyn."
+  },
+  "homeChangePlace": "{place}, byt plats",
+  "@homeChangePlace": {
+    "description": "Skärmläsaren på ortnamnet.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMaxMin": "Max {high}°, min {low}°",
+  "@homeMaxMin": {
+    "description": "Dagens högsta och lägsta.",
+    "placeholders": {
+      "high": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDayNight": "Dag {high}°   Natt {low}°",
+  "@homeDayNight": {
+    "description": "Layout D.",
+    "placeholders": {
+      "high": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      }
+    }
+  },
+  "homeComingDays": "Kommande dagar",
+  "@homeComingDays": {
+    "description": "Rubrik."
+  },
+  "homeRightNow": "Just nu",
+  "@homeRightNow": {
+    "description": "Rubrik."
+  },
+  "homeSummary": "Sammanfattning",
+  "@homeSummary": {
+    "description": "Rubrik."
+  },
+  "homeHourly": "Timme för timme",
+  "@homeHourly": {
+    "description": "Rubrik."
+  },
+  "noThanks": "Nej tack",
+  "@noThanks": {
+    "description": "Knapp."
+  },
+  "dailyAskText": "En kort notis med vädret för förmiddagen, eftermiddagen och kvällen, kl. 06, 12 och 18 (tiderna ändrar du i Inställningar).\n\nFör notiserna behöver appen tillståndet Alarm och påminnelser, så att de kommer på tiden.",
+  "@dailyAskText": {
+    "description": "Frågan efter Nytt-rutan."
+  },
+  "dailyAskYes": "Ja, ge tillstånd",
+  "@dailyAskYes": {
+    "description": "Knapp."
+  },
+  "warningTapForMore": "Tryck för att läsa mer.",
+  "@warningTapForMore": {
+    "description": "Skärmläsaren."
+  },
+  "readMore": "Läs mer",
+  "@readMore": {
+    "description": "Knapp."
+  },
+  "warningSource": "Källa: {source}",
+  "@warningSource": {
+    "description": "Under varningen: vädertjänsten som varnar (SMHI, MET Norway, FMI).",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "newsTitle": "Nytt i {app}",
+  "@newsTitle": {
+    "description": "Ändringsloggen.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "newsTitleVersion": "Nytt i {app} {version}",
+  "@newsTitleVersion": {
+    "description": "Efter en uppdatering.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateTitle": "Ny version finns",
+  "@updateTitle": {
+    "description": "Dialog."
+  },
+  "updateText": "{app} {version} finns att hämta. Ladda ner filen och öppna den för att uppdatera. Platser och inställningar finns kvar.",
+  "@updateText": {
+    "description": "Dialog.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "later": "Senare",
+  "@later": {
+    "description": "Knapp."
+  },
+  "download": "Hämta",
+  "@download": {
+    "description": "Knapp."
+  },
+  "rainNoneTwoHours": "Inget regn de närmaste två timmarna",
+  "@rainNoneTwoHours": {
+    "description": "Regnradarns ruta."
+  },
+  "rainRadar": "Regnradar",
+  "@rainRadar": {
+    "description": "Rutans rubrik."
+  },
+  "rainForecastTitle": "Regn närmaste timmarna",
+  "@rainForecastTitle": {
+    "description": "Rubrik utanför Norden (prognos)."
+  },
+  "rainRadarSource": "Radar från MET Norway, {time}",
+  "@rainRadarSource": {
+    "description": "Källa och tid.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rainForecastSource": "Prognos från Open-Meteo i kvartssteg, {time}",
+  "@rainForecastSource": {
+    "description": "Källa och tid.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rainLight": "lätt",
+  "@rainLight": {
+    "description": "Linje i diagrammet."
+  },
+  "rainHeavy": "kraftigt",
+  "@rainHeavy": {
+    "description": "Linje i diagrammet."
+  },
+  "homeError": "Kunde inte hämta vädret. Dra nedåt för att försöka igen.\n\n{error}",
+  "@homeError": {
+    "description": "Felet på startsidan.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoPosition": "Ingen position, visar {place}",
+  "@homeNoPosition": {
+    "description": "Under ortnamnet.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "homeUpdating": "Uppdaterar…",
+  "@homeUpdating": {
+    "description": "Under ortnamnet."
+  },
+  "homeUpdateFailed": "Kunde inte uppdatera, visar {time}",
+  "@homeUpdateFailed": {
+    "description": "Under ortnamnet.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeUpdated": "Uppdaterad {time}",
+  "@homeUpdated": {
+    "description": "Under ortnamnet.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeClockThere": "Klockan är {time} där",
+  "@homeClockThere": {
+    "description": "När platsen har en annan tidszon.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeYourPlace": "Din plats",
+  "@homeYourPlace": {
+    "description": "Innan ortnamnet hittats."
+  },
+  "feedbackFailed": "Det gick inte att skicka. Kolla nätet och försök igen.",
+  "@feedbackFailed": {
+    "description": "Snackbar."
+  },
+  "feedbackThanks": "Tack för din feedback!",
+  "@feedbackThanks": {
+    "description": "Efter Sänd."
+  },
+  "feedbackPrivacy": "Appens version skickas med, inget annat.",
+  "@feedbackPrivacy": {
+    "description": "Under textrutan."
+  },
+  "feedbackSend": "Sänd",
+  "@feedbackSend": {
+    "description": "Knapp."
+  },
+  "today": "Idag",
+  "@today": {
+    "description": "Dagslistan."
+  },
+  "tomorrow": "Imorgon",
+  "@tomorrow": {
+    "description": "Dagslistan."
+  },
+  "night": "Natt",
+  "@night": {
+    "description": "Del av dygnet."
+  },
+  "daySpoken": "{day}: {weather}, högst {high} grader, lägst {low}, regnrisk {rain} procent",
+  "@daySpoken": {
+    "description": "Skärmläsaren.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "weather": {
+        "type": "String"
+      },
+      "high": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      },
+      "rain": {
+        "type": "int"
+      }
+    }
+  },
+  "partSpoken": "{part}: {weather}, {temp} grader, regnrisk {rain} procent",
+  "@partSpoken": {
+    "description": "Skärmläsaren.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "weather": {
+        "type": "String"
+      },
+      "temp": {
+        "type": "int"
+      },
+      "rain": {
+        "type": "int"
+      }
+    }
+  },
+  "warningYellow": "Gul varning",
+  "@warningYellow": {
+    "description": "SMHI:s nivå."
+  },
+  "warningOrange": "Orange varning",
+  "@warningOrange": {
+    "description": "SMHI:s nivå."
+  },
+  "warningRed": "Röd varning",
+  "@warningRed": {
+    "description": "SMHI:s nivå."
+  },
+  "roadsSevere": "Mycket besvärligt på vägarna",
+  "@roadsSevere": {
+    "description": "Vägvädrets rubrik."
+  },
+  "roadsSlippery": "Risk för halka på vägarna",
+  "@roadsSlippery": {
+    "description": "Vägvädrets rubrik."
+  },
+  "roadsSlipperySurface": "Risk för halka: vägbanan {surface}",
+  "@roadsSlipperySurface": {
+    "description": "surface = \"−1°\".",
+    "placeholders": {
+      "surface": {
+        "type": "String"
+      }
+    }
+  },
+  "roadsSurface": "Vägbanan {surface} ({station})",
+  "@roadsSurface": {
+    "description": "Närmaste station.",
+    "placeholders": {
+      "surface": {
+        "type": "String"
+      },
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "roadsSurfaceAir": "Vägbanan {surface}, luften {air} ({station})",
+  "@roadsSurfaceAir": {
+    "description": "Närmaste station.",
+    "placeholders": {
+      "surface": {
+        "type": "String"
+      },
+      "air": {
+        "type": "String"
+      },
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "pollenAlder": "Al",
+  "@pollenAlder": {
+    "description": "Pollensort."
+  },
+  "pollenBirch": "Björk",
+  "@pollenBirch": {
+    "description": "Pollensort."
+  },
+  "pollenGrass": "Gräs",
+  "@pollenGrass": {
+    "description": "Pollensort."
+  },
+  "pollenMugwort": "Gråbo",
+  "@pollenMugwort": {
+    "description": "Pollensort."
+  },
+  "tipDismiss": "Visa inte det här tipset igen",
+  "@tipDismiss": {
+    "description": "Knapp på tipset."
+  },
+  "roadsMore": "{count, plural, =1{+ 1 sträcka till} other{+ {count} sträckor till}}",
+  "@roadsMore": {
+    "description": "Fler vägsträckor.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "roadsSource": "Källa: Trafikverket",
+  "@roadsSource": {
+    "description": "Under vägsträckorna i bladet."
+  },
+  "roadsRiskLine": "Risk för besvärligt väglag",
+  "@roadsRiskLine": {
+    "description": "Raden för en vägsträcka när Trafikverket säger \"Besvärligt (risk för)\" men inte varför."
+  },
+  "roadsVeryDifficultLine": "Mycket besvärligt väglag",
+  "@roadsVeryDifficultLine": {
+    "description": "Raden för en vägsträcka med Trafikverkets \"Mycket besvärligt\"."
+  },
+  "roadsSince": "{when, select, today{sedan {time}} yesterday{sedan igår {time}} other{sedan {day} {time}}}",
+  "@roadsSince": {
+    "description": "När Trafikverket satte väglaget, sist på raden. when = today, yesterday eller other; time = klockslaget, day = veckodagen.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "kmhSpoken": "kilometer i timmen",
+  "@kmhSpoken": {
+    "description": "Skärmläsaren."
+  },
+  "msSpoken": "meter per sekund",
+  "@msSpoken": {
+    "description": "Skärmläsaren."
+  },
+  "hourSpoken": "Klockan {hour}, {temp} grader, regnrisk {rain} procent, vind {wind}",
+  "@hourSpoken": {
+    "description": "Skärmläsaren.",
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      },
+      "temp": {
+        "type": "int"
+      },
+      "rain": {
+        "type": "int"
+      },
+      "wind": {
+        "type": "String"
+      }
+    }
+  },
+  "hourSpokenRain": "Klockan {hour}, {temp} grader, {mm} millimeter, regnrisk {rain} procent, vind {wind}",
+  "@hourSpokenRain": {
+    "description": "Skärmläsaren.",
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      },
+      "temp": {
+        "type": "int"
+      },
+      "mm": {
+        "type": "String"
+      },
+      "rain": {
+        "type": "int"
+      },
+      "wind": {
+        "type": "String"
+      }
+    }
+  },
+  "compassNorth": "N",
+  "@compassNorth": {
+    "description": "Väderstreck, en bokstav."
+  },
+  "compassEast": "Ö",
+  "@compassEast": {
+    "description": "Väderstreck, en bokstav."
+  },
+  "compassSouth": "S",
+  "@compassSouth": {
+    "description": "Väderstreck, en bokstav."
+  },
+  "compassWest": "V",
+  "@compassWest": {
+    "description": "Väderstreck, en bokstav."
+  },
+  "appName": "Himla Väder",
+  "@appName": {
+    "description": "Appens namn: \"Himla\" är varumärket och är samma på alla språk, bara ordet för väder översätts (beslutat 2026-11-01). Samma namn som app_name i Androids res/values-<språk>/strings.xml."
+  },
+  "whenSoon": "inom kort",
+  "@whenSoon": {
+    "description": "Inom en dryg timme."
+  },
+  "whenNow": "nu",
+  "@whenNow": {
+    "description": "Blåsigt nu."
+  },
+  "whenMidnight": "runt midnatt",
+  "@whenMidnight": {
+    "description": "Klockan 0."
+  },
+  "whenNight": "inatt runt kl. {time}",
+  "@whenNight": {
+    "description": "Klockan 1–5 natten som kommer. time = clockHour.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "whenToday": "{part, select, morning{i förmiddag} afternoon{i eftermiddag} other{ikväll}} runt kl. {time}",
+  "@whenToday": {
+    "description": "Senare idag; part = morning, afternoon eller evening. time = clockHour.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "whenTomorrow": "imorgon {part, select, morning{förmiddag} afternoon{eftermiddag} other{kväll}} runt kl. {time}",
+  "@whenTomorrow": {
+    "description": "Imorgon; part = morning, afternoon eller evening. time = clockHour.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "whenInDays": "om {days} dagar",
+  "@whenInDays": {
+    "description": "Längre fram.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "radarSoon": "strax",
+  "@radarSoon": {
+    "description": "Regnradarn: inom fem minuter."
+  },
+  "radarInMinutes": "om ca {minutes} min",
+  "@radarInMinutes": {
+    "description": "Regnradarn.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "radarAt": "runt kl. {time}",
+  "@radarAt": {
+    "description": "Regnradarn, klockslag 15:20.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sumRestOfDay": "{kind, select, snow{Snöigt} other{Regnigt}} resten av dygnet.",
+  "@sumRestOfDay": {
+    "description": "kind = snow eller rain.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "sumNowUntil": "{kind, select, snow{Det snöar} other{Det regnar}} nu, men det blir uppehåll {when}.",
+  "@sumNowUntil": {
+    "description": "when = en tid (whenToday …).",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumNowHours": "{kind, select, snow{Det snöar} other{Det regnar}} nu och ett par timmar framåt.",
+  "@sumNowHours": {
+    "description": "Radarn ser nederbörd hela fönstret.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "sumComes": "{kind, select, snow{Snön} other{Regnet}} kommer {when}.",
+  "@sumComes": {
+    "description": "when = en tid.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumComesAmount": "{kind, select, snow{Snön} other{Regnet}} kommer {when}, runt {mm} mm.",
+  "@sumComesAmount": {
+    "description": "Med mängden.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "mm": {
+        "type": "int"
+      }
+    }
+  },
+  "sumDryThen": "Uppehåll de närmaste timmarna, men {kind, select, snow{snön} other{regnet}} kommer {when}.",
+  "@sumDryThen": {
+    "description": "Radarn torr, modellerna senare.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumDryDayThen": "Uppehåll hela dagen, men {kind, select, snow{snön} other{regnet}} kommer {when}.",
+  "@sumDryDayThen": {
+    "description": "På dagen (före 15) när det inte regnar förrän på kvällen eller natten: hela dagen är torr, inte bara de närmaste timmarna.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumMore": "Mer {kind, select, snow{snö} other{regn}} {when}.",
+  "@sumMore": {
+    "description": "Efter radarns mening.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumDryStarry": "Torrt och stjärnklart.",
+  "@sumDryStarry": {
+    "description": "Uppehåll, klart, kväll/natt."
+  },
+  "sumDrySunny": "Sol och uppehåll.",
+  "@sumDrySunny": {
+    "description": "Uppehåll, klart, dag."
+  },
+  "sumDryPartly": "Växlande moln och uppehåll.",
+  "@sumDryPartly": {
+    "description": "Uppehåll, halvklart."
+  },
+  "sumJustWet": "Uppehåll efter {kind, select, snow{snön, några flingor kan dröja sig kvar} other{regnet, några droppar kan komma}}.",
+  "@sumJustWet": {
+    "description": "Radarn torr men närmaste station mätte nederbörd senaste timmen (lätt snö syns dåligt på radarn), inget mer väntas: inte \"torrt\".",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "sumDryGrey": "Grått men torrt.",
+  "@sumDryGrey": {
+    "description": "Uppehåll, mulet."
+  },
+  "repeatWeather": "regn;snö;skur;dugg",
+  "@repeatWeather": {
+    "description": "Inte en text som visas: ordstammar för väder i sammanfattningen, grupper skilda med ; och alternativ i samma grupp med |. Tipset hoppas över när det nämner samma väder vid samma tid som första meningen."
+  },
+  "repeatTimes": "kväll;natt;morgon;idag",
+  "@repeatTimes": {
+    "description": "Inte en text som visas: tider, grupper med ; och alternativ med | (\"evening|tonight\" är samma kväll)."
+  },
+  "repeatAllDay": "resten av dygnet",
+  "@repeatAllDay": {
+    "description": "Inte en text som visas: frasen i sumRestOfDay, räknas som alla tider."
+  },
+  "repeatPause": "uppehåll",
+  "@repeatPause": {
+    "description": "Inte en text som visas: ord för uppehåll; satsen från ordet till nästa komma eller punkt säger när det slutar och räknas inte."
+  },
+  "tipCozy1": "Perfekt kväll för en riktigt bra film.",
+  "@tipCozy1": {
+    "description": "Regnkväll; nämner inte regnet (första meningen har sagt det)."
+  },
+  "tipCozy2": "En god bok i soffan passar fint ikväll.",
+  "@tipCozy2": {
+    "description": "Regnkväll."
+  },
+  "tipCozy3": "Inneväder ikväll, kanske dags för ett trevligt spel?",
+  "@tipCozy3": {
+    "description": "Regnkväll."
+  },
+  "tipCozy4": "Bra kväll att laga något gott som får puttra länge.",
+  "@tipCozy4": {
+    "description": "Regnkväll."
+  },
+  "tipCozy5": "Soffan och en film med lite popcorn kanske?",
+  "@tipCozy5": {
+    "description": "Regnkväll."
+  },
+  "tipGardenEvening": "Trädgården får vatten ikväll, så du kan ta det lugnt.",
+  "@tipGardenEvening": {
+    "description": "Regnkväll april–september."
+  },
+  "tipSnowEvening1": "Perfekt kväll för en kopp varm choklad.",
+  "@tipSnowEvening1": {
+    "description": "Snökväll; nämner inte snön."
+  },
+  "tipSnowEvening2": "Tänd ett ljus ikväll och njut av utsikten genom fönstret.",
+  "@tipSnowEvening2": {
+    "description": "Snökväll."
+  },
+  "tipSnowEvening3": "En fin kväll för en filt och en bra serie.",
+  "@tipSnowEvening3": {
+    "description": "Snökväll."
+  },
+  "tipSnowEvening4": "Mysigt inne och vackert ute ikväll.",
+  "@tipSnowEvening4": {
+    "description": "Snökväll."
+  },
+  "tipSnowEvening5": "Dags för en snögubbe imorgon?",
+  "@tipSnowEvening5": {
+    "description": "Snökväll."
+  },
+  "tipAdventEvening": "Kanske dags för glögg och pepparkakor ikväll?",
+  "@tipAdventEvening": {
+    "description": "Snökväll från första advent till nyår."
+  },
+  "tipRainAgain1": "Regn ikväll igen.",
+  "@tipRainAgain1": {
+    "description": "Kort form dagarna efter."
+  },
+  "tipRainAgain2": "Regnet fortsätter ikväll.",
+  "@tipRainAgain2": {
+    "description": "Kort form."
+  },
+  "tipSnowAgain1": "Snö ikväll igen.",
+  "@tipSnowAgain1": {
+    "description": "Kort form."
+  },
+  "tipSnowAgain2": "Mer snö ikväll.",
+  "@tipSnowAgain2": {
+    "description": "Kort form."
+  },
+  "tipMittens": "Vantväder på gång.",
+  "@tipMittens": {
+    "description": "Snö på dagen."
+  },
+  "tipBeanie": "Snö på gång, mössan är bra att ha.",
+  "@tipBeanie": {
+    "description": "Mild snö på dagen (över -1°), paraplyet passar inte."
+  },
+  "tipCold1": "Kallt {day, select, tomorrow{imorgon} other{idag}}, glöm inte mössan!",
+  "@tipCold1": {
+    "description": "Minst 5 minus; day = today eller tomorrow.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipCold2": "Brrr, halsduksväder {day, select, tomorrow{imorgon} other{idag}}.",
+  "@tipCold2": {
+    "description": "Minst 5 minus.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipColdAgain1": "Kallt {day, select, tomorrow{imorgon} other{idag}} igen.",
+  "@tipColdAgain1": {
+    "description": "Kort form.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipColdAgain2": "Fortsatt kallt {day, select, tomorrow{imorgon} other{idag}}.",
+  "@tipColdAgain2": {
+    "description": "Kort form.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipHot1": "Riktigt varmt {day, select, tomorrow{imorgon} other{idag}}, glöm inte vattenflaskan!",
+  "@tipHot1": {
+    "description": "Minst 25°.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipHot2": "Sommarvärme {day, select, tomorrow{imorgon} other{idag}}, perfekt för ett dopp?",
+  "@tipHot2": {
+    "description": "Minst 25°.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipHotAgain1": "Varmt {day, select, tomorrow{imorgon} other{idag}} igen.",
+  "@tipHotAgain1": {
+    "description": "Kort form.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipHotAgain2": "Fortsatt sommarvärme {day, select, tomorrow{imorgon} other{idag}}.",
+  "@tipHotAgain2": {
+    "description": "Kort form.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipSunnyAgain1": "Soligt och varmt {day, select, tomorrow{imorgon} other{idag}} igen.",
+  "@tipSunnyAgain1": {
+    "description": "Kort form.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipSunnyAgain2": "Fortsatt härligt väder {day, select, tomorrow{imorgon} other{idag}}.",
+  "@tipSunnyAgain2": {
+    "description": "Kort form.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipHeat": "Mycket varmt {day, select, tomorrow{imorgon} other{idag}}, upp till {temp}°. Drick ordentligt och sök skugga när solen är som starkast.",
+  "@tipHeat": {
+    "description": "Minst 30°.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "temp": {
+        "type": "int"
+      }
+    }
+  },
+  "tipHeatAgain": "Fortsatt mycket varmt {day, select, tomorrow{imorgon} other{idag}}, upp till {temp}°.",
+  "@tipHeatAgain": {
+    "description": "Kort form.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "temp": {
+        "type": "int"
+      }
+    }
+  },
+  "tipFrostMorning": "Frost på morgonen, så skrapan kan behövas.",
+  "@tipFrostMorning": {
+    "description": "Efter midnatt."
+  },
+  "tipFrostTonight": "Frost inatt, så skrapan kan behövas imorgon bitti.",
+  "@tipFrostTonight": {
+    "description": "Före midnatt."
+  },
+  "tipWindy": "Blåsigt {when} med byar upp till {gusts}, håll i mössan.",
+  "@tipWindy": {
+    "description": "gusts = \"15 m/s\"; when = whenNow eller en tid.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "gusts": {
+        "type": "String"
+      }
+    }
+  },
+  "tipWindyAgain": "Blåsigt igen, byar upp till {gusts}.",
+  "@tipWindyAgain": {
+    "description": "Kort form.",
+    "placeholders": {
+      "gusts": {
+        "type": "String"
+      }
+    }
+  },
+  "tipUmbrellaToday": "Paraplyet är en bra följeslagare idag.",
+  "@tipUmbrellaToday": {
+    "description": "Regn på dagen."
+  },
+  "tipUmbrellaTomorrow": "Lägg fram paraplyet till imorgon.",
+  "@tipUmbrellaTomorrow": {
+    "description": "Regn imorgon på dagen."
+  },
+  "tipUmbrellaMorning": "Paraplyet kan behövas på morgonen.",
+  "@tipUmbrellaMorning": {
+    "description": "Regn kl. 6–8 idag."
+  },
+  "tipUmbrellaTomorrowMorning": "Lägg fram paraplyet till imorgon bitti.",
+  "@tipUmbrellaTomorrowMorning": {
+    "description": "Regn kl. 6–8 imorgon."
+  },
+  "tipWhileYouSleep": "Det mesta faller medan du sover.",
+  "@tipWhileYouSleep": {
+    "description": "Regn på natten."
+  },
+  "tipLovely": "{day, select, tomorrow{Härligt väder imorgon, passa på att vara ute!} other{Härligt väder, passa på att vara ute!}}",
+  "@tipLovely": {
+    "description": "Sol och minst 18°.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipFreshAir": "{day, select, tomorrow{Klar och frisk luft imorgon, fint promenadväder.} other{Klar och frisk luft, fint promenadväder.}}",
+  "@tipFreshAir": {
+    "description": "Sol.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "ncLightRain": "Lätt regn",
+  "@ncLightRain": {
+    "description": "Regnradarn; samma som nc_light_rain i Android."
+  },
+  "ncRain": "Regn",
+  "@ncRain": {
+    "description": "Regnradarn."
+  },
+  "ncHeavyRain": "Kraftigt regn",
+  "@ncHeavyRain": {
+    "description": "Regnradarn."
+  },
+  "ncLightSleet": "Lätt snöblandat regn",
+  "@ncLightSleet": {
+    "description": "Regnradarn."
+  },
+  "ncSleet": "Snöblandat regn",
+  "@ncSleet": {
+    "description": "Regnradarn."
+  },
+  "ncLightSnow": "Lätt snöfall",
+  "@ncLightSnow": {
+    "description": "Regnradarn."
+  },
+  "ncSnow": "Snöfall",
+  "@ncSnow": {
+    "description": "Regnradarn."
+  },
+  "ncHeavySnow": "Kraftigt snöfall",
+  "@ncHeavySnow": {
+    "description": "Regnradarn."
+  },
+  "ncNowLasting": "{word} nu, ser ut att hålla i sig",
+  "@ncNowLasting": {
+    "description": "word = ncRain …",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "ncStopsSoon": "{kind, select, snow{Snöfallet} sleet{Det snöblandade regnet} other{Regnet}} slutar strax",
+  "@ncStopsSoon": {
+    "description": "kind = snow, sleet eller rain.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "ncNowStops": "{word} nu, uppehåll {at}",
+  "@ncNowStops": {
+    "description": "at = ncInMinutes eller ncAround.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "ncLasting": "{word} {when}, verkar ihållande",
+  "@ncLasting": {
+    "description": "when = ncSoon, ncInMinutes eller ncAround.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "ncShower": "{kind, select, snow{Kortare snöby} sleet{Kort snöblandad skur} other{Kortare skur}} {when}, varar ca {minutes} min",
+  "@ncShower": {
+    "description": "Högst 30 min.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ncLasts": "{word} {when}, varar ca {minutes} min",
+  "@ncLasts": {
+    "description": "Under en timme.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ncLastsUntil": "{word} {when}, varar till runt {time}",
+  "@ncLastsUntil": {
+    "description": "En timme eller mer.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ncSoon": "strax",
+  "@ncSoon": {
+    "description": "Inom fem minuter."
+  },
+  "ncInMinutes": "om {minutes} min",
+  "@ncInMinutes": {
+    "description": "Inom en timme.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ncAround": "runt {time}",
+  "@ncAround": {
+    "description": "Klockslag.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "clockHour": "{hour}",
+  "@clockHour": {
+    "description": "Timmen i \"kl. 15\" / \"15:00\" (sammanfattningen); samma som clock_hour i Android. Ändras för 12/24 h.",
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "dayToday": "idag",
+  "@dayToday": {
+    "description": "Inne i en mening (varningens tid)."
+  },
+  "dayTomorrow": "imorgon",
+  "@dayTomorrow": {
+    "description": "Inne i en mening (varningens tid)."
+  },
+  "warnUntilFurther": "Gäller tills vidare",
+  "@warnUntilFurther": {
+    "description": "Varningens tid; samma som warn_until_further i Android."
+  },
+  "warnNowUntil": "Gäller nu till {time}",
+  "@warnNowUntil": {
+    "description": "time = \"18:00\" eller warnDayTime.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "warnFrom": "Från {from}",
+  "@warnFrom": {
+    "description": "from = warnDayTime.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "warnDayTime": "{day} {time}",
+  "@warnDayTime": {
+    "description": "day = dayToday, dayTomorrow eller veckodagen.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "warnRangeSameDay": "{from}–{to}",
+  "@warnRangeSameDay": {
+    "description": "Samma dag: \"Imorgon 09:00–18:00\".",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "warnRange": "{from} – {to}",
+  "@warnRange": {
+    "description": "Olika dagar.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "tipWhen": "{when, select, tonight{inatt} thisEvening{ikväll} today{idag} tomorrowMorning{imorgon bitti} tomorrowEvening{imorgon kväll} tomorrow{imorgon} morning{{day} morgon} evening{{day} kväll} other{{day}}}",
+  "@tipWhen": {
+    "description": "När i däcktipset. when = tonight (inatt), thisEvening, today, tomorrowMorning, tomorrowEvening, tomorrow, morning/evening/other = veckodagen day (morgon, kväll, dagtid). Morgon = före 10, kväll = från 18.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tipWinterTyres": "{what, select, snow{Snö} risk{Risk för minusgrader} other{Minusgrader}} {when}, dags att byta till vinterdäck?",
+  "@tipWinterTyres": {
+    "description": "what = snow, risk (dagslistans lägsta visar 0°) eller frost (−1° eller kallare); when = tipWhen. Reglerna följer (tipTyreRulesWinter).",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "tipSummerTyres": "Inga frostnätter i sikte, dags för sommardäcken?",
+  "tipTyreRulesWinter": "{region, select, se{Dubbdäck är tillåtna från 1 oktober, och vinterdäck krävs 1 december–31 mars när det är vinterväglag.} no{Från 1 november är dubbdäck tillåtna, och däcken ska ha minst 3 mm mönster.} noNorth{Från 16 oktober är dubbdäck tillåtna, och däcken ska ha minst 3 mm mönster.} dk{Från 1 november är dubbdäck tillåtna. Vinterdäck krävs inte, men däcken får inte vara uppenbart olämpliga för väglaget.} fi{Från 1 november krävs vinterdäck när vädret eller väglaget kräver det, och dubbdäck är tillåtna.} other{}}",
+  "@tipTyreRulesWinter": {
+    "description": "Vinterdäckens regler där man är (efter tipWinterTyres); region som setTyresHint.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "tipTyreRulesSummer": "{region, select, se{Från 16 april ska dubbdäcken vara av, om det inte är vinterväglag.} no{Från måndagen efter annandag påsk ska dubbdäcken vara av, om inte väglaget kräver dem.} noNorth{Från 1 maj ska dubbdäcken vara av, om inte väglaget kräver dem.} dk{Från 16 april ska dubbdäcken vara av.} fi{Från 1 april ska dubbdäcken vara av, om inte vädret eller väglaget kräver dem.} other{}}",
+  "@tipTyreRulesSummer": {
+    "description": "Dubbdäckens regler på våren där man är (efter tipSummerTyres); region som setTyresHint.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "@tipSummerTyres": {
+    "description": "Reglerna följer (tipTyreRulesSummer)."
+  },
+  "tipPruneSpring": "Bra dag att beskära äppelträden: torrt och ingen kraftig frost. Vårvintern passar unga träd som ska få form.",
+  "@tipPruneSpring": {
+    "description": "Trädgård, feb–apr."
+  },
+  "tipPruneSummer": "Bra dag för sommarbeskärning av äppelträden: torrt väder. Juli–september dämpar växten hos äldre träd.",
+  "@tipPruneSummer": {
+    "description": "Trädgård, jul–sep."
+  },
+  "tipFrostPlants": "Frostrisk inatt, ner mot {temp}: täck över eller ta in känsliga plantor.",
+  "@tipFrostPlants": {
+    "description": "temp = \"−1°\".",
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "tipAurora": "Chans till norrsken inatt: klart väder och hög norrskensaktivitet (Kp {kp}). Titta mot norr, bort från gatlyktorna.",
+  "@tipAurora": {
+    "description": "Norrsken.",
+    "placeholders": {
+      "kp": {
+        "type": "int"
+      }
+    }
+  },
+  "tipMushrooms": "Bra svampväder: {mm} mm regn de senaste dagarna och milt framöver. Svampen brukar komma några dagar efter regnet.",
+  "@tipMushrooms": {
+    "description": "Svamp.",
+    "placeholders": {
+      "mm": {
+        "type": "int"
+      }
+    }
+  },
+  "calChristmasEve": "God Jul!",
+  "@calChristmasEve": {
+    "description": "Julafton."
+  },
+  "calChristmasDay": "God Jul! Juldagen idag",
+  "@calChristmasDay": {
+    "description": "Juldagen."
+  },
+  "calNewYearsEve": "Nyårsafton, Gott Nytt År!",
+  "@calNewYearsEve": {
+    "description": "Nyårsafton."
+  },
+  "calNewYear": "Gott Nytt År!",
+  "@calNewYear": {
+    "description": "Nyårsdagen."
+  },
+  "calLucia": "Glad Lucia!",
+  "@calLucia": {
+    "description": "13 december."
+  },
+  "calAdvent": "{n, select, 1{Första} 2{Andra} 3{Tredje} other{Fjärde}} advent",
+  "@calAdvent": {
+    "description": "n = 1–4.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "calEaster": "Glad Påsk!",
+  "@calEaster": {
+    "description": "Påskafton och påskdagen."
+  },
+  "calShroveTuesday": "{here, select, yes{Fettisdagen, dags för semla!} other{Fettisdagen i Sverige och Finland, dags för semla!}}",
+  "@calShroveTuesday": {
+    "description": "Sverige och Finland (laskiaistiistai), påskdagen − 47. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calMidsummer": "{here, select, yes{Glad Midsommar!} other{Midsommarafton i Sverige och Finland}}",
+  "@calMidsummer": {
+    "description": "Sverige och Finland (juhannusaatto): fredagen 19–25 juni. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calNationalDaySe": "{here, select, yes{Sveriges nationaldag} other{Sveriges nationaldag}}",
+  "@calNationalDaySe": {
+    "description": "6 juni. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calWalpurgis": "{here, select, yes{Valborg, vårbrasorna tänds ikväll} other{Valborg i Sverige, vårbrasorna tänds ikväll}}",
+  "@calWalpurgis": {
+    "description": "Sverige, 30 april. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calValentine": "Alla hjärtans dag",
+  "@calValentine": {
+    "description": "14 februari."
+  },
+  "calWaffle": "{here, select, yes{Våffeldagen} other{Våffeldagen i Sverige och Norge}}",
+  "@calWaffle": {
+    "description": "Sverige och Norge, 25 mars (temadag). here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calCinnamonBun": "{here, select, yes{Kanelbullens dag} other{Kanelbullens dag i Sverige och Finland}}",
+  "@calCinnamonBun": {
+    "description": "Sverige och Finland, 4 oktober (temadag). here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calMothersDaySe": "{here, select, yes{Mors dag} other{Mors dag i Sverige}}",
+  "@calMothersDaySe": {
+    "description": "Sverige: sista söndagen i maj. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calFathersDay": "{here, select, yes{Fars dag} other{Fars dag i Sverige, Norge och Finland}}",
+  "@calFathersDay": {
+    "description": "Sverige, Norge och Finland: andra söndagen i november. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calAllSaints": "{here, select, yes{Alla helgons dag} other{Alla helgons dag i Sverige och Finland}}",
+  "@calAllSaints": {
+    "description": "Sverige och Finland: lördagen 31 oktober–6 november. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calNationalDayNo": "{here, select, yes{Norges nationaldag, grattis Norge!} other{Norges nationaldag}}",
+  "@calNationalDayNo": {
+    "description": "17 maj. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calNationalDayDk": "{here, select, yes{Grundlovsdag och fars dag} other{Grundlovsdag och fars dag i Danmark}}",
+  "@calNationalDayDk": {
+    "description": "5 juni: grundlovsdag, också fars dag i Danmark. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calIndependenceDayFi": "{here, select, yes{Finlands självständighetsdag} other{Finlands självständighetsdag}}",
+  "@calIndependenceDayFi": {
+    "description": "6 december. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calFastelavn": "{here, select, yes{Fastlagssöndagen, dags för fastlagsbulle!} other{Fastlagssöndagen i Norge och Danmark}}",
+  "@calFastelavn": {
+    "description": "Norge och Danmark, fastlagssöndagen (påskdagen − 49). here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calStHans": "{here, select, yes{Sankthansafton, brasorna tänds ikväll} other{Sankthansafton i Norge och Danmark}}",
+  "@calStHans": {
+    "description": "Norge och Danmark: 23 juni. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calVappuEve": "{here, select, yes{Vappenafton, glad vappen!} other{Vappenafton i Finland}}",
+  "@calVappuEve": {
+    "description": "Finland, 30 april. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calVappu": "{here, select, yes{Glad vappen!} other{Vappen i Finland}}",
+  "@calVappu": {
+    "description": "Finland, 1 maj. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calRuneberg": "{here, select, yes{Runebergsdagen, dags för runebergstårta!} other{Runebergsdagen i Finland, dags för runebergstårta!}}",
+  "@calRuneberg": {
+    "description": "Finland, 5 februari. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calMortensaften": "{here, select, yes{Mårtensafton, dags för stekt anka!} other{Mårtensafton i Danmark, dags för stekt anka!}}",
+  "@calMortensaften": {
+    "description": "Danmark, 10 november. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calMothersDayNo": "{here, select, yes{Mors dag} other{Mors dag i Norge}}",
+  "@calMothersDayNo": {
+    "description": "Norge: andra söndagen i februari. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calMothersDayDkFi": "{here, select, yes{Mors dag} other{Mors dag i Danmark och Finland}}",
+  "@calMothersDayDkFi": {
+    "description": "Danmark och Finland: andra söndagen i maj. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calAllSaintsNoDk": "{here, select, yes{Alla helgons dag} other{Alla helgons dag i Norge och Danmark}}",
+  "@calAllSaintsNoDk": {
+    "description": "Norge och Danmark: första söndagen i november. here = yes när dagen hör till landet där man är, annars no (texten säger då landet).",
+    "placeholders": {
+      "here": {
+        "type": "String"
+      }
+    }
+  },
+  "calSummerTime": "Sommartid inatt, klockan ställs fram en timme",
+  "@calSummerTime": {
+    "description": "Natten mot sista söndagen i mars."
+  },
+  "calWinterTime": "Vintertid inatt, klockan ställs tillbaka en timme",
+  "@calWinterTime": {
+    "description": "Natten mot sista söndagen i oktober."
+  },
+  "skyLunarEclipse": "{kind, select, total{Total månförmörkelse} other{Delvis månförmörkelse}} {when, select, evening{ikväll} day{idag} other{inatt}}, som störst {time}",
+  "@skyLunarEclipse": {
+    "description": "kind = total eller partial; when = night, evening eller day.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "skySolarEclipse": "Solförmörkelse idag: {percent} % av solen täcks, som mest {time}",
+  "@skySolarEclipse": {
+    "description": "Solförmörkelse.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "skyMeteors": "{name} inatt: stjärnfall{sky, select, clear{, och det blir klart} some{, med lite moln} cloudy{, men det ser molnigt ut} other{}}",
+  "@skyMeteors": {
+    "description": "name = meteor*; sky = clear, some, cloudy eller unknown.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "sky": {
+        "type": "String"
+      }
+    }
+  },
+  "meteorQuadrantids": "Kvadrantiderna",
+  "@meteorQuadrantids": {
+    "description": "Meteorregn."
+  },
+  "meteorLyrids": "Lyriderna",
+  "@meteorLyrids": {
+    "description": "Meteorregn."
+  },
+  "meteorPerseids": "Perseiderna",
+  "@meteorPerseids": {
+    "description": "Meteorregn."
+  },
+  "meteorOrionids": "Orioniderna",
+  "@meteorOrionids": {
+    "description": "Meteorregn."
+  },
+  "meteorLeonids": "Leoniderna",
+  "@meteorLeonids": {
+    "description": "Meteorregn."
+  },
+  "meteorGeminids": "Geminiderna",
+  "@meteorGeminids": {
+    "description": "Meteorregn."
+  },
+  "skySpringEquinox": "Vårdagjämning, dag och natt är lika långa",
+  "@skySpringEquinox": {
+    "description": "Dagjämning."
+  },
+  "skyAutumnEquinox": "Höstdagjämning, dag och natt är lika långa",
+  "@skyAutumnEquinox": {
+    "description": "Dagjämning."
+  },
+  "skyWinterSolstice": "Vintersolstånd, nu blir dagarna längre",
+  "@skyWinterSolstice": {
+    "description": "Solstånd."
+  },
+  "skySummerSolstice": "Sommarsolstånd, årets längsta dag",
+  "@skySummerSolstice": {
+    "description": "Solstånd."
+  },
+  "moonFullToday": "Fullmåne idag",
+  "@moonFullToday": {
+    "description": "Dagens extra."
+  },
+  "moonNewToday": "Nymåne idag",
+  "@moonNewToday": {
+    "description": "Dagens extra."
+  },
+  "moonSuperToday": "Supermåne idag, fullmånen är extra nära",
+  "@moonSuperToday": {
+    "description": "Dagens extra."
+  },
+  "recFirstHotDay": "Årets första högsommardag, upp mot {temp}",
+  "@recFirstHotDay": {
+    "description": "SMHI: högsommardag minst 30°.",
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "recFirstSummerDay": "Årets första sommardag, upp mot {temp}",
+  "@recFirstSummerDay": {
+    "description": "SMHI: sommardag minst 25°.",
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "recWarmestDay": "Årets varmaste dag hittills, upp mot {temp}",
+  "@recWarmestDay": {
+    "description": "Juli–augusti.",
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "recTropicalNight": "Tropisk natt inatt, över 20° hela natten",
+  "@recTropicalNight": {
+    "description": "Minst 20° hela natten."
+  },
+  "recFirstFrost": "Höstens första frostnatt inatt",
+  "@recFirstFrost": {
+    "description": "Första nollgradersnatten efter sommaren."
+  },
+  "recFirstMinus10": "Säsongens första natt med −10°, ner mot {temp}",
+  "@recFirstMinus10": {
+    "description": "Första natten med −10°.",
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "recColdestNight": "Vinterns kallaste natt hittills, ner mot {temp}",
+  "@recColdestNight": {
+    "description": "Januari–februari.",
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "recFirstIceDay": "Vinterns första isdag, minusgrader hela dagen",
+  "@recFirstIceDay": {
+    "description": "Isdag: under noll hela dagen."
+  },
+  "recFirstSnow": "Första snön för säsongen!",
+  "@recFirstSnow": {
+    "description": "Första snön sedan 1 augusti."
+  },
+  "errForecastStatus": "Open-Meteo svarade {code}",
+  "@errForecastStatus": {
+    "description": "Teknisk orsak.",
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "errForecastBad": "Oväntat svar från Open-Meteo",
+  "@errForecastBad": {
+    "description": "Teknisk orsak."
+  },
+  "settingsClock": "Klocka",
+  "@settingsClock": {
+    "description": "Inställningar: 12 eller 24 h (visas bara på engelska)."
+  },
+  "settingsClockHint": "24 eller 12 timmar",
+  "@settingsClockHint": {
+    "description": "Raden under."
+  },
+  "settingsClock24": "24 h",
+  "@settingsClock24": {
+    "description": "Knapp."
+  },
+  "settingsClock12": "12 h",
+  "@settingsClock12": {
+    "description": "Knapp."
+  },
+  "roadNormal": "Normalt",
+  "@roadNormal": {
+    "description": "Trafikverkets väglagstext \"Normalt\" (deras API har bara svenska), sedd i svaren."
+  },
+  "roadDifficultRisk": "Besvärligt (risk för)",
+  "@roadDifficultRisk": {
+    "description": "Trafikverkets väglagstext \"Besvärligt (risk för)\" (deras API har bara svenska), sedd i svaren."
+  },
+  "roadDifficult": "Besvärligt",
+  "@roadDifficult": {
+    "description": "Trafikverkets väglagstext \"Besvärligt\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadVeryDifficult": "Mycket besvärligt",
+  "@roadVeryDifficult": {
+    "description": "Trafikverkets väglagstext \"Mycket besvärligt\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadIceSnow": "Is- och snövägbana",
+  "@roadIceSnow": {
+    "description": "Trafikverkets väglagstext \"Is- och snövägbana\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadSlipperyRisk": "Risk för halka",
+  "@roadSlipperyRisk": {
+    "description": "Trafikverkets väglagstext \"Risk för halka\" (deras API har bara svenska), sedd i svaren."
+  },
+  "roadSlippery": "Halka",
+  "@roadSlippery": {
+    "description": "Trafikverkets väglagstext \"Halka\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadFallingTemp": "Fallande temperatur",
+  "@roadFallingTemp": {
+    "description": "Trafikverkets väglagstext \"Fallande temperatur\" (deras API har bara svenska), sedd i svaren."
+  },
+  "roadFrost": "Frost",
+  "@roadFrost": {
+    "description": "Trafikverkets väglagstext \"Frost\" (deras API har bara svenska), sedd i svaren."
+  },
+  "roadHoarFrost": "Rimfrost",
+  "@roadHoarFrost": {
+    "description": "Trafikverkets väglagstext \"Rimfrost\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadSnowfall": "Snöfall",
+  "@roadSnowfall": {
+    "description": "Trafikverkets väglagstext \"Snöfall\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadFreezingRain": "Underkylt regn",
+  "@roadFreezingRain": {
+    "description": "Trafikverkets väglagstext \"Underkylt regn\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadDriftingSnow": "Snödrev",
+  "@roadDriftingSnow": {
+    "description": "Trafikverkets väglagstext \"Snödrev\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadSlush": "Snömodd",
+  "@roadSlush": {
+    "description": "Trafikverkets väglagstext \"Snömodd\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadIce": "Is",
+  "@roadIce": {
+    "description": "Trafikverkets väglagstext \"Is\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadSnow": "Snö",
+  "@roadSnow": {
+    "description": "Trafikverkets väglagstext \"Snö\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "roadRain": "Regn",
+  "@roadRain": {
+    "description": "Trafikverkets väglagstext \"Regn\" (deras API har bara svenska), trolig men inte sedd än."
+  },
+  "mphSpoken": "engelska mil i timmen",
+  "@mphSpoken": {
+    "description": "Skärmläsaren."
+  },
+  "roadSlipperySurface": "Hal vägbana",
+  "@roadSlipperySurface": {
+    "description": "Trafikverkets väglagstext \"Hal vägbana\" (deras API har bara svenska), sedd i svaren (vaglagstexter.py)."
+  },
+  "roadFog": "Dimma",
+  "@roadFog": {
+    "description": "Trafikverkets väglagstext \"Dimma\" (deras API har bara svenska), sedd i svaren (vaglagstexter.py)."
+  },
+  "roadMeltwater": "Smältvatten",
+  "@roadMeltwater": {
+    "description": "Trafikverkets väglagstext \"Smältvatten\" (deras API har bara svenska), sedd i svaren (vaglagstexter.py)."
+  },
+  "roadStrongWinds": "Hårda vindar",
+  "@roadStrongWinds": {
+    "description": "Trafikverkets väglagstext \"Hårda vindar\" (deras API har bara svenska), sedd i svaren (vaglagstexter.py, Warning)."
+  },
+  "roadSnowSmoke": "Snörök",
+  "@roadSnowSmoke": {
+    "description": "Trafikverkets väglagstext \"Snörök\" (deras API har bara svenska), sedd i svaren (vaglagstexter.py, Warning)."
+  },
+  "oldAppTitle": "Ta bort den gamla appen",
+  "@oldAppTitle": {
+    "description": "Rutan i nya appen (com.himlaweather.app) när den gamla (se.mickes66.vader) finns kvar."
+  },
+  "oldAppReset": "Platser, inställningar och widgetar är nollställda.",
+  "@oldAppReset": {
+    "description": "Fet första rad i rutan om den gamla appen."
+  },
+  "oldAppText": "Inför att appen släpps offentligt har den fått en egen signeringsnyckel, och då blir den en ny app för telefonen. Lägg till dina platser och widgetar igen. Den gamla appen finns kvar och skickar dubbla notiser, så ta bort den.",
+  "@oldAppText": {
+    "description": "Rutan om den gamla appen."
+  },
+  "oldAppLater": "Senare",
+  "@oldAppLater": {
+    "description": "Knapp: rutan kommer igen nästa gång."
+  },
+  "oldAppRemove": "Ta bort den gamla",
+  "@oldAppRemove": {
+    "description": "Knapp: öppnar Androids avinstallation av den gamla appen."
+  },
+  "pollenAbout": "Dygnets högsta halt per sort, enligt Europas pollenprognos (CAMS)",
+  "@pollenAbout": {
+    "description": "Under rubriken i pollenbladet."
+  },
+  "pollenHint": "visar dygnen framåt",
+  "@pollenHint": {
+    "description": "Skärmläsaren: pollenrutan är tryckbar."
+  },
+  "welcomeTitle": "Välkommen till {app}",
+  "@welcomeTitle": {
+    "description": "Välkomsten, sida 1.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeText": "Prognosen väger ihop 13 vädermodeller i stället för att lita på en enda, vägda efter hur bra de träffar i Sverige. Det här är en testversion: säg gärna vad du tycker under Feedback i menyn.",
+  "@welcomeText": {
+    "description": "Välkomsten, sida 1."
+  },
+  "welcomeUseTitle": "Dra och tryck",
+  "@welcomeUseTitle": {
+    "description": "Välkomsten, sida 2."
+  },
+  "welcomeUseText": "Dra nedåt på startsidan för att hämta det senaste. Tryck på inforutorna för mer: timme för timme, dagarna framåt, regnet och pollen. Under Platser i menyn byter du ort eller sparar fler.",
+  "@welcomeUseText": {
+    "description": "Välkomsten, sida 2."
+  },
+  "welcomeAskTitle": "Plats och notiser",
+  "@welcomeAskTitle": {
+    "description": "Välkomsten, sida 3, före telefonens frågor."
+  },
+  "welcomeAskText": "Strax frågar telefonen om din plats och om notiser. Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer, och inget om dig sparas på någon server. Notiserna säger till när regn är på väg, vid vädervarningar och när det är dags att byta däck, och ger dagens väder morgon, middag och kväll. Allt går att ändra under Inställningar.",
+  "@welcomeAskText": {
+    "description": "Välkomsten, sida 3."
+  },
+  "welcomeSkip": "Hoppa över",
+  "@welcomeSkip": {
+    "description": "Knapp i välkomsten."
+  },
+  "welcomeNext": "Nästa",
+  "@welcomeNext": {
+    "description": "Knapp i välkomsten."
+  },
+  "welcomeStart": "Kom igång",
+  "@welcomeStart": {
+    "description": "Sista knappen i välkomsten."
+  },
+  "welcomeClose": "Stäng",
+  "@welcomeClose": {
+    "description": "Sista knappen när välkomsten öppnats från Om."
+  },
+  "aboutWelcome": "Välkomsten",
+  "@aboutWelcome": {
+    "description": "Om-sidan: visa välkomsten igen."
+  },
+  "aboutWelcomeHint": "sidorna som visades första gången",
+  "@aboutWelcomeHint": {
+    "description": "Om-sidan."
+  },
+  "welcomeTextPublic": "Prognosen väger ihop 13 vädermodeller i stället för att lita på en enda, vägda efter hur bra de träffar i Sverige.",
+  "@welcomeTextPublic": {
+    "description": "Välkomsten, sida 1, i det offentliga bygget (utan testversion och Feedback)."
+  },
+  "settingsLanguageTrialPublic": "Översättningen är på prov: säg gärna till via Hjälp och support i menyn om något låter fel.",
+  "@settingsLanguageTrialPublic": {
+    "description": "Språk på prov, i det offentliga bygget (utan Feedback)."
+  },
+  "menuHelp": "Hjälp och support",
+  "@menuHelp": {
+    "description": "Menyn i det offentliga bygget: öppnar supportsidan på hemsidan."
+  },
+  "menuHelpHint": "Vanliga frågor och hur du når oss",
+  "@menuHelpHint": {
+    "description": "Under Hjälp och support i menyn."
+  },
+  "aboutLinksHeading": "Länkar",
+  "@aboutLinksHeading": {
+    "description": "Rubrik på Om appen: hemsidan, support, integritet, källkoden, kaffe."
+  },
+  "aboutWebsite": "Hemsidan",
+  "@aboutWebsite": {
+    "description": "Länk till himlaweather.com."
+  },
+  "aboutPrivacyLink": "Integritetspolicy",
+  "@aboutPrivacyLink": {
+    "description": "Länk till integritetspolicyn."
+  },
+  "aboutPrivacyLinkHint": "Hela policyn på hemsidan",
+  "@aboutPrivacyLinkHint": {
+    "description": "Under Integritetspolicy."
+  },
+  "aboutSourceCode": "Källkoden",
+  "@aboutSourceCode": {
+    "description": "Länk till källkoden på GitHub."
+  },
+  "aboutSourceCodeHint": "Öppen källkod på GitHub (LGPL-3.0)",
+  "@aboutSourceCodeHint": {
+    "description": "Under Källkoden."
+  },
+  "aboutCoffee": "Bjud på en kaffe",
+  "@aboutCoffee": {
+    "description": "Länk till Buy Me a Coffee (inte i Play-bygget)."
+  },
+  "aboutCoffeeHint": "Stötta appen via Buy Me a Coffee",
+  "@aboutCoffeeHint": {
+    "description": "Under Bjud på en kaffe."
+  },
+  "aboutPrivacyPublic": "Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna från MET Norway, FMI och DMI, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).",
+  "@aboutPrivacyPublic": {
+    "description": "Integritet på Om appen i det offentliga bygget (ingen Feedback)."
+  }
+}

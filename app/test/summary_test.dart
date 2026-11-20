@@ -1,0 +1,770 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vader/data/app_settings.dart';
+import 'package:vader/data/blend.dart';
+import 'package:vader/data/cozy_streaks.dart';
+import 'package:vader/data/language.dart';
+import 'package:vader/data/nowcast.dart';
+import 'package:vader/ui/summary.dart';
+
+final now = DateTime(2026, 10, 25, 16, 3);
+
+/// Timmar från 16 med regn (mm) per timme; resten torrt och mulet, milt.
+List<Hour> hours(
+  List<double> rain, {
+  List<double> gusts = const [],
+  double snow = 0,
+  double temperature = 9,
+  DateTime? from,
+}) => [
+  for (var i = 0; i < 24; i++)
+    Hour(
+      time: (from ?? DateTime(2026, 10, 25, 16)).add(Duration(hours: i)),
+      models: 13,
+      temperature: temperature,
+      tempLow: temperature - 1,
+      tempHigh: temperature + 1,
+      precipitation: i < rain.length ? rain[i] : 0,
+      rainChance: i < rain.length && rain[i] > 0 ? 0.9 : 0,
+      wind: 4,
+      gusts: i < gusts.length ? gusts[i] : 8,
+      windFrom: 200,
+      cloud: 95,
+      snowShare: snow,
+    ),
+];
+
+/// Radarn från 16:05, 24 steg à 5 min, med takterna [rates] (mm/h).
+Nowcast radar(List<double> rates) => Nowcast(now, [
+  for (var i = 0; i < 24; i++)
+    (
+      DateTime(2026, 10, 25, 16, 5).add(Duration(minutes: 5 * i)),
+      i < rates.length ? rates[i] : 0.0,
+    ),
+], temperature: 9);
+
+void main() {
+  // Varje test börjar som om vädret just slagit om (första dagen).
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    CozyStreaks.reset();
+  });
+
+  test('mysiga tips: alltid första dagen, sedan ibland', () {
+    final start = DateTime(2026, 11, 2, 12);
+    final shown = [
+      for (var d = 0; d < 30; d++)
+        CozyStreaks.fresh(Cozy.rainEvening, start.add(Duration(days: d))),
+    ];
+    expect(shown.first, isTrue);
+    // Ungefär var tredje dag efter den första, inte alla och inte ingen.
+    final later = shown.skip(1).where((s) => s).length;
+    expect(later, inInclusiveRange(4, 16));
+    // Samma svar flera gånger samma dag.
+    final day = start.add(const Duration(days: 5));
+    expect(
+      CozyStreaks.fresh(Cozy.rainEvening, day.add(const Duration(hours: 3))),
+      shown[5],
+    );
+    // Ett uppehåll på en dag: nästa gång är första dagen igen.
+    expect(
+      CozyStreaks.fresh(Cozy.rainEvening, start.add(const Duration(days: 31))),
+      isTrue,
+    );
+  });
+
+  test('utan radar: modellerna som förut', () {
+    expect(
+      summary(hours([1, 1, 1, 1]), now),
+      startsWith('Det regnar nu, men det blir uppehåll ikväll runt kl. 20.'),
+    );
+  });
+
+  test('radarn ser uppehåll om en halvtimme, modellerna regn till 20', () {
+    final s = summary(
+      hours([1, 1, 1, 1]),
+      now,
+      radar: radar([2, 2, 2, 2, 2, 2]),
+    );
+    expect(s, startsWith('Det regnar nu, men det blir uppehåll om ca 30 min.'));
+    // Radarn ser till 18:05; modellernas första timme efter det är 19.
+    expect(s, contains('Mer regn ikväll runt kl. 19.'));
+  });
+
+  test('radarn: regnet kommer, modellerna torra', () {
+    expect(
+      summary(hours([]), now, radar: radar([0, 0, 0, 0, 1, 1, 1])),
+      startsWith('Regnet kommer om ca 20 min.'),
+    );
+  });
+
+  test('radarn torr fast modellerna säger regn nu', () {
+    expect(
+      summary(hours([1, 1, 0, 0, 0, 1]), now, radar: radar([])),
+      startsWith(
+        'Uppehåll de närmaste timmarna, men regnet kommer ikväll runt kl. 21.',
+      ),
+    );
+    expect(
+      summary(hours([1]), now, radar: radar([])),
+      startsWith('Grått men torrt.'),
+    );
+  });
+
+  test('radarn torr men stationen mätte nederbörd nyss: inte "torrt"', () {
+    expect(
+      summary(hours([1]), now, radar: radar([]).withWetBefore(true)),
+      startsWith('Uppehåll efter regnet, några droppar kan komma.'),
+    );
+    final snow = Nowcast(
+      now,
+      radar([]).steps,
+      temperature: -1.4,
+      wetBefore: true,
+    );
+    expect(
+      summary(hours([0.3], snow: 1, temperature: -1), now, radar: snow),
+      startsWith('Uppehåll efter snön, några flingor kan dröja sig kvar.'),
+    );
+    // Kommer det mer senare säger meningen det, som förut.
+    expect(
+      summary(
+        hours([1, 1, 0, 0, 0, 1]),
+        now,
+        radar: radar([]).withWetBefore(true),
+      ),
+      startsWith('Uppehåll de närmaste timmarna, men regnet kommer'),
+    );
+  });
+
+  test('regnar hela radarns fönster: modellerna säger när det slutar', () {
+    expect(
+      summary(hours([1, 1, 1, 1, 1]), now, radar: radar(List.filled(24, 2.0))),
+      startsWith('Det regnar nu, men det blir uppehåll ikväll runt kl. 21.'),
+    );
+  });
+
+  test('blåsten: nu eller när', () {
+    expect(
+      summary(hours([], gusts: [16, 15]), now),
+      endsWith('Blåsigt nu med byar upp till 16 m/s, håll i mössan.'),
+    );
+    expect(
+      summary(hours([], gusts: [8, 8, 8, 8, 8, 15]), now),
+      endsWith(
+        'Blåsigt ikväll runt kl. 21 med byar upp till 15 m/s, håll i mössan.',
+      ),
+    );
+  });
+
+  test('snö: kvällen eller vantarna', () {
+    bool evening(String s) => [...snowEvenings, adventEvening].any(s.endsWith);
+    // Kl. 19 och 20: två timmar snö på kvällen.
+    expect(
+      evening(summary(hours([0, 0, 0, 1, 1], snow: 1, temperature: -3), now)),
+      isTrue,
+    );
+    // Snöblandat runt noll är slask: ingen snökväll.
+    expect(
+      evening(summary(hours([0, 0, 0, 1, 1], snow: 1, temperature: 1), now)),
+      isFalse,
+    );
+    // Snö på dagen imorgon: vantarna.
+    expect(
+      summary(
+        hours(
+          [for (var i = 0; i < 19; i++) i >= 17 ? 1 : 0],
+          snow: 1,
+          temperature: -3,
+        ),
+        now,
+      ),
+      endsWith('Vantväder på gång.'),
+    );
+    // En enda timme snö på dagen, inget annat: vantarna, inte paraplyet.
+    List<Hour> mixed(List<double> snowy) => [
+      for (final (i, h) in hours([
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+      ]).indexed)
+        Hour(
+          time: h.time,
+          models: 13,
+          temperature: -3,
+          tempLow: -4,
+          tempHigh: -2,
+          precipitation: h.precipitation,
+          rainChance: h.rainChance,
+          wind: 4,
+          gusts: 8,
+          windFrom: 200,
+          cloud: 95,
+          snowShare: i < snowy.length ? snowy[i] : 0,
+        ),
+    ];
+    CozyStreaks.reset();
+    // Kl. 10 imorgon (i = 18): en timme snö, enda nederbörden.
+    expect(
+      summary(
+        hours(
+          [for (var i = 0; i < 19; i++) i == 18 ? 1 : 0],
+          snow: 1,
+          temperature: -3,
+        ),
+        now,
+      ),
+      endsWith('Vantväder på gång.'),
+    );
+    // En timme snö och en timme regn (kallt men inte snö): paraplyet.
+    CozyStreaks.reset();
+    expect(
+      // Kl. 17: paraplyet till imorgon visas först på kvällen.
+      summary(
+        mixed([for (var i = 0; i < 20; i++) i == 18 ? 1.0 : 0.0]),
+        DateTime(2026, 10, 25, 17, 3),
+      ),
+      endsWith('Lägg fram paraplyet till imorgon.'),
+    );
+    // Blötsnö kring noll (ikonerna visar snö): mössan, inte paraplyet.
+    CozyStreaks.reset();
+    expect(
+      summary(
+        hours(
+          [for (var i = 0; i < 22; i++) i >= 18 ? 1 : 0],
+          snow: 1,
+          temperature: 0.5,
+        ),
+        DateTime(2026, 10, 25, 17, 3),
+      ),
+      allOf(
+        endsWith('Snö på gång, mössan är bra att ha.'),
+        isNot(contains('paraply')),
+      ),
+    );
+    // Glöggen bara från första advent (2026: 29 november). Varje dag som
+    // en första snökväll.
+    String snowAt(DateTime day) {
+      CozyStreaks.reset();
+      return summary(
+        hours(
+          [0, 0, 0, 1, 1],
+          snow: 1,
+          temperature: -3,
+          from: DateTime(day.year, day.month, day.day, 16),
+        ),
+        DateTime(day.year, day.month, day.day, 16, 3),
+      );
+    }
+
+    final texts = {
+      for (var d = 0; d < 12; d++) snowAt(DateTime(2026, 12, 1 + d)),
+    };
+    expect(texts.any((s) => s.endsWith(adventEvening)), isTrue);
+    final november = {
+      for (var d = 0; d < 12; d++) snowAt(DateTime(2026, 11, 10 + d)),
+    };
+    expect(november.any((s) => s.endsWith(adventEvening)), isFalse);
+  });
+
+  test('dagarna efter: oftast den korta formen', () {
+    final texts = [
+      for (var d = 0; d < 10; d++)
+        summary(
+          hours([0, 0, 0, 1, 1], from: DateTime(2026, 10, 25 + d, 16)),
+          DateTime(2026, 10, 25 + d, 16, 3),
+        ),
+    ];
+    bool cozy(String s) => [...cozyEvenings, gardenEvening].any(s.endsWith);
+    expect(cozy(texts.first), isTrue);
+    // Första meningen säger redan "Regnet kommer ikväll": den korta formen
+    // ("Regn ikväll igen.") vore bara en upprepning, så då inget tips alls.
+    expect(texts.where((s) => rainAgain.any(s.endsWith)), isEmpty);
+    expect(texts.skip(1).where((s) => s.endsWith('runt 2 mm.')), isNotEmpty);
+    // Blåsten: lång första dagen, sedan "Blåsigt igen" ibland.
+    CozyStreaks.reset();
+    final windy = [
+      for (var d = 0; d < 10; d++)
+        summary(
+          hours([], gusts: [16], from: DateTime(2026, 10, 25 + d, 16)),
+          DateTime(2026, 10, 25 + d, 16, 3),
+        ),
+    ];
+    expect(windy.first, endsWith('håll i mössan.'));
+    expect(
+      windy
+          .skip(1)
+          .where((s) => s.endsWith('Blåsigt igen, byar upp till 16 m/s.')),
+      isNotEmpty,
+    );
+  });
+
+  test('värmen: sommartips från 25°, varning från 30°', () {
+    final morning = DateTime(2026, 7, 10, 10, 3);
+    List<Hour> warm(double t) =>
+        hours([], temperature: t, from: DateTime(2026, 7, 10, 10));
+    expect(hotDays(false).any(summary(warm(26), morning).endsWith), isTrue);
+    CozyStreaks.reset();
+    expect(
+      summary(warm(31), morning),
+      endsWith(
+        'Mycket varmt idag, upp till 31°. Drick ordentligt och sök skugga '
+        'när solen är som starkast.',
+      ),
+    );
+    // 22° är bara vanligt fint.
+    CozyStreaks.reset();
+    expect(hotDays(false).any(summary(warm(22), morning).endsWith), isFalse);
+  });
+
+  test('kallt: mössan eller halsduken', () {
+    bool cold(String s, String when) =>
+        coldDays(when == 'imorgon').any(s.endsWith);
+    // Kl. 10: -6 på förmiddagen, idag.
+    final morning = DateTime(2026, 1, 15, 10, 3);
+    expect(
+      cold(
+        summary(
+          hours([], temperature: -6, from: DateTime(2026, 1, 15, 10)),
+          morning,
+        ),
+        'idag',
+      ),
+      isTrue,
+    );
+    // Kl. 18: morgondagen.
+    final evening = DateTime(2026, 1, 15, 18, 3);
+    expect(
+      cold(
+        summary(
+          hours([], temperature: -6, from: DateTime(2026, 1, 15, 18)),
+          evening,
+        ),
+        'imorgon',
+      ),
+      isTrue,
+    );
+    // -3 räcker inte.
+    expect(
+      cold(
+        summary(
+          hours([], temperature: -3, from: DateTime(2026, 1, 15, 10)),
+          morning,
+        ),
+        'idag',
+      ),
+      isFalse,
+    );
+  });
+
+  test('regntipset efter när det regnar', () {
+    List<double> at(int i) => [for (var j = 0; j <= i; j++) j == i ? 1 : 0];
+    // Kl. 19 och 20: två blöta timmar på kvällen.
+    bool cozy(String s) => [...cozyEvenings, gardenEvening].any(s.endsWith);
+    expect(cozy(summary(hours([0, 0, 0, 1, 1]), now)), isTrue);
+    // Bara en blöt timme (kl. 21): ingen regnkväll.
+    expect(cozy(summary(hours(at(5)), now)), isFalse);
+    // Kl. 3: natten, ingen filt och te.
+    expect(
+      summary(hours(at(11)), now),
+      'Regnet kommer inatt runt kl. 3, runt 1 mm. '
+      'Det mesta faller medan du sover.',
+    );
+    // Kl. 0: midnatt, inte "kl. 0".
+    expect(
+      summary(hours(at(8)), now),
+      startsWith('Regnet kommer runt midnatt'),
+    );
+    // Kl. 7 imorgon: morgonen, men paraplyet först från kl. 17.
+    expect(summary(hours(at(15)), now), isNot(contains('paraplyet')));
+    expect(
+      summary(hours(at(15)), DateTime(2026, 10, 25, 17, 3)),
+      endsWith('Lägg fram paraplyet till imorgon bitti.'),
+    );
+  });
+
+  test(
+    'på morgonen med regn först inatt: uppehåll hela dagen (2026-11-10)',
+    () {
+      final morning = DateTime(2026, 10, 25, 8, 3);
+      final from = DateTime(2026, 10, 25, 8);
+      // Regn kl. 5–7 nästa morgon.
+      final night = hours([
+        for (var i = 0; i < 24; i++) i >= 21 ? 1 : 0,
+      ], from: from);
+      expect(
+        summary(night, morning),
+        'Uppehåll hela dagen, men regnet kommer inatt runt kl. 5. '
+        'Det mesta faller medan du sover.',
+      );
+      // Med radarn (torr) samma mening.
+      final dryRadar = Nowcast(morning, [
+        for (var i = 0; i < 24; i++)
+          (DateTime(2026, 10, 25, 8, 5).add(Duration(minutes: 5 * i)), 0.0),
+      ], temperature: 9);
+      expect(
+        summary(night, morning, radar: dryRadar),
+        startsWith('Uppehåll hela dagen, men regnet kommer inatt runt kl. 5.'),
+      );
+      // Regn i eftermiddag: inte hela dagen torr.
+      expect(
+        summary(
+          hours([for (var i = 0; i < 24; i++) i == 6 ? 1 : 0], from: from),
+          morning,
+        ),
+        startsWith('Regnet kommer i eftermiddag runt kl. 14'),
+      );
+      // Kl. 16: de närmaste timmarna som förut.
+      expect(
+        summary(hours([for (var i = 0; i < 24; i++) i == 13 ? 1 : 0]), now),
+        startsWith('Regnet kommer inatt runt kl. 5'),
+      );
+    },
+  );
+
+  test('upprepar sig aldrig: tipset säger inte samma sak igen', () {
+    // Skärmdumpen 2026-11-01: "… regnet kommer ikväll runt kl. 21. Ikväll
+    // regnar det. Soffan …".
+    expect(
+      saysAgain(
+        'Uppehåll de närmaste timmarna, men regnet kommer ikväll runt kl. 21.',
+        'Ikväll regnar det.',
+      ),
+      isTrue,
+    );
+    expect(saysAgain('Regnigt resten av dygnet.', 'Regn ikväll igen.'), isTrue);
+    // Uppehållet ikväll är inte regn ikväll.
+    expect(
+      saysAgain(
+        'Det regnar nu, men det blir uppehåll ikväll runt kl. 20.',
+        'Regn ikväll igen.',
+      ),
+      isFalse,
+    );
+    expect(
+      saysAgain('Regnet kommer ikväll runt kl. 21.', 'Blåsigt ikväll.'),
+      isFalse,
+    );
+    // Alla mysiga kvällstips håller sig ifrån det första meningen sagt.
+    for (final t in [...cozyEvenings, gardenEvening]) {
+      expect(
+        saysAgain('Regnet kommer ikväll runt kl. 21.', t),
+        isFalse,
+        reason: t,
+      );
+    }
+    for (final t in [...snowEvenings, adventEvening]) {
+      expect(
+        saysAgain('Snön kommer ikväll runt kl. 21.', t),
+        isFalse,
+        reason: t,
+      );
+    }
+  });
+
+  // Spärren ska också slå till: samma väder vid samma tid är en upprepning,
+  // på varje språk (orden från repeat* i lib/l10n). Byggt av texterna, så
+  // att det gäller alla färdiga språk utan att skriva meningarna för hand.
+  for (final lang in Language.ready) {
+    test('upprepningsspärren fångar samma väder ikväll ($lang)', () {
+      Language.force(lang);
+      addTearDown(() => Language.force('sv'));
+      final evening = tr.whenToday('evening', clockHour(21));
+      expect(
+        saysAgain(tr.sumDryThen('rain', evening), tr.tipRainAgain1),
+        isTrue,
+      );
+      expect(saysAgain(tr.sumComes('rain', evening), tr.tipRainAgain2), isTrue);
+      expect(saysAgain(tr.sumRestOfDay('rain'), tr.tipRainAgain1), isTrue);
+      expect(saysAgain(tr.sumComes('snow', evening), tr.tipSnowAgain1), isTrue);
+      // Uppehållet ikväll är inte regn ikväll.
+      expect(
+        saysAgain(
+          tr.sumNowUntil('rain', tr.whenToday('evening', clockHour(20))),
+          tr.tipRainAgain1,
+        ),
+        isFalse,
+      );
+      for (final t in [...cozyEvenings, gardenEvening]) {
+        expect(saysAgain(tr.sumComes('rain', evening), t), isFalse, reason: t);
+      }
+      for (final t in [...snowEvenings, adventEvening]) {
+        expect(saysAgain(tr.sumComes('snow', evening), t), isFalse, reason: t);
+      }
+    });
+  }
+
+  for (final lang in Language.ready) {
+    test(
+      'svep ($lang): ingen mening upprepar en tidigare, i tusentals lägen',
+      () {
+        Language.force(lang);
+        addTearDown(() => Language.force('sv'));
+        List<String> sentences(String s) => s
+            .split(RegExp(r'(?<=[.?!])\s+'))
+            .where((x) => x.isNotEmpty)
+            .toList();
+        var checked = 0;
+        for (final hour in [0, 3, 6, 8, 12, 15, 17, 18, 19, 21, 23]) {
+          for (final snow in [false, true]) {
+            for (var start = 0; start < 24; start += 2) {
+              for (final len in [1, 2, 3, 5, 24]) {
+                for (final withRadar in [false, true]) {
+                  for (var day = 0; day < 3; day++) {
+                    CozyStreaks.reset();
+                    // Några dagar i följd så att de korta formerna kommer med.
+                    for (var d = 0; d <= day; d++) {
+                      final from = DateTime(2026, 11, 2 + d, hour);
+                      final at = from.add(const Duration(minutes: 3));
+                      final rain = [
+                        for (var i = 0; i < 24; i++)
+                          i >= start && i < start + len ? 1.5 : 0.0,
+                      ];
+                      final h = hours(
+                        rain,
+                        snow: snow ? 1 : 0,
+                        temperature: snow ? -3 : 6,
+                        from: from,
+                      );
+                      final r = withRadar
+                          ? Nowcast(at, [
+                              for (var i = 0; i < 24; i++)
+                                (
+                                  at.add(Duration(minutes: 2 + 5 * i)),
+                                  start == 0 && i < 12 ? 2.0 : 0.0,
+                                ),
+                            ], temperature: snow ? -3 : 6)
+                          : null;
+                      final s = sentences(summary(h, at, radar: r));
+                      for (var i = 0; i < s.length; i++) {
+                        for (var j = i + 1; j < s.length; j++) {
+                          expect(
+                            saysAgain(s[i], s[j]),
+                            isFalse,
+                            reason: s.join(' '),
+                          );
+                        }
+                      }
+                      checked++;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        expect(checked, greaterThan(5000));
+      },
+    );
+  }
+
+  group('engelska', () {
+    setUp(() => Language.force('en'));
+    tearDown(() => Language.force('sv'));
+
+    test('första meningen', () {
+      expect(
+        summary(hours([1, 1, 1, 1]), now),
+        startsWith("It's raining now, but it stops this evening around 20:00."),
+      );
+      final s = summary(
+        hours([1, 1, 1, 1]),
+        now,
+        radar: radar([2, 2, 2, 2, 2, 2]),
+      );
+      expect(s, startsWith("It's raining now, but it stops in about 30 min."));
+      expect(s, contains('More rain this evening around 19:00.'));
+      expect(
+        summary(hours([]), now, radar: radar([0, 0, 0, 0, 1, 1, 1])),
+        startsWith('Rain arrives in about 20 min.'),
+      );
+      expect(
+        summary(hours([1, 1, 0, 0, 0, 1]), now, radar: radar([])),
+        startsWith(
+          'Dry for the next few hours, but rain arrives this evening around 21:00.',
+        ),
+      );
+      expect(
+        summary(hours([1]), now, radar: radar([])),
+        startsWith('Grey but dry.'),
+      );
+      List<double> at(int i) => [for (var j = 0; j <= i; j++) j == i ? 1 : 0];
+      expect(
+        summary(hours(at(11)), now),
+        'Rain arrives overnight around 3:00, about 1 mm. '
+        'Most of it falls while you sleep.',
+      );
+      expect(
+        summary(hours(at(8)), now),
+        startsWith('Rain arrives around midnight'),
+      );
+      expect(
+        summary(hours(at(15)), DateTime(2026, 10, 25, 17, 3)),
+        endsWith('Put the umbrella out for tomorrow morning.'),
+      );
+    });
+
+    test('tipsen', () {
+      expect(
+        summary(hours([], gusts: [16, 15]), now),
+        endsWith('Windy now with gusts up to 16 m/s, hold on to your hat.'),
+      );
+      final morning = DateTime(2026, 7, 10, 10, 3);
+      expect(
+        summary(
+          hours([], temperature: 31, from: DateTime(2026, 7, 10, 10)),
+          morning,
+        ),
+        endsWith(
+          'Very hot today, up to 31°. Drink plenty and find shade when the '
+          'sun is at its strongest.',
+        ),
+      );
+      expect(coldDays(true).first, "Cold tomorrow, don't forget your hat!");
+      bool cozy(String s) => [...cozyEvenings, gardenEvening].any(s.endsWith);
+      expect(cozy(summary(hours([0, 0, 0, 1, 1]), now)), isTrue);
+    });
+
+    test('upprepar sig aldrig', () {
+      expect(
+        saysAgain(
+          'Dry for the next few hours, but rain arrives this evening around 21:00.',
+          'Rain again tonight.',
+        ),
+        isTrue,
+      );
+      expect(
+        saysAgain('Rainy for the rest of the day.', 'Rain again tonight.'),
+        isTrue,
+      );
+      // Uppehållet ikväll är inte regn ikväll.
+      expect(
+        saysAgain(
+          "It's raining now, but it stops this evening around 20:00.",
+          'Rain again tonight.',
+        ),
+        isFalse,
+      );
+      for (final t in [...cozyEvenings, gardenEvening]) {
+        expect(
+          saysAgain('Rain arrives this evening around 21:00.', t),
+          isFalse,
+          reason: t,
+        );
+      }
+      for (final t in [...snowEvenings, adventEvening]) {
+        expect(
+          saysAgain('Snow arrives this evening around 21:00.', t),
+          isFalse,
+          reason: t,
+        );
+      }
+    });
+  });
+
+  test('engelska med 12-timmarsklocka', () {
+    Language.force('en', clock: ClockFormat.h12);
+    addTearDown(() => Language.force('sv'));
+    expect(
+      summary(hours([1, 1, 1, 1]), now),
+      startsWith(
+        "It's raining now, but it stops this evening around 8\u00A0PM.",
+      ),
+    );
+    // Svenskan har alltid 24 h, vad som än är valt.
+    Language.force('sv', clock: ClockFormat.h12);
+    expect(
+      summary(hours([1, 1, 1, 1]), now),
+      startsWith('Det regnar nu, men det blir uppehåll ikväll runt kl. 20.'),
+    );
+  });
+
+  test('byarna i vald enhet, också mph', () {
+    addTearDown(() => AppSettings.notifier.value = const AppSettings());
+    AppSettings.notifier.value = const AppSettings(wind: WindUnit.mph);
+    Language.force('en');
+    addTearDown(() => Language.force('sv'));
+    expect(
+      summary(hours([], gusts: [16, 15]), now),
+      endsWith('Windy now with gusts up to 36 mph, hold on to your hat.'),
+    );
+    AppSettings.notifier.value = const AppSettings(wind: WindUnit.kmh);
+    expect(windValue(10), '36');
+    expect(windUnitLabel, 'km/h');
+  });
+  group('timraden följer radarn', () {
+    test('radarn torr: timmarna den ser blir 0 %, senare orörda', () {
+      final h = radar([]).over(hours([1, 1, 1, 1, 0, 1]), now);
+      expect([for (final x in h.take(2)) x.rainChance], [0, 0]);
+      expect([for (final x in h.take(2)) x.precipitation], [0, 0]);
+      expect(h[2].rainChance, 0); // 18: radarns sista steg är 18:00
+      expect(h[3].precipitation, 1); // 19: modellerna
+      expect(h[5].rainChance, 0.9);
+    });
+
+    test('radarn ser regn: timmen blir blöt fast modellerna är torra', () {
+      final h = radar([0, 0, 0.6, 0.6]).over(hours([]), now);
+      expect(h[0].rainChance, 0.9);
+      expect(h[0].precipitation, closeTo(1.2 / 11, 1e-9)); // 16:05–16:55
+      expect(h[1].rainChance, 0);
+    });
+
+    test('utan täckning eller för få steg: modellernas timmar', () {
+      final hs = hours([1, 1]);
+      final none = Nowcast(now, radar([]).steps, coverage: false);
+      expect(none.over(hs, now)[0].rainChance, 0.9);
+      expect(
+        Nowcast(
+          now,
+          radar([]).steps.take(3).toList(),
+        ).over(hs, now)[0].precipitation,
+        1,
+      );
+    });
+  });
+  test('mulen eftermiddag, klar kväll: inte "Sol" (2026-11-02 12:41)', () {
+    final clouds = <double>[95, 80, 80, 60, 0, 0, 0, 0, 0, 0, 0, 0];
+    final hs = [
+      for (final (i, h) in hours([], from: DateTime(2026, 11, 2, 12)).indexed)
+        Hour(
+          time: h.time,
+          models: 13,
+          temperature: 6,
+          tempLow: 5,
+          tempHigh: 7,
+          precipitation: 0,
+          rainChance: 0,
+          wind: 3,
+          gusts: 6,
+          windFrom: 0,
+          cloud: i < clouds.length ? clouds[i] : 0.0,
+          snowShare: 0,
+        ),
+    ];
+    bool night(DateTime t) => t.hour < 7 || t.hour >= 16;
+    final at = DateTime(2026, 11, 2, 12, 41);
+    expect(summary(hs, at, isNight: night), startsWith(tr.sumDryGrey));
+    // Efter mörkret räknas kvällen: klart.
+    expect(
+      summary(hs, DateTime(2026, 11, 2, 17, 10), isNight: night),
+      startsWith(tr.sumDryStarry),
+    );
+  });
+}

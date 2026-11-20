@@ -1,0 +1,159 @@
+# Muutokset
+
+<!-- Suomenkielinen versio CHANGELOG.md:stä, näytetään sovelluksen
+     "Uutta"-ikkunassa, kun sovellus on suomeksi. Alkaa versiosta 1.7.0,
+     jotta suomenkieliset testaajat näkevät kaiken uuden version 1.6.1
+     jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
+     app/test/changelog_test.dart tarkistaa sen. -->
+
+## 1.9.0-alpha (2026-11-16)
+
+- **Pilvisyys juuri nyt:** kun lähin sääasema ilmoittaa pilvistä mutta
+  ennusteet selkeää, asema painaa nyt vähemmän. Vuoden satelliittiaineisto
+  osoitti, että aurinko paistoi silloin usein, joten sovellus näyttää
+  harvemmin Pilvistä auringonpaisteessa.
+- **Juhlapäivät maan mukaan:** juhlapäivät seuraavat nyt maata, jossa
+  olet, eivätkä kieltä. Norja, Tanska ja Suomi saavat omat päivänsä
+  (Norjan kansallispäivä, Tanskan perustuslain päivä, itsenäisyyspäivä,
+  vappu, juhannus ym.) ja oikeat päivämäärät äitienpäivälle ja
+  isänpäivälle. Muissa maissa näytetään joulu, pääsiäinen ja uusivuosi,
+  ja kesä- ja talviaika seuraavat paikan aikavyöhykettä. Asetusten
+  kohdassa Juhlapäivät voit lisätä muita maita ja
+  poistaa teemapäivät käytöstä.
+- **Rengassäännöt maan mukaan:** rengasmuistutus ja rengasvinkit
+  noudattavat sen maan sääntöjä, jossa olet: Ruotsi, Norja (Pohjois-Norja
+  erikseen), Tanska ja Suomi. Muissa maissa rengasvinkki tulee pakkasella
+  ilman sääntöjä.
+- **Pilvisyys juuri nyt ajallaan:** SMHI:n uusi mittaus haetaan heti
+  kun se tulee, ja ylhäällä oleva lause käyttää samaa pilvisyyttä kuin
+  ruutu. Aiemmin saattoi lukea Tähtikirkasta pilvisen taivaan alla.
+- **Aloitusnäytön alalaidassa:** Lue lisää sovelluksesta Himla Sää ja
+  Tarjoa kahvit, jos haluat tukea sovellusta.
+- **Säävaroitukset:** Tanska (DMI) on nyt mukana varoituksia koskevissa
+  teksteissä.
+
+## 1.8.3-alpha (2026-11-14)
+
+- **Päivän sää tulee perille, vaikka puhelin säästää akkua:** joissakin
+  puhelimissa (muun muassa Sonyssa, kun akunsäästö on päällä) ilmoitus
+  saattoi myöhästyä tunteja tai jäädä kokonaan tulematta. Nyt sovellus
+  hakee sään heti, kun on aika. Jos verkko ei vastaa, se yrittää
+  uudelleen kymmenen minuutin päästä, ja lopulta ilmoitus tehdään
+  viimeksi haetusta ennusteesta.
+- **Ilmoitukset voivat myöhästyä:** jos puhelin säästää akkua
+  sovelluksen kohdalla, tämä rivi näkyy Asetusten Ilmoitukset-osion
+  ylimpänä. Napauta sitä ja valitse sovelluksen akun käytöksi
+  Rajoittamaton, niin ilmoitukset tulevat ajallaan.
+- **Ei ylimääräistä ilmoitusta lyhyen kuuron jälkeen:** jos
+  sadeilmoitus on jo kertonut, kuinka kauan sade kestää ("kestää noin
+  25 min"), ilmoitusta sateen pian loppumisesta ei enää tule. Jos sade
+  pitkittyy, se tulee silti.
+- **Aamun yhteenveto:** kun sade alkaa vasta illalla tai yöllä, siinä
+  lukee nyt esimerkiksi "Poutaa koko päivän, mutta sade alkaa yöllä noin
+  klo 5." eikä "Poutaa lähitunteina". Vinkki sateenvarjosta
+  huomiseksi näkyy vasta illalla.
+
+## 1.8.2-alpha (2026-11-10)
+
+- **Pienoissovellukset piirtyvät oikein, kun niiden koko muuttuu:**
+  joissakin puhelimissa (muun muassa Sony) tuntirivi ja tuuli saattoivat
+  kadota Keskikokoinen ja päivät -pienoissovelluksesta, ja muut
+  pienoissovellukset leikkautua alareunasta, kun kokoa muutettiin tai
+  pienoissovellus lisättiin uudelleen. Tämä on korjattu. Pieni näyttää
+  tunnit vain, kun se on tarpeeksi korkea, millimetririvi tuntien alla
+  näkyy vain sateella, ja Kapea rivi on yhden rivin korkuinen myös Sonyn
+  pienoissovelluslistassa. Jos Keskikokoinen on liian matala tuntiriville
+  (kuten Sonyn tiheämmässä 5×8-ruudukossa), se näytetään tiiviimpänä
+  ilman tuuliriviä tai ilman tunteja, eikä lämpötiloja leikata.
+- **Pienoissovellukset tummuvat auringonlaskun aikaan** (ja vaalenevat
+  auringonnousun aikaan) Vuorokauden mukaan -teemalla. Ennen vaihto
+  tapahtui vasta seuraavassa päivityksessä, jopa tuntia myöhemmin.
+- **Kapeat pienoissovellukset:** Keskikokoinen ja päivät- sekä Suuri-
+  pienoissovelluksen päivärivit mahtuvat myös kapeina (alin ja ylin
+  lämpötila painuivat yhteen), ja Pieni pienentää lämpötilaa, jotta
+  asteen merkki näkyy.
+- **Paikan nimi puhelimissa ilman Googlea** (esimerkiksi LineageOS ja
+  microG): sovellus saattoi jäädä näyttämään "Sijaintisi". Nyt se hakee
+  nimen OpenStreetMapista, kun puhelimen oma palvelu ei vastaa.
+
+## 1.8.1-alpha (2026-11-09)
+
+- **Säävaroitukset Norjassa ja Suomessa:** Norjan ilmatieteen laitoksen
+  (MET Norway) ja Ilmatieteen laitoksen varoitukset näkyvät nyt samalla
+  tavalla kuin SMHI:n, ruudussa ja ilmoituksena. Teksti on suomeksi, kun
+  sääpalvelulla on se suomeksi, muuten englanniksi; otsikko on aina
+  suomeksi. Lähde näkyy varoituksen alla.
+- **Ilmoitukset eivät enää jää tulematta:** uudemmissa Android-versioissa
+  (15 ja 16) sade- ja varoitusilmoitukset saattoivat jäädä tulematta
+  tunneiksi, koska taustatarkistus ei saanut verkkoyhteyttä. Tämä on
+  korjattu.
+- **Säästeliäämpi taustalla:** kun ennuste on poutainen, sovellus katsoo
+  sadetutkaa kerran tunnissa eikä 15 minuutin välein, ja yöllä (klo 0–5)
+  90 minuutin välein. Tämä säästää akkua ja dataa. Kun sataa tai sade on
+  tulossa, se tarkistaa kuten ennenkin.
+- **Muistutus uudesta versiosta** tulee nyt joka kerta, kun avaat
+  sovelluksen, kunnes olet päivittänyt, eikä vain kerran vuorokaudessa
+  (ei kuitenkaan uudelleen puolen tunnin sisällä, jos painoit Myöhemmin).
+
+## 1.8.0-alpha (2026-11-08)
+
+- **Suomi (kokeiluvaiheessa):** sovellus on nyt saatavilla suomeksi, ja
+  sääsanat ovat samat kuin Ilmatieteen laitoksella. Kukaan äidinkielenään
+  suomea puhuva ei ole vielä tarkistanut käännöstä, joten kerro valikon
+  kohdassa Palaute, jos jokin kuulostaa oudolta.
+- **Selkeämpi tuulinuoli:** tuulikiekon nuolessa on nyt lyhyt varsi ja
+  sama muoto kuin tuntirivin nuolissa, joten tuulen suunnan näkee
+  helpommin.
+- **Päivämäärät pisteellä:** "13.11." eikä "13/11", ja kellonajat
+  muodossa "15.20".
+- **Widgettien esimerkkikuvat omalla kielelläsi:** kohdan Widgetit ja
+  puhelimen widgettiluettelon kuvat olivat ruotsiksi kaikilla kielillä.
+  Nyt ne seuraavat kieltä.
+- **Viikonpäivä mahtuu Suuri-widgettiin:** kun puhelimessa on suurempi
+  teksti tai pitkä nimi kuten "Keskiviikko", sarake levenee eikä nimi
+  katkea.
+- **Sääsana näkyy kokonaan:** widgettien päiväriveillä sanoja kuten
+  "Puolipilvistä" saatettiin lyhentää kolmella pisteellä (…). Nyt
+  lämpötilapalkki lyhenee hieman, jotta koko sana mahtuu. Jos se ei silti
+  mahdu, sanaa ei näytetä.
+- **Lämpötilat näkyvät widgetissä:** jos sääsana sekä päivän ylin ja alin
+  lämpötila eivät mahdu samalle riville Keskikokoinen- ja
+  Suuri-widgetissä, näytetään vain lämpötilat. Aiemmin rivi katkesi niin,
+  että lämpötilat jäivät pois.
+- **Suurempi teksti mahtuu:** kun puhelimessa oli suurempi teksti, osa
+  otsikoista (kuten "Ilmankosteus") ja Tietoja-sivun otsikko katkesivat.
+  Nyt ne pienenevät hieman, ja tervetulosivuja voi vierittää.
+- **Ilmoitukset vaihtavat kieltä heti:** puhelimen ilmoitusasetuksissa
+  sovelluksen ilmoitukset seuraavat nyt sovelluksen kieltä heti, kun
+  vaihdat sen, eikä vasta seuraavan ilmoituksen jälkeen.
+- **Kokeile widgettejä:** lisää ne aloitusnäytölle ja kerro kohdassa
+  Palaute, jos jokin teksti ei mahdu tai näyttää oudolta.
+
+## 1.7.0-alpha (2026-11-08)
+
+- **Pilvisyys juuri nyt osuu paremmin:** pilvisenä päivänä sovellus
+  saattoi näyttää "Puolipilvistä" ja aurinkoa, koska säämallit eivät
+  usein huomaa matalia pilviä. Nyt mukaan painotetaan lähimmän sääaseman
+  mittaus 50 kilometrin säteellä: SMHI Ruotsissa, DMI Tanskassa, FMI
+  Suomessa ja MET Norjassa (siellä vain Oslon, Bergenin ja Andøyan
+  lähellä). Koskee kuluvaa tuntia sovelluksessa ja widgeteissä.
+- **Norja ja tanska:** sovellus on nyt saatavilla norjaksi (bokmål) ja
+  tanskaksi, ja sääsanat ovat kuten Yr:llä ja DMI:llä. Ensimmäisellä
+  kerralla kieli valitaan puhelimen mukaan; sen jälkeen kielen voi vaihtaa
+  kohdassa Asetukset → Kieli (valinta "Sama kuin puhelimessa" on
+  poistettu).
+- **Tuoreempi sää, kun avaat sovelluksen:** ennuste haetaan taustalla
+  noin kerran tunnissa (jos olet käyttänyt sovellusta viimeisen viikon
+  aikana), ja *Päivitetään…* näkyy heti, kun sovellus avataan. Aiemmin
+  useita tunteja vanha sää saattoi jäädä hetkeksi näkyviin. Jos haku
+  epäonnistuu, sovellus yrittää uudelleen 15 sekunnin kuluttua.
+- **Lyhyemmät ajokelirivit:** Trafikverketin "Mahdollisesti huono" ei
+  enää näy jokaisen tieosuuden syyn edessä ("Liukkauden vaara · klo 19.20
+  alkaen"). Ilman syytä rivillä lukee "Ajokeli voi olla huono", ja
+  erittäin huono ajokeli näkyy aina.
+- **Ei tähteä kuussa:** kuun takana olevat tähdet loistivat sen pimeän
+  osan läpi.
+- **Varmemmat sadeilmoitukset:** kun puhelin on juuri herännyt eikä
+  verkko ole vielä kunnolla käytössä, taustatarkistus yrittää uudelleen
+  8 sekunnin kuluttua ja sitten minuutin sisällä, sen sijaan että
+  sadetutka jäisi sillä kertaa tarkistamatta.

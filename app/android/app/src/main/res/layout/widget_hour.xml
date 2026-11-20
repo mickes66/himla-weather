@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- En timme i widgetarnas timrad (HomeWidgets.kt). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+    <TextView
+        android:id="@+id/time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif"
+        android:textFontWeight="700"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="#ADF2EEE8"
+        android:textSize="12.5sp" />
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:importantForAccessibility="no"
+        android:layout_marginVertical="2dp" />
+    <TextView
+        android:id="@+id/temp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif"
+        android:textFontWeight="700"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="#F2EEE8"
+        android:textSize="15sp" />
+    <TextView
+        android:id="@+id/mm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif"
+        android:textFontWeight="700"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="#7DB3FF"
+        android:textSize="11sp"
+        android:layout_marginTop="1dp" />
+</LinearLayout>

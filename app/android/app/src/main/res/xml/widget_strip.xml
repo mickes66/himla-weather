@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Smal rad, 4×1 (HomeWidgets.kt). Går att dra större och mindre.
+     minHeight 0 som Androids egen Konversationer-widget: Sonys hemskärm
+     struntar i targetCellHeight och gjorde både 50 och 40 dp (och Googles
+     sökfält) till 4×2 i rutnätet 5×8, men Konversationer blev en rad
+     (2026-11-10). En rad är alltid minst. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_strip_desc"
+    android:initialLayout="@layout/widget_strip"
+    android:previewImage="@drawable/widget_preview_strip"
+    android:minWidth="250dp"
+    android:minHeight="0dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

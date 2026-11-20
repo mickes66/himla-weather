@@ -1,0 +1,34 @@
+# Ord som den norska ordlistan (nb_NO) inte känner: namn och förkortningar.
+# Se test/spelling_test.dart.
+Android
+Brrr
+CAMS
+Geminidene
+Leonidene
+Orionidene
+Meteo
+Open
+SMHI
+DMI
+SMHIs
+Trafikverket
+Trafikverkets
+Valborgsmesse
+api
+com
+dp
+himlaweather
+kl
+semla
+# Länkarna på Om appen (2026-11-14)
+Buy
+Coffee
+GitHub
+LGPL
+Me
+Runebergdagen
+Valborgsmesseaften
+Vappu
+Vappuaften
+runebergkake
+vappu

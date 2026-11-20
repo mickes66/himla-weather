@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Nunito; font-weight: 600; src: url("../../app/assets/fonts/Nunito-600.ttf"); }
+@font-face { font-family: Nunito; font-weight: 800; src: url("../../app/assets/fonts/Nunito-700.ttf"); }
+@font-face { font-family: Nunito; font-weight: 800; src: url("../../app/assets/fonts/Nunito-800.ttf"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: transparent; }
+body { font-family: Nunito, sans-serif; color: #F2EEE8; }
+.w { background: rgba(26,33,66,.88); border-radius: 24px; padding: 14px; display: flex; flex-direction: column; overflow: hidden; }
+.row { display: flex; align-items: center; }
+.sp { flex: 1; } .w > * { flex-shrink: 0; } .w > .sp { flex-shrink: 1; }
+.place { font-size: 15px; font-weight: 800; }
+.soft { color: rgba(242,238,232,.68); font-weight: 700; font-size: 13px; }
+.temp { font-weight: 600; line-height: 1; }
+.rain { color: #7DB3FF; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 4px; white-space: nowrap; min-width: 0; } .rain span { overflow: hidden; text-overflow: ellipsis; }
+.drop { width: 11px; height: 12px; }
+.warn { width: 16px; height: 16px; }
+.line { height: 1.5px; background: rgba(242,238,232,.14); margin: 8px 0; }
+.hours { display: flex; }
+.h { flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.h .t { font-size: 12.5px; font-weight: 800; color: rgba(242,238,232,.68); }
+.h img { width: 32px; height: 32px; margin: 2px 0; }
+.h .d { font-size: 15px; font-weight: 800; }
+.h .p { font-size: 11px; font-weight: 800; color: #7DB3FF; height: 14px; margin-top: 1px; }
+.day { display: flex; align-items: center; height: 30px; font-size: 14px; font-weight: 800; }
+.day .n { width: 88px; }
+.day img { width: 28px; height: 28px; }
+.day .ds { flex: 1; min-width: 0; margin-left: 10px; color: rgba(242,238,232,.68); font-size: 13px; font-weight: 700; } .day .ds span { display: block; width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .day .mm { flex-shrink: 0; white-space: nowrap; margin: 0 8px 0 6px; color: #7DB3FF; font-size: 12.5px; }
+.day .lo { flex-shrink: 0; width: 34px; text-align: right; color: rgba(242,238,232,.68); }
+.day .hi { width: 34px; }
+.bar { flex-shrink: 0; width: 60px; height: 6px; border-radius: 3px; margin: 0 8px; background: rgba(242,238,232,.12); position: relative; }
+.bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+</style></head><body><div class="w" style="justify-content:center;width:340px;height:330px;padding:14px"><div class="row">
+  <img src="ikoner/moon.png" style="width:58px;height:58px">
+  <div class="temp" style="font-size:42px;margin:0 12px 0 4px">8°</div>
+  <div class="sp" style="min-width:0">
+    <div class="row"><span class="place" style="margin-right:6px">Eskilstuna</span><svg class="warn" viewBox="0 0 24 24"><path fill="#F2C21B" fill-rule="evenodd" d="M12,2.8C12.6,2.8 13.1,3.1 13.4,3.6L22.1,18.7C22.7,19.8 21.9,21.1 20.7,21.1H3.3C2.1,21.1 1.3,19.8 1.9,18.7L10.6,3.6C10.9,3.1 11.4,2.8 12,2.8ZM11,8.6H13V14.4H11ZM10.8,17.3A1.2,1.2 0,1 0,13.2 17.3A1.2,1.2 0,1 0,10.8 17.3Z"/></svg></div>
+    <div class="soft" style="margin-top:3px">{{partly}} · 12° / 7°</div>
+    <div class="soft" style="margin-top:3px">↗ 5 (9) m/s</div>
+    <div class="rain" style="margin-top:3px"><svg class="drop" viewBox="0 0 24 24"><path fill="#7DB3FF" d="M12,2.5C12,2.5 5.5,10 5.5,14.5A6.5,6.5 0,0 0,18.5 14.5C18.5,10 12,2.5 12,2.5Z"/></svg><span data-alt="{{rain_at}}">{{rain_in}}</span></div><div style="margin-top:3px;font-size:13px;font-weight:800;color:#F2C21B">{{yellow}}</div>
+  </div>
+</div>
+<div class="line"></div><div class="hours"><div class="h"><div class="t">{{now}}</div><img src="ikoner/moon.png"><div class="d">8°</div><div class="p"></div></div><div class="h"><div class="t">21</div><img src="ikoner/rain.png"><div class="d">8°</div><div class="p">{{mm04}}</div></div><div class="h"><div class="t">22</div><img src="ikoner/rain.png"><div class="d">8°</div><div class="p">{{mm12}}</div></div><div class="h"><div class="t">23</div><img src="ikoner/rain.png"><div class="d">7°</div><div class="p">{{mm06}}</div></div><div class="h"><div class="t">00</div><img src="ikoner/moon.png"><div class="d">7°</div><div class="p"></div></div></div><div class="line"></div><div class="day"><div class="n" style="width:84px">{{tomorrow}}</div><img src="ikoner/sun.png"><div class="ds"><span data-alt="">{{partly}}</span></div><div class="mm"></div><div class="lo">6°</div><div class="bar"><i style="left:17%;right:0%;background:linear-gradient(90deg,#93D2C8,#C4D58A)"></i></div><div class="hi">11°</div></div><div class="day"><div class="n" style="width:84px">{{thu}}</div><img src="ikoner/dayrain.png"><div class="ds"></div><div class="mm">5 mm</div><div class="lo">7°</div><div class="bar"><i style="left:33%;right:17%;background:linear-gradient(90deg,#9AD4B5,#B5D69A)"></i></div><div class="hi">10°</div></div><div class="day"><div class="n" style="width:84px">{{fri}}</div><img src="ikoner/sun.png"><div class="ds"><span data-alt="">{{partly}}</span></div><div class="mm"></div><div class="lo">5°</div><div class="bar"><i style="left:0%;right:17%;background:linear-gradient(90deg,#90D0D4,#B5D69A)"></i></div><div class="hi">10°</div></div></div><script>/* Mät först när Nunito har laddats (annars med reservtypsnittet). */ Promise.all(["600", "800"].map(w => document.fonts.load(w + " 13px Nunito"))).then(() => { /* Dygnens väderord: hellre en kortare stapel (ner till 36) än avkortad text, som widgeten. */ const spans = [...document.querySelectorAll(".ds span")]; const over = Math.max(0, ...spans.map(e => e.scrollWidth - e.clientWidth)); /* +2: bredden avrundas till hela pixlar, texten kan vara en bråkdel bredare. */ const need = over > 0 ? over + 2 : 0; if (need > 0 && 60 - need >= 36) { for (const b of document.querySelectorAll(".day .bar")) b.style.width = (60 - need) + "px"; for (const e of spans) e.style.width = (62 + need) + "px"; } /* Det som ändå inte får plats byts mot data-alt (kortare, eller ingen) hellre än att kortas med … */ for (const e of document.querySelectorAll("[data-alt]")) if (e.scrollWidth > e.clientWidth) e.textContent = e.dataset.alt; });</script></body></html>

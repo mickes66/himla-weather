@@ -1,0 +1,49 @@
+# Ord Voikko inte känner men som är rätt (test/spelling_test.dart).
+# Namn och förkortningar
+Himla
+himlaweather
+api
+com
+SMHI
+DMI
+ltä
+MET
+Norway
+Norwaylta
+Norwayn
+Open-Meteo
+Open-Meteon
+Open-Meteolta
+Trafikverket
+CAMS
+Kp
+kp
+min
+UV-indeksi
+UV-indeksistä
+# Meteorregnen
+Kvadrantidit
+Lyridit
+Perseidit
+Orionidit
+Leonidit
+Geminidit
+# Lånord som Android och FMI använder
+widget
+widgetit
+Widgetit
+widgettejä
+Widgetteihin
+widgetistä
+widgetisi
+# Finns i Kielitoimiston sanakirja men inte i Voikko
+tähtikirkasta
+Tähtikirkasta
+# Ljudord
+Brrr
+# Länkarna på Om appen (2026-11-14)
+Buy
+Coffeen
+GitHubissa
+LGPL
+Martinpäivän

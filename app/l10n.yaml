@@ -1,0 +1,9 @@
+# Översättningarna (Flutters gen-l10n): lib/l10n/app_<språk>.arb, svenskan
+# är mallen. Klassen genereras till lib/l10n/ vid `flutter pub get` och
+# bygget. Se lib/data/language.dart och TODO.md (Språk).
+arb-dir: lib/l10n
+template-arb-file: app_sv.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+untranslated-messages-file: build/l10n-saknas.json

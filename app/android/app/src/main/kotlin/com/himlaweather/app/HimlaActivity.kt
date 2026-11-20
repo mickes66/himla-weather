@@ -1,0 +1,362 @@
+package com.himlaweather.app
+
+import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.content.pm.PackageManager
+import android.location.Address
+import android.location.Geocoder
+import android.location.Location
+import android.location.LocationManager
+import android.os.Build
+import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import java.util.Locale
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+/**
+ * Grov position (ungefär 1 km) via Androids egen LocationManager, utan
+ * Google Play-tjänster. Kanalen "vader/position":
+ *   last    → senast kända position eller null, direkt
+ *   current → en ny position (eller null efter TIMEOUT_MS)
+ *   placeName → ortnamnet för {lat, lon} från telefonens Geocoder
+ * last och current ber om behörighet först om den saknas; nekas den blir
+ * svaret null.
+ * Positionen sparas också för regnnotisen (RainCheck). Kanalen "vader/rain":
+ *   demo               → visar en regnnotis direkt (exempel om radarn inte ser regn)
+ *   settings           → notisinställningarna och om appen får visa notiser
+ *   saveSettings       → sparar dem
+ *   openSystemSettings → telefonens notisinställningar för appen
+ *   openExactAlarmSettings → "Alarm och påminnelser" för appen (Dagens väder på minuten)
+ * Exempelnotisen från adb: am start -n com.himlaweather.app/.HimlaActivity --ez rain_demo true
+ * (varningsnotisen: --ez warning_demo true; widgetarnas egen prognos direkt:
+ * --ez widget_refresh true; dagens väder: --es daily_demo morning|midday|evening)
+ * Kanalen "vader/widget" (hemskärmens widgetar, HomeWidgets):
+ *   iconsVersion → versionen väderikonerna senast sparades för
+ *   icons        → sparar ikonerna ({version, icons: {nyckel: png}})
+ *   update       → sparar vädret (json) och ritar om widgetarna
+ *   pin          → ber hemskärmen lägga ut widgeten kind; falskt om den inte kan
+ *   theme        → widgetarnas utseende ("sky", "light", "dark")
+ *   setTheme     → sparar det (theme) och ritar om widgetarna
+ *   opacity      → bakgrunden ("solid", "glass", "clear")
+ *   setOpacity   → sparar den (opacity) och ritar om widgetarna
+ * Kanalen "vader/app":
+ *   version    → appens versionsnamn ("0.5.0-alpha")
+ *   newInstall → sant om appen installerats men aldrig uppdaterats
+ *   open       → öppnar länken (url) i webbläsaren
+ *   obsEnable, obsPending, obsSave → väderkontrollen (ObsCheck.kt)
+ *   icon       → appikonen ("light" eller "dark", AppIcon)
+ *   setIcon    → byter appikon (icon)
+ */
+class HimlaActivity : FlutterActivity() {
+    private val handler = Handler(Looper.getMainLooper())
+    private var waiting: (() -> Unit)? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        RainCheck.schedule(this)
+        // Har appen redan platsen kommer ingen platsfråga: fråga om notiser
+        // direkt. Annars efter platsfrågan.
+        if (granted()) askNotifications()
+        demoFrom(intent)
+    }
+
+    /** Tillbaka från telefonens inställningar: kanske får appen nu ställa exakta larm. */
+    override fun onResume() {
+        super.onResume()
+        runCatching { DailyNotice.schedule(this) }
+        runCatching { ObsCheck.schedule(this) }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        demoFrom(intent)
+    }
+
+    private fun demoFrom(intent: Intent?) {
+        if (intent?.getBooleanExtra("obs_check", false) == true) {
+            ObsCheck.markPending(applicationContext)
+            intent.removeExtra("obs_check")
+        }
+        if (intent?.getBooleanExtra("rain_demo", false) == true) {
+            Thread { RainCheck.run(applicationContext, demo = true) }.start()
+        }
+        intent?.getStringExtra("daily_demo")?.let { name ->
+            val period = DailyNotice.Period.values().firstOrNull { it.name.equals(name, ignoreCase = true) }
+            if (period != null) Thread { DailyNotice.run(applicationContext, period, demo = true) }.start()
+        }
+        if (intent?.getBooleanExtra("warning_demo", false) == true) {
+            WarningCheck.demo(applicationContext)
+        }
+        if (intent?.getBooleanExtra("widget_refresh", false) == true) {
+            Thread {
+                HomeWidgets.refresh(applicationContext, force = true)
+                HomeWidgets.updateAll(applicationContext)
+            }.start()
+        }
+    }
+
+    /** Android 13+ kräver lov för notiser; frågar en gång. */
+    private fun askNotifications() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+        val prefs = getSharedPreferences("regn", MODE_PRIVATE)
+        if (prefs.getBoolean("fragat", false)) return
+        prefs.edit().putBoolean("fragat", true).apply()
+        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), NOTIFY_REQUEST)
+    }
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "vader/app")
+            .setMethodCallHandler { call, result ->
+                val info = packageManager.getPackageInfo(packageName, 0)
+                when (call.method) {
+                    "version" -> result.success(info.versionName)
+                    "newInstall" -> result.success(info.firstInstallTime == info.lastUpdateTime)
+                    "open" -> {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(call.argument<String>("url"))))
+                        result.success(null)
+                    }
+                    // Den gamla appen (före 1.6.1-alpha) finns kvar.
+                    "oldApp" -> result.success(
+                        try {
+                            packageManager.getPackageInfo(OLD_APP, 0)
+                            true
+                        } catch (e: PackageManager.NameNotFoundException) {
+                            false
+                        }
+                    )
+                    "removeOldApp" -> {
+                        startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:$OLD_APP")))
+                        result.success(null)
+                    }
+                    // Väderkontrollen (ObsCheck.kt), bara i bygget med OBS_CHECK.
+                    "obsEnable" -> {
+                        ObsCheck.setEnabled(applicationContext, call.argument<Boolean>("on") == true)
+                        result.success(null)
+                    }
+                    "obsPending" -> result.success(ObsCheck.takePending(applicationContext))
+                    "obsSave" -> result.success(ObsCheck.save(applicationContext, call.argument<String>("line") ?: ""))
+                    "icon" -> result.success(AppIcon.current(applicationContext))
+                    "setIcon" -> {
+                        AppIcon.set(applicationContext, call.argument<String>("icon") ?: "light")
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "vader/widget")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "iconsVersion" -> result.success(HomeWidgets.iconsVersion(applicationContext))
+                    "icons" -> {
+                        val icons = call.argument<Map<*, *>>("icons").orEmpty()
+                        val version = call.argument<String>("version")
+                        Thread {
+                            HomeWidgets.saveIcons(applicationContext, version, icons)
+                            handler.post { result.success(null) }
+                        }.start()
+                    }
+                    "update" -> {
+                        val json = call.arguments as String
+                        Thread {
+                            HomeWidgets.save(applicationContext, json)
+                            handler.post { result.success(null) }
+                        }.start()
+                    }
+                    "pin" -> result.success(HomeWidgets.pin(this, call.argument<String>("kind") ?: ""))
+                    "theme" -> result.success(HomeWidgets.theme(applicationContext))
+                    "opacity" -> result.success(HomeWidgets.opacity(applicationContext))
+                    "setOpacity" -> {
+                        val opacity = call.argument<String>("opacity") ?: "glass"
+                        Thread {
+                            HomeWidgets.setOpacity(applicationContext, opacity)
+                            handler.post { result.success(null) }
+                        }.start()
+                    }
+                    "setTheme" -> {
+                        val theme = call.argument<String>("theme") ?: "sky"
+                        Thread {
+                            HomeWidgets.setTheme(applicationContext, theme)
+                            handler.post { result.success(null) }
+                        }.start()
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "vader/rain")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "demo" -> {
+                        Thread { RainCheck.run(applicationContext, demo = true) }.start()
+                        result.success(null)
+                    }
+                    "settings" -> result.success(RainCheck.settings(applicationContext))
+                    "saveSettings" -> {
+                        RainCheck.saveSettings(applicationContext, call.arguments as Map<*, *>)
+                        result.success(null)
+                    }
+                    "openExactAlarmSettings" -> {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            startActivity(
+                                Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName"))
+                            )
+                        }
+                        result.success(null)
+                    }
+                    "openBatterySettings" -> {
+                        // Appinformationen: ett tryck till på batteriet. Listan
+                        // (IGNORE_BATTERY_OPTIMIZATION_SETTINGS) visar på Pixeln
+                        // bara appar som redan är obegränsade.
+                        startActivity(
+                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+                        )
+                        result.success(null)
+                    }
+                    "openSystemSettings" -> {
+                        startActivity(
+                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                        )
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "vader/position")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "placeName" -> placeName(
+                        call.argument<Double>("lat")!!,
+                        call.argument<Double>("lon")!!,
+                        call.argument<String>("lang") ?: "sv",
+                    ) { result.success(it) }
+                    // Landets namn på appens språk ("Nederländerna"), för
+                    // Inställningar → Högtider; null om Android inte känner koden.
+                    "countryName" -> {
+                        val code = call.argument<String>("code")!!.uppercase(Locale.ROOT)
+                        val lang = Locale.forLanguageTag(call.argument<String>("lang") ?: "sv")
+                        val name = Locale("", code).getDisplayCountry(lang)
+                        result.success(name.takeIf { it.isNotBlank() && it != code })
+                    }
+                    "last", "current" -> withPermission { granted ->
+                        when {
+                            !granted -> result.success(null)
+                            call.method == "last" -> result.success(last()?.let(::toMap))
+                            else -> current { result.success(it?.let(::toMap)) }
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun granted() =
+        checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    private fun withPermission(then: (Boolean) -> Unit) {
+        if (granted()) return then(true)
+        waiting = { then(granted()) }
+        requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST)
+    }
+
+    override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
+        super.onRequestPermissionsResult(code, permissions, results)
+        if (code == REQUEST) {
+            waiting?.invoke()
+            waiting = null
+            askNotifications()
+        }
+    }
+
+    private val manager get() = getSystemService(LocationManager::class.java)
+
+    /** Leverantörerna i den ordning de brukar ha en grov position. */
+    private fun providers(): List<String> {
+        val all = manager.getProviders(true)
+        val order = buildList {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) add(LocationManager.FUSED_PROVIDER)
+            add(LocationManager.NETWORK_PROVIDER)
+            add(LocationManager.GPS_PROVIDER)
+            add(LocationManager.PASSIVE_PROVIDER)
+        }
+        return order.filter { it in all }
+    }
+
+    @Suppress("MissingPermission")
+    private fun last(): Location? =
+        providers().mapNotNull { manager.getLastKnownLocation(it) }.maxByOrNull { it.time }
+
+    @Suppress("MissingPermission", "DEPRECATION")
+    private fun current(done: (Location?) -> Unit) {
+        val provider = providers().firstOrNull { it != LocationManager.PASSIVE_PROVIDER }
+            ?: return done(last())
+        var finished = false
+        val finish = { location: Location? ->
+            if (!finished) {
+                finished = true
+                done(location ?: last())
+            }
+        }
+        val cancel = CancellationSignal()
+        handler.postDelayed({ cancel.cancel(); finish(null) }, TIMEOUT_MS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            manager.getCurrentLocation(provider, cancel, mainExecutor) { finish(it) }
+        } else {
+            manager.requestSingleUpdate(provider, { finish(it) }, Looper.getMainLooper())
+        }
+    }
+
+    /**
+     * Ortnamnet från telefonens egen tjänst (Geocoder; på de flesta
+     * telefoner Googles). Svaret: {"present": finns tjänsten, "name": ort
+     * eller null, "country": landskoden eller null}. Utan tjänst slår appen
+     * upp namnet själv (place.dart).
+     */
+    @Suppress("DEPRECATION")
+    private fun placeName(lat: Double, lon: Double, lang: String, done: (Map<String, Any?>) -> Unit) {
+        if (!Geocoder.isPresent()) return done(mapOf("present" to false, "name" to null, "country" to null))
+        // Namnen på appens språk ("Göteborg" / "Gothenburg").
+        val geocoder = Geocoder(this, if (lang == "sv") Locale("sv", "SE") else Locale.forLanguageTag(lang))
+        fun answer(list: List<Address>?) {
+            val a = list?.firstOrNull()
+            // Inte länet (adminArea): "Södermanlands län" säger inte var man
+            // är (en testare 2026-11-03); utan ort tar appen OpenStreetMap.
+            val name = a?.locality ?: a?.subLocality ?: a?.subAdminArea
+            // Landskoden ("SE") för högtiderna och däckreglerna (country.dart).
+            handler.post { done(mapOf("present" to true, "name" to name, "country" to a?.countryCode)) }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            geocoder.getFromLocation(lat, lon, 1, object : Geocoder.GeocodeListener {
+                override fun onGeocode(addresses: MutableList<Address>) = answer(addresses)
+                override fun onError(message: String?) = answer(null)
+            })
+        } else {
+            Thread { answer(runCatching { geocoder.getFromLocation(lat, lon, 1) }.getOrNull()) }.start()
+        }
+    }
+
+    private fun toMap(l: Location): Map<String, Any> {
+        RainCheck.savePosition(applicationContext, l.latitude, l.longitude)
+        return mapOf(
+            "lat" to l.latitude,
+            "lon" to l.longitude,
+            "time" to l.time,
+        )
+    }
+
+    companion object {
+        private const val REQUEST = 1
+        private const val NOTIFY_REQUEST = 2
+        private const val TIMEOUT_MS = 10_000L
+
+        // Appens id före 1.6.1-alpha.
+        private const val OLD_APP = "se.mickes66.vader"
+    }
+}

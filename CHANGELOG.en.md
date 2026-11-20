@@ -1,0 +1,221 @@
+# Changes
+
+<!-- English version of CHANGELOG.md, shown in the app's "What's new" when
+     the app is in English. Starts with the version after 1.5.1-alpha (the
+     app was Swedish only before). Every new version goes in both files;
+     app/test/changelog_test.dart checks it. -->
+
+## 1.9.0-alpha (2026-11-16)
+
+- **Clouds right now:** when the nearest weather station says overcast
+  but the forecasts say clear, the station now counts for less. A year
+  of satellite data showed the sun was often shining at those times, so
+  the app shows Overcast in sunshine less often.
+- **Holidays by country:** the holidays now follow the country you're
+  in, not the language. Norway, Denmark and Finland get their own days
+  (17 May, Constitution Day, Finland's Independence Day, Vappu, St John's
+  Eve and more) and the right dates for Mother's Day and Father's Day. In
+  other countries you get Christmas, Easter and New Year, and summer and
+  winter time follow the place's time zone.
+  Under Holidays in Settings you can add more countries and turn off the
+  theme days.
+- **Tyre rules by country:** the tyre reminder and the tyre tips follow
+  the rules where you are: Sweden, Norway (Northern Norway separately),
+  Denmark and Finland. In other countries the frost tyre tip comes
+  without the rules.
+- **Clouds right now on time:** SMHI's new measurement is fetched as
+  soon as it arrives, and the sentence at the top uses the same clouds
+  as the tile. Before, it could say Clear under an overcast sky.
+- **At the bottom of the start screen:** Read more about Himla Weather
+  and Buy a coffee, for those who want to support the app.
+- **Weather warnings:** Denmark (DMI) is now included in the texts about
+  the warnings.
+
+## 1.8.3-alpha (2026-11-14)
+
+- **Today's weather arrives even when the phone saves battery:** on some
+  phones (Sony among them, with battery saving on) the notification
+  could be hours late or not arrive at all. Now the app fetches the
+  weather right when it is time. If the network does not answer it tries
+  again after ten minutes, and in the end the notification is made from
+  the most recently fetched forecast.
+- **Notifications may be late:** when the phone saves battery on the
+  app, that line shows at the top of Notifications in Settings. Tap it
+  and set the app's battery usage to Unrestricted, and the notifications
+  arrive on time.
+- **No extra notification after a short shower:** when the rain alert
+  has already said how long the rain lasts ("lasts about 25 min"), no
+  notification about it ending soon follows. If the rain drags on, it
+  still comes.
+- **The morning summary:** when the rain only arrives in the evening or
+  at night it now says, for example, "Dry all day, but rain arrives
+  tonight around 5." instead of "Dry for the next few hours". The tip
+  about the umbrella for tomorrow only shows in the evening.
+
+## 1.8.2-alpha (2026-11-10)
+
+- **Widgets draw correctly when they change size:** on some phones
+  (Sony among them) the hour row and the wind could disappear from Medium
+  with days, and other widgets could be cut off at the bottom, after the
+  widget was resized or added again. That is fixed. Small only shows
+  hours when it is tall enough, the millimetre row under the hours only
+  shows when it rains, and Slim row is one row tall in Sony's widget
+  list too. When Medium is too low for the hour row (as in Sony's
+  denser 5×8 grid) it is drawn tighter without the wind line, or without
+  the hours, instead of cutting off the temperatures.
+- **Widgets turn dark at sunset** (and light at sunrise) with the
+  Follows the day theme. Before, the switch only came at their next
+  update, up to an hour later.
+- **Narrow widgets:** the day rows in Medium with days and Large fit
+  even when the widget is narrow (the low and high temperatures were
+  squeezed together), and Small shrinks the temperature so the degree
+  sign shows.
+- **Place name on phones without Google** (for example LineageOS with
+  microG): the app could get stuck on "Your location". It now takes the
+  name from OpenStreetMap when the phone's own service doesn't answer.
+
+## 1.8.1-alpha (2026-11-09)
+
+- **Weather warnings in Norway and Finland:** warnings from the Norwegian
+  Meteorological Institute (MET Norway) and the Finnish Meteorological
+  Institute (FMI) are now shown just like SMHI's, in the box and as a
+  notification. The text is in your language when the weather service has
+  it, otherwise in English; the headline is always in your language. The
+  source is shown below the warning.
+- **Notifications no longer go missing:** on newer Android (15 and 16),
+  rain and warning notifications could be missing for hours because the
+  background check got no network. This is fixed.
+- **Lighter in the background:** when the forecast is dry, the app looks at
+  the rain radar once an hour instead of every 15 minutes, and at night
+  (00–05) every 90 minutes. This saves battery and data. When it rains, or
+  rain is on its way, it checks as before.
+- **The reminder about a new version** now appears every time you open the
+  app until you have updated, not just once a day (but not again within
+  half an hour if you tapped Later).
+
+## 1.8.0-alpha (2026-11-08)
+
+- **Finnish (on trial):** the app is now available in Finnish, with the
+  weather words as the Finnish Meteorological Institute (FMI) writes
+  them. No native speaker has reviewed it yet, so please say so under
+  Feedback if something sounds wrong.
+- **Clearer wind arrow:** the arrow on the wind dial now has a short shaft
+  and the same shape as the arrows in the hourly row, so it is easier to
+  see which way the wind blows.
+- **Widget pictures in your language:** the example pictures under Widgets
+  and in the phone's widget list were in Swedish in every language. Now
+  they follow the language.
+- **The weekday fits in Large:** with larger text on the phone, or a long
+  name like "Wednesday", the column gets wider instead of cutting the
+  name off.
+- **The weather word isn't cut off:** words like "Partly cloudy" on the
+  day rows in Large and Medium with days could be cut off with "…". Now
+  the temperature bar gets a little shorter so the whole word fits, and if
+  it still doesn't fit, no word is shown.
+- **The temperatures show in the widget:** if the weather word and today's
+  high and low don't fit on one line in Medium and Large, only the
+  temperatures are shown. Before, the line was cut so that the
+  temperatures disappeared.
+- **Larger text fits:** with larger text on the phone, some headings (like
+  "Precipitation") and the heading of the About page were cut off. Now
+  they shrink a little instead, and the welcome pages can be scrolled.
+- **Notifications change language right away:** in the phone's
+  notification settings, the app's notifications now follow the app's
+  language as soon as you change it, not only after the next
+  notification.
+- **Please try the widgets:** put them on your home screen and say so under
+  Feedback if some text doesn't fit or looks odd in your language.
+
+## 1.7.0-alpha (2026-11-08)
+
+- **Clouds right now are more accurate:** on an overcast day the app could
+  say "Partly cloudy" with a sun, because the weather models often miss
+  low cloud. Now the reading from the nearest weather station within
+  50 km is weighed in: SMHI in Sweden, DMI in Denmark, FMI in Finland and
+  MET in Norway (there only near Oslo, Bergen and Andøya). Applies to the
+  current hour, in the app and in the widgets.
+- **Norwegian and Danish:** the app is now available in Norwegian (Bokmål)
+  and Danish, with the weather words as Yr and DMI write them. The first
+  time, the language is picked from the phone; after that you change it
+  under Settings → Language (the "Same as phone" choice is gone).
+- **Fresher weather when you open the app:** the forecast is fetched in
+  the background about once an hour (if you have used the app in the past
+  week), and *Updating…* shows as soon as the app opens. Before, weather
+  several hours old could stay on screen for a while. If fetching fails,
+  the app tries again after 15 seconds.
+- **Shorter road condition lines:** the Swedish Transport
+  Administration's "Difficult (risk)" no longer comes before the reason
+  on every stretch ("Risk of slippery roads · since 19:20"). Without a
+  reason it says "Risk of difficult road conditions", and very difficult
+  conditions always show.
+- **No star in the moon:** stars behind the moon shone through its dark
+  part.
+- **More reliable rain notifications:** when the phone has just woken up
+  and the network is not quite ready, the background check tries again
+  after 8 seconds and then within a minute or so, instead of missing the
+  rain radar that time.
+
+## 1.6.1-alpha (2026-11-03)
+
+- **A new app, reinstall once:** ahead of the public release the app has
+  a new app id and its own signing key. The new version therefore ends up
+  next to the old one. Places, settings and widgets have been reset. Open
+  the new one and tap *Remove the old one*; then add your places and
+  widgets again.
+- **Pollen for the days ahead:** tap the pollen tile for today and the
+  next two days, each type with its level.
+- **Welcome:** the first time the app starts, three pages show what the
+  app is, how to use it and why the phone asks about location and
+  notifications. Still there under About → Welcome.
+- **The slippery-roads tile shows every stretch:** if there are more
+  than three, tap the tile to see them all. Stretches from the place
+  you're in are written from it ("Eskilstuna – Strängnäs", not
+  "Strängnäs – Eskilstuna") and come first. Each stretch shows since
+  when Trafikverket has reported it, and an old "risk of slippery roads"
+  is hidden when the road surfaces around you are at least +3° and dry.
+- **The tyre tip says when:** "Sub-zero temperatures Friday morning" or
+  "Friday evening", matching the row in the day list. When the day list
+  shows 0° it says "Possible sub-zero temperatures".
+- **My location keeps up:** the app now asks the phone for a new
+  position when it opens and when you come back to it. Before, it could
+  show the weather where the phone last knew it was, sometimes days old.
+  The place name is no longer just the county ("Södermanland County")
+  when the phone's address service has no town, and villages get their
+  own name ("Ärla", not "Eskilstuna").
+- **The morning notification comes even after the phone has been in
+  deep sleep:** the app now waits for the network and tries again
+  instead of giving up.
+
+## 1.6.0-alpha (2026-11-02)
+
+- **English:** the app, the notifications and the widgets are now in
+  English (Himla Weather). The app follows the phone's language; if the
+  app doesn't have your phone's language, you get English (Swedish for
+  Norwegian and Danish). Change it under Settings → Language.
+  Norwegian, Danish and Finnish are planned for later.
+- **12 or 24 hours:** in English the clock follows the phone's setting,
+  or your choice under Settings → Clock.
+- **Place names in the app's language:** "Gothenburg" in English, also
+  when searching under Places.
+- **The summary doesn't repeat itself:** when the first sentence already
+  says the rain arrives this evening, the tip after it doesn't say it
+  again.
+- **Mittens instead of an umbrella** when snow is the only thing falling,
+  even if only for an hour.
+- **The hourly strip follows the rain radar:** the next few hours show
+  the radar's rain, so the strip doesn't say 100 % rain when the text
+  says dry.
+- **Each day's rain counts the daytime (06–20):** rain while you sleep
+  doesn't make the day wet. "Today" only counts the time that's left, so
+  last night's rain doesn't show when the rest of the day is dry.
+- **The right sky in the text:** a cloudy afternoon no longer becomes
+  "Sunny and dry" just because the evening clears; by day only the hours
+  before dark count.
+- **mph:** the wind can be shown in mph (Settings → Wind). Today's
+  weather now also follows the chosen unit.
+- **Road conditions** from the Swedish Transport Administration in
+  English (their service is Swedish only; rare texts stay in Swedish).
+- **The hourly views:** the numbers line up in straight columns (feels
+  like, gusts) and fit with large text.
+- **The widget's rain line** shows times in the place's own time, also
+  for a saved place in another time zone.

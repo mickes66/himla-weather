@@ -1,0 +1,41 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:vader/data/language.dart';
+
+void main() {
+  setUpAll(() => initializeDateFormatting());
+  tearDown(() => Language.force('sv'));
+
+  // Dygnslistans datum: snedstreck på svenska, engelska och danska, punkt
+  // på finska och norska (2026-11-08). Klockslaget med punkt på finska.
+  test('kort datum och klockslag per språk', () {
+    final t = DateTime(2026, 11, 9, 7, 36);
+    final want = {
+      'sv': ('9/11', '07:36', 'måndag'),
+      'en': ('9/11', '07:36', 'Monday'),
+      'da': ('9/11', '07:36', 'mandag'),
+      'nb': ('9.11.', '07:36', 'mandag'),
+      'fi': ('9.11.', '7.36', 'maanantaina'),
+    };
+    for (final MapEntry(key: lang, value: (date, clock, day)) in want.entries) {
+      Language.force(lang);
+      expect(shortDate(t), date, reason: lang);
+      expect(hhmm(t), clock, reason: lang);
+      expect(weekdayIn(t), day, reason: lang);
+    }
+  });
+
+  test('långt datum med punkt på norska, danska och finska', () {
+    final t = DateTime(2026, 11, 8);
+    final want = {
+      'sv': '8 november',
+      'nb': '8. november',
+      'da': '8. november',
+      'fi': '8. marraskuuta',
+    };
+    for (final MapEntry(key: lang, value: text) in want.entries) {
+      Language.force(lang);
+      expect(longDate(t), text, reason: lang);
+    }
+  });
+}

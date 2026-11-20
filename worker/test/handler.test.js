@@ -1,0 +1,286 @@
+// Workern med låtsade källor och cache: node --test
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { coarse, handle, USER_AGENT } from "../src/handler.js";
+
+/** Cache i minnet som Cloudflares (match/put på URL, max-age räknas). */
+function memoryCache() {
+  const items = new Map();
+  return {
+    items,
+    async match(key) {
+      const item = items.get(key.url);
+      if (!item || Date.now() > item.until) return undefined;
+      return new Response(item.body, { status: item.status, headers: item.headers });
+    },
+    async put(key, response) {
+      const age = Number(/max-age=(\d+)/.exec(response.headers.get("Cache-Control"))?.[1] ?? 0);
+      items.set(key.url, {
+        body: await response.text(),
+        status: response.status,
+        headers: response.headers,
+        until: Date.now() + age * 1000,
+      });
+    },
+  };
+}
+
+/** Källorna utåt: sparar anropen och svarar med `answer(url, init)`. */
+function upstream(answer) {
+  const calls = [];
+  const net = async (url, init = {}) => {
+    calls.push({ url: String(url), init });
+    return answer(String(url), init);
+  };
+  return { calls, net };
+}
+
+function context() {
+  const waits = [];
+  return { waits, waitUntil: (p) => waits.push(p), done: () => Promise.all(waits) };
+}
+
+async function call(path, { method = "GET", headers = {}, body, env = {}, net, cache }) {
+  const ctx = context();
+  const response = await handle(
+    new Request(`https://api.himlaweather.com${path}`, { method, headers, body }),
+    env, ctx, { fetch: net, cache },
+  );
+  await ctx.done();
+  return response;
+}
+
+test("coarse avrundar som appen", () => {
+  assert.equal(coarse(59.37123), 59.37);
+  assert.equal(coarse(16.5089), 16.51);
+});
+
+test("nowcast: avrundar, anger appen, cachar till Expires och svarar 304", async () => {
+  const cache = memoryCache();
+  const expires = new Date(Date.now() + 120_000).toUTCString();
+  const modified = "Fri, 30 Oct 2026 12:00:00 GMT";
+  const { calls, net } = upstream(() => new Response('{"type":"Feature"}', {
+    headers: { Expires: expires, "Last-Modified": modified },
+  }));
+  const first = await call("/v1/nowcast?lat=59.37123&lon=16.5089", { net, cache });
+  assert.equal(first.status, 200);
+  assert.equal(await first.text(), '{"type":"Feature"}');
+  assert.equal(first.headers.get("Last-Modified"), modified);
+  assert.equal(calls[0].url, "https://api.met.no/weatherapi/nowcast/2.0/complete?lat=59.37&lon=16.51");
+  assert.equal(calls[0].init.headers["User-Agent"], USER_AGENT);
+
+  // Grannen i samma ruta får cachen; MET frågas inte igen.
+  const second = await call("/v1/nowcast?lat=59.3711&lon=16.5051", { net, cache });
+  assert.equal(await second.text(), '{"type":"Feature"}');
+  assert.equal(calls.length, 1);
+
+  const unchanged = await call("/v1/nowcast?lat=59.37&lon=16.51", {
+    headers: { "If-Modified-Since": modified }, net, cache,
+  });
+  assert.equal(unchanged.status, 304);
+  assert.equal(calls.length, 1);
+});
+
+test("nowcast: utan Expires sparas inget, fel hos MET blir 502", async () => {
+  const cache = memoryCache();
+  let status = 200;
+  const { calls, net } = upstream(() => new Response("{}", { status }));
+  await call("/v1/nowcast?lat=59&lon=16", { net, cache });
+  assert.equal(cache.items.size, 0);
+  status = 503;
+  const failed = await call("/v1/nowcast?lat=59&lon=16", { net, cache });
+  assert.equal(failed.status, 502);
+  assert.equal(calls.length, 2);
+});
+
+test("position saknas eller är orimlig: 400", async () => {
+  const { net } = upstream(() => new Response("{}"));
+  for (const q of ["", "?lat=59", "?lat=abc&lon=16", "?lat=95&lon=16"]) {
+    const r = await call(`/v1/nowcast${q}`, { net, cache: memoryCache() });
+    assert.equal(r.status, 400, q);
+  }
+});
+
+test("roads: nyckeln från Workern, samma fråga som appen, cachad", async () => {
+  const cache = memoryCache();
+  const { calls, net } = upstream(() => new Response('{"RESPONSE":{}}'));
+  const env = { TRAFIKVERKET_KEY: "hemlig" };
+  const r = await call("/v1/roads?lat=59.371&lon=16.509", { env, net, cache });
+  assert.equal(await r.text(), '{"RESPONSE":{}}');
+  assert.equal(calls[0].url, "https://api.trafikinfo.trafikverket.se/v2/data.json");
+  assert.match(calls[0].init.body, /authenticationkey="hemlig"/);
+  assert.match(calls[0].init.body, /value="16.51 59.37" radius="30000m"/);
+  assert.match(calls[0].init.body, /WeatherMeasurepoint" schemaversion="2.1"/);
+  assert.match(calls[0].init.body, /<GT name="ConditionCode" value="1"\/>/);
+  assert.match(calls[0].init.body, /<INCLUDE>ConditionText<\/INCLUDE>/);
+  assert.match(calls[0].init.body, /<INCLUDE>Observation.Surface.Temperature.Value<\/INCLUDE>/);
+  await call("/v1/roads?lat=59.37&lon=16.51", { env, net, cache });
+  assert.equal(calls.length, 1);
+  const noKey = await call("/v1/roads?lat=59&lon=16", { net, cache });
+  assert.equal(noKey.status, 503);
+});
+
+test("place: Nominatim med appens namn, cachad länge", async () => {
+  const cache = memoryCache();
+  const { calls, net } = upstream(() => new Response('{"address":{"town":"Eskilstuna"}}'));
+  await call("/v1/place?lat=59.371&lon=16.509", { net, cache });
+  await call("/v1/place?lat=59.37&lon=16.51", { net, cache });
+  assert.equal(calls.length, 1);
+  assert.equal(
+    calls[0].url,
+    "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=59.37&lon=16.51&zoom=14&accept-language=sv",
+  );
+  assert.equal(calls[0].init.headers["User-Agent"], USER_AGENT);
+  // På engelska: egen fråga och egen cache; okänt språk blir svenska.
+  await call("/v1/place?lat=59.37&lon=16.51&lang=en", { net, cache });
+  await call("/v1/place?lat=59.37&lon=16.51&lang=en", { net, cache });
+  assert.equal(calls.length, 2);
+  assert.ok(calls[1].url.endsWith("&accept-language=en"));
+  await call("/v1/place?lat=59.37&lon=16.51&lang=xx", { net, cache });
+  assert.equal(calls.length, 2);
+});
+
+test("feedback: mejl till mottagaren med versionen, tom/lång text och för många stoppas", async () => {
+  const sent = [];
+  let allowed = true;
+  let fail = false;
+  class EmailMessage {
+    constructor(from, to, raw) {
+      Object.assign(this, { from, to, raw });
+    }
+  }
+  const env = {
+    FEEDBACK_ADDRESS: "utvecklaren@example.com",
+    FEEDBACK_MAIL: {
+      send: async (m) => {
+        if (fail) throw new Error("nej");
+        sent.push(m);
+      },
+    },
+    FEEDBACK_LIMIT: { limit: async () => ({ success: allowed }) },
+  };
+  const send = async (body, headers = {}) => {
+    const ctx = context();
+    return handle(
+      new Request("https://api.himlaweather.com/v1/feedback", { method: "POST", body, headers }),
+      env, ctx, { fetch: () => assert.fail("inget anrop utåt"), cache: memoryCache(), EmailMessage },
+    );
+  };
+
+  const ok = await send("Bra app! Åäö och en lång rad ".repeat(5), { "X-Version": "1.5.0-alpha" });
+  assert.equal(ok.status, 200);
+  const m = sent[0];
+  assert.equal(m.from, "feedback@himlaweather.com");
+  assert.equal(m.to, "utvecklaren@example.com");
+  const [head, text] = m.raw.split("\r\n\r\n");
+  const subject = /Subject: =\?UTF-8\?B\?(.+)\?=/.exec(head)[1];
+  assert.equal(Buffer.from(subject, "base64").toString(), "Himla Väder feedback 1.5.0-alpha");
+  assert.match(head, /To: utvecklaren@example.com/);
+  assert.ok(text.split("\r\n").every((line) => line.length <= 76));
+  assert.equal(Buffer.from(text.replace(/\r\n/g, ""), "base64").toString(), "Bra app! Åäö och en lång rad ".repeat(5).trim());
+
+  const odd = await send("Hej", { "X-Version": "1.5 <b>beta</b>" });
+  assert.equal(odd.status, 200);
+  assert.match(Buffer.from(/Subject: =\?UTF-8\?B\?(.+)\?=/.exec(sent[1].raw)[1], "base64").toString(), /feedback 1.5bbetab$/);
+
+  assert.equal((await send("   ")).status, 400);
+  assert.equal((await send("x".repeat(4001))).status, 400);
+  fail = true;
+  assert.equal((await send("Går inte")).status, 502);
+  fail = false;
+  allowed = false;
+  assert.equal((await send("Igen")).status, 429);
+  assert.equal(sent.length, 2);
+
+  const missing = await handle(
+    new Request("https://api.himlaweather.com/v1/feedback", { method: "POST", body: "Hej" }),
+    {}, context(), { cache: memoryCache(), EmailMessage },
+  );
+  assert.equal(missing.status, 503);
+  // Bindningen finns men inte hemligheten med adressen: inget skickas.
+  const noAddress = await handle(
+    new Request("https://api.himlaweather.com/v1/feedback", { method: "POST", body: "Hej" }),
+    { FEEDBACK_MAIL: env.FEEDBACK_MAIL }, context(), { cache: memoryCache(), EmailMessage },
+  );
+  assert.equal(noAddress.status, 503);
+  assert.equal(sent.length, 2);
+});
+
+test("okänd väg: 404", async () => {
+  const { net } = upstream(() => new Response("{}"));
+  assert.equal((await call("/", { net, cache: memoryCache() })).status, 404);
+  assert.equal((await call("/v1/feedback", { net, cache: memoryCache() })).status, 404);
+});
+
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+
+test("clouds dk: senaste per station, ingen position, cachas 10 minuter", async () => {
+  const cache = memoryCache();
+  const { calls, net } = upstream(() =>
+    json({
+      features: [
+        { geometry: { coordinates: [12.0, 55.5] }, properties: { stationId: "06180", observed: "2026-11-08T11:50:00Z", value: 60 } },
+        { geometry: { coordinates: [12.0, 55.5] }, properties: { stationId: "06180", observed: "2026-11-08T12:00:00Z", value: 100 } },
+        { geometry: { coordinates: [10.0, 56.0] }, properties: { stationId: "06070", observed: "2026-11-08T12:00:00Z", value: 25 } },
+      ],
+    }),
+  );
+  const r = await call("/v1/clouds?country=dk", { net, cache });
+  assert.equal(r.status, 200);
+  const { stations } = await r.json();
+  assert.deepEqual(stations, [
+    { id: "dk-06180", lat: 55.5, lon: 12.0, time: "2026-11-08T12:00:00Z", cloud: 100 },
+    { id: "dk-06070", lat: 56.0, lon: 10.0, time: "2026-11-08T12:00:00Z", cloud: 25 },
+  ]);
+  assert.match(calls[0].url, /parameterId=cloud_cover&period=latest-hour/);
+  await call("/v1/clouds?country=dk", { net, cache });
+  assert.equal(calls.length, 1);
+});
+
+test("clouds fi: FMI:s XML, åttondelar till procent, NaN hoppas över", async () => {
+  const el = (lat, lon, time, v) =>
+    `<BsWfs:BsWfsElement gml:id="x"><BsWfs:Location><gml:Point><gml:pos>${lat} ${lon} </gml:pos></gml:Point></BsWfs:Location>` +
+    `<BsWfs:Time>${time}</BsWfs:Time><BsWfs:ParameterName>n_man</BsWfs:ParameterName><BsWfs:ParameterValue>${v}</BsWfs:ParameterValue></BsWfs:BsWfsElement>`;
+  const xml = `<wfs:FeatureCollection>${el("60.32", "24.96", "2026-11-08T11:00:00Z", "4.0")}` +
+    `${el("60.32", "24.96", "2026-11-08T12:00:00Z", "8.0")}${el("61.0", "25.0", "2026-11-08T12:00:00Z", "NaN")}` +
+    `${el("62.0", "26.0", "2026-11-08T12:00:00Z", "9.0")}</wfs:FeatureCollection>`;
+  const { calls, net } = upstream(() => new Response(xml, { status: 200 }));
+  const { stations } = await (await call("/v1/clouds?country=fi", { net, cache: memoryCache() })).json();
+  assert.deepEqual(stations, [
+    { id: "fi-60.32,24.96", lat: 60.32, lon: 24.96, time: "2026-11-08T12:00:00Z", cloud: 100 },
+    { id: "fi-62.0,26.0", lat: 62.0, lon: 26.0, time: "2026-11-08T12:00:00Z", cloud: 100 },
+  ]);
+  assert.match(calls[0].url, /storedquery_id=fmi::observations::weather::simple/);
+  assert.match(calls[0].url, /starttime=\d{4}-\d\d-\d\dT\d\d:00:00Z/);
+});
+
+test("clouds no: Frost med nyckeln, kända platser; utan nyckel 503", async () => {
+  const { calls, net } = upstream(() =>
+    json({
+      data: [
+        { sourceId: "SN18700:0", referenceTime: "2026-11-08T11:40:00.000Z", observations: [{ value: 6 }] },
+        { sourceId: "SN18700:0", referenceTime: "2026-11-08T06:00:00.000Z", observations: [{ value: 2 }] },
+        { sourceId: "SN99999:0", referenceTime: "2026-11-08T11:00:00.000Z", observations: [{ value: 8 }] },
+      ],
+    }),
+  );
+  const env = { FROST_CLIENT_ID: "abc" };
+  const { stations } = await (await call("/v1/clouds?country=no", { net, env, cache: memoryCache() })).json();
+  assert.deepEqual(stations, [
+    { id: "no-SN18700", lat: 59.9423, lon: 10.72, time: "2026-11-08T11:40:00.000Z", cloud: 75 },
+  ]);
+  assert.equal(calls[0].init.headers.Authorization, `Basic ${btoa("abc:")}`);
+  assert.equal(calls[0].init.headers["User-Agent"], USER_AGENT);
+  const none = await call("/v1/clouds?country=no", { net, cache: memoryCache() });
+  assert.equal(none.status, 503);
+});
+
+test("clouds: okänt land 400, källan nere 502 och inget sparas", async () => {
+  const cache = memoryCache();
+  const { net } = upstream(() => new Response("", { status: 500 }));
+  assert.equal((await call("/v1/clouds?country=se", { net, cache })).status, 400);
+  assert.equal((await call("/v1/clouds?country=dk", { net, cache })).status, 502);
+  assert.equal(cache.items.size, 0);
+});

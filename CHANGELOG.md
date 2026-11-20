@@ -1,0 +1,568 @@
+# Ändringar
+
+## 1.9.0-alpha (2026-11-16)
+
+- **Molnen just nu:** säger närmaste väderstation mulet men prognoserna
+  klart väger stationen nu mindre. Ett år av satellitdata visade att
+  solen ofta sken då, så appen visar mer sällan Mulet i solsken.
+- **Högtider efter land:** högtiderna följer nu landet där du är, inte
+  språket. Norge, Danmark och Finland får sina egna dagar (17 maj,
+  grundlovsdag, Finlands självständighetsdag, vappen, sankthans med
+  flera) och rätt datum för mors dag och fars dag. I andra länder visas
+  jul, påsk och nyår, och sommar- och vintertid följer platsens tidszon.
+  Under Högtider i Inställningar kan du lägga till fler länder och stänga
+  av temadagarna.
+- **Däckregler efter land:** däckpåminnelsen och däcktipsen följer
+  reglerna där du är: Sverige, Norge (norra Norge för sig), Danmark och
+  Finland. I andra länder kommer däcktipset vid frost utan regler.
+- **Molnen just nu i tid:** SMHI:s nya mätning hämtas så fort den
+  kommer, och meningen överst räknar med samma moln som rutan. Förut
+  kunde det stå Stjärnklart under en mulen himmel.
+- **Längst ner på startskärmen:** Läs mer om Himla Väder och Bjud på en
+  kaffe, för dig som vill stötta appen.
+- **Vädervarningar:** Danmark (DMI) står nu med i texterna om
+  varningarna.
+
+## 1.8.3-alpha (2026-11-14)
+
+- **Dagens väder kommer fram även när telefonen sparar batteri:** på
+  vissa telefoner (bland annat Sony med Smart batteri på) kunde notisen
+  dröja i timmar eller inte komma alls. Nu hämtar appen vädret direkt
+  när det är dags. Svarar inte nätet försöker den igen efter tio
+  minuter, och till sist visas notisen ur den senast hämtade prognosen.
+- **Notiserna kan bli sena:** sparar telefonen batteri på appen visas
+  den raden överst under Notiser i Inställningar. Tryck på den och sätt
+  appens batteriförbrukning till Obegränsad, så kommer notiserna i tid.
+- **Ingen extra notis efter ett kort regn:** har regnvarningen redan sagt
+  hur länge regnet varar ("varar ca 25 min") kommer ingen notis om att
+  det snart slutar. Drar regnet ut på tiden kommer den ändå.
+- **Sammanfattningen på morgonen:** kommer regnet först på kvällen eller
+  natten står det nu till exempel "Uppehåll hela dagen, men regnet kommer
+  inatt runt kl. 5." i stället för "Uppehåll de närmaste timmarna".
+  Tipset om paraplyet till imorgon kommer först på kvällen.
+
+## 1.8.2-alpha (2026-11-10)
+
+- **Widgetarna ritas rätt när de byter storlek:** på vissa telefoner
+  (bland annat Sony) kunde timraden och vinden försvinna ur Mellan med
+  dygn, och andra widgetar klippas längst ner, efter att widgeten ändrat
+  storlek eller lagts till på nytt. Det är rättat. Liten visar bara
+  timmar när rutan är hög nog, raden med millimeter under timmarna syns
+  bara när det regnar, och Smal rad är en rad hög även i Sonys
+  widgetlista. Är Mellan för låg för timraden (som i Sonys tätare
+  rutnät 5×8) visas den tätare utan vindraden, eller utan timmarna, i
+  stället för att temperaturerna klipps.
+- **Widgetarna byter till mörkt vid solnedgången** (och till ljust vid
+  soluppgången) med temat Följer dygnet. Förut kom bytet först när de
+  uppdaterades nästa gång, upp till en timme senare.
+- **Smala widgetar:** dygnsraderna i Mellan med dygn och Stor får plats
+  även när widgeten är smal (lägsta och högsta temperaturen trycktes
+  ihop), och Liten krymper temperaturen så att gradtecknet syns.
+- **Ortnamnet på telefoner utan Google** (till exempel LineageOS med
+  microG): appen kunde fastna på "Din plats". Nu tar den namnet från
+  OpenStreetMap när telefonens egen tjänst inte svarar.
+
+## 1.8.1-alpha (2026-11-09)
+
+- **Vädervarningar i Norge och Finland:** varningarna från norska
+  Meteorologisk institutt (MET Norway) och finska Meteorologiska
+  institutet (FMI) visas nu precis som SMHI:s, i rutan och som notis.
+  Texten är på ditt språk när vädertjänsten har det, annars på engelska;
+  rubriken är alltid på ditt språk. Källan står under varningen.
+- **Notiserna uteblir inte längre:** på nyare Android (15 och 16) kunde
+  regn- och varningsnotiserna utebli i flera timmar, eftersom kollen i
+  bakgrunden inte fick nät. Det är rättat.
+- **Snålare i bakgrunden:** när prognosen är torr tittar appen på
+  regnradarn en gång i timmen i stället för var 15:e minut, och på natten
+  (00–05) var 90:e minut. Det sparar batteri och data. Regnar det, eller
+  är regn på väg, kollar den som förut.
+- **Påminnelsen om en ny version** kommer nu varje gång du öppnar appen
+  tills du har uppdaterat, inte bara en gång om dygnet (men inte igen inom
+  en halvtimme om du tryckt Senare).
+
+## 1.8.0-alpha (2026-11-08)
+
+- **Finska (på prov):** appen finns nu på finska, med väderorden som
+  Meteorologiska institutet (FMI) skriver dem. Ingen med finska som
+  modersmål har granskat den än, så säg gärna till under Feedback om
+  något låter fel.
+- **Tydligare vindpil:** pilen på vindratten har fått ett kort skaft och
+  samma form som pilarna i timraden, så att det syns åt vilket håll
+  vinden blåser.
+- **Widgetarnas exempelbilder på ditt språk:** bilderna under Widgetar och
+  i telefonens widgetlista var på svenska på alla språk. Nu följer de
+  språket.
+- **Veckodagen får plats i Stor:** med större text i telefonen, eller ett
+  långt namn som "Keskiviikko", blir kolumnen bredare i stället för att
+  namnet klipps.
+- **Väderordet kortas inte:** ord som "Halvklart" på dygnsraderna i Stor
+  och Mellan med dygn kunde kortas med "…". Nu blir temperaturstapeln lite
+  kortare så att hela ordet får plats, och räcker det ändå inte visas
+  inget ord.
+- **Temperaturerna syns i widgeten:** får inte väderordet och dagens
+  högsta och lägsta plats på samma rad i Mellan och Stor visas bara
+  temperaturerna. Förut kapades raden så att temperaturerna försvann.
+- **Större text får plats:** med större text i telefonen kapades en del
+  rubriker (som "Luftfuktighet") och rubriken på Om-sidan. Nu krymper de
+  lite i stället, och välkomstsidorna går att skrolla.
+- **Notiserna byter språk direkt:** i telefonens notisinställningar heter
+  appens notiser nu som appens språk så fort du byter, inte först efter
+  nästa notis.
+- **Testa gärna widgetarna:** lägg ut dem på hemskärmen och säg till under
+  Feedback om någon text inte får plats eller ser konstig ut på ditt språk.
+
+## 1.7.0-alpha (2026-11-08)
+
+- **Molnen just nu stämmer bättre:** en mulen dag kunde appen säga
+  "Halvklart" med sol, eftersom vädermodellerna ofta missar låga moln. Nu
+  vägs mätningen från närmaste väderstation inom 5 mil in: SMHI i
+  Sverige, DMI i Danmark, FMI i Finland och MET i Norge (där bara nära
+  Oslo, Bergen och Andøya). Gäller timmen nu, i appen och i widgetarna.
+- **Norska och danska:** appen finns nu på norska (bokmål) och danska,
+  med väderorden som Yr och DMI skriver dem. Första gången väljs språket
+  efter telefonen; sedan byter du under Inställningar → Språk (valet "Som
+  telefonen" är borttaget).
+- **Färskare väder när du öppnar appen:** prognosen hämtas i bakgrunden
+  ungefär en gång i timmen (om du använt appen den senaste veckan), och
+  när appen öppnas syns *Uppdaterar…* direkt. Förut kunde ett flera
+  timmar gammalt väder stå kvar en stund. Misslyckas hämtningen försöker
+  appen igen efter 15 sekunder.
+- **Kortare rader om väglaget:** Trafikverkets "Besvärligt (risk för)"
+  står inte längre före orsaken på varje sträcka ("Risk för halka ·
+  sedan 19:20"). Utan orsak står det "Risk för besvärligt väglag", och
+  mycket besvärligt väglag syns alltid.
+- **Ingen stjärna i månen:** stjärnorna bakom månen lyste igenom dess
+  mörka del.
+- **Säkrare regnnotiser:** när telefonen precis vaknat och nätet inte
+  riktigt är uppe försöker bakgrundskollen igen efter 8 sekunder och
+  sedan inom någon minut, i stället för att missa regnradarn den gången.
+
+## 1.6.1-alpha (2026-11-03)
+
+- **Ny app, installera om en gång:** inför att appen blir offentlig har
+  den fått ett nytt app-id och en egen signeringsnyckel. Den nya versionen
+  hamnar därför bredvid den gamla. Platser, inställningar och widgetar
+  är nollställda. Öppna den nya och tryck *Ta bort den gamla*; lägg sedan
+  till dina platser och widgetar igen.
+- **Pollen dygn framåt:** tryck på pollenrutan för idag och två dygn
+  framåt, varje sort med nivå.
+- **Välkommen:** första gången appen startar visar tre sidor vad appen
+  är, hur man använder den och varför telefonen frågar om plats och
+  notiser. Finns kvar under Om → Välkomsten.
+- **Halkrutan visar alla sträckor:** finns det fler än tre, tryck på
+  rutan för alla. Sträckor från orten där du är skrivs från den
+  ("Eskilstuna – Strängnäs", inte "Strängnäs – Eskilstuna") och kommer
+  först. Varje sträcka visar sedan när Trafikverket satte väglaget, och
+  en gammal "risk för halka" döljs när vägbanorna runt dig är minst +3°
+  och torra.
+- **Däcktipset säger när:** "Minusgrader fredag morgon" eller "fredag
+  kväll", så att det stämmer med raden i dagslistan, i stället för
+  "natten till fredag". Visar dagslistan 0° står det "Risk för
+  minusgrader".
+- **Min position följer med:** appen frågar nu telefonen efter en ny
+  position när den öppnas och när man kommer tillbaka till den. Förut
+  kunde den visa vädret där telefonen senast visste var den var, ibland
+  dagar gammalt. Ortnamnet blir inte längre bara länet ("Södermanlands
+  län") när telefonens adresstjänst saknar ort, och byar får sitt eget
+  namn ("Ärla", inte "Eskilstuna").
+- **Morgonnotisen kommer även när telefonen sovit djupt:** appen väntar
+  nu in nätet och försöker igen, i stället för att ge upp.
+
+## 1.6.0-alpha (2026-11-02)
+
+- **Engelska:** appen, notiserna och widgetarna finns nu på engelska
+  (Himla Weather). Appen följer telefonens språk; finns inte telefonens
+  språk i appen blir det engelska (svenska för norska och danska). Byt
+  under Inställningar → Språk. Norska, danska och finska är planerade
+  framöver.
+- **12 eller 24 timmar:** på engelska följer klockan telefonens
+  inställning, eller ditt val under Inställningar → Klocka.
+- **Ortnamnen på appens språk:** "Gothenburg" på engelska, också i sökningen under Platser. Väglaget från Trafikverket och "Nytt i appen" på engelska.
+- **Sammanfattningen upprepar sig inte:** sa första meningen redan att
+  regnet kommer ikväll, säger tipset efter det inte samma sak igen
+  (förut till exempel "… regnet kommer ikväll runt kl. 21. Ikväll regnar
+  det.").
+- **Vantar i stället för paraply** när snö är det enda som faller, även
+  om det bara är en timme.
+- **Timraden följer regnradarn:** de närmaste timmarna visar radarns
+  regn, så raden säger inte 100 % regn när texten säger uppehåll.
+- **Dagens regn räknas på dagen (06–20):** regn medan man sover gör inte
+  dagen blöt. "Idag" räknar bara tiden som är kvar, så nattens regn syns
+  inte när det är uppehåll resten av dagen.
+- **Rätt himmel i texten:** en mulen eftermiddag blir inte "Sol och
+  uppehåll" för att kvällen klarnar; på dagen räknas bara timmarna före
+  mörkret.
+- **mph:** vinden kan visas i mph (Inställningar → Vind, på engelska).
+  Dagens väder följer nu också vald enhet (förut alltid m/s).
+- **Timvyerna:** siffrorna står i raka kolumner (känns som, byarna) och
+  får plats med stor text.
+- **Widgetens regnrad** visar klockslagen i platsens tid, också för en
+  sparad plats i en annan tidszon.
+
+## 1.5.1-alpha (2026-10-31)
+
+- **Dagens väder, ny notis:** kl. 06, 12 och 18 en kort notis för
+  förmiddagen, eftermiddagen och kvällen, med en väderbild, till exempel
+  "Kall förmiddag, 7° och sol. Var frost inatt." På kvällen också
+  morgondagen, risk för frost eller halka och chans till norrsken. Den är
+  på från början. Appen frågar en gång om tillståndet *Alarm och
+  påminnelser*, som behövs för att notiserna ska komma på tiden. Svarar du
+  *Nej tack* stängs de av. Tider och av eller på finns under Inställningar →
+  Notiser.
+- **Mörk appikon:** välj den under Inställningar → Utseende → Appikon.
+- **Egen server:** regnradarn, väglaget och ortnamnen hämtas via appens
+  egen server, som sparar svaren en stund. Det går snabbare och belastar
+  källorna mindre. Appen hämtar också mindre data, till exempel
+  varningarna bara när de har ändrats. Det är en förberedelse för när
+  appen släpps och fler börjar använda den.
+- **Ortnamnet:** "Eskilstuna" i stället för "Eskilstuna kommun" när du är
+  utanför orten.
+- **Nytt i appen:** rutan med nyheterna stängs bara med OK, och hela listan
+  finns under Om → Nytt i appen. Missade du rutan för 1.4.9 finns den där.
+
+## 1.4.9-alpha (2026-10-29)
+
+- **Fler och nya tips i sammanfattningen:** för riktig värme och
+  värmeböljor, och de mysiga tipsen vid regn, snö, kyla och sol kommer nu
+  främst första dagen vädret slår om. Dagarna efter blir det oftare något
+  kort, som "Regn ikväll igen."
+
+## 1.4.8-alpha (2026-10-29)
+
+- **Nya tips i sammanfattningen:** en regnig kväll (minst två timmar från
+  kl. 19) ger ett av sex mysiga förslag, ett nytt varje dag, som en bra
+  film, en god bok eller något som får puttra länge. En snöig kväll har
+  egna, med glögg och pepparkakor från första advent.
+- **Kalla dagar:** minst 5 minus ger "Kallt idag, glöm inte mössan!" eller
+  "Brrr, halsduksväder idag."
+- **Snö bara när det är riktig snö:** minst en minusgrad och minst två
+  timmar. Slask räknas som regn. "Vantväder på gång." när det ska snöa.
+- **Mjukare texter:** kommatecken i stället för tankstreck, och God Jul,
+  Gott Nytt År, Glad Påsk och Glad Midsommar med stora bokstäver.
+
+## 1.4.7-alpha (2026-10-29)
+
+- **UV-index:** en ny ruta under vinden, med dagens högsta värde, en
+  färgad skala (låg, måttlig, hög, mycket hög, extrem) och när solskydd
+  rekommenderas. Tryck på den för timme för timme. Efter solnedgången
+  visar den morgondagen. Kompassen i rutan *Vind* är lite mindre, så att
+  *Vind* och *UV-index* får plats under varandra bredvid *Sol och måne*.
+- **Om Himla Väder** längst ner är en egen ruta, med en mening om hur
+  prognosen görs och en tydlig knapp till sidan med källorna.
+
+## 1.4.6-alpha (2026-10-29)
+
+- **Känns som, tydligare:** varje timme är ett litet diagram i stället
+  för text. Ringen är termometern, den färgade pricken hur det känns, och
+  bryggan mellan dem hur mycket blåsten biter. Alla timmar på samma skala,
+  med ett streck vid 0°.
+- **Varningstriangel i widgetarna:** en triangel i varningens färg (gul,
+  orange eller röd) bredvid platsnamnet, i stället för en prick.
+- **Exempelbilderna på widgetarna** visar varningen bara på *Stor*, och
+  regndagen på *Stor* visar mängden utan att texterna hamnar på varandra.
+- **Fem widgetar**, inte fyra, på sidan *Om appen* och *Widgetar*.
+
+## 1.4.5-alpha (2026-10-28)
+
+- ***Mellan med dygn* på fler telefoner:** widgeten väljer själv efter
+  sin höjd om timmarna får plats. På en del telefoner (bland annat Sony)
+  försvann timmarna fast det fanns plats.
+
+## 1.4.4-alpha (2026-10-28)
+
+- **Nederbörd timme för timme:** stapeln visar risken för regn och
+  siffran hur mycket, så att även en torr dag med lite risk syns.
+- **Känns som timme för timme:** hur det känns först och termometern inom
+  parentes, "6° (8°) 2° kallare i blåsten", och en sammanfattning överst.
+
+## 1.4.3-alpha (2026-10-28)
+
+- **En femte widget, *Mellan med dygn*:** 4×2 som *Stor* fast tätare, med
+  vädret nu, timmarna och två dygn framåt. *Mellan* finns kvar som den
+  luftigare, med vinden och timmarna.
+- **Nederbörd per dygn i widgeten:** från 0,1 mm, som hos SMHI, och ett
+  streck de torra dagarna. Dygnsraderna anpassar sig efter widgetens bredd:
+  stapeln blir kortare och texten ("Halvklart") visas när den får plats.
+- **Rutorna går att trycka på:** *Vind*, *Nederbörd*, *Luftfuktighet* och
+  *Känns som* visar närmaste dygnet timme för timme.
+- **Idag** börjar vid timmen som pågår när man fäller ut den, inte vid
+  midnatt.
+- **Midnatt:** "Regn vid midnatt" och "runt midnatt" i stället för "kl. 0".
+
+## 1.4.2-alpha (2026-10-28)
+
+- **Platser utomlands i sin egen tid:** London visas i London-tid och New
+  York i New York-tid, med landets egen sommar- och vintertid. Timmarna,
+  *Idag* och *Imorgon*, solen och månen och widgetarna följer platsen, och
+  under ortnamnet står vad klockan är där ("Klockan är 11:00 där").
+- **Regn utanför Norden:** radarn når bara Norden. Utomlands visar rutan
+  *Regn närmaste timmarna* en prognos i kvartssteg i stället.
+- **Regnnotiser i Väst- och Centraleuropa:** ungefär från Irland, England
+  och Madrid till Polen och Rom kommer regnvarning och snart uppehåll även
+  utomlands, med samma inställningar. De bygger på prognosen och inte på
+  radar, så de varnar bara för riktigt regn och regnvarningen kommer en
+  halvtimme tidigare, ifall prognosen slår fel på tiden. Notisen säger
+  "(prognos)".
+- **Pollen** visas bara i Europa, där det finns en pollenprognos.
+- **Skymningen:** solen syns tills den gått ner, och månen och stjärnorna
+  först efter. Förut kunde månen synas fast solen sken, och efter en resa
+  räknade appen med förra ortens solnedgång.
+- **Nu** i timraden visar samma väder som den stora rutan.
+
+## 1.4.0-alpha (2026-10-27)
+
+- **Widgetar på hemskärmen:** fyra att välja på, *Liten*, *Smal rad*,
+  *Mellan* och *Stor*. Lägg till dem från menyn *Widgetar* i appen, eller
+  från hemskärmen (håll fingret på en tom yta, välj *Widgetar*). Alla går
+  att dra större eller mindre och visar då mer eller mindre: vädret nu,
+  nästa regn från radarn ("Regn om 20 min"), timmarna och upp till fem
+  dygn. Gul, orange eller röd prick vid vädervarning.
+- **Widgetarnas utseende** väljs för sig på sidan *Widgetar*: följer
+  dygnet, ljust eller mörkt, och bakgrunden tät, som glas eller
+  genomskinlig.
+- **Uppdateras av sig själva:** radarn och timmarna var 10:e–15:e minut,
+  prognosen minst en gång i timmen även när appen inte är öppen.
+- **Tipsen i sammanfattningen kommer vid rätt tid:** den mysiga
+  regnkvällen bara när det regnar på kvällen, regn i natt får "Det mesta
+  faller medan du sover" och regn tidigt på morgonen ett paraplytips.
+  Frost- och soltipsen säger rätt dag även sent på kvällen och efter
+  midnatt.
+
+## 1.3.4-alpha (2026-10-27)
+
+- **Vädervarningar från SMHI:** när SMHI har en gul, orange eller röd
+  varning där du är syns den i en ruta under vädret just nu. Tryck på
+  rutan för att läsa hela varningen.
+- **Notis vid varning:** du får en notis när en ny varning kommer, och igen
+  om den höjs. Den följer *Tyst på natten*, utom röd varning som alltid
+  kommer fram. Går att stänga av under *Inställningar → Vädervarningar*.
+
+## 1.3.3-alpha (2026-10-27)
+
+- **Feedback:** nytt val i menyn. Skriv vad du tycker, om något är fel
+  eller om du har en idé, och tryck *Sänd*. Bara texten och appens version
+  skickas.
+
+## 1.3.2-alpha (2026-10-26)
+
+- **Snabbare start:** prognosen hämtas bara om den är äldre än en timme
+  eller gäller en annan plats. Vädermodellerna räknas ändå bara om var
+  1–6:e timme, så du missar inget. Dra nedåt för att hämta direkt. Radarn
+  och temperaturen just nu uppdateras som förut.
+- Pollen hämtas högst var tredje timme (prognosen räknas om en gång per
+  dygn).
+
+## 1.3.1-alpha (2026-10-26)
+
+- **Det här kan appen:** sidan *Om Himla Väder* (i menyn eller längst ner)
+  visar nu allt appen kan, som regnradar, notiser, vägväder, vardagstips
+  och dagens extra.
+
+## 1.3.0-alpha (2026-10-26)
+
+- **Den här rutan:** första gången appen öppnas efter en uppdatering visas
+  vad som är nytt.
+- **"Ny version finns":** appen ser själv när en nyare testversion finns
+  och visar en ruta med en knapp som öppnar nedladdningen. Ladda ner filen
+  och öppna den, så uppdateras appen och platser och inställningar finns
+  kvar.
+
+## 1.2.1-alpha (2026-10-26)
+
+- Ny ikon för nyår: två raketer som smäller, med spår och stjärnor.
+
+## 1.2.0-alpha (2026-10-26)
+
+- **Dagens extra i nu-rutan**, en eller två rader med en egen bild, bara
+  när något händer just idag:
+  - *Högtider och dagar:* God Jul (med tomte), gott nytt år, alla hjärtans
+    dag, fettisdagen, våffeldagen, påsk, Valborg, mors dag, nationaldagen,
+    midsommar, kanelbullens dag, alla helgon, fars dag, advent, Lucia och
+    sommartid/vintertid ("klockan ställs fram en timme inatt").
+  - *Himlen:* fullmåne, nymåne och supermåne (exakt ögonblick, inte
+    medelmånaden), solstånd och dagjämning, meteorregnens toppnätter
+    (Perseiderna med flera, med om det blir klart), månförmörkelser (NASA:s
+    tabell, bara när de syns härifrån) och solförmörkelser (USNO:s api för
+    just din plats, "81 % av solen täcks, som mest 19:56").
+  - *Vädret:* årets första sommardag (25°) och högsommardag (30°), tropisk
+    natt, höstens första frostnatt, första snön, vinterns första isdag och
+    första natten med −10°. "Årets varmaste" bara i juli–augusti och
+    "vinterns kallaste" bara i januari–februari, med en spärr så att det
+    inte blir rekord varje dag. Jämförs med vädret bakåt från Open-Meteos
+    historiska prognoser (hämtas en gång per dygn).
+- **"idag", "imorgon", "ikväll", "inatt"** i ett ord överallt.
+
+## 1.1.0-alpha (2026-10-26)
+
+- **Temperaturen just nu rättas med SMHI:s stationer.** Modellernas fel vid
+  de närmaste stationerna (inom 5 mil) läggs på med halv styrka, och den
+  närmaste väger mest. Testat på elva stationer runt Stockholm: 9 % mindre
+  fel (4–7 % med en eller två timmar gammal mätning, som SMHI:s senaste
+  timme ofta är). En stations mätning rakt av var *inte* bättre än
+  modellerna, därför rättas modellerna i stället. Utan station i närheten
+  gäller modellerna som förut. Ett extra litet anrop till Open-Meteo, högst
+  en gång i timmen.
+- **Luftfuktighet** (med daggpunkt, "fuktig luft", "kvavt") och **Känns
+  som** (vindavkylning som SMHI, värmeindex när det är varmt) i en ny rad.
+- **Sol och måne på samma båge**, som i Breezy: var och en så långt den
+  hunnit, med månens upp- och nedgång ("15:42 – 11:18"), fas och nästa
+  fullmåne eller nymåne. Månens tider räknas i appen och stämmer med MET
+  Norway inom ett par minuter.
+- Rutorna i ett par är **lika höga**, inga glapp.
+- Mörkt tema: rutorna för sol och pollen är inte längre gråsvarta.
+- "8 modeller säger 11°" i stället för "11–11°".
+
+## 1.0.0-alpha (2026-10-25)
+
+- **Vardagstips** i en ruta efter timmarna, bara när något är aktuellt,
+  med en egen symbol för varje slag och ett kryss för "visa inte igen":
+  - *Bilen:* frost eller snö i prognosen på hösten → dags för vinterdäck
+    (dubbdäck från 1 oktober, vinterdäck krävs 1 december–31 mars vid
+    vinterväglag); inga frostnätter i april–maj → dags för sommardäck
+    (dubbdäcken av från 16 april).
+  - *Trädgården:* torr dag utan kraftig frost på vårvintern eller i
+    juli–september → beskär äppelträden; frostnatt i maj–juni eller
+    augusti–oktober → täck plantorna.
+  - *Norrsken:* klar, mörk natt och tillräckligt hög norrskensaktivitet för
+    breddgraden (NOAA:s Kp-prognos).
+  - *Svampväder:* minst 10 mm regn de senaste tre dagarna och milt framöver
+    i augusti–oktober.
+  - Var för sig av/på under Inställningar → Vardagstips.
+- **Däckpåminnelse som notis** en vecka innan reglerna gäller: 9 april
+  (dubbdäcken av från 16 april) och 24 november (vinterdäck krävs från
+  1 december vid vinterväglag). Av/på under Notiser → Däckbyte.
+- Prognosen hämtar tre dygn bakåt (för svampvädret).
+
+## 0.9.0-alpha (2026-10-25)
+
+- **Vägväder från Trafikverket:** en ruta under regnradarn när det finns
+  något att varna för, med en gul varningstriangel (orange när det är
+  mycket besvärligt), de drabbade vägsträckorna inom 3 mil (till exempel
+  "E20 Eskilstuna – Kungsör: Besvärligt, Halka") och närmaste mätstation
+  ("Vägbanan −1°, luften +1° (Höksta)"). Varnar också när en station
+  inom 2,5 mil mäter halkrisk: vägbanan kring noll och nederbörd eller
+  rimfrost. Kan stängas av under Inställningar → Vägar.
+
+## 0.8.0-alpha (2026-10-25)
+
+- **Platser:** sök ort (Open-Meteos ortsökning), visa min position eller
+  en sparad plats (Hem, Jobb, Stugan …), spara min position med eget
+  namn, döp om (håll inne) och ta bort (med Ångra). Öppnas från menyn
+  eller med ett tryck på ortnamnet. Notiserna gäller alltid där du är.
+- **Egen sida Om Himla Väder** i menyn, under Inställningar: ikonen,
+  version, upphov, vad appen gör, integritet, källor och licenserna.
+  Länken längst ner på startsidan går dit. (Flyttad från inställningarna.)
+
+## 0.7.0-alpha (2026-10-25)
+
+- **Fler inställningar:**
+  - Notiser: *hur långt innan* (15 min, 30 min eller 1 timme) och
+    *känslighet* (även dugg eller bara riktigt regn, från 0,5 mm/h).
+  - Utseende: *tema* som följer dygnet (ljust på dagen, mörkt på natten),
+    alltid ljust eller alltid mörkt (rutorna; himlen och texten direkt på
+    den följer alltid vädret och tiden), *rörlig himmel* av/på och
+    *årstidsfigurer* av/på.
+  - Enheter: vind i m/s eller km/h.
+- **Blåsten säger när:** "Blåsigt nu med byar …" om det blåser nu, annars
+  till exempel "Blåsigt i kväll runt kl. 21 med byar …".
+- **Logg över regnkontrollerna** (tid och beslut, ingen position) i
+  appens mapp på telefonen, för att kunna se varför en notis kom eller
+  inte kom. Inga rader under tyst tid eller när notiserna är avstängda.
+
+## 0.6.1-alpha (2026-10-25)
+
+- **Den stora rutans mening följer regnradarn:** radarn bestämmer så långt
+  den ser (ungefär två timmar), modellerna därefter. Förut kunde rutan säga
+  "regnet pågår till kl. 20" medan regnradarn sa uppehåll om 30 min; nu
+  blir det "Det regnar nu, men det blir uppehåll om ca 30 min. Mer regn i
+  kväll runt kl. 19."
+- Appikonen: droppens blänk är bredast nere vid kroppen och smalnar mot
+  spetsen.
+
+## 0.6.0-alpha (2026-10-25)
+
+- **Ny appikon:** tre symboler, sol, ett vitt glatt moln och en regndroppe.
+  Molnet har blänk uppe till vänster och skugga nere till höger, och
+  droppen har blänk längs kanten. Gullig men inte barnslig: regnbågen och
+  de rosa kinderna från 0.5.0 är borta. På iPhone med mörkblå kant, och på
+  Android även som enfärgad temaikon (bara konturerna).
+- **Ikonen på sidan Om appen**, och som rubrik i README:n (en bild för
+  ljust och en för mörkt tema på GitHub).
+
+## 0.5.0-alpha (2026-10-25)
+
+- **Ny appikon:** det glada molnet med öppna ögon, rosa kinder och ett
+  leende, framför solen och en pastellregnbåge, ritad med appens egna
+  figurer. På iPhone med en mörkblå kant, och på Android även som enfärgad
+  temaikon.
+- **Upphov och Om appen:** längst ner står "Himla Väder 0.5.0-alpha ·
+  © 2026 Mikael Sjösten", och "Om appen och licenser" (även under
+  Inställningar) visar version, källor och licenserna för typsnittet och
+  de öppna paketen appen bygger på.
+
+## 0.4.0-alpha (2026-10-25)
+
+- **Uppehåll är minst 15 minuter torrt.** Ett kort glapp mitt i regnet
+  räknas som samma regn, så det kommer inga notiser i onödan.
+- **Kollar var 10:e minut** medan det regnar eller regn är nära (annars
+  var 15:e), så att notiserna kommer närmare en kvart innan.
+- **Följer MET Norways villkor:** radarsvaret sparas tills det går ut och
+  hämtas sedan bara om det har ändrats (i appen och i bakgrunden), och
+  bakgrunden frågar aldrig oftare än var 10:e minut.
+- **Ortnamnet** kommer från telefonens egen tjänst i stället för
+  OpenStreetMap, som bara tål ett fåtal användare. OpenStreetMap används
+  bara på telefoner utan tjänsten.
+- **Snö, snöblandat eller regn** efter temperaturen ("Snöblandat regn om
+  15 min", "Snöfallet slutar strax").
+- Hur länge det håller på skrivs "varar ca 45 min" och "varar till runt
+  15:30".
+- Notistexterna testas nu även i Android-koden, mot samma fall som appen.
+
+## 0.3.0-alpha (2026-10-25)
+
+- **Nytt namn:** Himla Väder (preliminärt).
+- **Inställningar** (menyn): regnvarning, snart uppehåll och tyst på
+  natten av/på, med egna tider (förvalt 22–07). Visar om telefonen har
+  stängt av appens notiser, med genväg dit, och en exempelnotis.
+- **Ny notis "Snart uppehåll":** när det regnar och slutar inom en
+  halvtimme ("Regnet slutar om ca 15 min, men nytt regn runt 15:40").
+- **Regnvarningens graf** ser ut som regnradarrutan i appen (mörk
+  blågrå, ljusa staplar), och raden om radarkällan är borttagen.
+- Ingen ny regnvarning mitt i ett långt regn.
+
+## 0.2.0-alpha (2026-10-25)
+
+Efter första provkörningen på telefonen.
+
+- **Regnradar** från MET Norway: en ruta under nu-rutan när det regnar
+  eller ska regna inom två timmar, med en mening ("Lätt regn om 15 min",
+  "Kortare skur om 15 min, ca 20 min lång", "Regn nu, uppehåll runt
+  15:25") och en stapel per 5 minuter.
+- **Regnvarning som notis:** kontroll var 15:e minut i bakgrunden för
+  platsen där appen senast öppnades, med stapelbild. En notis per
+  regnomgång, tyst 22–07. Exempel i menyn.
+- Radarn bestämmer om det regnar just nu (det stod "Duggregn" i
+  vanligt regn).
+- **Mulet ser mulet ut:** grå himmel, fler grå moln och grå ikon.
+  Molnigheten är nu modellernas median, eftersom medlet nästan aldrig
+  blev "mulet".
+- **Månen** är lila med kratrar. I de små ikonerna är den alltid en fyllig
+  skära, så den inte förväxlas med solen.
+- **Mörkare natt** med bättre kontrast.
+- **10 dygn:** högsta först och stort, sedan stapeln och sist lägsta. Dygn
+  6–10 fälls ut i förmiddag, eftermiddag, kväll och natt.
+- Prognosen hämtas på nytt när appen öppnas igen efter mer än en
+  halvtimme.
+- Rättat: appens datadel (`app/lib/data/`) saknades i git på grund av en
+  för bred `.gitignore`-regel.
+
+## 0.1.0-alpha (2026-10-24)
+
+Första testversionen för Android.
+
+- Prognos som snitt av 13 vädermodeller (median för nederbörd), med
+  regnrisk och spridning.
+- Nu, 48 timmar att svepa i, 10 dygn (dygn 1–5 fälls ut i timmar), vind,
+  sol och måne, nederbörd, modellernas samstämmighet och pollen.
+- Animerade himlar efter väder, tid på dygnet, årstid och månfas. Egna
+  tecknade ikoner, rutor med glasruta och egen appikon.

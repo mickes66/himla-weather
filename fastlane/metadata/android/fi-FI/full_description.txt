@@ -1,0 +1,20 @@
+Himla Sää yhdistää jopa 13 säämallia sen sijaan, että luottaisi yhteen, ja vertaa säätä juuri nyt lähistön sääasemiin. Piirretty taivas seuraa säätä, vuorokaudenaikaa ja vuodenaikoja.
+
+Ilmainen ja avointa lähdekoodia. Ei mainoksia, ei tiliä, ei seurantaa.
+
+• Ennuste jopa 13 säämallista, painotettuna omalla testillämme mittauksia vastaan
+• 48 tuntia ja 10 päivää: sateen todennäköisyys, tuuli ja ennusteen varmuus
+• Sadetutka kaksi tuntia eteenpäin Pohjoismaissa: "Heikkoa sadetta 15 min päästä". Muualla Euroopassa ennuste vartin välein
+• Säävaroitukset SMHI:ltä, MET Norwaylta, Ilmatieteen laitokselta ja DMI:ltä: keltainen, oranssi ja punainen, sovelluksessa ja ilmoituksena
+• Lämpötila juuri nyt, korjattuna lähistön sääasemilla, lisäksi siitepöly, UV-indeksi, ilmankosteus, tuntuu kuin, aurinko ja kuu
+• Viisi widgetiä aloitusnäytölle, kaikkien kokoa voi muuttaa
+• Ilmoitukset: varoitukset, sade tulossa, sade loppuu pian, päivän sää aamulla, keskipäivällä ja illalla
+• Tiesää Ruotsissa (Trafikverket): liukkaus lähistöllä
+• Arjen vinkit silloin, kun ne sopivat: talvi- ja kesärenkaat, halla, revontulet, sienisää
+• Päivän erikoiset: juhlapäivät, täysikuu, tähdenlennot, pimennykset ja vuoden ensimmäinen halla
+• Sijaintisi, tallennetut paikat ja haku, kukin omalla aikavyöhykkeellään
+• Ruotsi, englanti, norja, tanska ja suomi
+
+Yksityisyys: vain likimääräinen sijainti, pyöristettynä noin kilometrin tarkkuuteen ennen kuin se lähtee puhelimesta. Google Play -palveluja ei tarvita.
+
+Koodi on LGPL-3.0. Sovelluksen kuvake, sääkuvakkeet ja piirretyt taivaat ovat grafiikkaa, jonka kaikki oikeudet pidätetään.

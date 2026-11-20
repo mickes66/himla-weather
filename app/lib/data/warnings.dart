@@ -1,0 +1,368 @@
+import 'dart:convert';
+
+import 'dart:math' as math;
+
+import 'package:http/http.dart' as http;
+
+import 'api.dart';
+import 'open_meteo.dart' show coarse;
+import 'place_time.dart';
+import 'language.dart';
+import 'warning_outlines.dart';
+
+/// Vädervarningarna: SMHI:s (de konsekvensbaserade, sedan 2021) hämtar
+/// appen själv; i Norge och Finland MET Norways och FMI:s via Workern
+/// (worker/src/warnings.js), som gör dem till samma form. Gul, orange och
+/// röd. Meddelandena (som risk för vattenbrist, som kan gälla i månader)
+/// och varningarna till sjöss visas inte.
+enum WarningLevel { yellow, orange, red }
+
+/// En varning som gäller platsen.
+class Warning {
+  const Warning({
+    required this.id,
+    this.source = 'SMHI',
+    required this.level,
+    required this.event,
+    required this.area,
+    required this.start,
+    required this.end,
+    required this.sections,
+  });
+
+  /// Källans id för varningen (samma varning vid nästa hämtning): SMHI:s
+  /// varningsområde ("12345"), Workerns "no-…" och "fi-…".
+  final String id;
+
+  /// Vädertjänsten som varnar: "SMHI", "MET Norway", "FMI" eller "DMI".
+  final String source;
+  final WarningLevel level;
+
+  /// "Vind på kalfjället", "Mycket regn".
+  final String event;
+
+  /// "Södra Jämtlands-fjällen".
+  final String area;
+  final DateTime start;
+
+  /// null: tills vidare.
+  final DateTime? end;
+
+  /// Rubrikerna och texterna i källans ordning: koden (SMHI: HAPPENS,
+  /// INCIDENT, WHERE, AFFECT; Workern: HAPPENS, AFFECT, ADVICE), rubriken
+  /// ("Vad händer?") och texten.
+  final List<(String, String, String)> sections;
+
+  /// "Gul varning".
+  String get levelName => switch (level) {
+    WarningLevel.yellow => tr.warningYellow,
+    WarningLevel.orange => tr.warningOrange,
+    WarningLevel.red => tr.warningRed,
+  };
+
+  /// Det viktigaste att läsa i rutan: "Vad händer?" (HAPPENS), annars
+  /// händelsebeskrivningen (INCIDENT).
+  String? get summary {
+    for (final wanted in const ['HAPPENS', 'INCIDENT']) {
+      for (final (code, _, text) in sections) {
+        if (code == wanted) return text;
+      }
+    }
+    return null;
+  }
+}
+
+/// SMHI:s språk för appens [lang]: "sv" på svenska, annars "en" (SMHI har
+/// bara de två; norrmän, danskar och finnar läser engelskan bättre,
+/// användarens beslut 2026-11-07). Samma regel i WarningCheck.kt.
+String smhiLanguage(String lang) => lang == 'sv' ? 'sv' : 'en';
+
+/// Varningarna i SMHI:s svar som gäller [lat], [lon] vid [now], den
+/// allvarligaste först. Texterna på svenska, annars SMHI:s engelska (de
+/// har bara de två), efter [lang] (appens språk).
+List<Warning> parseWarnings(
+  String raw,
+  double lat,
+  double lon,
+  DateTime now, {
+  String? lang,
+}) {
+  final key = smhiLanguage(lang ?? Language.current);
+  String pick(dynamic m) => '${m?[key] ?? m?['sv'] ?? ''}';
+  final found = <Warning>[];
+  for (final w in jsonDecode(raw) as List) {
+    final code = '${w['event']?['code']}';
+    if (code.endsWith('_SEA')) continue;
+    for (final a in (w['warningAreas'] as List? ?? const [])) {
+      final level = switch (a['warningLevel']?['code']) {
+        'YELLOW' => WarningLevel.yellow,
+        'ORANGE' => WarningLevel.orange,
+        'RED' => WarningLevel.red,
+        _ => null,
+      };
+      if (level == null) continue;
+      final end = switch (DateTime.tryParse('${a['approximateEnd']}')) {
+        final t? => PlaceTime.of(t),
+        null => null,
+      };
+      if (end != null && end.isBefore(now)) continue;
+      if (!_inside(a['area']?['geometry'], lat, lon)) continue;
+      found.add(
+        Warning(
+          id: '${a['id']}',
+          level: level,
+          event: _clean(
+            a['eventDescription'] != null
+                ? pick(a['eventDescription'])
+                : pick(w['event']),
+          ),
+          area: _clean(pick(a['areaName'])),
+          start: switch (DateTime.tryParse('${a['approximateStart']}')) {
+            final t? => PlaceTime.of(t),
+            null => now,
+          },
+          end: end,
+          sections: [
+            for (final d in (a['descriptions'] as List? ?? const []))
+              if (pick(d['text']).trim().isNotEmpty)
+                (
+                  '${d['title']?['code'] ?? ''}',
+                  _clean(pick(d['title'])),
+                  pick(d['text']).trim(),
+                ),
+          ],
+        ),
+      );
+    }
+  }
+  return _bySeverity(found);
+}
+
+/// Den allvarligaste först, sedan den som börjar först.
+List<Warning> _bySeverity(List<Warning> list) => list
+  ..sort((a, b) {
+    final byLevel = b.level.index.compareTo(a.level.index);
+    return byLevel != 0 ? byLevel : a.start.compareTo(b.start);
+  });
+
+/// Länderna där Workern har varningarna ("no", "fi", "dk") som platsen
+/// ligger i eller inom 30 km från (konturerna i warning_outlines.dart,
+/// förenklade till ~8 km). Gränstrakterna får då båda källorna; resten av
+/// Sverige frågar bara SMHI. Danmark: DMI:s varningar via MeteoAlarm, från
+/// Workern sedan 2026-11-13 (appen frågade redan, ingen ny version behövdes).
+/// Samma som WarningCheck.countriesAt i Android.
+List<String> warningCountriesAt(double lat, double lon) => [
+  for (final MapEntry(key: c, value: rings) in warningOutlines.entries)
+    if (_nearOutline(rings, lat, lon, 30)) c,
+];
+
+bool _nearOutline(
+  List<List<List<double>>> rings,
+  double lat,
+  double lon,
+  double km,
+) {
+  if (rings.any((r) => _inRing(r, lat, lon))) return true;
+  final k = math.cos(lat * math.pi / 180) * 111.2;
+  for (final ring in rings) {
+    for (var i = 0; i + 1 < ring.length; i++) {
+      // Avståndet till sträckan, plant runt punkten (km).
+      final ax = (ring[i][0] - lon) * k, ay = (ring[i][1] - lat) * 111.2;
+      final bx = (ring[i + 1][0] - lon) * k,
+          by = (ring[i + 1][1] - lat) * 111.2;
+      final dx = bx - ax, dy = by - ay, length = dx * dx + dy * dy;
+      final t = length == 0
+          ? 0.0
+          : (-(ax * dx + ay * dy) / length).clamp(0.0, 1.0);
+      final x = ax + t * dx, y = ay + t * dy;
+      if (x * x + y * y < km * km) return true;
+    }
+  }
+  return false;
+}
+
+/// Workerns svar (/v1/warnings, redan bara de som gäller punkten och på
+/// appens språk) → varningarna; utgångna vid [now] hoppas över.
+List<Warning> parseWorkerWarnings(String raw, DateTime now) {
+  final found = <Warning>[];
+  final json = jsonDecode(raw) as Map<String, dynamic>;
+  for (final w in (json['warnings'] as List? ?? const []).cast<Map>()) {
+    final level = switch (w['level']) {
+      'yellow' => WarningLevel.yellow,
+      'orange' => WarningLevel.orange,
+      'red' => WarningLevel.red,
+      _ => null,
+    };
+    if (level == null) continue;
+    final end = switch (DateTime.tryParse('${w['end']}')) {
+      final t? => PlaceTime.of(t),
+      null => null,
+    };
+    if (end != null && end.isBefore(now)) continue;
+    found.add(
+      Warning(
+        id: '${w['id']}',
+        source: '${w['source'] ?? ''}',
+        level: level,
+        event: '${w['event'] ?? ''}',
+        area: '${w['area'] ?? ''}',
+        start: switch (DateTime.tryParse('${w['start']}')) {
+          final t? => PlaceTime.of(t),
+          null => now,
+        },
+        end: end,
+        sections: [
+          for (final s in (w['sections'] as List? ?? const []).cast<Map>())
+            if ('${s['text'] ?? ''}'.trim().isNotEmpty)
+              ('${s['code']}', '${s['title'] ?? ''}', '${s['text']}'.trim()),
+        ],
+      ),
+    );
+  }
+  return _bySeverity(found);
+}
+
+/// SMHI skriver ibland områden med punkt på slutet ("Södra
+/// Jämtlands-fjällen.").
+String _clean(String s) {
+  final t = s.trim();
+  return t.endsWith('.') ? t.substring(0, t.length - 1) : t;
+}
+
+/// Sant om punkten ligger i GeoJSON-ytan (Polygon eller MultiPolygon,
+/// longitud först).
+bool _inside(dynamic geometry, double lat, double lon) {
+  if (geometry is! Map) return false;
+  final coords = geometry['coordinates'] as List?;
+  if (coords == null) return false;
+  final polygons = switch (geometry['type']) {
+    'Polygon' => [coords],
+    'MultiPolygon' => coords,
+    _ => const [],
+  };
+  for (final polygon in polygons) {
+    final rings = polygon as List;
+    if (rings.isEmpty || !_inRing(rings.first as List, lat, lon)) continue;
+    // Hål i ytan (sjöar, andra områden).
+    if (rings.skip(1).any((r) => _inRing(r as List, lat, lon))) continue;
+    return true;
+  }
+  return false;
+}
+
+/// Strålkastning: antal kanter en stråle österut korsar.
+bool _inRing(List ring, double lat, double lon) {
+  var inside = false;
+  for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    final xi = (ring[i][0] as num).toDouble(),
+        yi = (ring[i][1] as num).toDouble();
+    final xj = (ring[j][0] as num).toDouble(),
+        yj = (ring[j][1] as num).toDouble();
+    if ((yi > lat) != (yj > lat) &&
+        lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+String? _raw;
+String? _etag;
+DateTime? _fetched;
+
+/// Varningarna för platsen: SMHI:s, och i och nära Norge och Finland
+/// Workerns (_fetchNordic). SMHI:s svar (alla Sveriges, ~150 kB, ~19 kB packat)
+/// sparas i minnet i 15 minuter, därefter frågar appen med ETag om det
+/// ändrats (304 utan innehåll; SMHI bryr sig inte om If-Modified-Since), och
+/// det förra används om en ny hämtning inte går. Tom lista om inga gäller,
+/// null om inget svar finns från någon av dem.
+Future<List<Warning>?> fetchWarnings(double lat, double lon) async {
+  // Båda på en gång; Workern bara i och nära Norge, Finland och Danmark.
+  final (nordic, smhi) = await (
+    warningCountriesAt(lat, lon).isEmpty
+        ? Future.value(const <Warning>[])
+        : _fetchNordic(lat, lon),
+    _fetchSmhi(lat, lon),
+  ).wait;
+  if (smhi == null && nordic == null) return null;
+  return _bySeverity([...?smhi, ...?nordic]);
+}
+
+String? _nordicKey;
+String? _nordicRaw;
+DateTime? _nordicFetched;
+
+/// Workerns varningar för rutan (~1 km) och språket, sparade i 15 minuter
+/// (som SMHI:s här och källorna i Workern); går det inte används det förra
+/// svaret för samma ruta.
+Future<List<Warning>?> _fetchNordic(double lat, double lon) async {
+  final la = coarse(lat), lo = coarse(lon);
+  final lang = Language.current;
+  final key = '$la,$lo,$lang';
+  final at = _nordicFetched;
+  if (key != _nordicKey ||
+      at == null ||
+      DateTime.now().difference(at) > const Duration(minutes: 15)) {
+    try {
+      final response = await http
+          .get(
+            Uri.https(apiHost, '/v1/warnings', {
+              'lat': '$la',
+              'lon': '$lo',
+              'lang': lang,
+            }),
+          )
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode == 200) {
+        _nordicRaw = utf8.decode(response.bodyBytes);
+        _nordicKey = key;
+        _nordicFetched = DateTime.now();
+      }
+    } catch (_) {
+      // Det förra svaret får duga.
+    }
+  }
+  final raw = _nordicRaw;
+  if (raw == null || _nordicKey != key) return null;
+  try {
+    return parseWorkerWarnings(raw, PlaceTime.now());
+  } catch (_) {
+    return null;
+  }
+}
+
+Future<List<Warning>?> _fetchSmhi(double lat, double lon) async {
+  final at = _fetched;
+  if (at == null ||
+      DateTime.now().difference(at) > const Duration(minutes: 15)) {
+    try {
+      final response = await http
+          .get(
+            Uri.https(
+              'opendata-download-warnings.smhi.se',
+              '/ibww/api/version/1/warning.json',
+            ),
+            headers: {
+              if (_raw != null && _etag != null) 'If-None-Match': _etag!,
+            },
+          )
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode == 200) {
+        _raw = utf8.decode(response.bodyBytes);
+        _etag = response.headers['etag'];
+        _fetched = DateTime.now();
+      } else if (response.statusCode == 304) {
+        _fetched = DateTime.now();
+      }
+    } catch (_) {
+      // Det förra svaret får duga.
+    }
+  }
+  final raw = _raw;
+  if (raw == null) return null;
+  try {
+    return parseWarnings(raw, lat, lon, PlaceTime.now());
+  } catch (_) {
+    return null;
+  }
+}

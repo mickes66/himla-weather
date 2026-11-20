@@ -1,0 +1,218 @@
+import 'package:flutter/material.dart';
+
+import '../data/warnings.dart';
+import 'icons.dart';
+import 'look.dart';
+import '../data/language.dart';
+
+Clock get _clock => const Clock();
+
+/// Rutans färg efter nivån (som SMHI:s gul, orange och röd, ljusa).
+Color warningTint(WarningLevel level) => switch (level) {
+  WarningLevel.yellow => const Color(0xFFFFE680),
+  WarningLevel.orange => const Color(0xFFFFB866),
+  WarningLevel.red => const Color(0xFFFF8F85),
+};
+
+/// Den inre rutans tjocka kant: SMHI:s färger, mättade.
+Color warningEdge(WarningLevel level) => switch (level) {
+  WarningLevel.yellow => const Color(0xFFF2C21B),
+  WarningLevel.orange => const Color(0xFFF08A24),
+  WarningLevel.red => const Color(0xFFE0382E),
+};
+
+/// Dygn från idag till [t]: 0 idag, 1 imorgon … Avrundat: dygnen kring
+/// sommartiden är 23 och 25 timmar.
+int _days(DateTime t, DateTime now) =>
+    (DateTime(
+              t.year,
+              t.month,
+              t.day,
+            ).difference(DateTime(now.year, now.month, now.day)).inHours /
+            24)
+        .round();
+
+/// "idag", "imorgon" eller veckodagen.
+String _day(DateTime t, DateTime now) => switch (_days(t, now)) {
+  0 => tr.dayToday,
+  1 => tr.dayTomorrow,
+  _ => weekdayIn(t),
+};
+
+/// När varningen gäller: "Gäller nu till 18:00", "Gäller nu till imorgon
+/// 05:00", "Idag 18:00 – imorgon 05:00", "Gäller tills vidare". Samma som
+/// WarningCheck.timeText i Android (notisen).
+String warningTime(Warning w, DateTime now) {
+  final end = w.end;
+  String at(DateTime t) => tr.warnDayTime(_day(t, now), _clock.format(t));
+  if (!w.start.isAfter(now)) {
+    if (end == null) return tr.warnUntilFurther;
+    return tr.warnNowUntil(_days(end, now) == 0 ? _clock.format(end) : at(end));
+  }
+  final from = at(w.start);
+  final text = end == null
+      ? tr.warnFrom(from)
+      : _days(end, now) == _days(w.start, now)
+      ? tr.warnRangeSameDay(from, _clock.format(end))
+      : tr.warnRange(from, at(end));
+  return text[0].toUpperCase() + text.substring(1);
+}
+
+/// En varning från SMHI i en inre ruta med tjock kant i varningens färg:
+/// triangeln, nivå och vad, område och tid, början av texten och "Läs mer"
+/// (trycket öppnar hela texten).
+class WarningNow extends StatelessWidget {
+  const WarningNow(this.warning, this.now, this.p, {super.key});
+
+  final Warning warning;
+  final DateTime now;
+  final Palette p;
+
+  TextStyle _style(double size, FontWeight w, {bool soft = false}) => TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: size,
+    fontWeight: w,
+    color: soft ? p.inkSoft : p.ink,
+    height: 1.3,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final w = warning;
+    final summary = w.summary;
+    return Semantics(
+      button: true,
+      label:
+          '${w.levelName}: ${w.event}. ${w.area}. ${warningTime(w, now)}. '
+          '${tr.warningTapForMore}',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: () => showWarning(context, w, now, p),
+        borderRadius: BorderRadius.circular(17),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 12, 10, 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(17),
+            border: Border.all(color: warningEdge(w.level), width: 4),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  GlyphIcon(
+                    w.level == WarningLevel.yellow
+                        ? Glyph.warning
+                        : Glyph.warningStrong,
+                    size: 34,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      '${w.levelName}: ${w.event}',
+                      style: _style(17, FontWeight.w800),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '${w.area} · ${warningTime(w, now)}',
+                style: _style(13.5, FontWeight.w700, soft: true),
+              ),
+              if (summary != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  summary,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: _style(14.5, FontWeight.w600),
+                ),
+              ],
+              const SizedBox(height: 4),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(tr.readMore, style: _style(14.5, FontWeight.w800)),
+                    Icon(Icons.chevron_right_rounded, color: p.ink, size: 22),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Hela varningen i ett blad underifrån: SMHI:s alla rubriker och texter.
+void showWarning(BuildContext context, Warning w, DateTime now, Palette p) {
+  final sheet = p.dark ? const Color(0xFF1F2850) : const Color(0xFFF7FAFD);
+  TextStyle style(double size, FontWeight weight, {bool soft = false}) =>
+      TextStyle(
+        fontFamily: 'Nunito',
+        fontSize: size,
+        fontWeight: weight,
+        color: soft ? p.inkSoft : p.ink,
+        height: 1.4,
+      );
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: sheet,
+    showDragHandle: true,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+    ),
+    builder: (context) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.6,
+      maxChildSize: 0.92,
+      builder: (context, scroll) => ListView(
+        controller: scroll,
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        children: [
+          Row(
+            children: [
+              GlyphIcon(
+                w.level == WarningLevel.yellow
+                    ? Glyph.warning
+                    : Glyph.warningStrong,
+                size: 40,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  '${w.levelName}: ${w.event}',
+                  style: style(20, FontWeight.w800),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${w.area} · ${warningTime(w, now)}',
+            style: style(15, FontWeight.w700, soft: true),
+          ),
+          for (final (code, title, text) in w.sections)
+            // "Var?" (WHERE) säger ofta bara området igen.
+            if (code != 'WHERE' ||
+                text.replaceAll('.', '').trim() != w.area) ...[
+              const SizedBox(height: 18),
+              Text(title, style: style(15, FontWeight.w800)),
+              const SizedBox(height: 4),
+              Text(text, style: style(15.5, FontWeight.w600)),
+            ],
+          const SizedBox(height: 24),
+          Text(
+            tr.warningSource(w.source),
+            style: style(13, FontWeight.w600, soft: true),
+          ),
+        ],
+      ),
+    ),
+  );
+}

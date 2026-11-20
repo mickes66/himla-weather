@@ -1,0 +1,53 @@
+Himla Weather: license for the artwork
+
+Copyright (c) 2026 Mikael Sjösten (mickes66). All rights reserved.
+
+The code in this repository is free software under the GNU Lesser General
+Public License v3.0 (LICENSE, which builds on the GNU General Public License
+v3.0 in COPYING). The artwork listed below is NOT covered by that license.
+
+THE ARTWORK
+
+  app/lib/art/himla/
+      The code that draws Himla Weather's weather icons, the illustrated skies
+      and their figures, the pictures for days and events, the surface of the
+      moon and the app icon.
+  app/android/app/src/main/res/mipmap-*/ic_launcher*.png
+  app/ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png
+  app/assets/om-appen.png
+      The app icon.
+  app/android/app/src/main/res/drawable*-nodpi/widget_preview_*.webp
+  app/assets/widgets/
+  scripts/widgetbilder/ikoner/
+      The pictures of the home-screen widgets and the icons in them.
+  docs/assets/
+  docs/readme-heading-*.png
+  fastlane/metadata/android/*/images/
+      Screenshots and the icon in the documentation and store listings.
+
+WHAT YOU MAY DO
+
+  - Read and study the artwork as part of this repository.
+  - Build and run Himla Weather from this repository, unmodified or with
+    changes to the code, for your own personal use.
+  - App stores and app repositories (for example F-Droid and IzzyOnDroid) may
+    build Himla Weather from this repository and distribute it, with the
+    artwork, under its own name and package name (com.himlaweather.app).
+
+Anything else, such as copying the artwork into another app, product or
+publication, changing it, or distributing it or works based on it, requires
+written permission from the copyright holder.
+
+FREE REPLACEMENTS
+
+app/lib/art/free/ and app/free-art/ contain free replacements for the
+artwork, under the same license as the code (LGPL-3.0). They draw the same
+things in a plain, neutral style. scripts/free-art.sh switches a copy of the
+app to them and removes the artwork. Use them when you make your own app from
+this code, and also change its name and icon (see README.md).
+
+OTHER PARTS
+
+The Nunito font (app/assets/fonts/) is under the SIL Open Font License 1.1.
+Flutter and the packages the app uses have their own licenses. The weather
+data is used under the terms of each source (docs/SOURCES.md).

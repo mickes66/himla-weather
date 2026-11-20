@@ -1,0 +1,148 @@
+# Endringer
+
+<!-- Norsk versjon av CHANGELOG.md, vist i appens «Nytt i» når appen er på
+     norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
+     alle språkfilene; app/test/changelog_test.dart sjekker det. -->
+
+## 1.9.0-alpha (2026-11-16)
+
+- **Skyene akkurat nå:** når nærmeste værstasjon sier overskyet, men
+  prognosene sier klart, teller stasjonen nå mindre. Et år med
+  satellittdata viste at sola ofte skinte da, så appen viser sjeldnere
+  Overskyet i solskinn.
+- **Høytider etter land:** høytidene følger nå landet du er i, ikke
+  språket. Norge, Danmark og Finland får sine egne dager (17. mai,
+  grunnlovsdag, Finlands uavhengighetsdag, vappu, sankthans med flere)
+  og riktige datoer for morsdag og farsdag. I andre land vises jul, påske
+  og nyttår, og sommer- og vintertid følger stedets tidssone. Under
+  Høytider i
+  Innstillinger kan du legge til flere land og slå av temadagene.
+- **Dekkregler etter land:** dekkpåminnelsen og dekktipsene følger
+  reglene der du er: Sverige, Norge (Nord-Norge for seg), Danmark og
+  Finland. I andre land kommer dekktipset ved frost uten regler.
+- **Skyene akkurat nå i tide:** SMHIs nye måling hentes så snart den
+  kommer, og setningen øverst regner med de samme skyene som ruten.
+  Før kunne det stå Stjerneklart under en overskyet himmel.
+- **Nederst på startskjermen:** Les mer om Himla Vær og Spander en kaffe,
+  for deg som vil støtte appen.
+- **Farevarsler:** Danmark (DMI) er nå med i tekstene om varslene.
+
+## 1.8.3-alpha (2026-11-14)
+
+- **Dagens vær kommer fram også når telefonen sparer batteri:** på noen
+  telefoner (blant annet Sony med batterisparing på) kunne varselet
+  komme timer for sent eller ikke i det hele tatt. Nå henter appen været
+  med en gang når det er tid. Svarer ikke nettet, prøver den igjen etter
+  ti minutter, og til slutt vises varselet fra den sist hentede
+  prognosen.
+- **Varslene kan komme for sent:** sparer telefonen batteri på appen,
+  vises den linjen øverst under Varsler i Innstillinger. Trykk på den og
+  sett appens batteribruk til Ubegrenset, så kommer varslene i tide.
+- **Ikke noe ekstra varsel etter en kort byge:** har regnvarselet
+  allerede sagt hvor lenge regnet varer («varer ca. 25 min»), kommer det
+  ikke noe varsel om at det snart slutter. Trekker regnet ut, kommer det
+  likevel.
+- **Sammendraget om morgenen:** kommer regnet først om kvelden eller
+  natten, står det nå for eksempel «Opphold hele dagen, men regnet kommer
+  i natt rundt kl. 5.» i stedet for «Opphold de nærmeste timene». Tipset
+  om paraplyen til i morgen kommer først om kvelden.
+
+## 1.8.2-alpha (2026-11-10)
+
+- **Widgetene tegnes riktig når de endrer størrelse:** på noen telefoner
+  (blant annet Sony) kunne timeraden og vinden forsvinne fra Middels med
+  døgn, og andre widgeter bli kuttet nederst, etter at widgeten endret
+  størrelse eller ble lagt til på nytt. Det er rettet. Liten viser bare
+  timer når den er høy nok, raden med millimeter under timene vises bare
+  når det regner, og Smal rad er én rad høy også i Sonys widgetliste.
+  Er Middels for lav for timeraden (som i Sonys tettere rutenett 5×8),
+  vises den tettere uten vindlinjen, eller uten timene, i stedet for at
+  temperaturene kuttes.
+- **Widgetene blir mørke ved solnedgang** (og lyse ved soloppgang) med
+  temaet Følger døgnet. Før kom byttet først ved neste oppdatering, opptil
+  en time senere.
+- **Smale widgeter:** døgnradene i Middels med døgn og Stor får plass
+  også når widgeten er smal (laveste og høyeste temperatur ble presset
+  sammen), og Liten krymper temperaturen så gradetegnet vises.
+- **Stedsnavnet på telefoner uten Google** (for eksempel LineageOS med
+  microG): appen kunne bli stående på «Ditt sted». Nå henter den navnet
+  fra OpenStreetMap når telefonens egen tjeneste ikke svarer.
+
+## 1.8.1-alpha (2026-11-09)
+
+- **Farevarsler i Norge og Finland:** farevarslene fra Meteorologisk
+  institutt (MET Norway) og det finske meteorologiske instituttet (FMI)
+  vises nå på samme måte som SMHIs, i boksen og som varsel. Teksten er på
+  norsk når værtjenesten har den, ellers på engelsk; overskriften er alltid
+  på norsk. Kilden står under farevarselet.
+- **Varslene uteblir ikke lenger:** på nyere Android (15 og 16) kunne regn-
+  og farevarsler utebli i flere timer, fordi sjekken i bakgrunnen ikke fikk
+  nett. Det er rettet.
+- **Sparsommere i bakgrunnen:** når prognosen er tørr, ser appen på
+  regnradaren én gang i timen i stedet for hvert 15. minutt, og om natten
+  (00–05) hvert 90. minutt. Det sparer batteri og data. Når det regner,
+  eller regn er på vei, sjekker den som før.
+- **Påminnelsen om en ny versjon** kommer nå hver gang du åpner appen til
+  du har oppdatert, ikke bare én gang i døgnet (men ikke igjen innen en
+  halvtime hvis du trykket Senere).
+
+## 1.8.0-alpha (2026-11-08)
+
+- **Finsk (på prøve):** appen finnes nå på finsk, med værordene slik
+  Meteorologisk institutt i Finland (FMI) skriver dem. Ingen med finsk
+  som morsmål har sett over den ennå, så si gjerne fra under
+  Tilbakemelding hvis noe høres feil ut.
+- **Tydeligere vindpil:** pilen på vindskiven har fått et kort skaft og
+  samme form som pilene i timeraden, så det er lettere å se hvilken vei
+  vinden blåser.
+- **Dato med punktum:** «13.11.» i listen over dagene og «8. november» i
+  Nytt i appen.
+- **Widgetbildene på ditt språk:** eksempelbildene under Moduler og i
+  telefonens liste over moduler var på svensk på alle språk. Nå følger de
+  språket.
+- **Ukedagen får plass i Stor:** med større tekst på telefonen, eller et
+  langt navn som «Keskiviikko», blir kolonnen bredere i stedet for at
+  navnet kuttes.
+- **Værordet kuttes ikke:** ord som «Halvskyet» på døgnradene i Stor og
+  Middels med døgn kunne bli kuttet med «…». Nå blir temperaturstolpen
+  litt kortere slik at hele ordet får plass, og hvis det likevel ikke får
+  plass, vises ikke ordet.
+- **Temperaturene vises i widgeten:** får ikke værordet og dagens høyeste
+  og laveste plass på samme linje i Middels og Stor, vises bare
+  temperaturene. Før ble linjen kuttet slik at temperaturene forsvant.
+- **Større tekst får plass:** med større tekst på telefonen ble noen
+  overskrifter (som «Luftfuktighet») og overskriften på Om-siden kuttet.
+  Nå krymper de litt i stedet, og velkomstsidene kan rulles.
+- **Varslene bytter språk med en gang:** i telefonens varslingsinnstillinger
+  følger appens varsler nå appens språk så snart du bytter, ikke først
+  etter neste varsel.
+- **Test gjerne widgetene:** legg dem på startskjermen og si fra under
+  Tilbakemelding hvis en tekst ikke får plass eller ser rar ut på ditt
+  språk.
+
+## 1.7.0-alpha (2026-11-08)
+
+- **Skyene akkurat nå stemmer bedre:** en overskyet dag kunne appen si
+  «Delvis skyet» med sol, fordi værmodellene ofte bommer på lave skyer.
+  Nå veies målingen fra nærmeste værstasjon innen 5 mil inn: SMHI i
+  Sverige, DMI i Danmark, FMI i Finland og MET i Norge (der bare nær
+  Oslo, Bergen og Andøya). Gjelder timen nå, i appen og i widgetene.
+- **Norsk og dansk:** appen finnes nå på norsk (bokmål) og dansk, med
+  værordene slik Yr og DMI skriver dem. Første gang velges språket etter
+  telefonen; siden bytter du under Innstillinger → Språk (valget «Som
+  telefonen» er fjernet).
+- **Ferskere vær når du åpner appen:** prognosen hentes i bakgrunnen
+  omtrent én gang i timen (hvis du har brukt appen den siste uken), og
+  *Oppdaterer…* vises med en gang appen åpnes. Før kunne vær som var
+  flere timer gammelt, bli stående en stund. Hvis hentingen mislykkes,
+  prøver appen igjen etter 15 sekunder.
+- **Kortere linjer om føret:** svenske Trafikverkets «Vanskelig (fare
+  for)» står ikke lenger foran årsaken på hver strekning («Fare for
+  glatte veier · siden 19:20»). Uten årsak står det «Fare for vanskelig
+  føre», og svært vanskelig føre vises alltid.
+- **Ingen stjerne i månen:** stjernene bak månen lyste gjennom den mørke
+  delen av den.
+- **Sikrere regnvarsler:** når telefonen nettopp har våknet og nettet
+  ikke helt er oppe, prøver bakgrunnssjekken igjen etter 8 sekunder og
+  så innen et minutt eller to, i stedet for å gå glipp av regnradaren den
+  gangen.
