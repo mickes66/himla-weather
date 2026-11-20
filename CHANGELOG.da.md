@@ -4,6 +4,20 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## 1.9.1-alpha (2026-11-20)
+
+- **Stednavnet:** appen viser ikke længere små bydele, som tit blev
+  nabobydelen (telefonens position er omtrentlig, på et par kilometer).
+  I Göteborg, Stockholm og Malmø står byområdet, for eksempel Hisingen,
+  Södermalm eller Malmø nord, ellers byen eller landsbyen. Navnene
+  kommer nu fra OpenStreetMap på alle telefoner.
+- **Sne omkring nul:** våd sne giver ikke længere paraplytippet. Ved
+  mild sne kommer i stedet tippet om huen.
+- **Ophold efter regn eller sne:** når den nærmeste SMHI-station lige
+  har målt nedbør, men radaren er tør, siger appen ikke længere, at det
+  er tørt. Den siger, at det er ophold, men at et par dråber eller fnug
+  kan komme.
+
 ## 1.9.0-alpha (2026-11-16)
 
 - **Skyerne lige nu:** når den nærmeste vejrstation siger overskyet, men

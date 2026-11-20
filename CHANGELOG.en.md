@@ -5,6 +5,21 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## 1.9.1-alpha (2026-11-20)
+
+- **Place name:** the app no longer shows small districts that were
+  often the neighbouring one (the phone's location is approximate, to a
+  couple of kilometres). In Gothenburg, Stockholm and Malmö it shows the
+  city area, for example Hisingen, Södermalm or North Malmö, and
+  elsewhere the town or village. The names now come from OpenStreetMap
+  on all phones.
+- **Snow around zero:** wet snow no longer gives the umbrella tip. In
+  mild snow you get the beanie tip instead.
+- **A break after rain or snow:** when the nearest SMHI station has just
+  measured precipitation but the radar is dry, the app no longer says
+  it's dry. It says there's a break, but a few drops or flakes may still
+  fall.
+
 ## 1.9.0-alpha (2026-11-16)
 
 - **Clouds right now:** when the nearest weather station says overcast

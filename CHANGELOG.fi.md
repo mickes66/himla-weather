@@ -6,6 +6,21 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## 1.9.1-alpha (2026-11-20)
+
+- **Paikan nimi:** sovellus ei enää näytä pieniä kaupunginosia, jotka
+  osuivat usein viereiseen kaupunginosaan (puhelimen sijainti on
+  likimääräinen, parin kilometrin tarkkuudella). Göteborgissa,
+  Tukholmassa ja Malmössä näkyy suurempi alue, esimerkiksi Hisingen,
+  Södermalm tai Pohjois-Malmö, muualla kaupunki tai kylä. Nimet tulevat
+  nyt OpenStreetMapista kaikissa puhelimissa.
+- **Lumisade nollan tienoilla:** märkä lumi ei enää anna
+  sateenvarjovinkkiä. Leudossa lumisateessa tulee sen sijaan pipovinkki.
+- **Tauko sateen tai lumisateen jälkeen:** kun lähin SMHI:n asema on
+  juuri mitannut sadetta mutta tutka on kuiva, sovellus ei enää sano,
+  että on kuivaa. Se kertoo, että sade on tauonnut, mutta muutama pisara
+  tai hiutale voi vielä tulla.
+
 ## 1.9.0-alpha (2026-11-16)
 
 - **Pilvisyys juuri nyt:** kun lähin sääasema ilmoittaa pilvistä mutta

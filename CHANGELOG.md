@@ -1,5 +1,19 @@
 # Ändringar
 
+## 1.9.1-alpha (2026-11-20)
+
+- **Ortnamnet:** appen visar inte längre små stadsdelar som ofta blev
+  grannens (telefonens position är ungefärlig, på ett par kilometer). I
+  Göteborg, Stockholm och Malmö står stadsområdet, till exempel
+  Hisingen, Södermalm eller Norra Malmö, och annars orten eller byn.
+  Namnen kommer nu från OpenStreetMap på alla telefoner.
+- **Snö kring noll:** blöt snö ger inte längre paraplytipset. Vid mild
+  snö kommer i stället tipset om mössan.
+- **Uppehåll efter regn eller snö:** när närmaste SMHI-station nyss mätt
+  nederbörd men radarn är torr säger appen inte längre att det är torrt.
+  Den säger att det är uppehåll men att några droppar eller flingor kan
+  komma.
+
 ## 1.9.0-alpha (2026-11-16)
 
 - **Molnen just nu:** säger närmaste väderstation mulet men prognoserna
