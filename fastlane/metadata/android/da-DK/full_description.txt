@@ -1,13 +1,13 @@
-Himla Vejr vejer op til 13 vejrmodeller sammen i stedet for at stole på en enkelt, og tjekker vejret lige nu mod vejrstationer i nærheden. Den tegnede himmel følger vejret, tiden på døgnet og årstiderne.
+Himla Vejr kombinerer op til 13 vejrmodeller i stedet for at stole på én enkelt, og tjekker vejret lige nu mod vejrstationer i nærheden. Den tegnede himmel følger vejret, tiden på døgnet og årstiderne.
 
 Gratis og open source. Ingen reklamer, ingen konto, ingen sporing.
 
 • Prognose fra op til 13 vejrmodeller, vægtet efter vores egen test mod målinger
 • 48 timer og 10 døgn, med risiko for regn, vind og hvor sikker prognosen er
-• Regnradar to timer frem i Norden: »Let regn om 15 min«. I resten af Europa en prognose i kvarterstrin
+• Regnradar to timer frem i Norden: »Let regn om 15 min«. I resten af Europa en prognose for hvert kvarter
 • Vejrvarsler fra SMHI, MET Norway, FMI og DMI: gult, orange og rødt, i appen og som notifikation
-• Temperaturen lige nu, justeret med vejrstationer i nærheden, plus pollen, UV-indeks, luftfugtighed, føles som, sol og måne
-• Fem widgets til hjemmeskærmen, alle kan ændre størrelse
+• Temperaturen lige nu, justeret efter vejrstationer i nærheden, plus pollen, UV-indeks, luftfugtighed, føles som, sol og måne
+• Fem widgets til hjemmeskærmen, alle i justerbar størrelse
 • Notifikationer: vejrvarsler, regn på vej, regnen holder snart op, dagens vejr om morgenen, midt på dagen og om aftenen
 • Vejvejr i Sverige (Trafikverket): glatte veje i nærheden
 • Hverdagstips, når de passer: vinterdæk og sommerdæk, frost, nordlys, svampevejr
@@ -15,6 +15,6 @@ Gratis og open source. Ingen reklamer, ingen konto, ingen sporing.
 • Din position, gemte steder og søgning, hver i sin egen tidszone
 • Svensk, engelsk, norsk, dansk og finsk
 
-Privatliv: kun omtrentlig position, afrundet til omkring en kilometer, før den forlader telefonen. Ingen Google Play-tjenester nødvendige.
+Privatliv: kun omtrentlig position, afrundet til omkring en kilometer, før den forlader telefonen. Kræver ikke Google Play-tjenester.
 
 Koden er LGPL-3.0. Appikonet, vejrikonerne og de tegnede himle er grafik med alle rettigheder forbeholdt.
