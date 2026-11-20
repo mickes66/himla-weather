@@ -572,5 +572,14 @@
   "aboutSourceCodeHint": "Åpen kildekode på GitHub (LGPL-3.0)",
   "aboutCoffee": "Spander en kaffe",
   "aboutCoffeeHint": "Støtt appen via Buy Me a Coffee",
-  "aboutPrivacyPublic": "Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Regnradaren, farevarslene fra MET Norway, FMI og DMI, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com)."
+  "aboutPrivacyPublic": "Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Regnradaren, farevarslene fra MET Norway, FMI og DMI, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com).",
+  "placeNorth": "{city} nord",
+  "placeSouth": "{city} sør",
+  "placeEast": "{city} øst",
+  "placeWest": "{city} vest",
+  "placeNorthEast": "{city} nordøst",
+  "placeNorthWest": "{city} nordvest",
+  "placeSouthEast": "{city} sørøst",
+  "placeSouthWest": "{city} sørvest",
+  "placeCentre": "{city} sentrum"
 }

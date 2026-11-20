@@ -3178,5 +3178,86 @@
   "aboutPrivacyPublic": "Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna från MET Norway, FMI och DMI, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).",
   "@aboutPrivacyPublic": {
     "description": "Integritet på Om appen i det offentliga bygget (ingen Feedback)."
+  },
+  "placeNorth": "Norra {city}",
+  "@placeNorth": {
+    "description": "Ortnamnet när OpenStreetMaps stadsområde heter Norr (Malmö).",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSouth": "Södra {city}",
+  "@placeSouth": {
+    "description": "Ortnamnet när stadsområdet heter Söder (Malmö).",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeEast": "Östra {city}",
+  "@placeEast": {
+    "description": "Ortnamnet när stadsområdet heter Öster (Malmö).",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeWest": "Västra {city}",
+  "@placeWest": {
+    "description": "Ortnamnet när stadsområdet heter Väster (Malmö).",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNorthEast": "Nordöstra {city}",
+  "@placeNorthEast": {
+    "description": "Ortnamnet när stadsområdet heter Nordost (Göteborg).",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNorthWest": "Nordvästra {city}",
+  "@placeNorthWest": {
+    "description": "Ortnamnet när stadsområdet heter Nordväst.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSouthEast": "Sydöstra {city}",
+  "@placeSouthEast": {
+    "description": "Ortnamnet när stadsområdet heter Sydost.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSouthWest": "Sydvästra {city}",
+  "@placeSouthWest": {
+    "description": "Ortnamnet när stadsområdet heter Sydväst (Göteborg).",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "placeCentre": "{city} centrum",
+  "@placeCentre": {
+    "description": "Ortnamnet när stadsområdet heter Centrum (Göteborg) eller Innerstaden (Malmö).",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -31,8 +31,8 @@ Where Himla Weather's data comes from, under which license, and the limits the a
 
 ## Place names
 
-- The phone's own geocoder (Android's `Geocoder`).
-- Otherwise **OpenStreetMap Nominatim** (data © OpenStreetMap contributors, ODbL): at most one call per second for the whole app, so only as a fallback, through the server, which caches the answers for 30 days.
+- **OpenStreetMap Nominatim** (data © OpenStreetMap contributors, ODbL), through the server, which caches the answers for 30 days per ~1 km square (Nominatim allows at most one call per second for the whole app); the phone keeps each name too. The town or village, and in Gothenburg, Stockholm and Malmö the city area (Hisingen, Södermalm, Norra Malmö): Google's smallest place is often a small district, and with an approximate location it was often the neighbouring one.
+- Only when the server doesn't answer: the phone's own geocoder (Android's `Geocoder`).
 
 ## Sky and calendar
 

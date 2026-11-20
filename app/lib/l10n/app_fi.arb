@@ -572,5 +572,14 @@
   "aboutSourceCodeHint": "Avoin lähdekoodi GitHubissa (LGPL-3.0)",
   "aboutCoffee": "Tarjoa kahvit",
   "aboutCoffeeHint": "Tue sovellusta Buy Me a Coffeen kautta",
-  "aboutPrivacyPublic": "Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Sadetutka, MET Norwayn, Ilmatieteen laitoksen ja DMI:n säävaroitukset, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com)."
+  "aboutPrivacyPublic": "Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Sadetutka, MET Norwayn, Ilmatieteen laitoksen ja DMI:n säävaroitukset, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com).",
+  "placeNorth": "Pohjois-{city}",
+  "placeSouth": "Etelä-{city}",
+  "placeEast": "Itä-{city}",
+  "placeWest": "Länsi-{city}",
+  "placeNorthEast": "Koillis-{city}",
+  "placeNorthWest": "Luoteis-{city}",
+  "placeSouthEast": "Kaakkois-{city}",
+  "placeSouthWest": "Lounais-{city}",
+  "placeCentre": "{city}, keskusta"
 }

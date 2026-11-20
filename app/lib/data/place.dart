@@ -11,25 +11,34 @@ import 'language.dart';
 
 const _channel = MethodChannel('vader/position');
 
-/// Ortnamnet för en position (stadsnivå, på appens språk: "Göteborg" eller
-/// "Gothenburg"): från telefonens egen tjänst (Androids Geocoder), och bara
-/// om telefonen saknar den eller inte har någon ort från OpenStreetMaps
-/// Nominatim (på bynivå: "Ärla"), vars villkor inte
-/// tål många användare. Sparas per avrundad position och språk, så att samma
-/// plats bara slås upp en gång. null om det inte går.
+/// Ortnamnet för en position på appens språk ("Göteborg" eller "Gothenburg",
+/// i de stora städerna stadsområdet: "Hisingen", se osmPlaceName): från
+/// OpenStreetMaps Nominatim via appens server, som sparar svaret så att
+/// Nominatims gräns räcker. Telefonens egen tjänst (Androids Geocoder) bara
+/// när servern inte svarar: Googles minsta ort är ofta en liten stadsdel
+/// ("Tuve" vid Hisings Backa, "Solhem" i Mölndal), och med en position som
+/// är ungefärlig på ett par kilometer blev det ofta grannens (en testare
+/// 2026-11-20). Sparas per avrundad position och språk, så att samma plats
+/// bara slås upp en gång. null om det inte går.
 Future<String?> placeName(double lat, double lon) async {
   final lang = Language.current;
-  // "ort2": sparade namn från före 1.6.1 kan vara kommunen i stället för
-  // byn (OpenStreetMap på stadsnivå gav "Eskilstuna" i Ärla) eller länet;
-  // de slås upp en gång till.
+  // "ort3": sparade namn från före 1.9.1 kan vara Googles små stadsdelar
+  // (och från före 1.6.1 kommunen eller länet); de slås upp en gång till.
   final key = lang == 'sv'
-      ? 'ort2:${coarse(lat)},${coarse(lon)}'
-      : 'ort2:$lang:${coarse(lat)},${coarse(lon)}';
+      ? 'ort3:${coarse(lat)},${coarse(lon)}'
+      : 'ort3:$lang:${coarse(lat)},${coarse(lon)}';
   final prefs = await SharedPreferences.getInstance();
   final cached = prefs.getString(key);
   if (cached != null && !isRegion(cached)) return shortPlaceName(cached);
+  final (osmName, country) = await _nominatim(lat, lon, lang);
+  if (osmName != null && osmName.isNotEmpty) {
+    await _saveCountry(prefs, lat, lon, country);
+    await prefs.setString(key, osmName);
+    return shortPlaceName(osmName);
+  }
+  // Servern svarade inte: telefonens tjänst, men namnet sparas inte, så att
+  // nästa gång frågar servern igen.
   String? name;
-  var present = false;
   try {
     // Med tidsgräns: microG:s Geocoder (LineageOS utan Google) svarade
     // aldrig, och appen visade "Din plats" för alltid (2026-11-10).
@@ -40,7 +49,6 @@ Future<String?> placeName(double lat, double lon) async {
           'lang': lang,
         })
         .timeout(const Duration(seconds: 8));
-    present = m?['present'] == true;
     name = m?['name'] as String?;
     await _saveCountry(prefs, lat, lon, m?['country'] as String?);
   } on MissingPluginException {
@@ -48,17 +56,80 @@ Future<String?> placeName(double lat, double lon) async {
   } on PlatformException {
     // tjänsten svarade inte
   } on TimeoutException {
-    // tjänsten svarade inte i tid: OpenStreetMap nedan
+    // tjänsten svarade inte i tid
   }
-  // Utan ort från telefonen (eller bara länet, från appar före 1.6.1):
-  // OpenStreetMap.
-  if (!present || name == null || isRegion(name)) {
-    final (osmName, country) = await _nominatim(lat, lon, lang);
-    name = osmName ?? name;
-    await _saveCountry(prefs, lat, lon, country);
+  if (name == null || name.isEmpty || isRegion(name)) return null;
+  return shortPlaceName(name);
+}
+
+/// Städerna där OpenStreetMaps city_district är kommunens stadsområden,
+/// stora nog för en position som är ungefärlig på ett par kilometer
+/// (Göteborgs fyra, Stockholms stadsdelsområden, Malmös fem), på appens
+/// språk. Inte andra städer: Linköping har kyrkodistrikt där
+/// ("Linköpings domkyrkodistrikt"), Umeå "Centrala stan" (2026-11-20).
+const _districtCities = {
+  'G\u00f6teborg',
+  'Gothenburg',
+  'Stockholm',
+  'Tukholma',
+  'Malm\u00f6',
+  'Malm\u00f8',
+};
+
+/// Ortnamnet ur Nominatims adress: stadsområdet i Göteborg, Stockholm och
+/// Malmö ("Hisingen", "Södermalm", "Norra Malmö"), annars staden, byn eller
+/// kommunen ("Mölndal", "Ärla"), sist [fallback] (svarets namn).
+String? osmPlaceName(Map<String, dynamic> address, {String? fallback}) {
+  final city = address['city'] as String?;
+  final district = address['city_district'] as String?;
+  if (city != null &&
+      district != null &&
+      address['country_code'] == 'se' &&
+      _districtCities.contains(city)) {
+    return districtName(district, city);
   }
-  if (name != null && name.isNotEmpty) await prefs.setString(key, name);
-  return name == null ? null : shortPlaceName(name);
+  return (address['city'] ??
+          address['town'] ??
+          address['village'] ??
+          address['municipality'] ??
+          fallback)
+      as String?;
+}
+
+/// Stadsområdets namn som ett ortnamn: väderstrecken och centrum med
+/// stadens namn ("Norr" ensamt ser ut som ett fel), Stockholms
+/// "Södermalms stadsdelsområde" som "Södermalm", resten som det står.
+String districtName(String district, String city) {
+  final d = district.trim();
+  switch (d.toLowerCase()) {
+    case 'norr':
+      return tr.placeNorth(city);
+    case 's\u00f6der':
+      return tr.placeSouth(city);
+    case '\u00f6ster':
+      return tr.placeEast(city);
+    case 'v\u00e4ster':
+      return tr.placeWest(city);
+    case 'nordost':
+      return tr.placeNorthEast(city);
+    case 'nordv\u00e4st':
+      return tr.placeNorthWest(city);
+    case 'sydost':
+      return tr.placeSouthEast(city);
+    case 'sydv\u00e4st':
+      return tr.placeSouthWest(city);
+    case 'centrum':
+    case 'innerstaden':
+      return tr.placeCentre(city);
+  }
+  const suffix = ' stadsdelsomr\u00e5de';
+  if (d.endsWith(suffix)) {
+    // Genitiv-s bort: "Kungsholmens" → "Kungsholmen". Inget av Stockholms
+    // stadsdelsområden slutar på s på riktigt.
+    final base = d.substring(0, d.length - suffix.length);
+    return base.endsWith('s') ? base.substring(0, base.length - 1) : base;
+  }
+  return d;
 }
 
 /// Ett län eller en region, inte en ort: "Södermanlands län",
@@ -175,13 +246,7 @@ Future<(String?, String?)> _nominatim(
     final json =
         jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     final a = (json['address'] as Map?)?.cast<String, dynamic>() ?? {};
-    final name =
-        (a['city'] ??
-                a['town'] ??
-                a['village'] ??
-                a['municipality'] ??
-                json['name'])
-            as String?;
+    final name = osmPlaceName(a, fallback: json['name'] as String?);
     return (name, a['country_code'] as String?);
   } catch (_) {
     return (null, null);

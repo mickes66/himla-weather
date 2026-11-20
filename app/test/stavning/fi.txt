@@ -47,3 +47,8 @@ Coffeen
 GitHubissa
 LGPL
 Martinpäivän
+Kaakkois
+Koillis
+Lounais
+Luoteis
+Pohjois

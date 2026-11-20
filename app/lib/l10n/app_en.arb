@@ -572,5 +572,14 @@
   "aboutSourceCodeHint": "Open source on GitHub (LGPL-3.0)",
   "aboutCoffee": "Buy a coffee",
   "aboutCoffeeHint": "Support the app through Buy Me a Coffee",
-  "aboutPrivacyPublic": "The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings from MET Norway, FMI and DMI, road conditions, cloud cover right now and place names are fetched anonymously through the app's own server (api.himlaweather.com)."
+  "aboutPrivacyPublic": "The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings from MET Norway, FMI and DMI, road conditions, cloud cover right now and place names are fetched anonymously through the app's own server (api.himlaweather.com).",
+  "placeNorth": "North {city}",
+  "placeSouth": "South {city}",
+  "placeEast": "East {city}",
+  "placeWest": "West {city}",
+  "placeNorthEast": "Northeast {city}",
+  "placeNorthWest": "Northwest {city}",
+  "placeSouthEast": "Southeast {city}",
+  "placeSouthWest": "Southwest {city}",
+  "placeCentre": "Central {city}"
 }
