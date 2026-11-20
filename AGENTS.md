@@ -13,6 +13,7 @@ Notes for coding agents working on Himla Weather. People: see [docs/DEVELOPMENT.
 
 ```sh
 cd app && flutter analyze && TZ=Europe/Stockholm flutter test
+cd app && flutter build apk --config-only          # once, makes android/gradlew
 cd app/android && ./gradlew :app:testDebugUnitTest
 cd worker && npm test
 cd app && flutter build apk --release --split-per-abi    # arm64 APK is the one that matters

@@ -59,6 +59,7 @@ No API keys are built into the app; they live on the server (`worker/`).
 cd app
 flutter analyze
 TZ=Europe/Stockholm flutter test
+flutter build apk --config-only                   # once: makes android/gradlew
 cd android && ./gradlew :app:testDebugUnitTest    # Kotlin
 cd worker && npm install && npm test               # the server, against fake sources
 ```
