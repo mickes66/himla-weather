@@ -23,7 +23,9 @@ import io.flutter.plugin.common.MethodChannel
  * Grov position (ungefär 1 km) via Androids egen LocationManager, utan
  * Google Play-tjänster. Kanalen "vader/position":
  *   last    → senast kända position eller null, direkt
- *   current → en ny position (eller null efter TIMEOUT_MS)
+ *   current → en ny position (eller null efter TIMEOUT_MS); med
+ *             {"patient": true} väntar den längre när telefonen saknar
+ *             nätverksplats (locateTimeoutMs)
  *   placeName → ortnamnet för {lat, lon} från telefonens Geocoder
  * last och current ber om behörighet först om den saknas; nekas den blir
  * svaret null.
@@ -249,7 +251,9 @@ class HimlaActivity : FlutterActivity() {
                         when {
                             !granted -> result.success(null)
                             call.method == "last" -> result.success(last()?.let(::toMap))
-                            else -> current { result.success(it?.let(::toMap)) }
+                            else -> current(call.argument<Boolean>("patient") == true) {
+                                result.success(it?.let(::toMap))
+                            }
                         }
                     }
                     else -> result.notImplemented()
@@ -293,8 +297,12 @@ class HimlaActivity : FlutterActivity() {
     private fun last(): Location? =
         providers().mapNotNull { manager.getLastKnownLocation(it) }.maxByOrNull { it.time }
 
+    /** Om telefonen kan ge en position ur wifi och mobilmaster (inte bara GPS). */
+    private fun networkLocation(): Boolean =
+        runCatching { manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) }.getOrDefault(false)
+
     @Suppress("MissingPermission", "DEPRECATION")
-    private fun current(done: (Location?) -> Unit) {
+    private fun current(patient: Boolean = false, done: (Location?) -> Unit) {
         val provider = providers().firstOrNull { it != LocationManager.PASSIVE_PROVIDER }
             ?: return done(last())
         var finished = false
@@ -305,7 +313,7 @@ class HimlaActivity : FlutterActivity() {
             }
         }
         val cancel = CancellationSignal()
-        handler.postDelayed({ cancel.cancel(); finish(null) }, TIMEOUT_MS)
+        handler.postDelayed({ cancel.cancel(); finish(null) }, locateTimeoutMs(patient, networkLocation()))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             manager.getCurrentLocation(provider, cancel, mainExecutor) { finish(it) }
         } else {
@@ -354,9 +362,22 @@ class HimlaActivity : FlutterActivity() {
     companion object {
         private const val REQUEST = 1
         private const val NOTIFY_REQUEST = 2
-        private const val TIMEOUT_MS = 10_000L
+        const val TIMEOUT_MS = 10_000L
+        const val PATIENT_MS = 60_000L
 
         // Appens id före 1.6.1-alpha.
         private const val OLD_APP = "se.mickes66.vader"
     }
 }
+
+/**
+ * Hur länge appen väntar på en ny position. Utan nätverksplats (GrapheneOS
+ * har den avstängd från början, LineageOS utan microG saknar den, andra
+ * Android om Googles platsnoggrannhet är av) finns bara GPS, som från kallt
+ * läge ofta behöver mer än tio sekunder även utomhus: appen visade
+ * reservplatsen fast telefonen kunde fått en position (2026-11-20). Den
+ * långa väntan bara för kollen om telefonen flyttat sig ([patient]), som
+ * inte håller upp skärmen; starten väntar som förut.
+ */
+internal fun locateTimeoutMs(patient: Boolean, network: Boolean): Long =
+    if (patient && !network) HimlaActivity.PATIENT_MS else HimlaActivity.TIMEOUT_MS

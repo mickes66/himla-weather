@@ -50,9 +50,9 @@ class Position {
 const _channel = MethodChannel('vader/position');
 const _eskilstuna = Position(59.37, 16.51, fallback: true);
 
-Future<Position?> _ask(String method) async {
+Future<Position?> _ask(String method, [Map<String, Object?>? args]) async {
   try {
-    final m = await _channel.invokeMapMethod<String, dynamic>(method);
+    final m = await _channel.invokeMapMethod<String, dynamic>(method, args);
     if (m == null) return null;
     return Position((m['lat'] as num).toDouble(), (m['lon'] as num).toDouble());
   } on MissingPluginException {
@@ -68,8 +68,10 @@ Future<Position> currentPosition() async =>
     await _ask('current') ?? _eskilstuna;
 
 /// En ny position, eller null om telefonen inte ger någon (ingen Eskilstuna
-/// här: används för att se om telefonen flyttat sig).
-Future<Position?> newPosition() => _ask('current');
+/// här: används för att se om telefonen flyttat sig). Väntar upp till en
+/// minut när telefonen bara har GPS (HimlaActivity.locateTimeoutMs): den
+/// håller inte upp skärmen, och vädret byts när positionen kommer.
+Future<Position?> newPosition() => _ask('current', {'patient': true});
 
 /// Avståndet i km mellan två positioner (räcker för några mil).
 double kmBetween(Position a, Position b) {
