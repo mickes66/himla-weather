@@ -2404,4 +2404,49 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get aboutPrivacyPublic =>
       'Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Regnradaren, farevarslene fra MET Norway, FMI og DMI, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com).';
+
+  @override
+  String placeNorth(String city) {
+    return '$city nord';
+  }
+
+  @override
+  String placeSouth(String city) {
+    return '$city sør';
+  }
+
+  @override
+  String placeEast(String city) {
+    return '$city øst';
+  }
+
+  @override
+  String placeWest(String city) {
+    return '$city vest';
+  }
+
+  @override
+  String placeNorthEast(String city) {
+    return '$city nordøst';
+  }
+
+  @override
+  String placeNorthWest(String city) {
+    return '$city nordvest';
+  }
+
+  @override
+  String placeSouthEast(String city) {
+    return '$city sørøst';
+  }
+
+  @override
+  String placeSouthWest(String city) {
+    return '$city sørvest';
+  }
+
+  @override
+  String placeCentre(String city) {
+    return '$city sentrum';
+  }
 }

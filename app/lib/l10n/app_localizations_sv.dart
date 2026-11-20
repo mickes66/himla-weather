@@ -2399,4 +2399,49 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get aboutPrivacyPublic =>
       'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna från MET Norway, FMI och DMI, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).';
+
+  @override
+  String placeNorth(String city) {
+    return 'Norra $city';
+  }
+
+  @override
+  String placeSouth(String city) {
+    return 'Södra $city';
+  }
+
+  @override
+  String placeEast(String city) {
+    return 'Östra $city';
+  }
+
+  @override
+  String placeWest(String city) {
+    return 'Västra $city';
+  }
+
+  @override
+  String placeNorthEast(String city) {
+    return 'Nordöstra $city';
+  }
+
+  @override
+  String placeNorthWest(String city) {
+    return 'Nordvästra $city';
+  }
+
+  @override
+  String placeSouthEast(String city) {
+    return 'Sydöstra $city';
+  }
+
+  @override
+  String placeSouthWest(String city) {
+    return 'Sydvästra $city';
+  }
+
+  @override
+  String placeCentre(String city) {
+    return '$city centrum';
+  }
 }

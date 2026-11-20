@@ -2414,4 +2414,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutPrivacyPublic =>
       'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings from MET Norway, FMI and DMI, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com).';
+
+  @override
+  String placeNorth(String city) {
+    return 'North $city';
+  }
+
+  @override
+  String placeSouth(String city) {
+    return 'South $city';
+  }
+
+  @override
+  String placeEast(String city) {
+    return 'East $city';
+  }
+
+  @override
+  String placeWest(String city) {
+    return 'West $city';
+  }
+
+  @override
+  String placeNorthEast(String city) {
+    return 'Northeast $city';
+  }
+
+  @override
+  String placeNorthWest(String city) {
+    return 'Northwest $city';
+  }
+
+  @override
+  String placeSouthEast(String city) {
+    return 'Southeast $city';
+  }
+
+  @override
+  String placeSouthWest(String city) {
+    return 'Southwest $city';
+  }
+
+  @override
+  String placeCentre(String city) {
+    return 'Central $city';
+  }
 }

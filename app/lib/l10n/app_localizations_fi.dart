@@ -2414,4 +2414,49 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get aboutPrivacyPublic =>
       'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Sadetutka, MET Norwayn, Ilmatieteen laitoksen ja DMI:n säävaroitukset, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com).';
+
+  @override
+  String placeNorth(String city) {
+    return 'Pohjois-$city';
+  }
+
+  @override
+  String placeSouth(String city) {
+    return 'Etelä-$city';
+  }
+
+  @override
+  String placeEast(String city) {
+    return 'Itä-$city';
+  }
+
+  @override
+  String placeWest(String city) {
+    return 'Länsi-$city';
+  }
+
+  @override
+  String placeNorthEast(String city) {
+    return 'Koillis-$city';
+  }
+
+  @override
+  String placeNorthWest(String city) {
+    return 'Luoteis-$city';
+  }
+
+  @override
+  String placeSouthEast(String city) {
+    return 'Kaakkois-$city';
+  }
+
+  @override
+  String placeSouthWest(String city) {
+    return 'Lounais-$city';
+  }
+
+  @override
+  String placeCentre(String city) {
+    return '$city, keskusta';
+  }
 }

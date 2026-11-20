@@ -3541,6 +3541,60 @@ abstract class AppLocalizations {
   /// In sv, this message translates to:
   /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna från MET Norway, FMI och DMI, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).'**
   String get aboutPrivacyPublic;
+
+  /// Ortnamnet när OpenStreetMaps stadsområde heter Norr (Malmö).
+  ///
+  /// In sv, this message translates to:
+  /// **'Norra {city}'**
+  String placeNorth(String city);
+
+  /// Ortnamnet när stadsområdet heter Söder (Malmö).
+  ///
+  /// In sv, this message translates to:
+  /// **'Södra {city}'**
+  String placeSouth(String city);
+
+  /// Ortnamnet när stadsområdet heter Öster (Malmö).
+  ///
+  /// In sv, this message translates to:
+  /// **'Östra {city}'**
+  String placeEast(String city);
+
+  /// Ortnamnet när stadsområdet heter Väster (Malmö).
+  ///
+  /// In sv, this message translates to:
+  /// **'Västra {city}'**
+  String placeWest(String city);
+
+  /// Ortnamnet när stadsområdet heter Nordost (Göteborg).
+  ///
+  /// In sv, this message translates to:
+  /// **'Nordöstra {city}'**
+  String placeNorthEast(String city);
+
+  /// Ortnamnet när stadsområdet heter Nordväst.
+  ///
+  /// In sv, this message translates to:
+  /// **'Nordvästra {city}'**
+  String placeNorthWest(String city);
+
+  /// Ortnamnet när stadsområdet heter Sydost.
+  ///
+  /// In sv, this message translates to:
+  /// **'Sydöstra {city}'**
+  String placeSouthEast(String city);
+
+  /// Ortnamnet när stadsområdet heter Sydväst (Göteborg).
+  ///
+  /// In sv, this message translates to:
+  /// **'Sydvästra {city}'**
+  String placeSouthWest(String city);
+
+  /// Ortnamnet när stadsområdet heter Centrum (Göteborg) eller Innerstaden (Malmö).
+  ///
+  /// In sv, this message translates to:
+  /// **'{city} centrum'**
+  String placeCentre(String city);
 }
 
 class _AppLocalizationsDelegate
