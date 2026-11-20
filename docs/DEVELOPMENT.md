@@ -97,6 +97,10 @@ The app's own artwork is **not free** ([LICENSE-ARTWORK](../LICENSE-ARTWORK)); e
 - The widget pictures: `--plain-name "bild widgetikoner"`, copy `<folder>/widgetikoner/*.png` to `scripts/widgetbilder/ikoner/`, then `python3 scripts/widgetbilder/rita.py`.
 - The free pictures in `app/free-art/`: do the same on a copy where `scripts/free-art.sh` has been run, and copy the results into `app/free-art/` at the same paths.
 
+## Other tools
+
+- `scripts/varningslander.py` makes the outlines of Norway, Finland and Denmark that decide when the app asks for their warnings (`lib/data/warning_outlines.dart` and `WarningOutlines.kt`), from Natural Earth.
+
 ## Privacy rules for code
 
 - Round the location to two decimals (about 1 km) before it leaves the phone.
