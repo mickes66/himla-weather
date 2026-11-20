@@ -16,6 +16,7 @@
 <img src="docs/assets/screenshots/01-home-light.png" alt="Home screen on a sunny day" width="300">
 <img src="docs/assets/screenshots/02-home-dark.png" alt="A rainy night, dark" width="300">
 <img src="docs/assets/screenshots/03-rain-radar.png" alt="Partly cloudy at dawn, with the rain radar: short shower in 15 min" width="300">
+<img src="docs/assets/screenshots/07-road-weather.png" alt="Snow, a snowfall warning and slippery roads nearby" width="300">
 
 </div>
 
@@ -67,7 +68,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 <img src="docs/assets/screenshots/09-widgets.png" alt="Home-screen widgets" width="300">
 <img src="docs/assets/screenshots/05-notifications.png" alt="Notifications: rain on its way, the morning weather, winter tyres" width="300">
 <img src="docs/assets/screenshots/06-warning.png" alt="An orange wind warning" width="300">
-<img src="docs/assets/screenshots/07-road-weather.png" alt="Snow warning and road conditions nearby" width="300">
+<img src="docs/assets/screenshots/10-road-sheet.png" alt="All road stretches nearby with slippery roads, from Trafikverket" width="300">
 <img src="docs/assets/screenshots/08-settings.png" alt="Settings for notifications" width="300">
 </div>
 

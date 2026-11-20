@@ -16,6 +16,7 @@
 <img src="docs/assets/screenshots/01-home-light.png" alt="Startskärmen en solig dag" width="300">
 <img src="docs/assets/screenshots/02-home-dark.png" alt="En regnig natt, mörkt" width="300">
 <img src="docs/assets/screenshots/03-rain-radar.png" alt="Halvklart i gryningen, med regnradarn: kort skur om 15 min" width="300">
+<img src="docs/assets/screenshots/07-road-weather.png" alt="Snö, varning för snöfall och halka i närheten" width="300">
 
 </div>
 
@@ -67,7 +68,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 <img src="docs/assets/screenshots/09-widgets.png" alt="Widgetar på hemskärmen" width="300">
 <img src="docs/assets/screenshots/05-notifications.png" alt="Notiser: regn på väg, dagens väder på morgonen, vinterdäck" width="300">
 <img src="docs/assets/screenshots/06-warning.png" alt="En orange varning för vind" width="300">
-<img src="docs/assets/screenshots/07-road-weather.png" alt="Snövarning och väglag i närheten" width="300">
+<img src="docs/assets/screenshots/10-road-sheet.png" alt="Alla vägsträckor i närheten med halka, från Trafikverket" width="300">
 <img src="docs/assets/screenshots/08-settings.png" alt="Inställningar för notiser" width="300">
 </div>
 
