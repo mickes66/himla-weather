@@ -9,11 +9,12 @@
 - **Henger med på turen:** appen ber nå om nøyaktig posisjon, slik at
   den henger med når du for eksempel kjører bil, og viser stedene du
   passerer. Den nøyaktige posisjonen brukes bare inne i telefonen. Den
-  rundes straks av til omtrent én kilometer, og det som sendes til
-  serverne er fortsatt en omtrentlig og anonym posisjon, akkurat som før.
-  Mens appen er åpen, sjekker den hvor du er annethvert minutt. Beholder
-  du omtrentlig posisjon, gir Android bare en ny posisjon hvert tiende
-  minutt, og da kan stedsnavnet henge etter i bilen.
+  rundes straks av til omtrent én kilometer av hensyn til brukerens
+  personvern, og det som sendes til serverne er fortsatt en omtrentlig
+  og anonym posisjon, akkurat som før. Mens appen er åpen, sjekker den
+  hvor du er annethvert minutt. Beholder du omtrentlig posisjon, gir
+  Android bare en ny posisjon hvert tiende minutt, og da kan stedsnavnet
+  henge etter i bilen.
 
 ## 1.9.1-alpha (2026-11-20)
 

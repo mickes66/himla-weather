@@ -5,11 +5,11 @@
 - **Följer med på resan:** appen ber nu om exakt plats, så att den
   hänger med när du till exempel kör bil och visar orterna du passerar.
   Den exakta platsen används bara inne i telefonen. Den avrundas direkt
-  till ungefär en kilometer, och det som skickas till servrarna är
-  fortfarande en ungefärlig och anonym plats, precis som förut. Medan
-  appen är öppen kollar den var du är varannan minut. Behåller du
-  ungefärlig plats ger Android bara en ny position var tionde minut, och
-  då kan ortnamnet hamna efter i bilen.
+  till ungefär en kilometer för användarens integritet, och det som
+  skickas till servrarna är fortfarande en ungefärlig och anonym plats,
+  precis som förut. Medan appen är öppen kollar den var du är varannan
+  minut. Behåller du ungefärlig plats ger Android bara en ny position
+  var tionde minut, och då kan ortnamnet hamna efter i bilen.
 
 ## 1.9.1-alpha (2026-11-20)
 
