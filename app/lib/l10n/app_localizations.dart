@@ -3425,7 +3425,7 @@ abstract class AppLocalizations {
   /// Välkomsten, sida 3.
   ///
   /// In sv, this message translates to:
-  /// **'Strax frågar telefonen om din plats och om notiser. Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer, och inget om dig sparas på någon server. Notiserna säger till när regn är på väg, vid vädervarningar och när det är dags att byta däck, och ger dagens väder morgon, middag och kväll. Allt går att ändra under Inställningar.'**
+  /// **'Strax frågar telefonen om din plats och om notiser. Välj gärna exakt plats, så hänger appen med när du till exempel kör bil. Den exakta platsen stannar i telefonen. För din integritet avrundas den direkt till ungefär en kilometer, så det som skickas till servrarna är bara en ungefärlig och anonym plats, och inget om dig sparas på någon server.\n\nNotiserna säger till när regn är på väg, vid vädervarningar och när det är dags att byta däck, och ger dagens väder morgon, middag och kväll. Allt går att ändra under Inställningar.'**
   String get welcomeAskText;
 
   /// Knapp i välkomsten.

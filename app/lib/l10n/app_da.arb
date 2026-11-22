@@ -553,7 +553,7 @@
   "welcomeUseTitle": "Træk og tryk",
   "welcomeUseText": "Træk ned på startsiden for at hente det nyeste. Tryk på infoboksene for mere: time for time, dagene fremover, regnen og pollen. Under Steder i menuen skifter du sted eller gemmer flere.",
   "welcomeAskTitle": "Position og notifikationer",
-  "welcomeAskText": "Om lidt spørger telefonen om din position og om notifikationer. Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, og intet om dig gemmes på nogen server. Notifikationerne siger til, når der er regn på vej, ved vejrvarsler og når det er tid til at skifte dæk, og giver dagens vejr morgen, middag og aften. Alt kan ændres under Indstillinger.",
+  "welcomeAskText": "Om lidt spørger telefonen om din position og om notifikationer. Vælg gerne præcis position, så følger appen med, når du for eksempel kører bil. Den præcise position bliver på telefonen. Af hensyn til dit privatliv rundes den straks af til omkring en kilometer, så det, der sendes til serverne, kun er en omtrentlig og anonym position, og intet om dig gemmes på nogen server.\n\nNotifikationerne siger til, når der er regn på vej, ved vejrvarsler og når det er tid til at skifte dæk, og giver dagens vejr morgen, middag og aften. Alt kan ændres under Indstillinger.",
   "welcomeSkip": "Spring over",
   "welcomeNext": "Næste",
   "welcomeStart": "Kom i gang",

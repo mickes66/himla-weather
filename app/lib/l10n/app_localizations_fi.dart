@@ -2352,7 +2352,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get welcomeAskText =>
-      'Kohta puhelin pyytää lupaa sijaintiin ja ilmoituksiin. Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen, eikä sinusta tallenneta mitään millekään palvelimelle. Ilmoitukset kertovat, kun sade on tulossa, säävaroituksista ja kun on aika vaihtaa renkaat, ja kertovat päivän sään aamulla, keskipäivällä ja illalla. Kaiken voi muuttaa asetuksissa.';
+      'Kohta puhelin pyytää lupaa sijaintiin ja ilmoituksiin. Valitse mieluiten tarkka sijainti, niin sovellus pysyy mukana esimerkiksi autolla ajaessa. Tarkka sijainti pysyy puhelimessa. Yksityisyytesi suojaamiseksi se pyöristetään heti noin kilometrin tarkkuuteen, joten palvelimille lähtee vain likimääräinen ja nimetön sijainti, eikä sinusta tallenneta mitään millekään palvelimelle.\n\nIlmoitukset kertovat, kun sade on tulossa, säävaroituksista ja kun on aika vaihtaa renkaat, ja kertovat päivän sään aamulla, keskipäivällä ja illalla. Kaiken voi muuttaa asetuksissa.';
 
   @override
   String get welcomeSkip => 'Ohita';
