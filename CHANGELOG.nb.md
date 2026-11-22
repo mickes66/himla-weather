@@ -4,6 +4,18 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## Kommende
+
+- **Vind om natten:** blåser det bare midt på natten, sier tipset «hold
+  på lua hvis du er ute da», siden de fleste sover. Blåser det også når
+  folk er våkne, gjelder tipset det tidspunktet.
+- **I morgen tidlig:** klokkeslett fra 6 til 8 heter nå «i morgen tidlig
+  rundt kl. 7» i stedet for «i morgen formiddag».
+- **Velkomstsiden** forklarer hvorfor appen ber om nøyaktig posisjon:
+  den blir på telefonen og rundes av til omtrent én kilometer av hensyn
+  til personvernet ditt, så serverne får bare en omtrentlig og anonym
+  posisjon.
+
 ## 1.9.2-alpha (2026-11-22)
 
 - **Henger med på turen:** appen ber nå om nøyaktig posisjon, slik at

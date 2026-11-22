@@ -5,6 +5,19 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **Wind at night:** if it is only windy in the middle of the night, the
+  tip says "hold on to your hat if you're out then", since most people
+  are asleep. If it is also windy while people are awake, the tip names
+  that time.
+- **Early morning:** in Swedish, Norwegian, Danish and Finnish, times
+  from 6 to 8 now say "early tomorrow" rather than "tomorrow forenoon".
+  English already said "tomorrow morning".
+- **The welcome page** explains why the app asks for precise location:
+  it stays on your phone and is rounded to about a kilometre for your
+  privacy, so the servers only get an approximate, anonymous location.
+
 ## 1.9.2-alpha (2026-11-22)
 
 - **Keeps up on the road:** the app now asks for precise location, so it

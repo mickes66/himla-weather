@@ -6,6 +6,19 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## Tulossa
+
+- **Tuuli yöllä:** jos tuulee vain keskellä yötä, vinkki sanoo "pidä
+  pipostasi kiinni, jos olet silloin ulkona", koska useimmat nukkuvat.
+  Jos tuulee myös silloin, kun ihmiset ovat hereillä, vinkki koskee sitä
+  aikaa.
+- **Huomenna aamulla:** kellonajat kuudesta kahdeksaan ovat nyt
+  "huomenna aamulla noin klo 7" eivätkä "huomenna aamupäivällä".
+- **Tervetulosivu** kertoo, miksi sovellus pyytää tarkkaa sijaintia: se
+  pysyy puhelimessa ja pyöristetään yksityisyytesi suojaamiseksi noin
+  kilometrin tarkkuuteen, joten palvelimille lähtee vain likimääräinen
+  ja nimetön sijainti.
+
 ## 1.9.2-alpha (2026-11-22)
 
 - **Pysyy mukana matkalla:** sovellus pyytää nyt tarkkaa sijaintia,

@@ -4,6 +4,18 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## Kommende
+
+- **Blæst om natten:** blæser det kun midt om natten, siger tippet »hold
+  fast i huen, hvis du er ude da«, da de fleste sover. Blæser det også,
+  mens folk er vågne, gælder tippet det tidspunkt.
+- **I morgen tidlig:** klokkeslæt fra 6 til 8 hedder nu »i morgen tidlig
+  omkring kl. 7« i stedet for »i morgen formiddag«.
+- **Velkomstsiden** forklarer, hvorfor appen beder om præcis position:
+  den bliver på telefonen og rundes af til omkring en kilometer af
+  hensyn til dit privatliv, så serverne kun får en omtrentlig og anonym
+  position.
+
 ## 1.9.2-alpha (2026-11-22)
 
 - **Følger med på turen:** appen beder nu om præcis position, så den

@@ -1,5 +1,16 @@
 # Ändringar
 
+## Kommande
+
+- **Blåsten på natten:** blåser det bara mitt i natten säger tipset
+  "håll i mössan om du är ute då", eftersom de flesta sover. Blåser det
+  också när folk är vakna gäller tipset den tiden.
+- **Imorgon bitti:** tider klockan 6–8 heter nu "imorgon bitti runt kl.
+  7" i stället för "imorgon förmiddag".
+- **Välkomstsidan** förklarar varför appen ber om exakt plats: den
+  stannar i telefonen och avrundas till ungefär en kilometer för din
+  integritet, så servrarna får bara en ungefärlig och anonym plats.
+
 ## 1.9.2-alpha (2026-11-22)
 
 - **Följer med på resan:** appen ber nu om exakt plats, så att den
