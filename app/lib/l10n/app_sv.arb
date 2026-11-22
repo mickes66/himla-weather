@@ -1800,9 +1800,9 @@
       }
     }
   },
-  "whenToday": "{part, select, morning{i förmiddag} afternoon{i eftermiddag} other{ikväll}} runt kl. {time}",
+  "whenToday": "{part, select, early{på morgonen} morning{i förmiddag} afternoon{i eftermiddag} other{ikväll}} runt kl. {time}",
   "@whenToday": {
-    "description": "Senare idag; part = morning, afternoon eller evening. time = clockHour.",
+    "description": "Senare idag; part = early (kl. 6–8), morning, afternoon eller evening. time = clockHour.",
     "placeholders": {
       "part": {
         "type": "String"
@@ -1812,9 +1812,9 @@
       }
     }
   },
-  "whenTomorrow": "imorgon {part, select, morning{förmiddag} afternoon{eftermiddag} other{kväll}} runt kl. {time}",
+  "whenTomorrow": "imorgon {part, select, early{bitti} morning{förmiddag} afternoon{eftermiddag} other{kväll}} runt kl. {time}",
   "@whenTomorrow": {
-    "description": "Imorgon; part = morning, afternoon eller evening. time = clockHour.",
+    "description": "Imorgon; part = early (kl. 6–8, \"bitti\"), morning, afternoon eller evening. time = clockHour.",
     "placeholders": {
       "part": {
         "type": "String"

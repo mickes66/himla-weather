@@ -2234,16 +2234,16 @@ abstract class AppLocalizations {
   /// **'inatt runt kl. {time}'**
   String whenNight(String time);
 
-  /// Senare idag; part = morning, afternoon eller evening. time = clockHour.
+  /// Senare idag; part = early (kl. 6–8), morning, afternoon eller evening. time = clockHour.
   ///
   /// In sv, this message translates to:
-  /// **'{part, select, morning{i förmiddag} afternoon{i eftermiddag} other{ikväll}} runt kl. {time}'**
+  /// **'{part, select, early{på morgonen} morning{i förmiddag} afternoon{i eftermiddag} other{ikväll}} runt kl. {time}'**
   String whenToday(String part, String time);
 
-  /// Imorgon; part = morning, afternoon eller evening. time = clockHour.
+  /// Imorgon; part = early (kl. 6–8, "bitti"), morning, afternoon eller evening. time = clockHour.
   ///
   /// In sv, this message translates to:
-  /// **'imorgon {part, select, morning{förmiddag} afternoon{eftermiddag} other{kväll}} runt kl. {time}'**
+  /// **'imorgon {part, select, early{bitti} morning{förmiddag} afternoon{eftermiddag} other{kväll}} runt kl. {time}'**
   String whenTomorrow(String part, String time);
 
   /// Längre fram.

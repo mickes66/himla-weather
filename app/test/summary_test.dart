@@ -170,7 +170,12 @@ void main() {
     // Blåser det också på dagen gäller tipset dagen, med dagens byar.
     final both = [...night, 8.0, 8.0, 8.0, 8.0, 14.0];
     final text = summary(hours([], gusts: both), now);
-    expect(text, contains('kl. 8 med byar upp till 14 m/s, håll i mössan.'));
+    expect(
+      text,
+      contains(
+        'imorgon bitti runt kl. 8 med byar upp till 14 m/s, håll i mössan.',
+      ),
+    );
     expect(text, isNot(contains('om du är ute då')));
   });
 

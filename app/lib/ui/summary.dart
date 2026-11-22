@@ -407,7 +407,10 @@ String _when(DateTime t, DateTime now) {
   // "kl. 0" ser konstigt ut.
   if (h == 0 && days <= 1) return tr.whenMidnight;
   if (h < 6 && days <= 1) return tr.whenNight(clockHour(h));
-  final part = h < 12
+  // Kl. 6–8 "imorgon bitti": "imorgon förmiddag runt kl. 6" lät konstigt.
+  final part = h < 9
+      ? 'early'
+      : h < 12
       ? 'morning'
       : h < 18
       ? 'afternoon'

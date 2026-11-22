@@ -1312,6 +1312,7 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String whenToday(String part, String time) {
     String _temp0 = intl.Intl.selectLogic(part, {
+      'early': 'på morgonen',
       'morning': 'i förmiddag',
       'afternoon': 'i eftermiddag',
       'other': 'ikväll',
@@ -1322,6 +1323,7 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String whenTomorrow(String part, String time) {
     String _temp0 = intl.Intl.selectLogic(part, {
+      'early': 'bitti',
       'morning': 'förmiddag',
       'afternoon': 'eftermiddag',
       'other': 'kväll',
