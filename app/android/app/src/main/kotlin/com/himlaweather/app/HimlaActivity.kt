@@ -22,14 +22,15 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * Grov position (ungefär 1 km) via Androids egen LocationManager, utan
- * Google Play-tjänster. Kanalen "vader/position":
+ * Position avrundad till ungefär 1 km (toMap) via Androids egen
+ * LocationManager, utan Google Play-tjänster. Kanalen "vader/position":
  *   last    → senast kända position eller null, direkt
  *   current → en ny position (eller null efter TIMEOUT_MS); med
  *             {"patient": true} väntar den längre när telefonen saknar
  *             nätverksplats (locateTimeoutMs)
  *   placeName → ortnamnet för {lat, lon} från telefonens Geocoder
- * last och current ber om behörighet först om den saknas; nekas den blir
+ * last och current ber om behörighet först om den saknas (exakt plats, en
+ * gång till för den som bara gett ungefärlig före 2.0); nekas den blir
  * svaret null.
  * Positionen sparas också för regnnotisen (RainCheck). Kanalen "vader/rain":
  *   demo               → visar en regnnotis direkt (exempel om radarn inte ser regn)
@@ -266,10 +267,27 @@ class HimlaActivity : FlutterActivity() {
     private fun granted() =
         checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
+    private fun fine() =
+        checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    /**
+     * Ber om exakt plats (Android låter användaren välja ungefärlig i samma
+     * ruta). Den som redan gett ungefärlig plats tillfrågas en gång till om
+     * exakt ("platsExakt"): med bara ungefärlig ger Android en ny position
+     * högst var tionde minut och bara ur nätet (LocationProviderManager
+     * MIN_COARSE_INTERVAL_MS, QUALITY_LOW_POWER), så appen visade Hallerna
+     * ända till Kungälv i bilen trots att man drog för att uppdatera
+     * (Sony-testaren 2026-11-22).
+     */
     private fun withPermission(then: (Boolean) -> Unit) {
-        if (granted()) return then(true)
+        val prefs = getSharedPreferences("regn", MODE_PRIVATE)
+        if (granted() && (fine() || prefs.getBoolean("platsExakt", false))) return then(true)
+        prefs.edit().putBoolean("platsExakt", true).apply()
         waiting = { then(granted()) }
-        requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQUEST)
+        requestPermissions(
+            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+            REQUEST,
+        )
     }
 
     override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
@@ -361,11 +379,18 @@ class HimlaActivity : FlutterActivity() {
         }
     }
 
+    /**
+     * Positionen avrundad till 0,01° (ungefär 1 km) innan den lämnar den
+     * här klassen: med exakt plats ska ändå inget mer exakt än förut nå
+     * appen, servrarna eller vädertjänsterna.
+     */
     private fun toMap(l: Location): Map<String, Any> {
-        RainCheck.savePosition(applicationContext, l.latitude, l.longitude)
+        val lat = RainCheck.coarse(l.latitude)
+        val lon = RainCheck.coarse(l.longitude)
+        RainCheck.savePosition(applicationContext, lat, lon)
         return mapOf(
-            "lat" to l.latitude,
-            "lon" to l.longitude,
+            "lat" to lat,
+            "lon" to lon,
             "time" to l.time,
         )
     }
@@ -398,7 +423,7 @@ internal fun locateTimeoutMs(patient: Boolean, network: Boolean): Long =
  * fused först). Utan nätverksplats GPS direkt: fused ger en grov position
  * bara ur nätverket och startade aldrig GPS:en, så en GrapheneOS-telefon
  * fick ingen position på en hel dag (2026-11-20). Android gör GPS:ens
- * position grov ändå, appen har bara ACCESS_COARSE_LOCATION.
+ * position grov om användaren bara gett ungefärlig plats.
  */
 internal fun locateProvider(enabled: List<String>, network: Boolean): String? =
     if (!network && LocationManager.GPS_PROVIDER in enabled) {

@@ -446,7 +446,7 @@ object RainCheck {
 
     // ------------------------------------------------------------- hämta
 
-    private fun coarse(d: Double) = (d * 100).roundToInt() / 100.0
+    internal fun coarse(d: Double) = (d * 100).roundToInt() / 100.0
 
     private val utc = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.ROOT).apply {
         timeZone = TimeZone.getTimeZone("UTC")

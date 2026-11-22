@@ -6,6 +6,18 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## 1.9.2-alpha (2026-11-22)
+
+- **Pysyy mukana matkalla:** sovellus pyytää nyt tarkkaa sijaintia,
+  jotta se pysyy mukana esimerkiksi autolla ajaessa ja näyttää paikat,
+  joiden ohi kuljet. Tarkkaa sijaintia käytetään vain puhelimen sisällä.
+  Se pyöristetään heti noin kilometrin tarkkuuteen, ja palvelimille
+  lähetetään edelleen likimääräinen ja nimetön sijainti, aivan kuten
+  ennenkin. Kun sovellus on auki, se tarkistaa sijaintisi kahden minuutin
+  välein. Jos pidät likimääräisen sijainnin, Android antaa uuden
+  sijainnin vain kymmenen minuutin välein, ja paikannimi voi jäädä
+  autossa jälkeen.
+
 ## 1.9.1-alpha (2026-11-20)
 
 - **Paikan nimi:** sovellus ei enää näytä pieniä kaupunginosia, jotka

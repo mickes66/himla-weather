@@ -4,6 +4,17 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## 1.9.2-alpha (2026-11-22)
+
+- **Følger med på turen:** appen beder nu om præcis position, så den
+  følger med, når du for eksempel kører bil, og viser de steder, du
+  passerer. Den præcise position bruges kun inde i telefonen. Den rundes
+  straks af til omkring en kilometer, og det, der sendes til serverne, er
+  stadig en omtrentlig og anonym position, præcis som før. Mens appen er
+  åben, tjekker den, hvor du er, hvert andet minut. Beholder du
+  omtrentlig position, giver Android kun en ny position hvert tiende
+  minut, og så kan stednavnet halte bagefter i bilen.
+
 ## 1.9.1-alpha (2026-11-20)
 
 - **Stednavnet:** appen viser ikke længere små bydele, som tit blev

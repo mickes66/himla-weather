@@ -5,6 +5,18 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## 1.9.2-alpha (2026-11-22)
+
+- **Keeps up on the road:** the app now asks for precise location, so it
+  keeps up when you are driving, for example, and shows the towns you
+  pass. The precise location is only used inside the phone. It is
+  rounded to about a kilometre straight away, and what is sent to the
+  servers is still an approximate and anonymous location, just as
+  before. While the app is open it checks where you are every two
+  minutes. If you keep approximate location, Android only gives a new
+  position every ten minutes, and the place name can fall behind in a
+  car.
+
 ## 1.9.1-alpha (2026-11-20)
 
 - **Place name:** the app no longer shows small districts that were

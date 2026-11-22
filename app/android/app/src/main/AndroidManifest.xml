@@ -1,7 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- Grov position räcker för väder (ungefär 1 km), aldrig exakt GPS. -->
+    <!-- Exakt position om användaren tillåter den: med bara ungefärlig ger
+         Android en ny position högst var tionde minut, så appen stod kvar på
+         förra orten i bilen (Hallerna ända till Kungälv, 2026-11-22). Appen
+         avrundar ändå till ungefär 1 km direkt (HimlaActivity.toMap). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <!-- Regnnotisen (RainCheck.kt). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- Dagens väder på minuten (DailyNotice.kt); utan den inom en timme.

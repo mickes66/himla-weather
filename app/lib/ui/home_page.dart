@@ -125,6 +125,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// Ritar om vid nästa minut medan platsens klocka visas.
   Timer? _minute;
 
+  /// Kollar positionen medan appen syns, så att den följer med i bilen
+  /// (_checkMoved; förut bara vid start och när appen öppnades igen).
+  Timer? _follow;
+
   bool get _preview => widget.preview != null;
 
   @override
@@ -139,6 +143,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (!_preview) {
       WidgetsBinding.instance.addObserver(this);
       _start();
+      _follow = Timer.periodic(_locateEvery, (_) {
+        if (!mounted || _loading) return;
+        if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+          return;
+        }
+        _checkMoved();
+      });
       // Nytt sedan sist eller en nyare version att hämta.
       WidgetsBinding.instance.addPostFrameCallback((_) => announce(context));
       obsEnable();
@@ -264,6 +275,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     HomeCountry.notifier.removeListener(_settingsChanged);
     WidgetsBinding.instance.removeObserver(this);
     _minute?.cancel();
+    _follow?.cancel();
     _retry?.cancel();
     super.dispose();
   }
@@ -394,8 +406,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     await _checkMoved();
   }
 
-  /// Min position: frågar telefonen efter en ny (högst var tionde minut)
-  /// och hämtar vädret på nytt om den flyttat sig mer än [_moved]. Den
+  /// Min position: frågar telefonen efter en ny (högst var [_locateEvery],
+  /// och lika ofta medan appen syns, _follow) och hämtar vädret på nytt om
+  /// den flyttat sig mer än [_moved]. Den
   /// senast kända positionen, som appen visar först för att vara snabb, är
   /// bara så ny som när någon app senast frågade efter den: en testare i
   /// Ärla fick Ärlas väder i Göteborg (2026-11-03).
@@ -414,7 +427,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
-  static const _locateEvery = Duration(minutes: 10);
+  /// Två minuter: i 90 km/h knappt tre km, ungefär [_moved]. Var tionde
+  /// minut förut, men då stod appen kvar på Hallerna ända till Kungälv
+  /// (2026-11-22). Med bara ungefärlig plats ger Android ändå högst en ny
+  /// position var tionde minut.
+  static const _locateEvery = Duration(minutes: 2);
 
   /// Så långt telefonen ska ha flyttat sig (km) för ett nytt väder: mer än
   /// den grova positionens noggrannhet (Android ger ungefär 2–3 km).
