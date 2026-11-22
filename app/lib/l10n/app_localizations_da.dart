@@ -1639,6 +1639,11 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String tipWindyNight(String when, String gusts) {
+    return 'Blæsende $when med vindstød op til $gusts, hold fast i huen, hvis du er ude da.';
+  }
+
+  @override
   String tipWindyAgain(String gusts) {
     return 'Blæsende igen, vindstød op til $gusts.';
   }

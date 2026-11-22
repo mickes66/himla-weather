@@ -411,6 +411,7 @@
   "tipFrostMorning": "Frost in the morning, so you may need the ice scraper.",
   "tipFrostTonight": "Frost tonight, so you may need the ice scraper early tomorrow.",
   "tipWindy": "Windy {when} with gusts up to {gusts}, hold on to your hat.",
+  "tipWindyNight": "Windy {when} with gusts up to {gusts}, hold on to your hat if you're out then.",
   "tipWindyAgain": "Windy again, gusts up to {gusts}.",
   "tipUmbrellaToday": "An umbrella will be good company today.",
   "tipUmbrellaTomorrow": "Put the umbrella out for tomorrow.",

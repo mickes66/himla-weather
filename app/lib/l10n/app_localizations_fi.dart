@@ -1641,6 +1641,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String tipWindyNight(String when, String gusts) {
+    return 'Tuulista $when, puuskissa jopa $gusts, pidä pipostasi kiinni, jos olet silloin ulkona.';
+  }
+
+  @override
   String tipWindyAgain(String gusts) {
     return 'Taas tuulista, puuskissa jopa $gusts.';
   }

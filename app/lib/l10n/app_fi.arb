@@ -411,6 +411,7 @@
   "tipFrostMorning": "Aamulla huurretta, joten jääraappa voi olla tarpeen.",
   "tipFrostTonight": "Yöllä pakkasta, joten jääraappa voi olla tarpeen huomenna aamulla.",
   "tipWindy": "Tuulista {when}, puuskissa jopa {gusts}, pidä pipostasi kiinni.",
+  "tipWindyNight": "Tuulista {when}, puuskissa jopa {gusts}, pidä pipostasi kiinni, jos olet silloin ulkona.",
   "tipWindyAgain": "Taas tuulista, puuskissa jopa {gusts}.",
   "tipUmbrellaToday": "Sateenvarjo on tänään hyvä seuralainen.",
   "tipUmbrellaTomorrow": "Ota sateenvarjo esiin huomista varten.",

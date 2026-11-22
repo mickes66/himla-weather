@@ -411,6 +411,7 @@
   "tipFrostMorning": "Frost om morgenen, så isskraberen kan blive nødvendig.",
   "tipFrostTonight": "Frost i nat, så isskraberen kan blive nødvendig i morgen tidlig.",
   "tipWindy": "Blæsende {when} med vindstød op til {gusts}, hold fast i huen.",
+  "tipWindyNight": "Blæsende {when} med vindstød op til {gusts}, hold fast i huen, hvis du er ude da.",
   "tipWindyAgain": "Blæsende igen, vindstød op til {gusts}.",
   "tipUmbrellaToday": "Paraplyen er en god følgesvend i dag.",
   "tipUmbrellaTomorrow": "Læg paraplyen frem til i morgen.",

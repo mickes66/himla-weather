@@ -411,6 +411,7 @@
   "tipFrostMorning": "Frost om morgenen, så isskrapen kan trenges.",
   "tipFrostTonight": "Frost i natt, så isskrapen kan trenges i morgen tidlig.",
   "tipWindy": "Mye vind {when}, med vindkast opptil {gusts}, hold på lua.",
+  "tipWindyNight": "Mye vind {when}, med vindkast opptil {gusts}, hold på lua hvis du er ute da.",
   "tipWindyAgain": "Mye vind igjen, vindkast opptil {gusts}.",
   "tipUmbrellaToday": "Paraplyen er en god følgesvenn i dag.",
   "tipUmbrellaTomorrow": "Legg frem paraplyen til i morgen.",

@@ -320,13 +320,25 @@ String? _tip(List<Hour> next, DateTime now, bool Function(Hour) wet) {
   }
   final gusts = next.map((h) => h.gusts).reduce((a, b) => a > b ? a : b);
   if (gusts >= 14) {
+    // Natten (00–05, "inatt" i _when): de flesta sover. Blåser det också
+    // när folk är vakna gäller tipset de timmarna (och deras byar), annars
+    // "om du är ute då" (en blåsig natt kl. 3, 2026-11-22).
+    bool asleep(Hour h) => h.time.hour < 6;
+    final awake = next.indexWhere((h) => h.gusts >= 14 && !asleep(h));
+    final first = next.indexWhere((h) => h.gusts >= 14);
     // När: byarna räknas för hela dygnet, så "nu" bara om det blåser nu.
-    final windy = next.indexWhere((h) => h.gusts >= 14);
+    final windy = first <= 1 || awake < 0 ? first : awake;
+    final night = windy > 1 && asleep(next[windy]);
+    final top = windy == awake
+        ? next
+              .where((h) => !asleep(h))
+              .map((h) => h.gusts)
+              .reduce((a, b) => a > b ? a : b)
+        : gusts;
     final when = windy <= 1 ? tr.whenNow : _when(next[windy].time, now);
-    final up = '${windValue(gusts)} $windUnitLabel';
-    return CozyStreaks.fresh(Cozy.wind, now)
-        ? tr.tipWindy(when, up)
-        : tr.tipWindyAgain(up);
+    final up = '${windValue(top)} $windUnitLabel';
+    if (!CozyStreaks.fresh(Cozy.wind, now)) return tr.tipWindyAgain(up);
+    return night ? tr.tipWindyNight(when, up) : tr.tipWindy(when, up);
   }
   // Paraplyet och regnkvällen bara för regn, inte för enstaka snötimmar.
   final daytimeRain = rain

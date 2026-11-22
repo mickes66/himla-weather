@@ -2570,6 +2570,12 @@ abstract class AppLocalizations {
   /// **'Blåsigt {when} med byar upp till {gusts}, håll i mössan.'**
   String tipWindy(String when, String gusts);
 
+  /// Byarna bara på natten (00–05): de flesta sover. when = en tid ("inatt runt kl. 3").
+  ///
+  /// In sv, this message translates to:
+  /// **'Blåsigt {when} med byar upp till {gusts}, håll i mössan om du är ute då.'**
+  String tipWindyNight(String when, String gusts);
+
   /// Kort form.
   ///
   /// In sv, this message translates to:

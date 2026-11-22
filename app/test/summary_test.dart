@@ -157,6 +157,23 @@ void main() {
     );
   });
 
+  test('blåsten bara på natten: om du är ute då', () {
+    // 16:00 + 11 h = kl. 3.
+    final night = [for (var i = 0; i < 11; i++) 8.0, 15.0];
+    expect(
+      summary(hours([], gusts: night), now),
+      endsWith(
+        'Blåsigt inatt runt kl. 3 med byar upp till 15 m/s, '
+        'håll i mössan om du är ute då.',
+      ),
+    );
+    // Blåser det också på dagen gäller tipset dagen, med dagens byar.
+    final both = [...night, 8.0, 8.0, 8.0, 8.0, 14.0];
+    final text = summary(hours([], gusts: both), now);
+    expect(text, contains('kl. 8 med byar upp till 14 m/s, håll i mössan.'));
+    expect(text, isNot(contains('om du är ute då')));
+  });
+
   test('snö: kvällen eller vantarna', () {
     bool evening(String s) => [...snowEvenings, adventEvening].any(s.endsWith);
     // Kl. 19 och 20: två timmar snö på kvällen.

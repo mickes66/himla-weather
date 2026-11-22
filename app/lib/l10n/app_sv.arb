@@ -2195,6 +2195,18 @@
       }
     }
   },
+  "tipWindyNight": "Blåsigt {when} med byar upp till {gusts}, håll i mössan om du är ute då.",
+  "@tipWindyNight": {
+    "description": "Byarna bara på natten (00–05): de flesta sover. when = en tid (\"inatt runt kl. 3\").",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "gusts": {
+        "type": "String"
+      }
+    }
+  },
   "tipWindyAgain": "Blåsigt igen, byar upp till {gusts}.",
   "@tipWindyAgain": {
     "description": "Kort form.",
