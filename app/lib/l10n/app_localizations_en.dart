@@ -2360,7 +2360,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeAskText =>
-      'In a moment your phone asks about your location and notifications. Choose precise location so the app keeps up when you are driving, for example. The precise location stays on your phone. For your privacy it is rounded to about a kilometre straight away, so all the servers get is an approximate, anonymous location, and nothing about you is stored on any server.\n\nThe notifications tell you when rain is on its way, about weather warnings and when it\'s time to change tyres, and give today\'s weather morning, midday and evening. You can change it all under Settings.';
+      'In a moment your phone asks about your location and notifications. Choose precise location so the app keeps up when you are driving, for example. The precise location stays on your phone. For your privacy it is rounded to about a kilometre before anything is sent, so the servers only get an approximate, anonymous location and store nothing about you.\n\nThe notifications tell you when rain is on its way, about weather warnings and when it\'s time to change tyres, and give today\'s weather morning, midday and evening. You can change it all under Settings.';
 
   @override
   String get welcomeSkip => 'Skip';

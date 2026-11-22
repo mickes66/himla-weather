@@ -2350,7 +2350,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get welcomeAskText =>
-      'Snart spør telefonen om posisjonen din og om varsler. Velg gjerne nøyaktig posisjon, så henger appen med når du for eksempel kjører bil. Den nøyaktige posisjonen blir på telefonen. Av hensyn til personvernet ditt rundes den straks av til omtrent én kilometer, så det som sendes til serverne, er bare en omtrentlig og anonym posisjon, og ingenting om deg lagres på noen server.\n\nVarslene sier fra når regn er på vei, ved farevarsler og når det er på tide å bytte dekk, og gir dagens vær morgen, middag og kveld. Alt kan endres under Innstillinger.';
+      'Snart spør telefonen om posisjonen din og om varsler. Velg gjerne nøyaktig posisjon, så henger appen med når du for eksempel kjører bil. Den nøyaktige posisjonen blir på telefonen. Av hensyn til personvernet ditt rundes den av til omtrent én kilometer før noe sendes, så serverne får bare en omtrentlig og anonym posisjon og lagrer ingenting om deg.\n\nVarslene sier fra når regn er på vei, ved farevarsler og når det er på tide å bytte dekk, og gir dagens vær morgen, middag og kveld. Alt kan endres under Innstillinger.';
 
   @override
   String get welcomeSkip => 'Hopp over';

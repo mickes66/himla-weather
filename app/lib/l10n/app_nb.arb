@@ -554,7 +554,7 @@
   "welcomeUseTitle": "Dra og trykk",
   "welcomeUseText": "Dra ned på startsiden for å hente det siste. Trykk på infoboksene for mer: time for time, dagene fremover, regnet og pollen. Under Steder i menyen bytter du sted eller lagrer flere.",
   "welcomeAskTitle": "Posisjon og varsler",
-  "welcomeAskText": "Snart spør telefonen om posisjonen din og om varsler. Velg gjerne nøyaktig posisjon, så henger appen med når du for eksempel kjører bil. Den nøyaktige posisjonen blir på telefonen. Av hensyn til personvernet ditt rundes den straks av til omtrent én kilometer, så det som sendes til serverne, er bare en omtrentlig og anonym posisjon, og ingenting om deg lagres på noen server.\n\nVarslene sier fra når regn er på vei, ved farevarsler og når det er på tide å bytte dekk, og gir dagens vær morgen, middag og kveld. Alt kan endres under Innstillinger.",
+  "welcomeAskText": "Snart spør telefonen om posisjonen din og om varsler. Velg gjerne nøyaktig posisjon, så henger appen med når du for eksempel kjører bil. Den nøyaktige posisjonen blir på telefonen. Av hensyn til personvernet ditt rundes den av til omtrent én kilometer før noe sendes, så serverne får bare en omtrentlig og anonym posisjon og lagrer ingenting om deg.\n\nVarslene sier fra når regn er på vei, ved farevarsler og når det er på tide å bytte dekk, og gir dagens vær morgen, middag og kveld. Alt kan endres under Innstillinger.",
   "welcomeSkip": "Hopp over",
   "welcomeNext": "Neste",
   "welcomeStart": "Kom i gang",

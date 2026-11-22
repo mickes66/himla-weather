@@ -2352,7 +2352,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get welcomeAskText =>
-      'Om lidt spørger telefonen om din position og om notifikationer. Vælg gerne præcis position, så følger appen med, når du for eksempel kører bil. Den præcise position bliver på telefonen. Af hensyn til dit privatliv rundes den straks af til omkring en kilometer, så det, der sendes til serverne, kun er en omtrentlig og anonym position, og intet om dig gemmes på nogen server.\n\nNotifikationerne siger til, når der er regn på vej, ved vejrvarsler og når det er tid til at skifte dæk, og giver dagens vejr morgen, middag og aften. Alt kan ændres under Indstillinger.';
+      'Om lidt spørger telefonen om din position og om notifikationer. Vælg gerne præcis position, så følger appen med, når du for eksempel kører bil. Den præcise position bliver på telefonen. Af hensyn til dit privatliv rundes den af til omkring en kilometer, før noget sendes, så serverne kun får en omtrentlig og anonym position og intet gemmer om dig.\n\nNotifikationerne siger til, når der er regn på vej, ved vejrvarsler og når det er tid til at skifte dæk, og giver dagens vejr morgen, middag og aften. Alt kan ændres under Indstillinger.';
 
   @override
   String get welcomeSkip => 'Spring over';
