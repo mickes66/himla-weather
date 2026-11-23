@@ -1,6 +1,6 @@
 # Ändringar
 
-## Kommande
+## 1.9.3-alpha (2026-11-23)
 
 - **Följ med i bakgrunden** (Inställningar → Plats, av från början):
   widgetarna, regnnotisen, varningarna och dagens väder gäller där du

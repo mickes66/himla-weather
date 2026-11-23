@@ -4,7 +4,7 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
-## Kommende
+## 1.9.3-alpha (2026-11-23)
 
 - **Følg med i bakgrunnen** (Innstillinger → Sted, av som standard):
   modulene, regnvarselet, farevarslene og dagens vær gjelder der du er,

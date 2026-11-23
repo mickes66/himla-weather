@@ -6,7 +6,7 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 1.9.3-alpha (2026-11-23)
 
 - **Seuraa taustalla** (Asetukset → Sijainti, oletuksena pois):
   widgetit, sadeilmoitus, säävaroitukset ja päivän sää koskevat paikkaa,

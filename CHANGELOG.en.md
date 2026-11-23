@@ -5,7 +5,7 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
-## Upcoming
+## 1.9.3-alpha (2026-11-23)
 
 - **Follow along in the background** (Settings → Location, off by
   default): the widgets, rain alerts, warnings and daily weather are for

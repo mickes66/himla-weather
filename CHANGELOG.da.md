@@ -4,7 +4,7 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
-## Kommende
+## 1.9.3-alpha (2026-11-23)
 
 - **Følg med i baggrunden** (Indstillinger → Sted, fra som standard):
   widgets, regnvarslet, vejrvarslerne og dagens vejr gælder der, hvor du
