@@ -35,6 +35,8 @@ List<Highlight> highlights({
   Country? home,
   GeneralCalendar? general,
   bool themes = true,
+  Map<String, DateTime> shownFirsts = const {},
+  void Function(String id, DateTime today)? announceFirst,
 }) {
   final out = <Highlight>[];
   if (solarEclipse != null) {
@@ -53,7 +55,13 @@ List<Highlight> highlights({
     out.add(Highlight(text, icon: icon));
   }
   if (history != null) {
-    for (final (kind, text) in weatherRecords(history, hours, now)) {
+    for (final (kind, text) in weatherRecords(
+      history,
+      hours,
+      now,
+      shown: shownFirsts,
+      announce: announceFirst,
+    )) {
       out.add(
         Highlight(
           text,

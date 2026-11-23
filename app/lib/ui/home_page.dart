@@ -145,7 +145,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _start();
       _follow = Timer.periodic(_locateEvery, (_) {
         if (!mounted || _loading) return;
-        if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+        if (WidgetsBinding.instance.lifecycleState !=
+            AppLifecycleState.resumed) {
           return;
         }
         _checkMoved();
@@ -734,6 +735,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             ? HomeCountry.current.general
             : null,
         themes: AppSettings.current.themeDays,
+        shownFirsts: _preview ? const {} : SeasonFirsts.shown,
+        announceFirst: _preview ? null : SeasonFirsts.remember,
       ),
       skyTime: widget.previewSkyTime,
       season: widget.previewSeason,

@@ -98,6 +98,42 @@ Future<History?> fetchHistory(double lat, double lon, DateTime now) async {
 /// En väderhändelse värd att nämna idag, med vilken sorts bild.
 enum RecordKind { warm, cold, frost, snow }
 
+/// "Första"-händelserna (första isdagen, frostnatten, snön osv.) som appen
+/// redan har visat, med dagen de visades. Prognosen och historiken kan gå
+/// isär: dagen då prognosen sa −1° som högst kan i efterhand bli +0,2°, och
+/// då skulle "vinterns första isdag" annars komma tillbaka nästa kalla dag.
+class SeasonFirsts {
+  static Map<String, DateTime> shown = {};
+  static const _key = 'seasonFirsts';
+
+  static Future<void> load() async {
+    try {
+      final raw = (await SharedPreferences.getInstance()).getString(_key);
+      if (raw == null) return;
+      shown = {
+        for (final MapEntry(:key, :value)
+            in (jsonDecode(raw) as Map<String, dynamic>).entries)
+          key: DateTime.parse(value as String),
+      };
+    } catch (_) {}
+  }
+
+  /// Sparar att [id] visades idag, om det inte redan är sparat för idag.
+  static void remember(String id, DateTime today) {
+    if (shown[id] == today) return;
+    shown = {...shown, id: today};
+    SharedPreferences.getInstance().then(
+      (p) => p.setString(
+        _key,
+        jsonEncode({
+          for (final e in shown.entries) e.key: e.value.toIso8601String(),
+        }),
+      ),
+      onError: (_) {},
+    );
+  }
+}
+
 /// Väderhändelser värda att nämna idag, jämfört med historiken.
 ///
 /// Under våren och tidig vinter slår varje ny dag "årets rekord", så där
@@ -106,11 +142,17 @@ enum RecordKind { warm, cold, frost, snow }
 /// ("årets varmaste") bara i juli–augusti och "vinterns kallaste" i
 /// januari–februari, och har ett rekord slagits de senaste 14 dagarna krävs
 /// en grad till.
+///
+/// [shown] är de "första" som redan visats (id → dag, se [SeasonFirsts]):
+/// visades en tidigare dag samma säsong kommer den inte igen. [announce]
+/// får id:t för varje "första" som visas idag.
 List<(RecordKind, String)> weatherRecords(
   History h,
   List<Hour> hours,
-  DateTime now,
-) {
+  DateTime now, {
+  Map<String, DateTime> shown = const {},
+  void Function(String id, DateTime today)? announce,
+}) {
   final today = DateTime(now.year, now.month, now.day);
   final tomorrow = DateTime(today.year, today.month, today.day + 1);
   final todays = hours
@@ -142,6 +184,19 @@ List<(RecordKind, String)> weatherRecords(
   final winterStart = DateTime(m >= 8 ? now.year : now.year - 1, 10, 1);
   final winter = h._since(winterStart, today).toList();
   final out = <(RecordKind, String)>[];
+
+  // En "första" som inte redan visats en tidigare dag den här säsongen
+  // (kalenderåret för värmen, från 1 augusti för kylan och snön).
+  bool first(String id, {bool warm = false}) {
+    final at = shown[id];
+    if (at != null &&
+        !at.isBefore(warm ? jan1 : autumnStart(now)) &&
+        at.isBefore(today)) {
+      return false;
+    }
+    announce?.call(id, today);
+    return true;
+  }
 
   // Rekord med spärr: slogs ett rekord någon av de senaste 14 dagarna
   // (jämfört med dagarna före), krävs en grad till.
@@ -176,9 +231,13 @@ List<(RecordKind, String)> weatherRecords(
   if (year.length >= 30 && m >= 4 && m <= 9) {
     final yearHigh = maxOf(year.map((d) => d.$1));
     if (high >= 30 && yearHigh < 30) {
-      out.add((RecordKind.warm, tr.recFirstHotDay(deg(high))));
+      if (first('hotDay', warm: true)) {
+        out.add((RecordKind.warm, tr.recFirstHotDay(deg(high))));
+      }
     } else if (high >= 25 && yearHigh < 25) {
-      out.add((RecordKind.warm, tr.recFirstSummerDay(deg(high))));
+      if (first('summerDay', warm: true)) {
+        out.add((RecordKind.warm, tr.recFirstSummerDay(deg(high))));
+      }
     } else if ((m == 7 || m == 8) &&
         recordNow(yearDates, (d) => h.days[d]!.$1, high, higher: true)) {
       out.add((RecordKind.warm, tr.recWarmestDay(deg(high))));
@@ -190,11 +249,13 @@ List<(RecordKind, String)> weatherRecords(
 
   // Kyla och vinter.
   if (low != null && autumn.length >= 14) {
-    if (m >= 8 && low <= 0 && autumn.every((d) => d.$2 > 0)) {
+    if (m >= 8 && low <= 0 && autumn.every((d) => d.$2 > 0) && first('frost')) {
       out.add((RecordKind.frost, tr.recFirstFrost));
     }
     if (low <= -10 && autumn.every((d) => d.$2 > -10)) {
-      out.add((RecordKind.cold, tr.recFirstMinus10(deg(low))));
+      if (first('minus10')) {
+        out.add((RecordKind.cold, tr.recFirstMinus10(deg(low))));
+      }
     } else if ((m == 1 || m == 2) &&
         recordNow(winterDates, (d) => h.days[d]!.$2, low, higher: false)) {
       out.add((RecordKind.cold, tr.recColdestNight(deg(low))));
@@ -204,7 +265,8 @@ List<(RecordKind, String)> weatherRecords(
       high < 0 &&
       dayLow < 0 &&
       autumn.every((d) => d.$1 >= 0) &&
-      winter.isNotEmpty) {
+      winter.isNotEmpty &&
+      first('iceDay')) {
     out.add((RecordKind.cold, tr.recFirstIceDay));
   }
   // Första snön: snö idag (modellernas snöandel och nederbörd) och ingen
@@ -212,7 +274,10 @@ List<(RecordKind, String)> weatherRecords(
   final snowToday = todays.any(
     (x) => x.snowShare >= 0.5 && x.precipitation >= 0.2,
   );
-  if (snowToday && autumn.length >= 14 && autumn.every((d) => d.$3 < 0.2)) {
+  if (snowToday &&
+      autumn.length >= 14 &&
+      autumn.every((d) => d.$3 < 0.2) &&
+      first('snow')) {
     out.add((RecordKind.snow, tr.recFirstSnow));
   }
   return out;

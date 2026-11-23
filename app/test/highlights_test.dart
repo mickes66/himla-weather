@@ -393,6 +393,58 @@ void main() {
         isNot(contains('Höstens första frostnatt inatt')),
       );
     });
+    test('en "första" som redan visats kommer inte igen samma säsong', () {
+      // Prognosen sa minusgrader hela dagen den 19 november och appen visade
+      // vinterns första isdag, men historiken blev +0,2° som högst den dagen.
+      final now = DateTime(2026, 11, 23, 10);
+      final h = history(DateTime(2026, 1, 1), DateTime(2026, 11, 23), (
+        0.2,
+        -1,
+        0,
+      ));
+      final ice = day(DateTime(2026, 11, 23), -2);
+      expect(
+        weatherRecords(h, ice, now).map((e) => e.$2),
+        contains('Vinterns första isdag, minusgrader hela dagen'),
+      );
+      final announced = <String, DateTime>{};
+      final ice19 = day(DateTime(2026, 11, 19), -2);
+      weatherRecords(
+        h,
+        ice19,
+        DateTime(2026, 11, 19, 10),
+        announce: (id, d) => announced[id] = d,
+      );
+      expect(announced, containsPair('iceDay', DateTime(2026, 11, 19)));
+      expect(
+        weatherRecords(h, ice, now, shown: announced).map((e) => e.$2),
+        isNot(contains('Vinterns första isdag, minusgrader hela dagen')),
+      );
+      // Samma dag visas den fortfarande, och nästa vinter igen.
+      expect(
+        weatherRecords(
+          h,
+          ice19,
+          DateTime(2026, 11, 19, 15),
+          shown: announced,
+        ).map((e) => e.$2),
+        contains('Vinterns första isdag, minusgrader hela dagen'),
+      );
+      final next = history(DateTime(2026, 1, 1), DateTime(2027, 11, 23), (
+        3,
+        1,
+        0,
+      ));
+      expect(
+        weatherRecords(
+          next,
+          day(DateTime(2027, 11, 23), -2),
+          DateTime(2027, 11, 23, 10),
+          shown: announced,
+        ).map((e) => e.$2),
+        contains('Vinterns första isdag, minusgrader hela dagen'),
+      );
+    });
   });
 
   group('engelska', () {
