@@ -7,6 +7,13 @@
 
 ## Upcoming
 
+- **Follow along in the background** (Settings → Location, off by
+  default): the widgets, rain alerts, warnings and daily weather are for
+  where you are, even when the app is closed. The app then reads your
+  location about every 15 minutes, rounded to about a kilometre, and only
+  changes place once you have moved a couple of kilometres. Android asks
+  whether the app may use your location all the time; the (i) button next
+  to it explains what leaves the phone.
 - **Weather warnings all over Europe:** outside the Nordics the app now
   shows the warnings from the country's weather service where you are
   (via MeteoAlarm, in Germany from DWD), with the type in your language

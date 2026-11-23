@@ -51,7 +51,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 - 🌧️ **Rain radar two hours ahead** in the Nordics (MET Norway): "Light rain in 15 min". Elsewhere in Europe, Open-Meteo's 15-minute forecast
 - ⚠️ **Weather warnings** from SMHI, MET Norway, FMI and DMI, and in the rest of Europe from the national weather services (via MeteoAlarm; DWD in Germany): yellow, orange and red warnings where you are, in the app and as a notification
 - 🌡️ **Right now, corrected:** temperature and cloud cover checked against nearby weather stations
-- 📱 **Five home-screen widgets**, all resizable
+- 📱 **Five home-screen widgets**, all resizable. If you want, they and the notifications follow you in the background
 - 🔔 **Notifications:** warnings, rain on its way, rain stopping soon, the day's weather in the morning, at midday and in the evening, with quiet nights
 - 🚗 **Road weather** in Sweden (Trafikverket): slippery roads nearby
 - 💡 **Everyday tips:** when to change tyres, frost, aurora, mushroom weather
@@ -76,6 +76,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 
 - **Approximate location only**, through Android's own location service (no Google Play services). It is rounded to about 1 km before it leaves the phone.
 - **No account, no ads, no analytics, no tracking.** Settings and saved places stay on the phone.
+- **Background location is optional and off by default.** With *Follow along in the background* on (Settings → Location), the location is read about every 15 minutes even when the app is closed, rounded the same way, so the widgets and notifications are for where you are. The app keeps no location history.
 - Forecasts come straight from Open-Meteo, and SMHI's observations and warnings straight from SMHI (for all of Sweden at once, without your location). Radar, warnings, road weather and place names go through the app's own server, which keeps no logs of who asks.
 
 The full policy is on [himlaweather.com/privacy](https://himlaweather.com/privacy/).

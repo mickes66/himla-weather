@@ -6,6 +6,9 @@
          avrundar ändå till ungefär 1 km direkt (HimlaActivity.toMap). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Följ med i bakgrunden (Follow.kt), av från början: bara om användaren
+         slår på den i Inställningar och ger appen platsen hela tiden. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
     <!-- Regnnotisen (RainCheck.kt). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- Dagens väder på minuten (DailyNotice.kt); utan den inom en timme.

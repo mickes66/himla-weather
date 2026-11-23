@@ -268,7 +268,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setNotificationsAbout =>
-      'Notifications are for the place where you last opened the app. The phone checks the rain radar about every 15 minutes, and every 10 when it is raining.\n\nThe radar does not reach outside the Nordics. In large parts of Western and Central Europe (roughly from Ireland, England and Madrid to Poland and Rome) a forecast is used instead: proper rain only, and the rain alert comes half an hour earlier because the forecast can be off on timing. Further away there are no rain notifications.';
+      'Notifications are for the place where you last opened the app, or where you are with Follow along in the background on (under Location). The phone checks the rain radar about every 15 minutes, and every 10 when it is raining.\n\nThe radar does not reach outside the Nordics. In large parts of Western and Central Europe (roughly from Ireland, England and Madrid to Poland and Rome) a forecast is used instead: proper rain only, and the rain alert comes half an hour earlier because the forecast can be off on timing. Further away there are no rain notifications.';
+
+  @override
+  String get setLocationHeading => 'Location';
+
+  @override
+  String get setFollow => 'Follow along in the background';
+
+  @override
+  String get setFollowOff =>
+      'Widgets and notifications are for where you last opened the app';
+
+  @override
+  String get setFollowOn => 'Widgets and notifications are for where you are';
+
+  @override
+  String get setFollowInfo => 'More about Follow along in the background';
+
+  @override
+  String get setFollowText =>
+      'With this on, the app reads the phone\'s location even when the app is closed, about every 15 minutes. The widgets, rain alerts, weather warnings and daily weather are then for where you are, not where you last opened the app.\n\nThe location is rounded to about a kilometre before it leaves the phone, and the app only changes place once you have moved a couple of kilometres. The forecast comes directly from Open-Meteo, which gets the rounded location. The rain radar, warnings and place names are fetched anonymously through the app\'s own server. The app keeps no location history and never starts the GPS itself for this.\n\nAndroid asks whether the app may use your location all the time. You can turn this off here or in the phone\'s settings whenever you like.';
+
+  @override
+  String get setFollowTurnOn => 'Turn on';
+
+  @override
+  String get setFollowNeedsAlways =>
+      'Follow along in the background needs the app to be allowed your location all the time: Permissions → Location in the phone\'s settings for the app.';
+
+  @override
+  String get widgetFollowOff =>
+      'The widgets show the weather where you last opened the app. To have them follow you, turn on Follow along in the background in Settings.';
+
+  @override
+  String get widgetFollowOn =>
+      'The widgets follow you (Follow along in the background in Settings).';
 
   @override
   String get setRoadsHeading => 'Roads';
@@ -489,7 +524,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Feedback you send is emailed from there to the app\'s maker.';
+      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Feedback you send is emailed from there to the app\'s maker.';
 
   @override
   String get aboutSourcesHeading => 'Sources';
@@ -2420,7 +2455,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com).';
+      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com).';
 
   @override
   String placeNorth(String city) {

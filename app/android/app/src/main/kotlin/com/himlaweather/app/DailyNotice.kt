@@ -218,6 +218,10 @@ object DailyNotice {
                 return false
             }
         }
+        // Följ med i bakgrunden: dagens väder där man är just nu (sommarhuset,
+        // hotellet), inte där appen senast öppnades (användarens beslut
+        // 2026-11-23). Vid larmet ([quick]) bara den senast kända positionen.
+        if (!demo) runCatching { Follow.update(context, quick = quick) { RainCheck.log(context, it) } }
         val lat = prefs.getFloat("lat", Float.NaN).toDouble()
         val lon = prefs.getFloat("lon", Float.NaN).toDouble()
         if (lat.isNaN()) {
@@ -324,7 +328,10 @@ object DailyNotice {
         JSONObject(File(context.filesDir, "widget.json").readText()).optString("wind", "ms")
     }.getOrDefault("ms")
 
-    /** Ortnamnet appen senast visade för platsen (widget.json), om det är samma ställe. */
+    /**
+     * Ortnamnet appen senast visade för platsen (widget.json), om det är
+     * samma ställe; annars det Följ med i bakgrunden slog upp (Follow.kt).
+     */
     private fun placeName(context: Context, lat: Double, lon: Double): String? = runCatching {
         val o = JSONObject(File(context.filesDir, "widget.json").readText())
         if (abs(o.getDouble("lat") - lat) < 0.05 && abs(o.getDouble("lon") - lon) < 0.05) {
@@ -332,7 +339,7 @@ object DailyNotice {
             // (innan ortnamnet hittats); äldre widget.json saknar det.
             o.optString("place").takeIf { it.isNotBlank() && o.optBoolean("placeKnown", it != "Din plats") }
         } else null
-    }.getOrNull()
+    }.getOrNull() ?: Follow.savedName(context, lat, lon)
 
     private fun title(p: Period, place: String?, w: Words): String {
         val name = w.get(

@@ -37,7 +37,8 @@ import kotlin.math.sqrt
 
 /**
  * Regnnotiserna: MET Norways nowcast (radar, 5-min steg, ~2 h) för platsen
- * där appen senast öppnades. Kollen körs var 15:e minut men radarn hämtas
+ * där appen senast öppnades (eller där telefonen är, med Följ med i
+ * bakgrunden, Follow.kt). Kollen körs var 15:e minut men radarn hämtas
  * (via Workern, som räknar anrop) bara så ofta som behövs, se fetchEvery:
  * var 15:e minut när regn är nära, en gång i timmen när prognosen är torr
  * och var 90:e minut kl. 00–05.
@@ -803,6 +804,9 @@ class RainWorker(context: Context, params: WorkerParameters) : Worker(context, p
         // Inget nät att tala om än: WorkManager kör om jobbet efter 30 s,
         // 1 min, 2 min … (standardvärdet), i stället för att vänta en kvart.
         if (!waitForDns()) return Result.retry()
+        // Följ med i bakgrunden: platsen först, så att allt nedan gäller där
+        // telefonen är (Follow.kt).
+        runCatching { Follow.update(applicationContext) { RainCheck.log(applicationContext, it) } }
         RainCheck.run(applicationContext)
         // Appens prognos högst en timme gammal när den öppnas.
         runCatching { AppForecast.refresh(applicationContext) { RainCheck.log(applicationContext, it) } }

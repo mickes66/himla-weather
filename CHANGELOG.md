@@ -2,6 +2,13 @@
 
 ## Kommande
 
+- **Följ med i bakgrunden** (Inställningar → Plats, av från början):
+  widgetarna, regnnotisen, varningarna och dagens väder gäller där du
+  är, även när appen är stängd. Appen läser då platsen ungefär var 15:e
+  minut, avrundad till ungefär en kilometer, och byter plats först när
+  du flyttat dig ett par kilometer. Android frågar om appen får använda
+  platsen hela tiden; (i)-knappen bredvid berättar vad som lämnar
+  telefonen.
 - **Vädervarningar i hela Europa:** utanför Norden visar appen nu
   varningarna från landets vädertjänst där du är (via MeteoAlarm, i
   Tyskland från DWD), med typen på ditt språk och vädertjänstens egen

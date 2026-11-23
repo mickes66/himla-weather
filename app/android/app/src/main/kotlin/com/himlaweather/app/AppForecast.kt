@@ -37,6 +37,12 @@ object AppForecast {
         val old = runCatching { JSONObject(raw) }.getOrNull() ?: return
         // Äldre cache utan adress: appen sparar den vid nästa hämtning.
         val url = old.optString("url").takeIf { it.startsWith("https://api.open-meteo.com/") } ?: return
+        // Följ med i bakgrunden har flyttat platsen: appens prognos gäller
+        // där den senast öppnades, och appen hämtar ny för platsen den hittar.
+        val uri = android.net.Uri.parse(url)
+        val lat = uri.getQueryParameter("latitude")?.toDoubleOrNull()
+        val lon = uri.getQueryParameter("longitude")?.toDoubleOrNull()
+        if (lat != null && lon != null && Follow.moved(context, lat, lon) != null) return
         val now = System.currentTimeMillis()
         val opened = old.optLong("opened", 0)
         if (opened == 0L || now - opened > UNUSED) return

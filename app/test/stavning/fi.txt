@@ -54,3 +54,5 @@ Luoteis
 Pohjois
 DWD
 MeteoAlarmin
+# Följ med i bakgrunden (setFollowText)
+Android

@@ -124,6 +124,11 @@ object HomeWidgets {
         val hours: List<Hour>,
         val days: List<Day>,
         val warnings: List<Warn>,
+        /**
+         * Platsen flyttad i bakgrunden (Följ med, Follow.kt): appens
+         * varningar gäller inte här, bakgrundskollens gör.
+         */
+        val followed: Boolean = false,
     )
 
     fun parse(raw: String): Data {
@@ -133,6 +138,7 @@ object HomeWidgets {
         fun <T> JSONArray.map(f: (JSONObject) -> T) = (0 until length()).map { f(getJSONObject(it)) }
         return Data(
             place = o.getString("place"),
+            followed = o.optBoolean("followed"),
             lat = o.getDouble("lat"),
             lon = o.getDouble("lon"),
             windUnit = o.optString("wind", "ms"),
@@ -924,7 +930,7 @@ object HomeWidgets {
     private fun warningLevel(context: Context, d: Data, now: Long): Int {
         val file = File(context.cacheDir, "smhi-varningar.json")
         val dataFile = File(context.filesDir, DATA)
-        val levels = if (file.exists() && file.lastModified() > dataFile.lastModified()) {
+        val levels = if (file.exists() && (d.followed || file.lastModified() > dataFile.lastModified())) {
             runCatching {
                 WarningCheck.parse(file.readText(), d.lat, d.lon, now).map { it.level } +
                     (WarningCheck.savedNordic(context, d.lat, d.lon)
@@ -945,25 +951,43 @@ object HomeWidgets {
      * ett anrop, i stället för appens tretton modeller. Platsen,
      * inställningarna och varningarna står kvar från appen. Körs av
      * bakgrundskollen (RainWorker), aldrig av telefonens egna omritningar.
+     * Med Följ med i bakgrunden (Follow.kt) och telefonen på en ny plats:
+     * prognosen, ortnamnet och varningarna för den platsen direkt, och
+     * igen vid nästa kontroll om det inte gick.
      */
     fun refresh(context: Context, force: Boolean = false) {
         if (!any(context)) return
         val file = File(context.filesDir, DATA)
         val old = runCatching { JSONObject(file.readText()) }.getOrNull() ?: return
         val now = System.currentTimeMillis()
-        if (!force && now - old.optLong("fetched") < OWN_EVERY) return
-        // Ett misslyckat försök görs inte om förrän efter en halvtimme.
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (!force && now - prefs.getLong("egen_tid", 0) < 30 * 60_000L) return
-        prefs.edit().putLong("egen_tid", now).apply()
-        val lat = old.getDouble("lat")
-        val lon = old.getDouble("lon")
+        val moved = Follow.moved(context, old.getDouble("lat"), old.getDouble("lon"))
+        if (moved == null) {
+            if (!force && now - old.optLong("fetched") < OWN_EVERY) return
+            // Ett misslyckat försök görs inte om förrän efter en halvtimme.
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            if (!force && now - prefs.getLong("egen_tid", 0) < 30 * 60_000L) return
+            prefs.edit().putLong("egen_tid", now).apply()
+        }
+        val (lat, lon) = moved ?: Pair(old.getDouble("lat"), old.getDouble("lon"))
         val lang = Lang.context(context)
         val fresh = runCatching {
             fromOpenMeteo(JSONObject(get(forecastUrl(lat, lon))), now) { lang.getString(it) }
         }
             .getOrNull() ?: return
-        for (key in listOf("place", "lat", "lon", "wind", "warnings")) fresh.put(key, old.opt(key))
+        if (moved == null) {
+            for (key in listOf("place", "placeKnown", "lat", "lon", "wind", "warnings", "followed")) {
+                fresh.put(key, old.opt(key))
+            }
+        } else {
+            val name = Follow.placeName(context, lat, lon)
+            fresh.put("place", name ?: lang.getString(R.string.your_place))
+                .put("placeKnown", name != null)
+                .put("lat", lat)
+                .put("lon", lon)
+                .put("wind", old.opt("wind"))
+                .put("warnings", JSONArray())
+                .put("followed", true)
+        }
         file.writeText(fresh.toString())
     }
 

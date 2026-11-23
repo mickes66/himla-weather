@@ -51,7 +51,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 - 🌧️ **Regnradar två timmar framåt** i Norden (MET Norway): "Lätt regn om 15 min". I resten av Europa Open-Meteos prognos per kvart
 - ⚠️ **Vädervarningar** från SMHI, MET Norway, FMI och DMI, och i resten av Europa från ländernas vädertjänster (via MeteoAlarm; DWD i Tyskland): gula, orange och röda varningar där du är, i appen och som notis
 - 🌡️ **Just nu, rättat:** temperatur och molnighet avstämda mot väderstationer i närheten
-- 📱 **Fem widgetar för hemskärmen**, alla går att ändra storlek på
+- 📱 **Fem widgetar för hemskärmen**, alla går att ändra storlek på. Om du vill följer de och notiserna med dig i bakgrunden
 - 🔔 **Notiser:** varningar, regn på väg, regnet slutar snart, dagens väder på morgonen, mitt på dagen och på kvällen, med tysta nätter
 - 🚗 **Väglag** i Sverige (Trafikverket): halka i närheten
 - 💡 **Vardagstips:** när det är dags att byta däck, frost, norrsken, svampväder
@@ -76,6 +76,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 
 - **Bara ungefärlig plats**, via Androids egen platstjänst (inte Google Play-tjänster). Den avrundas till ungefär 1 km innan den lämnar telefonen.
 - **Inget konto, ingen reklam, ingen analys, ingen spårning.** Inställningar och sparade platser stannar i telefonen.
+- **Platsen i bakgrunden är frivillig och av från början.** Med *Följ med i bakgrunden* på (Inställningar → Plats) läses platsen ungefär var 15:e minut även när appen är stängd, avrundad på samma sätt, så att widgetarna och notiserna gäller där du är. Appen sparar ingen platshistorik.
 - Prognoserna kommer direkt från Open-Meteo, och SMHI:s mätningar och varningar direkt från SMHI (för hela Sverige på en gång, utan din plats). Radarn, varningarna, väglaget och ortnamnen går via appens egen server, som inte sparar några loggar över vem som frågar.
 
 Hela integritetspolicyn finns på [himlaweather.com/sv/integritet](https://himlaweather.com/sv/integritet/).

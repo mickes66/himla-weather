@@ -8,6 +8,13 @@
 
 ## Tulossa
 
+- **Seuraa taustalla** (Asetukset → Sijainti, oletuksena pois):
+  widgetit, sadeilmoitus, säävaroitukset ja päivän sää koskevat paikkaa,
+  jossa olet, myös kun sovellus on suljettu. Sovellus lukee silloin
+  sijainnin noin 15 minuutin välein, noin kilometrin tarkkuuteen
+  pyöristettynä, ja vaihtaa paikkaa vasta, kun olet siirtynyt pari
+  kilometriä. Android kysyy, saako sovellus käyttää sijaintia koko ajan;
+  vieressä oleva (i)-painike kertoo, mitä puhelimesta lähtee.
 - **Säävaroitukset koko Euroopassa:** Pohjoismaiden ulkopuolella
   sovellus näyttää nyt maan sääpalvelun varoitukset siellä, missä olet
   (MeteoAlarmin kautta, Saksassa DWD:ltä), varoituksen tyypin omalla

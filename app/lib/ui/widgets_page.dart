@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../app_name.dart';
 import '../data/app_settings.dart';
+import '../data/follow.dart';
 import 'home_widgets.dart';
 import 'look.dart';
+import 'settings_page.dart';
 import '../data/language.dart';
 
 /// Sidan Widgetar (menyn): widgetarnas utseende och de fem widgetarna med
@@ -23,6 +25,9 @@ class _WidgetsPageState extends State<WidgetsPage> {
   WidgetTheme _theme = WidgetTheme.sky;
   WidgetOpacity _opacity = WidgetOpacity.glass;
 
+  /// Följ med i bakgrunden (Inställningar); null utan Android.
+  bool? _follow;
+
   @override
   void initState() {
     super.initState();
@@ -32,6 +37,12 @@ class _WidgetsPageState extends State<WidgetsPage> {
     homeWidgetOpacity().then((o) {
       if (mounted) setState(() => _opacity = o);
     });
+    _loadFollow();
+  }
+
+  Future<void> _loadFollow() async {
+    final on = await Follow.isOn();
+    if (mounted) setState(() => _follow = on);
   }
 
   static List<(String, String, int, int, String)> get _kinds => [
@@ -119,6 +130,44 @@ class _WidgetsPageState extends State<WidgetsPage> {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           Text(tr.widgetIntro, style: style(15, FontWeight.w600, soft: true)),
+          // Var widgetarna gäller, och vägen till Följ med i bakgrunden.
+          if (_follow case final follow?) ...[
+            const SizedBox(height: 8),
+            InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => SettingsPage(sky: widget.sky),
+                  ),
+                );
+                _loadFollow();
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      follow
+                          ? Icons.near_me_rounded
+                          : Icons.location_on_outlined,
+                      color: accent,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        follow ? tr.widgetFollowOn : tr.widgetFollowOff,
+                        style: style(15, FontWeight.w600, soft: true),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           Text(tr.widgetLook, style: style(17, FontWeight.w800)),
           Text(switch (_theme) {

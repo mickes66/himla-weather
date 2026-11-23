@@ -300,9 +300,49 @@
   "@setDemo": {
     "description": "Knapp."
   },
-  "setNotificationsAbout": "Notiserna gäller platsen där du senast öppnade appen. Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.",
+  "setNotificationsAbout": "Notiserna gäller platsen där du senast öppnade appen, eller där du är med Följ med i bakgrunden på (under Plats). Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.",
   "@setNotificationsAbout": {
     "description": "Förklaring under notiserna."
+  },
+  "setLocationHeading": "Plats",
+  "@setLocationHeading": {
+    "description": "Rubrik (versaler): Följ med i bakgrunden."
+  },
+  "setFollow": "Följ med i bakgrunden",
+  "@setFollow": {
+    "description": "Inställningen (Follow.kt): platsen läses även när appen är stängd."
+  },
+  "setFollowOff": "Widgetarna och notiserna gäller där du senast öppnade appen",
+  "@setFollowOff": {
+    "description": "Raden under Följ med i bakgrunden när den är av."
+  },
+  "setFollowOn": "Widgetarna och notiserna gäller där du är",
+  "@setFollowOn": {
+    "description": "Raden under Följ med i bakgrunden när den är på."
+  },
+  "setFollowInfo": "Mer om Följ med i bakgrunden",
+  "@setFollowInfo": {
+    "description": "Skärmläsarens namn på (i)-knappen bredvid Följ med i bakgrunden."
+  },
+  "setFollowText": "Med den här på läser appen telefonens plats även när appen är stängd, ungefär var 15:e minut. Då gäller widgetarna, regnnotisen, vädervarningarna och dagens väder där du är, inte där du senast öppnade appen.\n\nPlatsen avrundas till ungefär en kilometer innan den lämnar telefonen, och appen byter plats först när du flyttat dig ett par kilometer. Prognosen hämtas direkt från Open-Meteo, som får den avrundade platsen. Regnradarn, varningarna och ortnamnen hämtas anonymt via appens egen server. Appen sparar ingen platshistorik och startar aldrig GPS:en själv för det här.\n\nAndroid frågar om appen får använda platsen hela tiden. Det går att stänga av här eller i telefonens inställningar när du vill.",
+  "@setFollowText": {
+    "description": "Rutan från (i)-knappen och innan Android frågar: vad inställningen gör och vad som lämnar telefonen. Måste stämma med Follow.kt."
+  },
+  "setFollowTurnOn": "Slå på",
+  "@setFollowTurnOn": {
+    "description": "Knapp i rutan: slår på Följ med i bakgrunden (Android frågar sedan)."
+  },
+  "setFollowNeedsAlways": "Följ med i bakgrunden behöver att appen får använda platsen hela tiden: Behörigheter → Plats i telefonens inställningar för appen.",
+  "@setFollowNeedsAlways": {
+    "description": "Rad längst ner när Android inte gav platsen hela tiden."
+  },
+  "widgetFollowOff": "Widgetarna visar vädret där du senast öppnade appen. Ska de följa med dig, slå på Följ med i bakgrunden under Inställningar.",
+  "@widgetFollowOff": {
+    "description": "Widgetar-sidan: var widgetarna gäller, när Följ med i bakgrunden är av."
+  },
+  "widgetFollowOn": "Widgetarna följer med dig (Följ med i bakgrunden under Inställningar).",
+  "@widgetFollowOn": {
+    "description": "Widgetar-sidan, när Följ med i bakgrunden är på."
   },
   "setRoadsHeading": "Vägar",
   "@setRoadsHeading": {
@@ -580,7 +620,7 @@
   "@aboutPrivacyHeading": {
     "description": "Rubrik (versaler)."
   },
-  "aboutPrivacy": "Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.",
+  "aboutPrivacy": "Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.",
   "@aboutPrivacy": {
     "description": "Integritet."
   },
@@ -3187,7 +3227,7 @@
   "@aboutCoffeeHint": {
     "description": "Under Bjud på en kaffe."
   },
-  "aboutPrivacyPublic": "Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).",
+  "aboutPrivacyPublic": "Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).",
   "@aboutPrivacyPublic": {
     "description": "Integritet på Om appen i det offentliga bygget (ingen Feedback)."
   },

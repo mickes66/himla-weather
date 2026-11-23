@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import java.util.Locale
 import io.flutter.embedding.android.FlutterActivity
@@ -29,6 +30,10 @@ import io.flutter.plugin.common.MethodChannel
  *             {"patient": true} väntar den längre när telefonen saknar
  *             nätverksplats (locateTimeoutMs)
  *   placeName → ortnamnet för {lat, lon} från telefonens Geocoder
+ *   follow    → om Följ med i bakgrunden är på (och tillåten, Follow.kt)
+ *   setFollow → slår på ({on: true}: ber om plats hela tiden) eller av;
+ *               svarar {on, settings}: settings när Android inte frågade
+ *               och appens inställningar öppnades i stället
  * last och current ber om behörighet först om den saknas (exakt plats, en
  * gång till för den som bara gett ungefärlig före 2.0); nekas den blir
  * svaret null.
@@ -61,6 +66,7 @@ import io.flutter.plugin.common.MethodChannel
 class HimlaActivity : FlutterActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private var waiting: (() -> Unit)? = null
+    private var waitingFollow: (() -> Unit)? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -250,6 +256,8 @@ class HimlaActivity : FlutterActivity() {
                         val name = Locale("", code).getDisplayCountry(lang)
                         result.success(name.takeIf { it.isNotBlank() && it != code })
                     }
+                    "follow" -> result.success(Follow.on(applicationContext))
+                    "setFollow" -> setFollow(call.argument<Boolean>("on") == true) { result.success(it) }
                     "last", "current" -> withPermission { granted ->
                         when {
                             !granted -> result.success(null)
@@ -297,7 +305,48 @@ class HimlaActivity : FlutterActivity() {
             waiting = null
             askNotifications()
         }
+        if (code == FOLLOW_REQUEST) {
+            waitingFollow?.invoke()
+            waitingFollow = null
+        }
     }
+
+    /**
+     * Följ med i bakgrunden (Follow.kt). Appen förklarar först (rutan i
+     * Inställningar), sedan frågar Android: vanlig plats om den saknas, och
+     * plats hela tiden. Android 11 och senare frågar inte i en ruta utan
+     * öppnar appens platsinställning, där "hela tiden" väljs. Har användaren
+     * nekat förut frågar Android inte alls (svaret kommer direkt): då öppnas
+     * appens inställningar, och sidan läser om läget när man kommer tillbaka.
+     */
+    private fun setFollow(on: Boolean, done: (Map<String, Boolean>) -> Unit) {
+        Follow.set(applicationContext, on)
+        if (!on) return done(followReply(false))
+        withPermission { granted ->
+            when {
+                !granted -> done(followReply(false))
+                Follow.allowed(this) -> done(followReply(true))
+                else -> {
+                    val asked = SystemClock.elapsedRealtime()
+                    waitingFollow = {
+                        val ok = Follow.allowed(this)
+                        val silent = !ok && SystemClock.elapsedRealtime() - asked < 500
+                        if (silent) {
+                            startActivity(
+                                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")),
+                            )
+                        }
+                        done(followReply(ok, silent))
+                    }
+                    requestPermissions(arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION), FOLLOW_REQUEST)
+                }
+            }
+        }
+    }
+
+    /** Svaret till setFollow: på, och om appens inställningar öppnades. */
+    private fun followReply(on: Boolean, settings: Boolean = false): Map<String, Boolean> =
+        mapOf(Pair("on", on), Pair("settings", settings))
 
     private val manager get() = getSystemService(LocationManager::class.java)
 
@@ -398,6 +447,7 @@ class HimlaActivity : FlutterActivity() {
     companion object {
         private const val REQUEST = 1
         private const val NOTIFY_REQUEST = 2
+        private const val FOLLOW_REQUEST = 3
         const val TIMEOUT_MS = 10_000L
         const val PATIENT_MS = 60_000L
 

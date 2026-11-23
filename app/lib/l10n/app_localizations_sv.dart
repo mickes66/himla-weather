@@ -267,7 +267,42 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get setNotificationsAbout =>
-      'Notiserna gäller platsen där du senast öppnade appen. Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.';
+      'Notiserna gäller platsen där du senast öppnade appen, eller där du är med Följ med i bakgrunden på (under Plats). Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.';
+
+  @override
+  String get setLocationHeading => 'Plats';
+
+  @override
+  String get setFollow => 'Följ med i bakgrunden';
+
+  @override
+  String get setFollowOff =>
+      'Widgetarna och notiserna gäller där du senast öppnade appen';
+
+  @override
+  String get setFollowOn => 'Widgetarna och notiserna gäller där du är';
+
+  @override
+  String get setFollowInfo => 'Mer om Följ med i bakgrunden';
+
+  @override
+  String get setFollowText =>
+      'Med den här på läser appen telefonens plats även när appen är stängd, ungefär var 15:e minut. Då gäller widgetarna, regnnotisen, vädervarningarna och dagens väder där du är, inte där du senast öppnade appen.\n\nPlatsen avrundas till ungefär en kilometer innan den lämnar telefonen, och appen byter plats först när du flyttat dig ett par kilometer. Prognosen hämtas direkt från Open-Meteo, som får den avrundade platsen. Regnradarn, varningarna och ortnamnen hämtas anonymt via appens egen server. Appen sparar ingen platshistorik och startar aldrig GPS:en själv för det här.\n\nAndroid frågar om appen får använda platsen hela tiden. Det går att stänga av här eller i telefonens inställningar när du vill.';
+
+  @override
+  String get setFollowTurnOn => 'Slå på';
+
+  @override
+  String get setFollowNeedsAlways =>
+      'Följ med i bakgrunden behöver att appen får använda platsen hela tiden: Behörigheter → Plats i telefonens inställningar för appen.';
+
+  @override
+  String get widgetFollowOff =>
+      'Widgetarna visar vädret där du senast öppnade appen. Ska de följa med dig, slå på Följ med i bakgrunden under Inställningar.';
+
+  @override
+  String get widgetFollowOn =>
+      'Widgetarna följer med dig (Följ med i bakgrunden under Inställningar).';
 
   @override
   String get setRoadsHeading => 'Vägar';
@@ -487,7 +522,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.';
+      'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.';
 
   @override
   String get aboutSourcesHeading => 'Källor';
@@ -2405,7 +2440,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).';
+      'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).';
 
   @override
   String placeNorth(String city) {

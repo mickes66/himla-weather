@@ -181,4 +181,15 @@
     <string name="dn_full_moon">Full moon tonight.</string>
     <string name="dn_new_moon">New moon tonight.</string>
     <string name="dn_tomorrow">Tomorrow %1$s and %2$s.</string>
+    <!-- Ortnamnet när Följ med i bakgrunden flyttat platsen (Follow.kt): stadsområdena som i appen (placeNorth … i app_*.arb), och ordet för en plats utan namn. -->
+    <string name="place_north">North %1$s</string>
+    <string name="place_south">South %1$s</string>
+    <string name="place_east">East %1$s</string>
+    <string name="place_west">West %1$s</string>
+    <string name="place_north_east">Northeast %1$s</string>
+    <string name="place_north_west">Northwest %1$s</string>
+    <string name="place_south_east">Southeast %1$s</string>
+    <string name="place_south_west">Southwest %1$s</string>
+    <string name="place_centre">Central %1$s</string>
+    <string name="your_place">Your location</string>
 </resources>

@@ -515,8 +515,68 @@ abstract class AppLocalizations {
   /// Förklaring under notiserna.
   ///
   /// In sv, this message translates to:
-  /// **'Notiserna gäller platsen där du senast öppnade appen. Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.'**
+  /// **'Notiserna gäller platsen där du senast öppnade appen, eller där du är med Följ med i bakgrunden på (under Plats). Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.'**
   String get setNotificationsAbout;
+
+  /// Rubrik (versaler): Följ med i bakgrunden.
+  ///
+  /// In sv, this message translates to:
+  /// **'Plats'**
+  String get setLocationHeading;
+
+  /// Inställningen (Follow.kt): platsen läses även när appen är stängd.
+  ///
+  /// In sv, this message translates to:
+  /// **'Följ med i bakgrunden'**
+  String get setFollow;
+
+  /// Raden under Följ med i bakgrunden när den är av.
+  ///
+  /// In sv, this message translates to:
+  /// **'Widgetarna och notiserna gäller där du senast öppnade appen'**
+  String get setFollowOff;
+
+  /// Raden under Följ med i bakgrunden när den är på.
+  ///
+  /// In sv, this message translates to:
+  /// **'Widgetarna och notiserna gäller där du är'**
+  String get setFollowOn;
+
+  /// Skärmläsarens namn på (i)-knappen bredvid Följ med i bakgrunden.
+  ///
+  /// In sv, this message translates to:
+  /// **'Mer om Följ med i bakgrunden'**
+  String get setFollowInfo;
+
+  /// Rutan från (i)-knappen och innan Android frågar: vad inställningen gör och vad som lämnar telefonen. Måste stämma med Follow.kt.
+  ///
+  /// In sv, this message translates to:
+  /// **'Med den här på läser appen telefonens plats även när appen är stängd, ungefär var 15:e minut. Då gäller widgetarna, regnnotisen, vädervarningarna och dagens väder där du är, inte där du senast öppnade appen.\n\nPlatsen avrundas till ungefär en kilometer innan den lämnar telefonen, och appen byter plats först när du flyttat dig ett par kilometer. Prognosen hämtas direkt från Open-Meteo, som får den avrundade platsen. Regnradarn, varningarna och ortnamnen hämtas anonymt via appens egen server. Appen sparar ingen platshistorik och startar aldrig GPS:en själv för det här.\n\nAndroid frågar om appen får använda platsen hela tiden. Det går att stänga av här eller i telefonens inställningar när du vill.'**
+  String get setFollowText;
+
+  /// Knapp i rutan: slår på Följ med i bakgrunden (Android frågar sedan).
+  ///
+  /// In sv, this message translates to:
+  /// **'Slå på'**
+  String get setFollowTurnOn;
+
+  /// Rad längst ner när Android inte gav platsen hela tiden.
+  ///
+  /// In sv, this message translates to:
+  /// **'Följ med i bakgrunden behöver att appen får använda platsen hela tiden: Behörigheter → Plats i telefonens inställningar för appen.'**
+  String get setFollowNeedsAlways;
+
+  /// Widgetar-sidan: var widgetarna gäller, när Följ med i bakgrunden är av.
+  ///
+  /// In sv, this message translates to:
+  /// **'Widgetarna visar vädret där du senast öppnade appen. Ska de följa med dig, slå på Följ med i bakgrunden under Inställningar.'**
+  String get widgetFollowOff;
+
+  /// Widgetar-sidan, när Följ med i bakgrunden är på.
+  ///
+  /// In sv, this message translates to:
+  /// **'Widgetarna följer med dig (Följ med i bakgrunden under Inställningar).'**
+  String get widgetFollowOn;
 
   /// Rubrik (versaler).
   ///
@@ -905,7 +965,7 @@ abstract class AppLocalizations {
   /// Integritet.
   ///
   /// In sv, this message translates to:
-  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.'**
+  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.'**
   String get aboutPrivacy;
 
   /// Rubrik (versaler).
@@ -3545,7 +3605,7 @@ abstract class AppLocalizations {
   /// Integritet på Om appen i det offentliga bygget (ingen Feedback).
   ///
   /// In sv, this message translates to:
-  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).'**
+  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).'**
   String get aboutPrivacyPublic;
 
   /// Ortnamnet när OpenStreetMaps stadsområde heter Norr (Malmö).

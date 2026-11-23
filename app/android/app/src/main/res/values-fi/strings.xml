@@ -169,4 +169,14 @@
     <string name="dn_full_moon">Täysikuu tänä iltana.</string>
     <string name="dn_new_moon">Uusikuu tänä iltana.</string>
     <string name="dn_tomorrow">Huomenna %1$s ja %2$s.</string>
+    <string name="place_north">Pohjois-%1$s</string>
+    <string name="place_south">Etelä-%1$s</string>
+    <string name="place_east">Itä-%1$s</string>
+    <string name="place_west">Länsi-%1$s</string>
+    <string name="place_north_east">Koillis-%1$s</string>
+    <string name="place_north_west">Luoteis-%1$s</string>
+    <string name="place_south_east">Kaakkois-%1$s</string>
+    <string name="place_south_west">Lounais-%1$s</string>
+    <string name="place_centre">%1$s, keskusta</string>
+    <string name="your_place">Sijaintisi</string>
 </resources>

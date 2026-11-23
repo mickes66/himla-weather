@@ -6,6 +6,13 @@
 
 ## Kommende
 
+- **Følg med i bakgrunnen** (Innstillinger → Sted, av som standard):
+  modulene, regnvarselet, farevarslene og dagens vær gjelder der du er,
+  også når appen er lukket. Appen leser da posisjonen omtrent hvert 15.
+  minutt, avrundet til omtrent én kilometer, og bytter sted først når du
+  har flyttet deg et par kilometer. Android spør om appen får bruke
+  posisjonen hele tiden; (i)-knappen ved siden av forteller hva som
+  forlater telefonen.
 - **Farevarsler i hele Europa:** utenfor Norden viser appen nå
   farevarslene fra landets værtjeneste der du er (via MeteoAlarm, i
   Tyskland fra DWD), med typen på ditt språk og værtjenestens egen tekst,

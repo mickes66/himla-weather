@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/app_info.dart';
 import '../data/app_settings.dart';
 import '../data/country.dart';
+import '../data/follow.dart';
 import '../data/notify_settings.dart';
 import '../data/tips.dart';
 import 'look.dart';
@@ -10,7 +11,7 @@ import '../data/language.dart';
 import '../data/links.dart';
 
 /// Inställningarna: notiserna (regnvarning, snart uppehåll, känslighet, hur
-/// långt innan, tysta nätter), utseendet (ljust/mörkt, rörlig himmel,
+/// långt innan, tysta nätter), platsen (Följ med i bakgrunden), utseendet (ljust/mörkt, rörlig himmel,
 /// årstidsfigurer, appikon) och enheterna.
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.sky});
@@ -29,6 +30,9 @@ class _SettingsPageState extends State<SettingsPage>
 
   /// Appikonen ("light" eller "dark"); null utan Android.
   String? _icon;
+
+  /// Följ med i bakgrunden på och tillåten; null utan Android.
+  bool? _follow;
 
   /// Landets namn när landet där man är inte är ett av de fyra
   /// ("Nederländerna"), på appens språk; null utan Android.
@@ -74,11 +78,13 @@ class _SettingsPageState extends State<SettingsPage>
   Future<void> _load() async {
     final s = await NotifySettings.load();
     final icon = await appIcon();
+    final follow = await Follow.isOn();
     await _loadCountryName();
     if (mounted) {
       setState(() {
         _s = s;
         _icon = icon;
+        _follow = follow;
         _loaded = true;
       });
     }
@@ -136,6 +142,51 @@ class _SettingsPageState extends State<SettingsPage>
       ),
     );
     if (open == true) await NotifySettings.openExactAlarmSettings();
+  }
+
+  /// Vad Följ med i bakgrunden gör och vad som lämnar telefonen: från
+  /// (i)-knappen, och alltid innan Android frågar om platsen hela tiden
+  /// ([offer]: knappen Slå på). Svarar true om den ska slås på.
+  Future<bool?> _followInfo({required bool offer}) => showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(tr.setFollow),
+      content: SingleChildScrollView(child: Text(tr.setFollowText)),
+      actions: [
+        if (offer) ...[
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(tr.setFollowTurnOn),
+          ),
+        ] else
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr.welcomeClose),
+          ),
+      ],
+    ),
+  );
+
+  /// [explained]: rutan har redan visats (från (i)-knappen).
+  Future<void> _setFollow(bool on, {bool explained = false}) async {
+    if (!on) {
+      setState(() => _follow = false);
+      await Follow.set(false);
+      return;
+    }
+    if (!explained && await _followInfo(offer: true) != true) return;
+    final r = await Follow.set(true);
+    if (!mounted) return;
+    setState(() => _follow = r.on);
+    // Nekat, eller appens inställningar öppnades: säg var den ges.
+    if (!r.on) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(tr.setFollowNeedsAlways)));
+    }
   }
 
   Future<int?> _pickTime(int minutes) async {
@@ -478,6 +529,38 @@ class _SettingsPageState extends State<SettingsPage>
                 tr.setNotificationsAbout,
                 style: style(14, FontWeight.w600, soft: true),
               ),
+            ),
+          ],
+          if (_follow case final follow?) ...[
+            heading(tr.setLocationHeading.toUpperCase()),
+            ListTile(
+              contentPadding: const EdgeInsets.only(left: 16, right: 24),
+              title: Text(tr.setFollow, style: style(17, FontWeight.w800)),
+              subtitle: Text(
+                follow ? tr.setFollowOn : tr.setFollowOff,
+                style: style(14, FontWeight.w600, soft: true),
+              ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: Icon(Icons.info_outline_rounded, color: p.inkSoft),
+                    tooltip: tr.setFollowInfo,
+                    onPressed: () async {
+                      if (await _followInfo(offer: !follow) == true) {
+                        await _setFollow(true, explained: true);
+                      }
+                    },
+                  ),
+                  Switch(
+                    value: follow,
+                    activeThumbColor: Colors.white,
+                    activeTrackColor: accent,
+                    onChanged: _setFollow,
+                  ),
+                ],
+              ),
+              onTap: () => _setFollow(!follow),
             ),
           ],
           heading(tr.setRoadsHeading.toUpperCase()),

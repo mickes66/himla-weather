@@ -180,4 +180,14 @@
     <string name="dn_full_moon">Fullmåne ikväll.</string>
     <string name="dn_new_moon">Nymåne ikväll.</string>
     <string name="dn_tomorrow">Imorgon %1$s och %2$s.</string>
+    <string name="place_north">Norra %1$s</string>
+    <string name="place_south">Södra %1$s</string>
+    <string name="place_east">Östra %1$s</string>
+    <string name="place_west">Västra %1$s</string>
+    <string name="place_north_east">Nordöstra %1$s</string>
+    <string name="place_north_west">Nordvästra %1$s</string>
+    <string name="place_south_east">Sydöstra %1$s</string>
+    <string name="place_south_west">Sydvästra %1$s</string>
+    <string name="place_centre">%1$s centrum</string>
+    <string name="your_place">Din plats</string>
 </resources>

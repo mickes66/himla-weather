@@ -169,4 +169,14 @@
     <string name="dn_full_moon">Fuldmåne i aften.</string>
     <string name="dn_new_moon">Nymåne i aften.</string>
     <string name="dn_tomorrow">I morgen %1$s og %2$s.</string>
+    <string name="place_north">%1$s nord</string>
+    <string name="place_south">%1$s syd</string>
+    <string name="place_east">%1$s øst</string>
+    <string name="place_west">%1$s vest</string>
+    <string name="place_north_east">%1$s nordøst</string>
+    <string name="place_north_west">%1$s nordvest</string>
+    <string name="place_south_east">%1$s sydøst</string>
+    <string name="place_south_west">%1$s sydvest</string>
+    <string name="place_centre">%1$s centrum</string>
+    <string name="your_place">Dit sted</string>
 </resources>
