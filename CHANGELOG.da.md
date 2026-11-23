@@ -6,6 +6,14 @@
 
 ## Kommende
 
+- **Vejrvarsler i hele Europa:** uden for Norden viser appen nu
+  varslerne fra landets vejrtjeneste, hvor du er (via MeteoAlarm, i
+  Tyskland fra DWD), med typen på dit sprog og vejrtjenestens egen tekst,
+  oftest på engelsk. Varsler for skibsfarten tages ikke med. Tjekkiet
+  kommer senere.
+- **Vinterens første isdøgn** og de andre »første« (frostnatten, sneen,
+  sommerdagen …) kommer kun én gang per sæson, også når prognosen og
+  målingen bagefter ikke er enige om dagen.
 - **Blæst om natten:** blæser det kun midt om natten, siger tippet »hold
   fast i huen, hvis du er ude da«, da de fleste sover. Blæser det også,
   mens folk er vågne, gælder tippet det tidspunkt.

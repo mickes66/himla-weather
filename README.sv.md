@@ -49,7 +49,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 - 🌦️ **Prognos från upp till 13 vädermodeller**, vägda efter vårt eget test mot mätningar
 - 🕐 **48 timmar och 10 dygn**, med risk för regn, vind och hur säker prognosen är
 - 🌧️ **Regnradar två timmar framåt** i Norden (MET Norway): "Lätt regn om 15 min". I resten av Europa Open-Meteos prognos per kvart
-- ⚠️ **Vädervarningar** från SMHI, MET Norway, FMI och DMI (via MeteoAlarm): gula, orange och röda varningar där du är, i appen och som notis
+- ⚠️ **Vädervarningar** från SMHI, MET Norway, FMI och DMI, och i resten av Europa från ländernas vädertjänster (via MeteoAlarm; DWD i Tyskland): gula, orange och röda varningar där du är, i appen och som notis
 - 🌡️ **Just nu, rättat:** temperatur och molnighet avstämda mot väderstationer i närheten
 - 📱 **Fem widgetar för hemskärmen**, alla går att ändra storlek på
 - 🔔 **Notiser:** varningar, regn på väg, regnet slutar snart, dagens väder på morgonen, mitt på dagen och på kvällen, med tysta nätter

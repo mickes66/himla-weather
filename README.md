@@ -49,7 +49,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 - 🌦️ **Forecast from up to 13 weather models**, weighted by our own test against observations
 - 🕐 **48 hours and 10 days**, with chance of rain, wind and how certain the forecast is
 - 🌧️ **Rain radar two hours ahead** in the Nordics (MET Norway): "Light rain in 15 min". Elsewhere in Europe, Open-Meteo's 15-minute forecast
-- ⚠️ **Weather warnings** from SMHI, MET Norway, FMI and DMI (via MeteoAlarm): yellow, orange and red warnings where you are, in the app and as a notification
+- ⚠️ **Weather warnings** from SMHI, MET Norway, FMI and DMI, and in the rest of Europe from the national weather services (via MeteoAlarm; DWD in Germany): yellow, orange and red warnings where you are, in the app and as a notification
 - 🌡️ **Right now, corrected:** temperature and cloud cover checked against nearby weather stations
 - 📱 **Five home-screen widgets**, all resizable
 - 🔔 **Notifications:** warnings, rain on its way, rain stopping soon, the day's weather in the morning, at midday and in the evening, with quiet nights

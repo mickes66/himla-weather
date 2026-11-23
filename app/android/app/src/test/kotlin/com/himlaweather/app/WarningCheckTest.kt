@@ -117,4 +117,28 @@ class WarningCheckTest {
         )
         for ((name, p) in places) assertEquals(name, p.third, WarningCheck.countriesAt(p.first, p.second))
     }
+
+    /** Samma platser som askWorker i test/warnings_test.dart. */
+    @Test
+    fun workernUtanforSverige() {
+        val places = mapOf(
+            "Stockholm" to Triple(59.33, 18.07, false),
+            "Sandhamn" to Triple(59.29, 18.91, false),
+            "Visby" to Triple(57.64, 18.30, false),
+            "Göteborg" to Triple(57.71, 11.97, false),
+            "Smögen" to Triple(58.36, 11.22, false),
+            "Malmö" to Triple(55.60, 13.00, false),
+            "Ystad" to Triple(55.43, 13.82, false),
+            "Kiruna" to Triple(67.86, 20.23, false),
+            "Luleå" to Triple(65.58, 22.15, false),
+            "Strömstad" to Triple(58.94, 11.17, true),
+            "Haparanda" to Triple(65.83, 24.14, true),
+            "Oslo" to Triple(59.91, 10.75, true),
+            "Berlin" to Triple(52.52, 13.40, true),
+            "Paris" to Triple(48.86, 2.35, true),
+            "Tallinn" to Triple(59.44, 24.75, true),
+            "Mitt i Östersjön" to Triple(56.5, 19.0, true),
+        )
+        for ((name, p) in places) assertEquals(name, p.third, WarningCheck.askWorker(p.first, p.second))
+    }
 }

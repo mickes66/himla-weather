@@ -7,6 +7,14 @@
 
 ## Upcoming
 
+- **Weather warnings all over Europe:** outside the Nordics the app now
+  shows the warnings from the country's weather service where you are
+  (via MeteoAlarm, in Germany from DWD), with the type in your language
+  and the service's own text, usually in English. Warnings for shipping
+  are left out. Czechia comes later.
+- **The winter's first ice day** and the other "firsts" (frost night,
+  snow, summer day …) come only once a season, even when the forecast and
+  the measurement afterwards don't agree on the day.
 - **Wind at night:** if it is only windy in the middle of the night, the
   tip says "hold on to your hat if you're out then", since most people
   are asleep. If it is also windy while people are awake, the tip names

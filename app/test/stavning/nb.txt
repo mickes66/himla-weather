@@ -32,3 +32,5 @@ Vappu
 Vappuaften
 runebergkake
 vappu
+DWD
+MeteoAlarm

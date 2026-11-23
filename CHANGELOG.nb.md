@@ -6,6 +6,14 @@
 
 ## Kommende
 
+- **Farevarsler i hele Europa:** utenfor Norden viser appen nå
+  farevarslene fra landets værtjeneste der du er (via MeteoAlarm, i
+  Tyskland fra DWD), med typen på ditt språk og værtjenestens egen tekst,
+  oftest på engelsk. Varsler for sjøfarten tas ikke med. Tsjekkia kommer
+  senere.
+- **Vinterens første isdøgn** og de andre «første» (frostnatten, snøen,
+  sommerdagen …) kommer bare én gang per sesong, også når prognosen og
+  målingen i etterkant ikke er enige om dagen.
 - **Vind om natten:** blåser det bare midt på natten, sier tipset «hold
   på lua hvis du er ute da», siden de fleste sover. Blåser det også når
   folk er våkne, gjelder tipset det tidspunktet.

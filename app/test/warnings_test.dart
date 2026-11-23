@@ -129,6 +129,34 @@ void main() {
       expect(w.id, isA<String>());
     });
 
+    test(
+      'Workern frågas överallt utom i Sverige (2.0.0), skärgårdarna räknas',
+      () {
+        const places = {
+          'Stockholm': (59.33, 18.07, false),
+          'Sandhamn': (59.29, 18.91, false), // ytterskärgården
+          'Visby': (57.64, 18.30, false),
+          'Göteborg': (57.71, 11.97, false),
+          'Smögen': (58.36, 11.22, false),
+          'Malmö': (55.60, 13.00, false),
+          'Ystad': (55.43, 13.82, false),
+          'Kiruna': (67.86, 20.23, false),
+          'Luleå': (65.58, 22.15, false),
+          'Strömstad': (58.94, 11.17, true), // nära Norge
+          'Haparanda': (65.83, 24.14, true), // nära Finland
+          'Oslo': (59.91, 10.75, true),
+          'Berlin': (52.52, 13.40, true),
+          'Paris': (48.86, 2.35, true),
+          'Tallinn': (59.44, 24.75, true),
+          'Mitt i Östersjön': (56.5, 19.0, true), // Workern svarar tomt
+        };
+        for (final MapEntry(key: name, value: (lat, lon, want))
+            in places.entries) {
+          expect(askWorker(lat, lon), want, reason: name);
+        }
+      },
+    );
+
     test('Workern frågas i och nära Norge och Finland, inte mitt i Sverige', () {
       const places = {
         'Stockholm': (59.33, 18.07, <String>[]),

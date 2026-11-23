@@ -26,3 +26,5 @@ Vappu
 Vappuaften
 runebergkage
 vappu
+DWD
+MeteoAlarm

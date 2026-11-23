@@ -52,3 +52,5 @@ Koillis
 Lounais
 Luoteis
 Pohjois
+DWD
+MeteoAlarmin

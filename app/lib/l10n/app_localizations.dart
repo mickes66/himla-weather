@@ -773,7 +773,7 @@ abstract class AppLocalizations {
   /// Fortsättning av meningen.
   ///
   /// In sv, this message translates to:
-  /// **'från SMHI, MET Norway, FMI och DMI där du är i Sverige, Norge, Finland och Danmark: gul, orange och röd, med hela texten ett tryck bort.'**
+  /// **'från SMHI, MET Norway, FMI och DMI i Norden och från vädertjänsterna i resten av Europa (via MeteoAlarm, i Tyskland från DWD) där du är: gul, orange och röd, med hela texten ett tryck bort.'**
   String get aboutWarningsText;
 
   /// Funktion: fet början av meningen.
@@ -905,7 +905,7 @@ abstract class AppLocalizations {
   /// Integritet.
   ///
   /// In sv, this message translates to:
-  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna från MET Norway, FMI och DMI, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.'**
+  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.'**
   String get aboutPrivacy;
 
   /// Rubrik (versaler).
@@ -917,7 +917,7 @@ abstract class AppLocalizations {
   /// Källor och licenser; namnen oförändrade.
   ///
   /// In sv, this message translates to:
-  /// **'Prognoser: Open-Meteo (CC BY 4.0), med modeller från ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA och CMA. Mätningar: SMHI (CC BY 4.0). Vädervarningar: SMHI, MET Norway och FMI (CC BY 4.0). Molnen just nu i grannländerna: DMI, FMI och MET Norway (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utanför Norden Open-Meteos kvartsprognos. Pollen: CAMS via Open-Meteo. Vägväder: Trafikverket. Norrsken: NOAA Space Weather Prediction Center. Förmörkelser: USNO och NASA. Ortnamn: telefonens egen tjänst, annars OpenStreetMap.'**
+  /// **'Prognoser: Open-Meteo (CC BY 4.0), med modeller från ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA och CMA. Mätningar: SMHI (CC BY 4.0). Vädervarningar: SMHI, MET Norway och FMI (CC BY 4.0), DMI och resten av Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varningsområdena Eurostat GISCO, © EuroGeographics för de administrativa gränserna. Molnen just nu i grannländerna: DMI, FMI och MET Norway (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utanför Norden Open-Meteos kvartsprognos. Pollen: CAMS via Open-Meteo. Vägväder: Trafikverket. Norrsken: NOAA Space Weather Prediction Center. Förmörkelser: USNO och NASA. Ortnamn: telefonens egen tjänst, annars OpenStreetMap.'**
   String get aboutSources;
 
   /// Ändringsloggen.
@@ -3545,7 +3545,7 @@ abstract class AppLocalizations {
   /// Integritet på Om appen i det offentliga bygget (ingen Feedback).
   ///
   /// In sv, this message translates to:
-  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna från MET Norway, FMI och DMI, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).'**
+  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).'**
   String get aboutPrivacyPublic;
 
   /// Ortnamnet när OpenStreetMaps stadsområde heter Norr (Malmö).

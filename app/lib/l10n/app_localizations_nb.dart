@@ -412,7 +412,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get aboutWarningsText =>
-      'fra SMHI, MET Norway, FMI og DMI der du er i Sverige, Norge, Finland og Danmark: gult, oransje og rødt, med hele teksten ett trykk unna.';
+      'fra SMHI, MET Norway, FMI og DMI i Norden og fra værtjenestene i resten av Europa (via MeteoAlarm, i Tyskland fra DWD) der du er: gult, oransje og rødt, med hele teksten ett trykk unna.';
 
   @override
   String get aboutNotifications => 'Varsler';
@@ -488,14 +488,14 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Regnradaren, farevarslene fra MET Norway, FMI og DMI, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com). Tilbakemeldinger du sender, går derfra på e-post til den som lager appen.';
+      'Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Regnradaren, farevarslene utenfor Sverige, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com). Tilbakemeldinger du sender, går derfra på e-post til den som lager appen.';
 
   @override
   String get aboutSourcesHeading => 'Kilder';
 
   @override
   String get aboutSources =>
-      'Prognoser: Open-Meteo (CC BY 4.0), med modeller fra ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA og CMA. Målinger: SMHI (CC BY 4.0). Farevarsler: SMHI, MET Norway og FMI (CC BY 4.0). Skyene akkurat nå i nabolandene: DMI, FMI og MET Norway (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utenfor Norden Open-Meteos kvartersprognose. Pollen: CAMS via Open-Meteo. Veivær: Trafikverket. Nordlys: NOAA Space Weather Prediction Center. Formørkelser: USNO og NASA. Stedsnavn: telefonens egen tjeneste, ellers OpenStreetMap.';
+      'Prognoser: Open-Meteo (CC BY 4.0), med modeller fra ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA og CMA. Målinger: SMHI (CC BY 4.0). Farevarsler: SMHI, MET Norway og FMI (CC BY 4.0), DMI og resten av Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varselområdene Eurostat GISCO, © EuroGeographics for de administrative grensene. Skyene akkurat nå i nabolandene: DMI, FMI og MET Norway (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utenfor Norden Open-Meteos kvartersprognose. Pollen: CAMS via Open-Meteo. Veivær: Trafikverket. Nordlys: NOAA Space Weather Prediction Center. Formørkelser: USNO og NASA. Stedsnavn: telefonens egen tjeneste, ellers OpenStreetMap.';
 
   @override
   String get aboutNews => 'Nytt i appen';
@@ -2410,7 +2410,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Regnradaren, farevarslene fra MET Norway, FMI og DMI, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com).';
+      'Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Regnradaren, farevarslene utenfor Sverige, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com).';
 
   @override
   String placeNorth(String city) {

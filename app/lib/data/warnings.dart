@@ -156,6 +156,18 @@ List<String> warningCountriesAt(double lat, double lon) => [
     if (_nearOutline(rings, lat, lon, 30)) c,
 ];
 
+/// Sant om appens server (Workern) ska frågas om varningarna: i och nära
+/// Norge, Finland och Danmark (warningCountriesAt) och, sedan 2.0.0,
+/// överallt utanför Sverige (resten av Europa via MeteoAlarm och DWD;
+/// Workern svarar med en tom lista där den inget har, så nya länder kommer
+/// utan ny app). Sverige: inom 25 km från den förenklade konturen, så att
+/// ytterskärgårdarna räknas (Sandhamn ~15 km); all utländsk mark så nära
+/// Sverige är Norge, Finland eller Danmark, som frågas ändå. Samma som
+/// WarningCheck.askWorker i Android.
+bool askWorker(double lat, double lon) =>
+    warningCountriesAt(lat, lon).isNotEmpty ||
+    !_nearOutline(swedenOutline, lat, lon, 25);
+
 bool _nearOutline(
   List<List<List<double>>> rings,
   double lat,
@@ -270,18 +282,18 @@ String? _raw;
 String? _etag;
 DateTime? _fetched;
 
-/// Varningarna för platsen: SMHI:s, och i och nära Norge och Finland
-/// Workerns (_fetchNordic). SMHI:s svar (alla Sveriges, ~150 kB, ~19 kB packat)
+/// Varningarna för platsen: SMHI:s, och utanför Sverige och nära
+/// grannländerna Workerns (_fetchNordic, se askWorker). SMHI:s svar (alla Sveriges, ~150 kB, ~19 kB packat)
 /// sparas i minnet i 15 minuter, därefter frågar appen med ETag om det
 /// ändrats (304 utan innehåll; SMHI bryr sig inte om If-Modified-Since), och
 /// det förra används om en ny hämtning inte går. Tom lista om inga gäller,
 /// null om inget svar finns från någon av dem.
 Future<List<Warning>?> fetchWarnings(double lat, double lon) async {
-  // Båda på en gång; Workern bara i och nära Norge, Finland och Danmark.
+  // Båda på en gång; Workern bara utanför Sverige och nära grannländerna.
   final (nordic, smhi) = await (
-    warningCountriesAt(lat, lon).isEmpty
-        ? Future.value(const <Warning>[])
-        : _fetchNordic(lat, lon),
+    askWorker(lat, lon)
+        ? _fetchNordic(lat, lon)
+        : Future.value(const <Warning>[]),
     _fetchSmhi(lat, lon),
   ).wait;
   if (smhi == null && nordic == null) return null;

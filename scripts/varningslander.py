@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Norges, Finlands och Danmarks konturer för vädervarningarna, till appen och notiserna.
+"""Norges, Finlands, Danmarks och Sveriges konturer för vädervarningarna, till appen och notiserna.
 
-Appen frågar Workern om MET Norways och FMI:s varningar bara när platsen
-ligger i något av länderna eller nära gränsen. Danmark är med i förväg:
-Workern svarar med en tom lista där tills DMI:s varningar (via MeteoAlarm)
-finns, och då får appar som redan har konturen dem utan en ny version (se warningCountriesAt i
-app/lib/data/warnings.dart och WarningCheck.kt); resten av Sverige frågar
-bara SMHI. Konturerna är Natural Earths (public domain, 1:50 miljoner),
+Appen frågar Workern om varningarna när platsen ligger i Norge, Finland
+eller Danmark eller nära gränsen, och sedan 2.0.0 överallt utanför
+Sverige (resten av Europa, MeteoAlarm); i Sverige i övrigt bara SMHI (se
+warningCountriesAt och askWorker i app/lib/data/warnings.dart och
+WarningCheck.kt). Konturerna är Natural Earths (public domain, 1:50 miljoner),
 förenklade till ~8 km och utan öar som ligger nära fastlandet; appen lägger
 30 km runt dem, så felet i förenklingen täcks.
 
@@ -25,7 +24,7 @@ from pathlib import Path
 
 URL = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
        "master/geojson/ne_50m_admin_0_countries.geojson")
-COUNTRIES = {"Norway": "no", "Finland": "fi", "Aland": "fi", "Denmark": "dk"}
+COUNTRIES = {"Norway": "no", "Finland": "fi", "Aland": "fi", "Denmark": "dk", "Sweden": "se"}
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -80,7 +79,7 @@ def main():
         req = urllib.request.Request(URL, headers={"User-Agent": "HimlaVader-script"})
         with urllib.request.urlopen(req, timeout=60) as r:
             data = json.load(r)
-    shapes = {"no": [], "fi": [], "dk": []}
+    shapes = {"no": [], "fi": [], "dk": [], "se": []}
     for f in data["features"]:
         code = COUNTRIES.get(f["properties"]["ADMIN"])
         if not code:
@@ -88,15 +87,17 @@ def main():
         g = f["geometry"]
         shapes[code] += g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
     out = {c: outline(p) for c, p in shapes.items()}
+    sweden = out.pop("se")
 
-    def rings(c, lang):
+    def rings(c, lang, indent=""):
+        rs = sweden if c == "se" else out[c]
         if lang == "dart":
             return "\n".join(
-                "    [" + ", ".join(f"[{x}, {y}]" for x, y in r) + "],"
-                for r in out[c])
+                indent + "    [" + ", ".join(f"[{x}, {y}]" for x, y in r) + "],"
+                for r in rs)
         return ",\n".join(
-            "        doubleArrayOf(" + ", ".join(f"{x}, {y}" for x, y in r) + ")"
-            for r in out[c])
+            indent + "        doubleArrayOf(" + ", ".join(f"{x}, {y}" for x, y in r) + ")"
+            for r in rs)
 
     head = ("Genererad av scripts/varningslander.py (Natural Earth, public domain):\n"
             "ändra inte för hand.")
@@ -104,17 +105,23 @@ def main():
             "/// Norges, Finlands och Danmarks konturer, ringar med [lon, lat].\n"
             "const warningOutlines = <String, List<List<List<double>>>>{\n"
             + "".join(f"  '{c}': [\n{rings(c, 'dart')}\n  ],\n" for c in out)
-            + "};\n")
+            + "};\n\n"
+            "/// Sveriges kontur, ringar med [lon, lat].\n"
+            "const swedenOutline = <List<List<double>>>[\n"
+            + rings("se", "dart", "") + "\n];\n")
     kotlin = ("package com.himlaweather.app\n\n"
               "/**\n * " + head.replace("\n", "\n * ") + "\n"
-              " * Norges, Finlands och Danmarks konturer: ringar som lon, lat, lon, lat …\n */\n"
+              " * Norges, Finlands och Danmarks konturer (all) och Sveriges (sweden):\n"
+              " * ringar som lon, lat, lon, lat …\n */\n"
               "object WarningOutlines {\n"
               "    val all: Map<String, List<DoubleArray>> = mapOf(\n"
               + ",\n".join(f'        "{c}" to listOf(\n{rings(c, "kotlin")},\n        )' for c in out)
-              + ",\n    )\n}\n")
+              + ",\n    )\n\n"
+              "    val sweden: List<DoubleArray> = listOf(\n"
+              + rings("se", "kotlin") + ",\n    )\n}\n")
     (ROOT / "app/lib/data/warning_outlines.dart").write_text(dart)
     (ROOT / "app/android/app/src/main/kotlin/com/himlaweather/app/WarningOutlines.kt").write_text(kotlin)
-    for c, r in out.items():
+    for c, r in [*out.items(), ("se", sweden)]:
         print(f"{c}: {len(r)} ringar, {sum(map(len, r))} punkter")
 
 

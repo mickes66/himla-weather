@@ -8,6 +8,14 @@
 
 ## Tulossa
 
+- **Säävaroitukset koko Euroopassa:** Pohjoismaiden ulkopuolella
+  sovellus näyttää nyt maan sääpalvelun varoitukset siellä, missä olet
+  (MeteoAlarmin kautta, Saksassa DWD:ltä), varoituksen tyypin omalla
+  kielelläsi ja sääpalvelun oman tekstin, useimmiten englanniksi.
+  Merenkulun varoituksia ei oteta mukaan. Tšekki tulee myöhemmin.
+- **Talven ensimmäinen jääpäivä** ja muut "ensimmäiset" (hallayö, lumi,
+  kesäpäivä …) tulevat vain kerran kaudessa, vaikka ennuste ja jälkikäteen
+  tehty mittaus eivät olisi samaa mieltä päivästä.
 - **Tuuli yöllä:** jos tuulee vain keskellä yötä, vinkki sanoo "pidä
   pipostasi kiinni, jos olet silloin ulkona", koska useimmat nukkuvat.
   Jos tuulee myös silloin, kun ihmiset ovat hereillä, vinkki koskee sitä

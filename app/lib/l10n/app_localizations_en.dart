@@ -413,7 +413,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutWarningsText =>
-      'from SMHI, MET Norway, FMI and DMI where you are in Sweden, Norway, Finland and Denmark: yellow, orange and red, with the full text one tap away.';
+      'from SMHI, MET Norway, FMI and DMI in the Nordics and from the weather services in the rest of Europe (via MeteoAlarm, in Germany from DWD) where you are: yellow, orange and red, with the full text one tap away.';
 
   @override
   String get aboutNotifications => 'Notifications';
@@ -489,14 +489,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings from MET Norway, FMI and DMI, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Feedback you send is emailed from there to the app\'s maker.';
+      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Feedback you send is emailed from there to the app\'s maker.';
 
   @override
   String get aboutSourcesHeading => 'Sources';
 
   @override
   String get aboutSources =>
-      'Forecasts: Open-Meteo (CC BY 4.0), with models from ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA and CMA. Measurements: SMHI (CC BY 4.0). Weather warnings: SMHI, MET Norway and FMI (CC BY 4.0). Clouds right now in the neighbouring countries: DMI, FMI and MET Norway (CC BY 4.0). Rain radar: MET Norway (CC BY 4.0), outside the Nordics Open-Meteo\'s 15-minute forecast. Pollen: CAMS via Open-Meteo. Road weather: Trafikverket (Swedish Transport Administration). Northern lights: NOAA Space Weather Prediction Center. Eclipses: USNO and NASA. Place names: the phone\'s own service, otherwise OpenStreetMap.';
+      'Forecasts: Open-Meteo (CC BY 4.0), with models from ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA and CMA. Measurements: SMHI (CC BY 4.0). Weather warnings: SMHI, MET Norway and FMI (CC BY 4.0), DMI and the rest of Europe via MeteoAlarm (EUMETNET, CC BY 4.0), Germany DWD; warning areas Eurostat GISCO, © EuroGeographics for the administrative boundaries. Clouds right now in the neighbouring countries: DMI, FMI and MET Norway (CC BY 4.0). Rain radar: MET Norway (CC BY 4.0), outside the Nordics Open-Meteo\'s 15-minute forecast. Pollen: CAMS via Open-Meteo. Road weather: Trafikverket (Swedish Transport Administration). Northern lights: NOAA Space Weather Prediction Center. Eclipses: USNO and NASA. Place names: the phone\'s own service, otherwise OpenStreetMap.';
 
   @override
   String get aboutNews => 'What\'s new';
@@ -2420,7 +2420,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings from MET Norway, FMI and DMI, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com).';
+      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com).';
 
   @override
   String placeNorth(String city) {

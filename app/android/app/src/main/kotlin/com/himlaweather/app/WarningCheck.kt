@@ -28,8 +28,8 @@ import java.util.TimeZone
  *     som kom under natten visas när det tysta är över.
  *   - Meddelanden (som risk för vattenbrist) och sjövarningar ingår inte.
  * Workerns svar är redan bara platsens varningar, på appens språk, och
- * frågas bara nära Norge, Finland och Danmark (countriesAt; Danmarks
- * varningar, DMI:s via MeteoAlarm, har Workern sedan 2026-11-13).
+ * frågas nära Norge, Finland och Danmark och överallt utanför Sverige
+ * (askWorker; resten av Europa via MeteoAlarm och DWD sedan 2.0.0).
  * Samma regler som lib/data/warnings.dart och tiderna som warningTime() i
  * lib/ui/warning_now.dart: ändra båda.
  */
@@ -76,7 +76,7 @@ object WarningCheck {
         if (now - prefs.getLong("varn_tid", 0) < EVERY) return
         val lang = Lang.code(context)
         val raw = fetch(context, prefs)
-        val nordic = countriesAt(lat.toDouble(), lon.toDouble()).isNotEmpty()
+        val nordic = askWorker(lat.toDouble(), lon.toDouble())
         val nordicRaw = if (nordic) fetchNordic(context, lat.toDouble(), lon.toDouble(), lang) else null
         if (raw == null && nordicRaw == null) return
         prefs.edit().putLong("varn_tid", now).apply()
@@ -192,6 +192,14 @@ object WarningCheck {
         val text = runCatching { java.io.File(context.cacheDir, NORDIC_FILE).readText() }.getOrNull() ?: return null
         return text.substringAfter('\n').takeIf { text.startsWith("${coarse(lat)},${coarse(lon)},") }
     }
+
+    /**
+     * Sant om Workern ska frågas: nära Norge, Finland eller Danmark, eller
+     * utanför Sverige (inom 25 km från konturen räknas som Sverige, för
+     * ytterskärgårdarna), som askWorker() i appen.
+     */
+    fun askWorker(lat: Double, lon: Double): Boolean =
+        countriesAt(lat, lon).isNotEmpty() || !near(WarningOutlines.sweden, lat, lon, 25.0)
 
     /**
      * Norges, Finlands och Danmarks konturer (WarningOutlines) som punkten ligger i

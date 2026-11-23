@@ -412,7 +412,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutWarningsText =>
-      'SMHI:ltä, MET Norwaylta, Ilmatieteen laitokselta ja DMI:ltä, kun olet Ruotsissa, Norjassa, Suomessa tai Tanskassa: keltainen, oranssi ja punainen, koko teksti yhden napautuksen päässä.';
+      'SMHI:ltä, MET Norwaylta, Ilmatieteen laitokselta ja DMI:ltä Pohjoismaissa ja muualla Euroopassa maiden sääpalveluilta (MeteoAlarmin kautta, Saksassa DWD:ltä) siellä, missä olet: keltainen, oranssi ja punainen, koko teksti yhden napautuksen päässä.';
 
   @override
   String get aboutNotifications => 'Ilmoitukset';
@@ -487,14 +487,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Sadetutka, MET Norwayn, Ilmatieteen laitoksen ja DMI:n säävaroitukset, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Lähettämäsi palaute välitetään sieltä sähköpostilla sovelluksen tekijälle.';
+      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Lähettämäsi palaute välitetään sieltä sähköpostilla sovelluksen tekijälle.';
 
   @override
   String get aboutSourcesHeading => 'Lähteet';
 
   @override
   String get aboutSources =>
-      'Ennusteet: Open-Meteo (CC BY 4.0), malleina ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA ja CMA. Mittaukset: SMHI (CC BY 4.0). Säävaroitukset: SMHI, MET Norway ja Ilmatieteen laitos (CC BY 4.0). Pilvisyys juuri nyt naapurimaissa: DMI, Ilmatieteen laitos ja MET Norway (CC BY 4.0). Sadetutka: MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella Open-Meteon vartin välein tehty ennuste. Siitepöly: CAMS Open-Meteon kautta. Tiesää: Trafikverket (Ruotsin liikennevirasto). Revontulet: NOAA Space Weather Prediction Center. Pimennykset: USNO ja NASA. Paikannimet: puhelimen oma palvelu, muuten OpenStreetMap.';
+      'Ennusteet: Open-Meteo (CC BY 4.0), malleina ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA ja CMA. Mittaukset: SMHI (CC BY 4.0). Säävaroitukset: SMHI, MET Norway ja Ilmatieteen laitos (CC BY 4.0), DMI ja muu Eurooppa MeteoAlarmin kautta (EUMETNET, CC BY 4.0), Saksa DWD; varoitusalueet Eurostat GISCO, © EuroGeographics hallinnollisten rajojen osalta. Pilvisyys juuri nyt naapurimaissa: DMI, Ilmatieteen laitos ja MET Norway (CC BY 4.0). Sadetutka: MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella Open-Meteon vartin välein tehty ennuste. Siitepöly: CAMS Open-Meteon kautta. Tiesää: Trafikverket (Ruotsin liikennevirasto). Revontulet: NOAA Space Weather Prediction Center. Pimennykset: USNO ja NASA. Paikannimet: puhelimen oma palvelu, muuten OpenStreetMap.';
 
   @override
   String get aboutNews => 'Uutta sovelluksessa';
@@ -2420,7 +2420,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Sadetutka, MET Norwayn, Ilmatieteen laitoksen ja DMI:n säävaroitukset, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com).';
+      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com).';
 
   @override
   String placeNorth(String city) {

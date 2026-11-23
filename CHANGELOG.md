@@ -2,6 +2,14 @@
 
 ## Kommande
 
+- **Vädervarningar i hela Europa:** utanför Norden visar appen nu
+  varningarna från landets vädertjänst där du är (via MeteoAlarm, i
+  Tyskland från DWD), med typen på ditt språk och vädertjänstens egen
+  text, oftast på engelska. Varningar för sjöfarten tas inte med.
+  Tjeckien kommer senare.
+- **Vinterns första isdag** och de andra "första" (frostnatten, snön,
+  sommardagen …) kommer bara en gång per säsong, även när prognosen och
+  mätningen i efterhand inte är överens om dagen.
 - **Blåsten på natten:** blåser det bara mitt i natten säger tipset
   "håll i mössan om du är ute då", eftersom de flesta sover. Blåser det
   också när folk är vakna gäller tipset den tiden.
