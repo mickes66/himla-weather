@@ -380,9 +380,8 @@ test("/v1/warnings: bara länderna vars ruta punkten ligger i, ett FMI-flöde f�
   t.mock.timers.enable({ apis: ["Date"], now: NOW });
   const { calls, net } = sources();
   const cache = memoryCache();
-  // Berlin: utanför alla rutor (appen frågar bara nära Norge, Finland
-  // och Danmark, se warningCountriesAt; här räcker den grova rutan).
-  let r = await get("/v1/warnings?lat=52.52&lon=13.4&lang=sv", net, cache);
+  // Kalmar: utanför alla rutor och områden (SMHI frågar appen själv).
+  let r = await get("/v1/warnings?lat=56.66&lon=16.36&lang=sv", net, cache);
   assert.deepEqual(await r.json(), { warnings: [] });
   assert.equal(calls.length, 0);
   // Finnmark: i både Norges och Finlands ruta; MET:s yta träffar.

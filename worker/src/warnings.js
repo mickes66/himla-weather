@@ -1,7 +1,8 @@
 /**
  * Vädervarningar i Norge (MET Norway, MetAlerts), Finland (FMI, CAP) och
  * Danmark (DMI, bara via MeteoAlarm), gjorda till samma form och översatta
- * till appens språk. SMHI:s hämtar telefonen själv som förut. Appen har
+ * till appens språk. Övriga Europa (MeteoAlarm, DWD) i europe.js, med
+ * samma tolkning av MeteoAlarm och samma localize. SMHI:s hämtar telefonen själv som förut. Appen har
  * frågat i Danmark sedan 1.8.1 (konturen finns i appen), så de apparna får
  * Danmarks varningar utan ny version.
  *
@@ -102,6 +103,23 @@ export const TYPE_NAMES = {
   cold: { sv: "Sträng kyla", en: "Severe cold", nb: "Sterk kulde", da: "Streng kulde", fi: "Kova pakkanen" },
   stormSurge: { sv: "Högt vattenstånd", en: "High water levels", nb: "Stormflo", da: "Forhøjet vandstand", fi: "Korkea vedenpinta" },
   avalanche: { sv: "Lavinfara", en: "Avalanche danger", nb: "Snøskredfare", da: "Lavinefare", fi: "Lumivyöryvaara" },
+  // MeteoAlarms snow-ice: snöfall eller halka, källan säger inte vilket.
+  snowIce: { sv: "Snö och halka", en: "Snow and ice", nb: "Snø og glatte veier", da: "Sne og glatte veje", fi: "Lumi ja liukkaus" },
+  fog: { sv: "Dimma", en: "Fog", nb: "Tåke", da: "Tåge", fi: "Sumu" },
+  // MeteoAlarms low-temperature: också −4° i Spanien, så inte "Sträng kyla".
+  lowTemp: { sv: "Låga temperaturer", en: "Low temperatures", nb: "Lave temperaturer", da: "Lave temperaturer", fi: "Alhaiset lämpötilat" },
+  // DWD: frost och snöfall från de lindrigaste ("leichter Frost bis −1 °C",
+  // "leichter Schneefall 1–5 cm"), så inte "Sträng kyla" och "Mycket snö".
+  frost: { sv: "Frost", en: "Frost", nb: "Frost", da: "Frost", fi: "Pakkanen" },
+  snowfall: { sv: "Snöfall", en: "Snowfall", nb: "Snøfall", da: "Snefald", fi: "Lumisade" },
+  // MeteoAlarms coastal event: höga vågor eller högt vattenstånd vid kusten.
+  coastal: {
+    sv: "Oväder vid kusten",
+    en: "Coastal hazards",
+    nb: "Uvær ved kysten",
+    da: "Uvejr ved kysten",
+    fi: "Vaarallinen sää rannikolla",
+  },
 };
 
 /** Rubrikerna i texten (koderna som SMHI:s där de finns). */
@@ -169,16 +187,15 @@ const FMI_TYPES = {
   floodLevel: "flood",
 };
 
-/**
- * MeteoAlarms awareness_type ("1; Wind"). snow-ice (2) är både snöfall och
- * isbark: DMI:s eget namn används. Dimma (4) och havet saknar egen typ.
- */
-const METEOALARM_TYPES = {
+/** MeteoAlarms awareness_type ("1; Wind"); 11 (unknown) och okända får källans namn. */
+export const METEOALARM_TYPES = {
   1: "wind",
+  2: "snowIce",
   3: "thunder",
+  4: "fog",
   5: "heat",
-  6: "cold",
-  7: "stormSurge",
+  6: "lowTemp",
+  7: "coastal",
   8: "fire",
   9: "avalanche",
   10: "rain",
@@ -186,7 +203,14 @@ const METEOALARM_TYPES = {
   13: "flood",
 };
 
-const LEVELS = { yellow: 1, orange: 2, red: 3 };
+/**
+ * Danmark: snow-ice (2) är både snöfall och isbark, och DMI:s egna namn
+ * ("Kraftigt snefald", "Isslag") säger mer; kylan (6) är DMI:s stränga
+ * frost och kusten (7) vattenståndet.
+ */
+const DK_TYPES = { ...METEOALARM_TYPES, 2: null, 6: "cold", 7: "stormSurge" };
+
+export const LEVELS = { yellow: 1, orange: 2, red: 3 };
 
 /**
  * MET:s current.json (GeoJSON, på [src]: "no" eller "en") → [{id, source,
@@ -335,29 +359,92 @@ export function parseFmiWarnings(xml) {
 }
 
 /**
- * MeteoAlarms JSON för ett land (feeds-denmark: varje varning på da-DK och
- * en-GB) → samma form som parseMet, men med områdets koder (codes, EMMA_ID)
- * i stället för ytor, och när varningen utfärdades (issued). Gröna
- * ("ingen varning") och avlysta hoppas över.
+ * MeteoAlarms JSON för ett land (feeds-<land>; varje varning på landets
+ * språk och oftast en-GB) → samma form som parseMet, med områdets koder
+ * (codes: EMMA_ID, NUTS eller FIPS, de som [known] känner igen) och/eller
+ * ytor (polygons, de länder som skickar dem), när varningen utfärdades
+ * (issued), källan och dess tidszon. Gröna ("ingen varning"), avlysta, de
+ * som gått ut före [now] och de som en nyare i flödet ersätter hoppas över
+ * (flödena har dagar gamla varningar kvar: Österrike 191, 84 gällande).
+ * Utan [opts] som förut för Danmark.
  */
-export function parseMeteoAlarm(json) {
+export function parseMeteoAlarm(json, opts = {}) {
+  const {
+    country = "dk",
+    known = (code) => DK_AREAS.has(code),
+    source = country === "dk" ? "DMI" : null,
+    tz = "Europe/Copenhagen",
+    // Havsområdena (Irlands, Polens kustzon …): bara för kustvarningar.
+    sea = () => false,
+    now = 0,
+    // Språken som sparas (de andra visas aldrig); null: alla.
+    langs = null,
+  } = opts;
+  const types = country === "dk" ? DK_TYPES : METEOALARM_TYPES;
+  const warnings = json.warnings ?? [];
+  // Ukraina skickar uppdateringen och den gamla varningen båda två.
+  const replaced = new Set();
+  for (const { alert: a } of warnings) {
+    for (const ref of String(a?.references ?? "").split(/\s+/)) {
+      const id = ref.split(",")[1];
+      if (id) replaced.add(id);
+    }
+  }
+  // Samma yta i flera varningar (regn och vind för samma region) blir en
+  // ring, som packList sedan sparar en gång.
+  const shapes = new Map();
   const out = [];
-  for (const { alert: a } of json.warnings ?? []) {
-    if (!a || a.status !== "Actual" || a.msgType === "Cancel") continue;
-    const infos = a.info ?? [];
+  for (const { alert: a } of warnings) {
+    if (!a || a.status !== "Actual" || a.msgType === "Cancel" || replaced.has(a.identifier)) continue;
+    let infos = a.info ?? [];
     const first = infos[0];
     if (!first) continue;
+    if (Date.parse(first.expires ?? "") < now) continue;
     const params = (info) => Object.fromEntries((info.parameter ?? []).map((p) => [p.valueName, p.value]));
     const p = params(first);
     // "2; yellow; Moderate" (Norge skriver "Yellow").
     const level = LEVELS[String(p.awareness_level ?? "").split(";")[1]?.trim().toLowerCase()];
     if (!level) continue;
-    const codes = [];
-    for (const area of first.area ?? []) {
-      for (const g of area.geocode ?? []) if (g.valueName === "EMMA_ID" && DK_AREAS.has(g.value)) codes.push(g.value);
-    }
-    if (!codes.length) continue;
     const kind = parseInt(String(p.awareness_type ?? ""), 10);
+    // Stormvarningar för sjöfarten gäller havet, även där dess yta går upp
+    // på land; kustvarningarna (7: vågorna) gäller stränderna.
+    const counts = (code) => known(code) && (kind === 7 || !sea(code));
+    const codes = [];
+    const polygons = [];
+    const areaNames = [];
+    // Ytorna har inga koder: havet känns igen på namnet (på engelska om det
+    // finns; områdena står i samma ordning på alla språk). Estlands ytor
+    // för "Western Gulf of Finland" täcker också kusten på land.
+    const english = infos.find((i) => String(i.language ?? "").startsWith("en")) ?? first;
+    (first.area ?? []).forEach((area, i) => {
+      for (const g of area.geocode ?? []) if (counts(g.value) && !codes.includes(g.value)) codes.push(g.value);
+      if (area.areaDesc) areaNames.push(area.areaDesc);
+      if (kind !== 7 && SEA_NAME.test(english.area?.[i]?.areaDesc ?? area.areaDesc ?? "")) return;
+      // "lat,lon lat,lon …", en sträng eller en lista av dem.
+      for (const text of [area.polygon ?? []].flat()) {
+        let ring = shapes.get(text);
+        if (!ring) {
+          ring = thin(fmiRing(String(text)));
+          shapes.set(text, ring);
+        }
+        if (ring.length >= 3) polygons.push([ring]);
+      }
+    });
+    if (!codes.length && !polygons.length) continue;
+    if (langs) {
+      const kept = infos.filter((i) => langs.some((l) => String(i.language ?? "").startsWith(l)));
+      if (kept.length) infos = kept;
+    }
+    // Områdets namn ur flödet, där en post har en enda känd kod: namnen i
+    // MeteoAlarms geocodes är ibland trasiga ("Cordillera Cantnbrica de
+    // Le") eller bara landet (Portugal).
+    const names = {};
+    if (country !== "dk") {
+      for (const area of infos[0].area ?? []) {
+        const own = (area.geocode ?? []).filter((g) => counts(g.value));
+        if (own.length === 1 && area.areaDesc) names[own[0].value] = clean(area.areaDesc);
+      }
+    }
     const event = {}, area = {}, headline = {}, happens = {}, affect = {}, advice = {};
     for (const info of infos) {
       const lang = info.language;
@@ -371,12 +458,12 @@ export function parseMeteoAlarm(json) {
       advice[lang] = info.instruction;
     }
     out.push({
-      // Samma varning får nytt identifier när DMI uppdaterar den: typen och
-      // områdena håller ihop den, som MET:s.
-      id: `dk-${kind || "x"}-${hash([...codes].sort().join(","))}`,
-      source: "DMI",
+      // Samma varning får nytt identifier när källan uppdaterar den: typen
+      // och områdena håller ihop den, som MET:s.
+      id: `${country}-${kind || "x"}-${hash((codes.length ? [...codes] : areaNames).sort().join(","))}`,
+      source: source ?? (clean(first.senderName ?? "") || country.toUpperCase()),
       level,
-      type: METEOALARM_TYPES[kind] ?? null,
+      type: types[kind] ?? null,
       event,
       area,
       headline,
@@ -388,11 +475,22 @@ export function parseMeteoAlarm(json) {
         ["AFFECT", affect],
         ["ADVICE", advice],
       ]),
-      codes,
+      note: "meteoalarm",
+      tz,
+      ...(codes.length ? { codes } : {}),
+      ...(Object.keys(names).length ? { names } : {}),
+      ...(polygons.length ? { polygons, bbox: boxOf(polygons) } : {}),
     });
   }
   return out;
 }
+
+/**
+ * Havets områden i flödena med ytor: Estlands "Northern Baltic Sea", "Lake
+ * Peipus", Ukrainas "Port of Odessa", "Dnieper-Bug estuary". Länens namn
+ * ("Tartu county", "Kharkiv oblast") har inga av orden.
+ */
+const SEA_NAME = /\b(sea|gulf|bay|ports?|harbou?r|estuary|lagoon|strait|channel|waters|lake|offshore|marine)\b/i;
 
 /** Danmarks områden: kod → {name, polygons, bbox}, land (DK001–008) och kust (DK8xx). */
 export const DK_AREAS = new Map(
@@ -490,16 +588,32 @@ export function fmiRing(text) {
   return ring;
 }
 
-function tag(xml, name) {
+/**
+ * Ringen utan punkter närmare än ~500 m den förra (som områdena i
+ * data/europe-areas.js): Schweiz och Ukrainas ytor har en punkt var 300:e
+ * meter, vilket inget avgör på en position avrundad till en kilometer.
+ */
+export function thin(ring, step = 0.005) {
+  if (ring.length < 4) return ring;
+  const out = [ring[0]];
+  for (let i = 1; i < ring.length - 1; i++) {
+    const [x, y] = out[out.length - 1];
+    if (Math.abs(ring[i][0] - x) >= step || Math.abs(ring[i][1] - y) >= step) out.push(ring[i]);
+  }
+  out.push(ring[ring.length - 1]);
+  return out;
+}
+
+export function tag(xml, name) {
   return new RegExp(`<${name}>([^<]*)</${name}>`).exec(xml)?.[1]?.trim();
 }
 
-function param(info, name) {
+export function param(info, name) {
   return new RegExp(`<valueName>${name}</valueName>\\s*<value>([^<]*)</value>`).exec(info)?.[1]?.trim();
 }
 
 /** XML:s fem tecken (FMI skriver t.ex. &gt; i texterna). */
-function decode(s) {
+export function decode(s) {
   return s
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
@@ -508,13 +622,13 @@ function decode(s) {
     .replace(/&amp;/g, "&");
 }
 
-function clean(s) {
+export function clean(s) {
   const t = String(s).trim();
   return t.endsWith(".") ? t.slice(0, -1) : t;
 }
 
 /** [[kod, {språk: text}]] utan tomma texter och rubriker utan text. */
-function sections(list) {
+export function sections(list) {
   const out = [];
   for (const [code, texts] of list) {
     const kept = {};
@@ -533,7 +647,7 @@ function pick(texts, src) {
 }
 
 /** Kort, stabil hash (FNV-1a) för id:n. */
-function hash(s) {
+export function hash(s) {
   let h = 0x811c9dc5;
   for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 0x01000193);
   return (h >>> 0).toString(36);
@@ -580,7 +694,7 @@ function ringBox(ring) {
 }
 
 /** Rutan runt ytorna, ur ringarnas sparade rutor (som bounds, men varje ring räknas en gång). */
-function boxOf(polygons) {
+export function boxOf(polygons) {
   let s = 90, n = -90, w = 180, e = -180;
   for (const rings of polygons) {
     if (!rings.length) continue;
@@ -615,23 +729,34 @@ function inRing(ring, lat, lon) {
   return inside;
 }
 
+/** Danmarks områdesnamn: hellre landområdet än kusten. */
+export function dkAreaName(codes, codesAt) {
+  const code = codes.find((c) => codesAt.has(c) && !isCoast(c)) ?? codes.find((c) => codesAt.has(c));
+  return DK_AREAS.get(code)?.name ?? null;
+}
+
 /**
  * Varningarna i [all] som gäller [lat], [lon] och inte gått ut vid [now],
  * översatta till appens [lang] (källans texter är redan på [src]).
+ * Varningar med koder (MeteoAlarm) gäller om någon av dem finns i
+ * [codesAt] (områdena vid punkten), de med ytor om punkten ligger i någon;
+ * [areaName] ger namnet på platsens område ur koderna.
  */
-export function localize(all, lat, lon, now, lang, src, codesAt = null) {
+export function localize(all, lat, lon, now, lang, src, codesAt = null, areaName = dkAreaName) {
   const out = [];
   for (const w of all) {
     const end = Date.parse(w.end ?? "");
     if (end < now) continue;
-    // Danmark: områdets koder (codesAt ur dkAreasAt), inga ytor.
     let area = pick(w.area, src);
-    if (w.codes) {
-      const hit = w.codes.find((c) => codesAt?.has(c));
-      if (!hit) continue;
-      // DMI:s areaDesc är ofta "All areas": namnet på platsens område säger mer.
-      area = DK_AREAS.get(w.codes.find((c) => codesAt.has(c) && !isCoast(c)) ?? hit)?.name ?? area;
+    const byCode = w.codes?.some((c) => codesAt?.has(c));
+    if (w.matches) {
+      // DWD: svaret gällde redan punkten.
+    } else if (byCode) {
+      // DMI:s areaDesc är ofta "All areas" och Spaniens en lista på tjugo
+      // områden: namnet på platsens område säger mer.
+      area = areaName(w.codes, codesAt, w.names) ?? area;
     } else {
+      if (!w.polygons) continue;
       const [s, n, west, east] = w.bbox ?? [-90, 90, -180, 180];
       if (lat < s || lat > n || lon < west || lon > east) continue;
       if (!insideAny(w.polygons, lat, lon)) continue;
@@ -639,6 +764,8 @@ export function localize(all, lat, lon, now, lang, src, codesAt = null) {
     // MET:s egna namn ("Kraftige vindkast") när de är på appens språk,
     // annars typen översatt här; okänd typ: källans namn.
     const own = w.source === "MET Norway" && sameLang(src, lang);
+    // Danmarks sparade listor från före 2026-11-23 saknar note.
+    const note = w.note ?? (w.codes ? "meteoalarm" : null);
     out.push({
       id: w.id,
       source: w.source,
@@ -649,7 +776,7 @@ export function localize(all, lat, lon, now, lang, src, codesAt = null) {
       end: utc(w.end),
       sections: [
         ...w.sections.map(([code, texts]) => ({ code, title: SECTION_TITLES[code][lang], text: pick(texts, src) })),
-        ...(w.codes ? [{ code: "SOURCE", title: SECTION_TITLES.SOURCE[lang], text: meteoAlarmNote(w, lang, src) }] : []),
+        ...(note ? [{ code: "SOURCE", title: SECTION_TITLES.SOURCE[lang], text: sourceNote(w, note, lang, src) }] : []),
       ],
     });
   }
@@ -657,13 +784,15 @@ export function localize(all, lat, lon, now, lang, src, codesAt = null) {
 }
 
 /**
- * MeteoAlarms krav sist i varningen: DMI:s rubrik oförändrad, när den
- * utfärdades (dansk tid), länken och friskrivningen.
+ * Källan sist i varningen: vädertjänstens rubrik oförändrad och när den
+ * utfärdades (landets tid). MeteoAlarm kräver också länken och
+ * friskrivningen; DWD (GeoNutzV) källan och länken.
  */
-function meteoAlarmNote(w, lang, src) {
+function sourceNote(w, note, lang, src) {
   const lines = [];
   const headline = pick(w.headline, src);
   if (headline) lines.push(headline);
+  const where = note === "dwd" ? `${w.source}, www.dwd.de` : `${w.source}, www.meteoalarm.org`;
   const ms = Date.parse(w.issued ?? "");
   if (Number.isFinite(ms)) {
     const time = new Intl.DateTimeFormat(LOCALES[lang] ?? "en-GB", {
@@ -671,13 +800,13 @@ function meteoAlarmNote(w, lang, src) {
       month: "short",
       hour: "2-digit",
       minute: "2-digit",
-      timeZone: "Europe/Copenhagen",
+      timeZone: w.tz ?? "Europe/Copenhagen",
     }).format(ms);
-    lines.push(`${ISSUED[lang] ?? ISSUED.en} ${time} (DMI, www.meteoalarm.org)`);
+    lines.push(`${ISSUED[lang] ?? ISSUED.en} ${time} (${where})`);
   } else {
-    lines.push("DMI, www.meteoalarm.org");
+    lines.push(where);
   }
-  lines.push(METEOALARM_DISCLAIMER);
+  if (note === "meteoalarm") lines.push(METEOALARM_DISCLAIMER);
   return lines.join("\n");
 }
 
@@ -688,26 +817,37 @@ function utc(t) {
 }
 
 /**
- * Hämtar och tolkar flödet [id] (feedId). [prev]: {etag, modified} från
- * förra gången, så att källan kan svara 304. Ger {list, etag, modified},
+ * Hämtar och tolkar flödet [id] (feedId). [prev]: {etag, modified, digest}
+ * från förra gången, så att källan kan svara 304. MeteoAlarm har varken
+ * ETag eller Last-Modified, men samma innehåll är samma bytes (kollat
+ * 2026-11-23): där jämförs en SHA-1 av svaret, så att ett oförändrat flöde
+ * (Spanien 1,8 MB) inte tolkas om. [feed]: {url, parse(text)} för flöden
+ * som inte är Nordens (europe.js). Ger {list, etag, modified, digest},
  * {same: true} om inget ändrats, eller null om källan inte svarar.
  */
-export async function fetchFeed(id, net, userAgent, prev) {
-  const url = id === "fi"
+export async function fetchFeed(id, net, userAgent, prev, feed = null) {
+  const url = feed?.url ?? (id === "fi"
     ? "https://alerts.fmi.fi/cap/feed/atom_en-GB.xml"
     : id === "dk"
     ? "https://feeds.meteoalarm.org/api/v1/warnings/feeds-denmark"
-    : `https://api.met.no/weatherapi/metalerts/2.0/current.json?lang=${id.slice(3)}&geographicDomain=land`;
+    : `https://api.met.no/weatherapi/metalerts/2.0/current.json?lang=${id.slice(3)}&geographicDomain=land`);
   const headers = { "User-Agent": userAgent };
   if (prev?.etag) headers["If-None-Match"] = prev.etag;
   if (prev?.modified) headers["If-Modified-Since"] = prev.modified;
   const r = await net(url, { headers });
   if (r.status === 304 && prev) return { same: true };
   if (r.status !== 200) return null;
-  const list = id === "fi"
-    ? parseFmiWarnings(await r.text())
-    : id === "dk"
-    ? parseMeteoAlarm(await r.json())
-    : parseMet(await r.json(), id.slice(3));
-  return { list, etag: r.headers.get("ETag"), modified: r.headers.get("Last-Modified") };
+  const meta = { etag: r.headers.get("ETag"), modified: r.headers.get("Last-Modified") };
+  if (feed || id === "dk") {
+    const bytes = await r.arrayBuffer();
+    const digest = hex(await crypto.subtle.digest("SHA-1", bytes));
+    if (prev?.digest === digest) return { same: true };
+    const text = new TextDecoder().decode(bytes);
+    const list = feed ? feed.parse(text) : parseMeteoAlarm(JSON.parse(text), { now: Date.now() });
+    return { list, ...meta, digest };
+  }
+  const list = id === "fi" ? parseFmiWarnings(await r.text()) : parseMet(await r.json(), id.slice(3));
+  return { list, ...meta };
 }
+
+const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");

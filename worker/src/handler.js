@@ -15,8 +15,9 @@
  *   GET  /v1/place?lat=&lon=[&lang=] Nominatims reverse (zoom 14, svenska eller lang), oförändrad JSON
  *   GET  /v1/clouds?country=dk|fi|no  senaste molnmängden vid alla stationer
  *                                i landet (DMI, FMI, MET:s Frost), egen JSON
- *   GET  /v1/warnings?lat=&lon=[&lang=]  MET Norways, FMI:s och DMI:s (MeteoAlarm) vädervarningar
- *                                som gäller punkten, egen JSON (se warnings.js)
+ *   GET  /v1/warnings?lat=&lon=[&lang=]  vädervarningarna som gäller punkten utanför
+ *                                Sverige: MET Norway, FMI, DMI och resten av Europa
+ *                                (MeteoAlarm, DWD), egen JSON (se warnings.js, europe.js)
  *   POST /v1/feedback            texten i kroppen, appens version i X-Version
  *
  * Positionerna avrundas till två decimaler (~1 km) här, som i appen, så att
@@ -30,12 +31,15 @@
  * Workers delar IP med många andra, så det blev 429.)
  */
 
+import { DWD_SECONDS, dwdUrl, europeAreaName, europeAt, europeFeed, europeLang, parseDwd, parseSwissCap } from "./europe.js";
 import {
   dkAreasAt,
   DK_FRESH_MS,
   feedId,
   fetchFeed,
   FRESH_MS,
+  hash,
+  insideAny,
   KEEP_SECONDS,
   LANGS,
   localize,
@@ -276,12 +280,13 @@ async function clouds(url, env, ctx, net, cache) {
 }
 
 /**
- * Vädervarningarna i Norge, Finland och Danmark som gäller punkten, på appens språk:
+ * Vädervarningarna som gäller punkten, på appens språk:
  * {"warnings": [{"id", "source", "level" (yellow|orange|red), "event",
  * "area", "start", "end" (ISO eller null), "sections": [{"code", "title",
- * "text"}]}]}. Bara länderna vars ruta punkten ligger i frågas; utanför dem
- * blir listan tom. Svarar inte en källa blir det 502 (appen behåller det
- * förra).
+ * "text"}]}]}. Norge, Finland och Danmark när punkten ligger i landets
+ * ruta, övriga Europa (europeAt) där punkten ligger; i Sverige och utanför
+ * Europa blir listan tom. Svarar inte en källa blir det 502 (appen behåller
+ * det förra).
  */
 async function warnings(url, ctx, net, cache) {
   const [lat, lon] = position(url);
@@ -295,9 +300,66 @@ async function warnings(url, ctx, net, cache) {
     const codesAt = country === "dk" ? dkAreasAt(lat, lon) : null;
     found.push(...localize(all, lat, lon, Date.now(), lang, src, codesAt));
   }
+  for (const [country, codesAt] of europeAt(lat, lon)) {
+    const src = europeLang(country);
+    let all = country === "de"
+      ? await dwdWarnings(url, ctx, net, cache, lat, lon)
+      : await countryWarnings(url, ctx, net, cache, country, src, europeFeed(country, Date.now()));
+    if (all === null) return text(502, "Källan svarade inte");
+    if (country === "ch") all = await swissTexts(url, ctx, net, cache, all, lat, lon);
+    found.push(...localize(all, lat, lon, Date.now(), lang, src, codesAt, europeAreaName(country)));
+  }
   return new Response(JSON.stringify({ warnings: found }), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });
+}
+
+/**
+ * Tysklands varningar för rutan (DWD per punkt), sparade DWD_SECONDS.
+ * null om DWD inte svarar.
+ */
+async function dwdWarnings(url, ctx, net, cache, lat, lon) {
+  const key = cacheKey(url, "dwd", lat, lon);
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+  const r = await net(dwdUrl(lat, lon), { headers: { "User-Agent": USER_AGENT } });
+  if (r.status !== 200) return null;
+  const list = parseDwd(await r.json(), Date.now());
+  store(ctx, cache, key, new Response(JSON.stringify(list)), DWD_SECONDS);
+  return list;
+}
+
+/**
+ * Schweiz: texten (rubriken och avsnitten) till varningarna som gäller
+ * punkten, ur varningens CAP. Sparas per CAP-adress (en ny version av
+ * varningen får en ny); går det inte visas varningen utan text.
+ */
+const swissCaps = new Map();
+
+async function swissTexts(url, ctx, net, cache, all, lat, lon) {
+  return Promise.all(
+    all.map(async (w) => {
+      if (!w.cap) return w;
+      const [s, n, west, east] = w.bbox;
+      if (lat < s || lat > n || lon < west || lon > east || !insideAny(w.polygons, lat, lon)) return w;
+      let texts = swissCaps.get(w.cap);
+      if (!texts) {
+        const key = new Request(`${url.origin}/cache/warnings/ch-cap/${hash(w.cap)}`);
+        const hit = await cache.match(key);
+        if (hit) {
+          texts = await hit.json();
+        } else {
+          const r = await net(w.cap, { headers: { "User-Agent": USER_AGENT } }).catch(() => null);
+          if (r?.status !== 200) return w;
+          texts = parseSwissCap(await r.text());
+          if (!texts) return w;
+          store(ctx, cache, key, new Response(JSON.stringify(texts)), KEEP_SECONDS);
+        }
+        swissCaps.set(w.cap, texts);
+      }
+      return { ...w, ...texts };
+    }),
+  );
 }
 
 /**
@@ -311,10 +373,14 @@ async function warnings(url, ctx, net, cache) {
 const parsed = new Map();
 
 /** Tömmer minnet (testerna). */
-export const forgetWarnings = () => parsed.clear();
+export const forgetWarnings = () => {
+  parsed.clear();
+  swissCaps.clear();
+};
 
-async function countryWarnings(url, ctx, net, cache, country, src) {
-  const id = feedId(country, src);
+/** [feed]: övriga Europas flöde (europeFeed); de frågas var 4:e minut som Danmark. */
+async function countryWarnings(url, ctx, net, cache, country, src, feed = null) {
+  const id = feed ? country : feedId(country, src);
   // list2: ringarna en gång (packList); den gamla /list läses inte längre.
   const listKey = new Request(`${url.origin}/cache/warnings/${id}/list2`);
   const metaKey = new Request(`${url.origin}/cache/warnings/${id}/meta`);
@@ -324,16 +390,16 @@ async function countryWarnings(url, ctx, net, cache, country, src) {
     if (meta && list) memo = { ...(await meta.json()), list: unpackList(await list.json()) };
   }
   const now = Date.now();
-  if (memo && now - memo.checked < (country === "dk" ? DK_FRESH_MS : FRESH_MS)) {
+  if (memo && now - memo.checked < (country === "dk" || feed ? DK_FRESH_MS : FRESH_MS)) {
     parsed.set(id, memo);
     return memo.list;
   }
-  const fresh = await fetchFeed(id, net, USER_AGENT, memo);
+  const fresh = await fetchFeed(id, net, USER_AGENT, memo, feed);
   if (fresh === null) return memo?.list ?? null;
   if (fresh.same) {
     memo = { ...memo, checked: now };
   } else {
-    memo = { etag: fresh.etag, modified: fresh.modified, checked: now, list: fresh.list };
+    memo = { etag: fresh.etag, modified: fresh.modified, digest: fresh.digest, checked: now, list: fresh.list };
     store(ctx, cache, listKey, new Response(JSON.stringify(packList(memo.list))), KEEP_SECONDS);
   }
   const { list, ...meta } = memo;

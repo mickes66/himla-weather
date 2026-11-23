@@ -23,7 +23,10 @@ Where Himla Weather's data comes from, under which license, and the limits the a
 - **SMHI** (CC BY 4.0): all of Sweden's warnings at once (about 19 kB compressed), without a position, asked with ETag.
 - **MET Norway (MetAlerts) and FMI** (CC BY 4.0): fetched by the server at most every 15 minutes with ETag and shared with all phones.
 - **DMI via MeteoAlarm** (EUMETNET, CC BY 4.0 with MeteoAlarm's extra terms): the warning keeps DMI's own title and text unchanged next to any translation, names DMI, says when it was issued, links to www.meteoalarm.org and shows MeteoAlarm's disclaimer. The server asks every 4 minutes. The areas (`worker/data/meteoalarm-dk.json`) come from MeteoAlarm's geocodes via [NiklasJordan/meteoalarm](https://github.com/NiklasJordan/meteoalarm) (MIT, see `worker/data/NOTICE.md`).
-- **Country outlines** for the warnings: Natural Earth (public domain).
+- **The rest of Europe via MeteoAlarm** (same terms as DMI's): the server asks a country's feed every 4 minutes, but only while someone asks from that country, and parses it only when it has changed (the feeds have no ETag; the server compares a SHA-1 of the answer). The warning keeps the weather service's own title (as "About this warning", with the service's name, when it was issued, www.meteoalarm.org and the disclaimer); the text is the service's English text, the type translated. Weather warnings for shipping (sea areas) are left out, warnings for the coast (waves, water levels) are kept. Switzerland comes from MeteoAlarm's Atom feed, with the text from each warning's CAP, fetched only for the warnings that apply where you are. Czechia is not covered yet (the feed only has ORP numbers).
+- **Germany: DWD** (Deutscher Wetterdienst, GeoNutzV): the warnings for the municipality of the rounded position, from DWD's WFS, cached for 5 minutes per area of about 1 km. German text, the type translated; the source is named under the warning.
+- **Areas of Europe's warnings** (`worker/data/europe-areas.js`, built by `scripts/meteoalarm_areas.py`): MeteoAlarm's geocodes (as above) and Eurostat GISCO's NUTS regions and country borders, © EuroGeographics for the administrative boundaries.
+- **Country outlines** for the warnings in the app: Natural Earth (public domain).
 
 ## Road weather
 

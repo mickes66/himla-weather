@@ -1,5 +1,7 @@
 # worker/data
 
+`europe-areas.js`: the areas of the weather warnings in the rest of Europe, built by `scripts/meteoalarm_areas.py` from MeteoAlarm's `geocodes.json` (as below, MIT) and from Eurostat GISCO: NUTS 2013 and 2024 at 1:1 million and the countries at 1:1 million (2020). © EuroGeographics for the administrative boundaries. Simplified to about 500 m.
+
 `meteoalarm-dk.json`: the areas (EMMA_ID DK001–DK008 and DK801–DK820) of Denmark's weather warnings on MeteoAlarm. Made from MeteoAlarm's `geocodes.json` as published in [NiklasJordan/meteoalarm](https://github.com/NiklasJordan/meteoalarm) (the file from 2025-02-04), under the MIT License:
 
 Copyright (c) 2025 Niklas Jordan
