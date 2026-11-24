@@ -33,6 +33,12 @@
   and arrives without waiting for the app's own checks (Android lets
   them through a few times an hour). The same rounding applies, and
   nothing leaves the phone until you have moved a couple of kilometres.
+- **Widgets no longer go blank:** if the phone stopped the app while it
+  was saving the weather, for example with little battery left, the
+  widgets could get stuck on "Open the app" until the app was opened.
+  Now the old weather stays whole until the new one is saved, and if it
+  is missing anyway the widgets fetch a new forecast themselves. The
+  location is stored only on the phone, as before.
 
 ## 1.9.3-alpha (2026-11-23)
 

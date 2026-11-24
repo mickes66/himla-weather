@@ -63,4 +63,32 @@ class HomeWidgetsTest {
         assertEquals(7, c.get(java.util.Calendar.HOUR_OF_DAY))
         assertTrue(fallback > now && fallback - now < 12 * h)
     }
+
+    @Test
+    fun helFilEllerIngen() {
+        val dir = kotlin.io.path.createTempDirectory("widget").toFile()
+        val file = File(dir, "widget.json")
+        file.writeText("gammal")
+        HomeWidgets.writeWhole(file, "ny")
+        assertEquals("ny", file.readText())
+        // Ingen temporär fil ligger kvar.
+        assertEquals(listOf("widget.json"), dir.list()!!.toList())
+        dir.deleteRecursively()
+    }
+
+    @Test
+    fun platsenForSig() {
+        val json = HomeWidgets.fromOpenMeteo(JSONObject(raw), now) { "text $it" }
+            .put("place", "Backadalen").put("placeKnown", true).put("lat", 57.75).put("lon", 11.98)
+            .put("wind", "kmh").put("followed", true)
+        val place = HomeWidgets.placeOf(json.toString())
+        assertEquals("Backadalen", place.getString("place"))
+        assertEquals(57.75, place.getDouble("lat"), 0.0)
+        assertEquals(11.98, place.getDouble("lon"), 0.0)
+        assertEquals("kmh", place.getString("wind"))
+        assertTrue(place.getBoolean("followed"))
+        // Ingen prognos och inga varningar: refresh hämtar nytt direkt.
+        assertTrue(!place.has("hours") && !place.has("fetched"))
+        assertEquals(0, place.getJSONArray("warnings").length())
+    }
 }

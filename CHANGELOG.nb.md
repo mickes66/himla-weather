@@ -31,6 +31,12 @@
   uten å vente på appens egne kontroller (Android slipper dem til noen
   ganger i timen). Samme avrunding gjelder, og ingenting forlater
   telefonen før du har flyttet deg et par kilometer.
+- **Modulene blir ikke lenger tomme:** stoppet telefonen appen mens den
+  lagret været, for eksempel med lite batteri igjen, kunne modulene bli
+  stående på "Åpne appen" til appen ble åpnet. Nå ligger det gamle
+  været helt igjen til det nye er lagret, og mangler det likevel, henter
+  modulene en ny prognose selv. Posisjonen lagres bare på telefonen,
+  som før.
 
 ## 1.9.3-alpha (2026-11-23)
 

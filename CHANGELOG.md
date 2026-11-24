@@ -28,6 +28,12 @@
   och kommer utan att vänta på appens egna kontroller (Android släpper
   fram dem några gånger i timmen). Samma avrundning gäller, och inget
   lämnar telefonen förrän du flyttat dig ett par kilometer.
+- **Widgetarna blir inte längre tomma:** stängde telefonen av appen
+  medan den sparade vädret, till exempel med lite batteri kvar, kunde
+  widgetarna fastna på "Öppna appen" tills appen öppnades. Nu ligger det
+  gamla vädret kvar helt tills det nya är sparat, och saknas det ändå
+  hämtar widgetarna en ny prognos själva. Platsen sparas bara i
+  telefonen, som förut.
 
 ## 1.9.3-alpha (2026-11-23)
 

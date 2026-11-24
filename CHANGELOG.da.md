@@ -31,6 +31,12 @@
   og kommer uden at vente på appens egne tjek (Android lukker dem
   igennem nogle gange i timen). Samme afrunding gælder, og intet forlader
   telefonen, før du har flyttet dig et par kilometer.
+- **Dine widgets bliver ikke længere tomme:** stoppede telefonen appen,
+  mens den gemte vejret, for eksempel med lidt batteri tilbage, kunne
+  dine widgets hænge fast på "Åbn appen", til appen blev åbnet. Nu
+  ligger det gamle vejr helt tilbage, til det nye er gemt, og mangler
+  det alligevel, henter dine widgets selv en ny prognose. Positionen
+  gemmes kun på telefonen, som før.
 
 ## 1.9.3-alpha (2026-11-23)
 

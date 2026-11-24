@@ -36,6 +36,12 @@
   tarkistuksia (Android päästää niitä läpi muutaman kerran tunnissa).
   Pyöristys on sama, eikä mitään lähde puhelimesta ennen kuin olet
   siirtynyt pari kilometriä.
+- **Widgetit eivät enää jää tyhjiksi:** jos puhelin pysäytti sovelluksen
+  kesken sään tallennuksen, esimerkiksi akun ollessa vähissä, widgetit
+  saattoivat jäädä näyttämään "Avaa sovellus", kunnes sovellus avattiin.
+  Nyt vanha sää säilyy ehjänä, kunnes uusi on tallennettu, ja jos se
+  silti puuttuu, widgetit hakevat uuden ennusteen itse. Sijainti
+  tallennetaan vain puhelimeen, kuten ennenkin.
 
 ## 1.9.3-alpha (2026-11-23)
 

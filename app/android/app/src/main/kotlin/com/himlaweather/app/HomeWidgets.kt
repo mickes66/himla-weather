@@ -24,6 +24,7 @@ import android.widget.RemoteViews
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.text.SimpleDateFormat
@@ -205,9 +206,56 @@ object HomeWidgets {
 
     /** Appens nya väder: sparas och alla widgetar ritas om. */
     fun save(context: Context, json: String) {
-        File(context.filesDir, DATA).writeText(json)
+        write(context, json)
         updateAll(context)
     }
+
+    /**
+     * widget.json hel eller inte alls: först en egen temporär fil, sedan
+     * ett namnbyte (atomiskt), så att en läsare alltid ser den gamla eller
+     * den nya filen. Med writeText töms filen först; Sony-testaren
+     * 2026-11-24 (6 % batteri, batterisparläge) fick en tom widget,
+     * "Öppna appen", tills appen öppnades och skrev filen igen. Platsen
+     * sparas också för sig (savedPlace), så att widgetarna kan hämta en
+     * egen prognos även om filen skulle saknas.
+     */
+    private fun write(context: Context, json: String) {
+        writeWhole(File(context.filesDir, DATA), json)
+        runCatching {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putString("plats", placeOf(json).toString()).apply()
+        }
+    }
+
+    /** [text] i [file] via en egen temporär fil bredvid och ett namnbyte. */
+    internal fun writeWhole(file: File, text: String) {
+        val tmp = File.createTempFile(file.name, ".tmp", file.parentFile)
+        try {
+            FileOutputStream(tmp).use { out ->
+                out.write(text.toByteArray())
+                out.fd.sync()
+            }
+            if (!tmp.renameTo(file)) file.writeText(text)
+        } finally {
+            tmp.delete()
+        }
+    }
+
+    /**
+     * Platsen ur widget.json, utan prognos och varningar (de kan vara för
+     * en annan tid): det refresh behöver för att hämta en egen prognos.
+     */
+    internal fun placeOf(json: String): JSONObject {
+        val o = JSONObject(json)
+        val place = JSONObject().put("warnings", JSONArray())
+        for (key in listOf("place", "placeKnown", "lat", "lon", "wind", "followed")) place.put(key, o.opt(key))
+        return place
+    }
+
+    private fun savedPlace(context: Context): JSONObject? = runCatching {
+        JSONObject(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("plats", null)!!)
+            .takeIf { it.has("lat") && it.has("lon") }
+    }.getOrNull()
 
     private fun load(context: Context): Data? = runCatching {
         parse(File(context.filesDir, DATA).readText())
@@ -488,6 +536,13 @@ object HomeWidgets {
             v.setTextViewText(R.id.temp, "–°")
             v.setTextColor(R.id.temp, t.ink)
             text(v, R.id.place, Lang.get(context, R.string.widget_open_app), t.ink)
+            // Ingenting kvar från förra varianten (vyn återanvänds): Sonys
+            // tomma widget visade en gammal måne och "-1° / -6°".
+            v.setImageViewResource(R.id.icon, 0)
+            text(v, R.id.hilo, "", t.soft)
+            text(v, R.id.desc, "", t.soft)
+            text(v, R.id.wind, "", t.soft)
+            v.setContentDescription(root, Lang.get(context, R.string.widget_open_app))
             text(v, R.id.rain, "", t.rain)
             v.setViewVisibility(R.id.drop, View.GONE)
             if (hasHours) {
@@ -959,7 +1014,9 @@ object HomeWidgets {
     fun refresh(context: Context, force: Boolean = false) {
         if (!any(context)) return
         val file = File(context.filesDir, DATA)
-        val old = runCatching { JSONObject(file.readText()) }.getOrNull() ?: return
+        // Saknas filen eller går den inte att läsa: platsen som sparats för
+        // sig, och då hämtas det direkt (ingen "fetched").
+        val old = runCatching { JSONObject(file.readText()) }.getOrNull() ?: savedPlace(context) ?: return
         val now = System.currentTimeMillis()
         val moved = Follow.moved(context, old.getDouble("lat"), old.getDouble("lon"))
         if (moved == null) {
@@ -989,7 +1046,7 @@ object HomeWidgets {
                 .put("warnings", JSONArray())
                 .put("followed", true)
         }
-        file.writeText(fresh.toString())
+        write(context, fresh.toString())
     }
 
     private fun forecastUrl(lat: Double, lon: Double) =
