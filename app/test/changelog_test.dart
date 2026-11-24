@@ -79,7 +79,12 @@ på två rader.
   test('den engelska ändringsloggen har samma versioner', () {
     List<String> versions(String file) => [
       for (final e in parseChangelog(File(file).readAsStringSync()))
-        if (const {'Kommande', 'Upcoming', 'Kommende', 'Tulossa'}.contains(e.version))
+        if (const {
+          'Kommande',
+          'Upcoming',
+          'Kommende',
+          'Tulossa',
+        }.contains(e.version))
           'next'
         else if (isNewer(e.version, '1.5.1-alpha'))
           e.version,

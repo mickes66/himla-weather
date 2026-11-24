@@ -162,11 +162,21 @@ void main() {
   test('sträckans rad: "risk för" bara utan orsak', () {
     final r = RoadReport.parse(
       response([
-        road('E 20', 'Eskilstuna - Kungsör', 2, 'Besvärligt (risk för)',
-            warning: 'Risk för halka'),
+        road(
+          'E 20',
+          'Eskilstuna - Kungsör',
+          2,
+          'Besvärligt (risk för)',
+          warning: 'Risk för halka',
+        ),
         road('56', 'Kungsör - Stora Sundby', 2, 'Besvärligt (risk för)'),
-        road('53', 'Malmköping - Eskilstuna', 3, 'Mycket besvärligt',
-            warning: 'Halka'),
+        road(
+          '53',
+          'Malmköping - Eskilstuna',
+          3,
+          'Mycket besvärligt',
+          warning: 'Halka',
+        ),
         road('230', 'Eskilstuna - Torshälla', 4, 'Is- och snövägbana'),
       ], []),
       59.37,
