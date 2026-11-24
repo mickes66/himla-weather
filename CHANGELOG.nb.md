@@ -6,11 +6,11 @@
 
 ## Kommende
 
-- **Mer treffsikker sjanse for regn:** prosenten for regn er regnet om
+- **Mer treffsikker sjanse for regn og snø:** prosenten er regnet om
   etter to års målinger fra SMHI, slik at den stemmer med hvor ofte det
-  faktisk regner. Tallene blir ofte lavere enn før: når appen sier 30 %,
+  faktisk regner eller snør. Tallene blir ofte lavere enn før: når appen sier 30 %,
   regner det omtrent hver tredje gang. I vår sammenligning over en måned
-  traff sjansen for regn bedre enn både SMHIs og Yrs.
+  traff sjansen bedre enn både SMHIs og Yrs.
 
 ## 1.9.3-alpha (2026-11-23)
 

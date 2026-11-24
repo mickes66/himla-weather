@@ -8,11 +8,11 @@
 
 ## Tulossa
 
-- **Tarkempi sateen todennäköisyys:** sateen prosenttiluku on laskettu
-  uudelleen SMHI:n kahden vuoden mittausten perusteella, joten se vastaa
-  sitä, kuinka usein todella sataa. Luvut ovat usein aiempaa pienempiä:
+- **Tarkempi sateen ja lumisateen todennäköisyys:** prosenttiluku on
+  laskettu uudelleen SMHI:n kahden vuoden mittausten perusteella, joten
+  se vastaa sitä, kuinka usein todella sataa vettä tai lunta. Luvut ovat usein aiempaa pienempiä:
   kun sovellus sanoo 30 %, sataa suunnilleen joka kolmas kerta.
-  Kuukauden mittaisessa vertailussamme sateen todennäköisyys osui
+  Kuukauden mittaisessa vertailussamme todennäköisyys osui
   paremmin kuin sekä SMHI:n että Yr:n.
 
 ## 1.9.3-alpha (2026-11-23)
