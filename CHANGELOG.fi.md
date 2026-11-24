@@ -11,7 +11,7 @@
 - **Tarkempi sateen ja lumisateen todennäköisyys:** prosenttiluku on
   laskettu uudelleen SMHI:n kahden vuoden mittausten perusteella, joten
   se vastaa sitä, kuinka usein todella sataa vettä tai lunta. Luvut ovat usein aiempaa pienempiä:
-  kun sovellus sanoo 30 %, sataa suunnilleen joka kolmas kerta.
+  kun sovellus sanoo 30 %, sataa vettä tai lunta suunnilleen joka kolmas kerta.
   Kuukauden mittaisessa vertailussamme todennäköisyys osui
   paremmin kuin sekä SMHI:n että Yr:n.
 

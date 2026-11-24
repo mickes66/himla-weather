@@ -10,7 +10,7 @@
 - **More accurate chance of rain and snow:** the percentage has been
   recalculated from two years of SMHI measurements, so that it matches
   how often it actually rains or snows. The numbers are often lower than before:
-  when the app says 30 %, it rains about one time in three. In our
+  when the app says 30 %, it rains or snows about one time in three. In our
   one-month comparison, the chance was more accurate than both
   SMHI's and Yr's.
 

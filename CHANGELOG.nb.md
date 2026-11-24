@@ -9,7 +9,7 @@
 - **Mer treffsikker sjanse for regn og snø:** prosenten er regnet om
   etter to års målinger fra SMHI, slik at den stemmer med hvor ofte det
   faktisk regner eller snør. Tallene blir ofte lavere enn før: når appen sier 30 %,
-  regner det omtrent hver tredje gang. I vår sammenligning over en måned
+  regner eller snør det omtrent hver tredje gang. I vår sammenligning over en måned
   traff sjansen bedre enn både SMHIs og Yrs.
 
 ## 1.9.3-alpha (2026-11-23)

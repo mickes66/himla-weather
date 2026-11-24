@@ -4,8 +4,8 @@
 
 - **Träffsäkrare risk för regn och snö:** procenten är omräknad efter
   två års mätningar från SMHI, så att den stämmer med hur ofta det
-  faktiskt regnar eller snöar. Siffrorna blir ofta lägre än förut: när appen säger 30 %
-  regnar det ungefär var tredje gång. I vår jämförelse under en månad
+  faktiskt regnar eller snöar. Siffrorna blir ofta lägre än förut:
+  när appen säger 30 % regnar eller snöar det ungefär var tredje gång. I vår jämförelse under en månad
   träffade risken bättre än både SMHI:s och Yr:s.
 
 ## 1.9.3-alpha (2026-11-23)

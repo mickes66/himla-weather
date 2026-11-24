@@ -9,7 +9,7 @@
 - **Mere præcis risiko for regn og sne:** procenten er regnet om ud
   fra to års målinger fra SMHI, så den passer med, hvor ofte det faktisk
   regner eller sner. Tallene bliver ofte lavere end før: når appen siger 30 %,
-  regner det omtrent hver tredje gang. I vores sammenligning over en
+  regner eller sner det omtrent hver tredje gang. I vores sammenligning over en
   måned ramte risikoen bedre end både SMHI's og Yr's.
 
 ## 1.9.3-alpha (2026-11-23)
