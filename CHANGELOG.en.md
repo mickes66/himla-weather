@@ -5,6 +5,15 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **More accurate chance of rain:** the rain percentage has been
+  recalculated from two years of SMHI measurements, so that it matches
+  how often it actually rains. The numbers are often lower than before:
+  when the app says 30 %, it rains about one time in three. In our
+  one-month comparison, the chance of rain was more accurate than both
+  SMHI's and Yr's.
+
 ## 1.9.3-alpha (2026-11-23)
 
 - **Follow along in the background** (Settings → Location, off by

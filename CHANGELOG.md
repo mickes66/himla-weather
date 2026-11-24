@@ -1,5 +1,13 @@
 # Ändringar
 
+## Kommande
+
+- **Träffsäkrare regnrisk:** procenten för regn är omräknad efter två
+  års mätningar från SMHI, så att den stämmer med hur ofta det faktiskt
+  regnar. Siffrorna blir ofta lägre än förut: när appen säger 30 %
+  regnar det ungefär var tredje gång. I vår jämförelse under en månad
+  träffade regnrisken bättre än både SMHI:s och Yr:s.
+
 ## 1.9.3-alpha (2026-11-23)
 
 - **Följ med i bakgrunden** (Inställningar → Plats, av från början):

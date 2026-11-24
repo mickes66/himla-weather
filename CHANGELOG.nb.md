@@ -4,6 +4,14 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## Kommende
+
+- **Mer treffsikker sjanse for regn:** prosenten for regn er regnet om
+  etter to års målinger fra SMHI, slik at den stemmer med hvor ofte det
+  faktisk regner. Tallene blir ofte lavere enn før: når appen sier 30 %,
+  regner det omtrent hver tredje gang. I vår sammenligning over en måned
+  traff sjansen for regn bedre enn både SMHIs og Yrs.
+
 ## 1.9.3-alpha (2026-11-23)
 
 - **Følg med i bakgrunnen** (Innstillinger → Sted, av som standard):

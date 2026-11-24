@@ -4,6 +4,14 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## Kommende
+
+- **Mere præcis risiko for regn:** procenten for regn er regnet om ud
+  fra to års målinger fra SMHI, så den passer med, hvor ofte det faktisk
+  regner. Tallene bliver ofte lavere end før: når appen siger 30 %,
+  regner det omtrent hver tredje gang. I vores sammenligning over en
+  måned ramte risikoen for regn bedre end både SMHI's og Yr's.
+
 ## 1.9.3-alpha (2026-11-23)
 
 - **Følg med i baggrunden** (Indstillinger → Sted, fra som standard):
