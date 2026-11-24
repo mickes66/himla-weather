@@ -69,6 +69,10 @@
         <receiver
             android:name=".RainReceiver"
             android:exported="false" />
+        <!-- Följ med: positioner som andra appar bett om (Follow.kt). -->
+        <receiver
+            android:name=".FollowReceiver"
+            android:exported="false" />
         <!-- Dagens väder: väckarklockan för morgon, middag och kväll (DailyNotice.kt). -->
         <receiver
             android:name=".DailyReceiver"

@@ -130,6 +130,8 @@ object RainCheck {
      * används sällan, högst 72 i timmen (AlarmManagerService i AOSP).
      */
     fun arm(context: Context) {
+        // Andra appars positioner (Follow.listen) ställs om här också.
+        runCatching { Follow.listen(context) }
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return
         val pending = PendingIntent.getBroadcast(

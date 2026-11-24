@@ -288,7 +288,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get setFollowText =>
-      'Når den er slået til, læser appen telefonens position, også når appen er lukket, omtrent hvert 15. minut. Så gælder widgets, regnvarslet, vejrvarslerne og dagens vejr der, hvor du er, ikke der, hvor du sidst åbnede appen.\n\nPositionen afrundes til omkring en kilometer, før den forlader telefonen, og appen skifter først sted, når du har flyttet dig et par kilometer. Prognosen hentes direkte fra Open-Meteo, som får den afrundede position. Regnradaren, varslerne og stednavnene hentes anonymt via appens egen server. Appen gemmer ingen positionshistorik og starter aldrig selv GPS\'en til dette.\n\nAndroid spørger, om appen må bruge positionen hele tiden. Du kan slå det fra her eller i telefonens indstillinger, når du vil.';
+      'Når den er slået til, læser appen telefonens position, også når appen er lukket, omtrent hvert 15. minut og når en anden app alligevel har hentet den. Så gælder widgets, regnvarslet, vejrvarslerne og dagens vejr der, hvor du er, ikke der, hvor du sidst åbnede appen.\n\nPositionen afrundes til omkring en kilometer, før den forlader telefonen, og appen skifter først sted, når du har flyttet dig et par kilometer. Prognosen hentes direkte fra Open-Meteo, som får den afrundede position. Regnradaren, varslerne og stednavnene hentes anonymt via appens egen server. Appen gemmer ingen positionshistorik og starter aldrig selv GPS\'en til dette.\n\nAndroid spørger, om appen må bruge positionen hele tiden. Du kan slå det fra her eller i telefonens indstillinger, når du vil.';
 
   @override
   String get setFollowTurnOn => 'Slå til';
@@ -524,7 +524,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, før den sendes. Ingen konto og ingen sporing. Slår du Følg med i baggrunden til (fra som standard), læses positionen også, når appen er lukket, omtrent hvert 15. minut, afrundet på samme måde. Regnradaren, vejrvarslerne uden for Sverige, føret, skydækket lige nu og stednavne hentes anonymt via appens egen server (api.himlaweather.com). Feedback, du sender, går derfra som e-mail til den, der laver appen.';
+      'Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, før den sendes. Ingen konto og ingen sporing. Slår du Følg med i baggrunden til (fra som standard), læses positionen også, når appen er lukket, omtrent hvert 15. minut og når en anden app alligevel har hentet den, afrundet på samme måde. Regnradaren, vejrvarslerne uden for Sverige, føret, skydækket lige nu og stednavne hentes anonymt via appens egen server (api.himlaweather.com). Feedback, du sender, går derfra som e-mail til den, der laver appen.';
 
   @override
   String get aboutSourcesHeading => 'Kilder';
@@ -2447,7 +2447,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, før den sendes. Ingen konto og ingen sporing. Slår du Følg med i baggrunden til (fra som standard), læses positionen også, når appen er lukket, omtrent hvert 15. minut, afrundet på samme måde. Regnradaren, vejrvarslerne uden for Sverige, føret, skydækket lige nu og stednavne hentes anonymt via appens egen server (api.himlaweather.com).';
+      'Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, før den sendes. Ingen konto og ingen sporing. Slår du Følg med i baggrunden til (fra som standard), læses positionen også, når appen er lukket, omtrent hvert 15. minut og når en anden app alligevel har hentet den, afrundet på samme måde. Regnradaren, vejrvarslerne uden for Sverige, føret, skydækket lige nu og stednavne hentes anonymt via appens egen server (api.himlaweather.com).';
 
   @override
   String placeNorth(String city) {

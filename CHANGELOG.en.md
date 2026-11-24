@@ -27,6 +27,12 @@
   the app's check run. The alarm then runs even if the notifications
   are off. The location leaves the phone just as before: rounded to
   about a kilometre, and only when you have moved.
+- **Location from other apps:** with Follow along in the background,
+  the app also gets the positions another app has already found, such
+  as the map or another weather app's widget. It costs no extra energy
+  and arrives without waiting for the app's own checks (Android lets
+  them through a few times an hour). The same rounding applies, and
+  nothing leaves the phone until you have moved a couple of kilometres.
 
 ## 1.9.3-alpha (2026-11-23)
 

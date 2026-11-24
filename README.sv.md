@@ -76,7 +76,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 
 - **Bara ungefärlig plats**, via Androids egen platstjänst (inte Google Play-tjänster). Den avrundas till ungefär 1 km innan den lämnar telefonen.
 - **Inget konto, ingen reklam, ingen analys, ingen spårning.** Inställningar och sparade platser stannar i telefonen.
-- **Platsen i bakgrunden är frivillig och av från början.** Med *Följ med i bakgrunden* på (Inställningar → Plats) läses platsen ungefär var 15:e minut även när appen är stängd, avrundad på samma sätt, så att widgetarna och notiserna gäller där du är. Appen sparar ingen platshistorik.
+- **Platsen i bakgrunden är frivillig och av från början.** Med *Följ med i bakgrunden* på (Inställningar → Plats) läses platsen ungefär var 15:e minut även när appen är stängd, och när en annan app ändå tagit fram den, avrundad på samma sätt, så att widgetarna och notiserna gäller där du är. Appen sparar ingen platshistorik.
 - Prognoserna kommer direkt från Open-Meteo, och SMHI:s mätningar och varningar direkt från SMHI (för hela Sverige på en gång, utan din plats). Radarn, varningarna, väglaget och ortnamnen går via appens egen server, som inte sparar några loggar över vem som frågar.
 
 Hela integritetspolicyn finns på [himlaweather.com/sv/integritet](https://himlaweather.com/sv/integritet/).

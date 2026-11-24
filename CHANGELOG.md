@@ -22,6 +22,12 @@
   kontroll. Larmet går då även om notiserna är av. Platsen lämnar
   telefonen precis som förut: avrundad till ungefär en kilometer, och
   bara när du flyttat dig.
+- **Platsen från andra appar:** med Följ med i bakgrunden får appen
+  också de positioner som en annan app ändå tagit fram, till exempel
+  kartan eller en annan väderapps widget. Det kostar ingen extra energi
+  och kommer utan att vänta på appens egna kontroller (Android släpper
+  fram dem några gånger i timmen). Samma avrundning gäller, och inget
+  lämnar telefonen förrän du flyttat dig ett par kilometer.
 
 ## 1.9.3-alpha (2026-11-23)
 

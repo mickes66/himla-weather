@@ -551,7 +551,7 @@ abstract class AppLocalizations {
   /// Rutan från (i)-knappen och innan Android frågar: vad inställningen gör och vad som lämnar telefonen. Måste stämma med Follow.kt.
   ///
   /// In sv, this message translates to:
-  /// **'Med den här på läser appen telefonens plats även när appen är stängd, ungefär var 15:e minut. Då gäller widgetarna, regnnotisen, vädervarningarna och dagens väder där du är, inte där du senast öppnade appen.\n\nPlatsen avrundas till ungefär en kilometer innan den lämnar telefonen, och appen byter plats först när du flyttat dig ett par kilometer. Prognosen hämtas direkt från Open-Meteo, som får den avrundade platsen. Regnradarn, varningarna och ortnamnen hämtas anonymt via appens egen server. Appen sparar ingen platshistorik och startar aldrig GPS:en själv för det här.\n\nAndroid frågar om appen får använda platsen hela tiden. Det går att stänga av här eller i telefonens inställningar när du vill.'**
+  /// **'Med den här på läser appen telefonens plats även när appen är stängd, ungefär var 15:e minut och när en annan app ändå tagit fram platsen. Då gäller widgetarna, regnnotisen, vädervarningarna och dagens väder där du är, inte där du senast öppnade appen.\n\nPlatsen avrundas till ungefär en kilometer innan den lämnar telefonen, och appen byter plats först när du flyttat dig ett par kilometer. Prognosen hämtas direkt från Open-Meteo, som får den avrundade platsen. Regnradarn, varningarna och ortnamnen hämtas anonymt via appens egen server. Appen sparar ingen platshistorik och startar aldrig GPS:en själv för det här.\n\nAndroid frågar om appen får använda platsen hela tiden. Det går att stänga av här eller i telefonens inställningar när du vill.'**
   String get setFollowText;
 
   /// Knapp i rutan: slår på Följ med i bakgrunden (Android frågar sedan).
@@ -965,7 +965,7 @@ abstract class AppLocalizations {
   /// Integritet.
   ///
   /// In sv, this message translates to:
-  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.'**
+  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut och när en annan app ändå tagit fram platsen, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Feedback du skickar mejlas därifrån till den som gör appen.'**
   String get aboutPrivacy;
 
   /// Rubrik (versaler).
@@ -3605,7 +3605,7 @@ abstract class AppLocalizations {
   /// Integritet på Om appen i det offentliga bygget (ingen Feedback).
   ///
   /// In sv, this message translates to:
-  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).'**
+  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut och när en annan app ändå tagit fram platsen, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com).'**
   String get aboutPrivacyPublic;
 
   /// Ortnamnet när OpenStreetMaps stadsområde heter Norr (Malmö).

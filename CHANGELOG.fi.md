@@ -29,6 +29,13 @@
   tarkistuksen käyntiin. Herätys toimii silloin, vaikka ilmoitukset
   olisivat pois päältä. Sijainti lähtee puhelimesta aivan kuten ennenkin:
   noin kilometrin tarkkuuteen pyöristettynä ja vain, kun olet siirtynyt.
+- **Sijainti muista sovelluksista:** kun Seuraa taustalla on päällä,
+  sovellus saa myös sijainnit, jotka jokin muu sovellus on joka
+  tapauksessa hakenut, esimerkiksi kartta tai toisen sääsovelluksen
+  widget. Se ei kuluta lisää virtaa eikä odota sovelluksen omia
+  tarkistuksia (Android päästää niitä läpi muutaman kerran tunnissa).
+  Pyöristys on sama, eikä mitään lähde puhelimesta ennen kuin olet
+  siirtynyt pari kilometriä.
 
 ## 1.9.3-alpha (2026-11-23)
 

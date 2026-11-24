@@ -2,7 +2,10 @@ package com.himlaweather.app
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Geocoder
 import android.location.Location
@@ -33,7 +36,7 @@ import kotlin.math.sqrt
  * (ACCESS_BACKGROUND_LOCATION, Android 10 och senare; HimlaActivity ber om
  * den). Bakgrundskollen (RainWorker, var 15:e minut), regnkollens larm
  * (RainReceiver, går även när jobbkön väntar) och dagens väder
- * anropar [update]:
+ * anropar [update]; positioner som andra appar bett om kommer via [listen]:
  *   - telefonens senast kända position; är den äldre än [FRESH_MS] frågas
  *     telefonen om en ny ur wifi och mobilmaster (låg energi, aldrig GPS:en);
  *   - äldre än [MAX_AGE_MS]: ingenting ändras, den sparade platsen gäller;
@@ -49,6 +52,8 @@ object Follow {
     private const val FRESH_MS = 10 * 60_000L
     private const val MAX_AGE_MS = 2 * 3_600_000L
     private const val WAIT_MS = 10_000L
+    private const val PASSIVE_MS = 5 * 60_000L
+    private const val PASSIVE_M = 1_000f
     private const val PREFS = "regn"
     private val lock = Any()
 
@@ -82,6 +87,19 @@ object Follow {
             log("följ: ingen ny position")
             return false
         }
+        return take(context, l, network = !quick, log = log)
+    }
+
+    /**
+     * En position som en annan app redan bett om (FollowReceiver, [listen]);
+     * true om den sparade platsen byttes.
+     */
+    fun passive(context: Context, l: Location, log: (String) -> Unit = {}): Boolean = synchronized(lock) {
+        if (!on(context) || age(l) >= MAX_AGE_MS) return false
+        return take(context, l, network = true) { log("passiv: $it") }
+    }
+
+    private fun take(context: Context, l: Location, network: Boolean, log: (String) -> Unit): Boolean {
         val lat = RainCheck.coarse(l.latitude)
         val lon = RainCheck.coarse(l.longitude)
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -95,7 +113,7 @@ object Follow {
         prefs.edit().putLong("nc_hamtad", 0).putLong("varn_tid", 0).apply()
         // Ortnamnet nu, så att dagens väder kan säga det; widgetarna slår
         // upp det själva om det saknas (HomeWidgets.refresh).
-        placeName(context, lat, lon, network = !quick)
+        placeName(context, lat, lon, network = network)
         // Bara avståndet i loggen, ingen position.
         log("följ: ny plats (${km?.let { "%.0f km".format(Locale.ROOT, it) } ?: "första"})")
         return true
@@ -117,11 +135,36 @@ object Follow {
         return here.takeIf { km(lat, lon, it.first, it.second) >= MOVE_KM }
     }
 
+    private fun age(l: Location) = (SystemClock.elapsedRealtimeNanos() - l.elapsedRealtimeNanos) / 1_000_000L
+
+    /**
+     * Positionerna andra appar ber om (kartan, andra väderappars widgetar)
+     * kommer också hit, via telefonens passiva källa: ingen egen mätning,
+     * ingen extra energi. Android ger appar i bakgrunden sådana bara några
+     * gånger i timmen, men utan att vänta på bakgrundskollen eller larmet
+     * (Sony-testaren 2026-11-24: andra väderappars widgetar flyttade efter
+     * snabbare). Bara när man flyttat sig [PASSIVE_M], och högst var
+     * [PASSIVE_MS]. Ställs om vid varje RainCheck.arm, eftersom Android
+     * glömmer det vid omstart och uppdatering; av när Följ med är av.
+     */
+    @SuppressLint("MissingPermission")
+    fun listen(context: Context) {
+        val manager = context.getSystemService(LocationManager::class.java) ?: return
+        // Muterbar: Android lägger positionen i intentet.
+        val pending = PendingIntent.getBroadcast(
+            context, 0, Intent(context, FollowReceiver::class.java),
+            PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        if (!on(context)) return manager.removeUpdates(pending)
+        runCatching {
+            manager.requestLocationUpdates(LocationManager.PASSIVE_PROVIDER, PASSIVE_MS, PASSIVE_M, pending)
+        }
+    }
+
     @SuppressLint("MissingPermission")
     private fun locate(context: Context, quick: Boolean): Location? {
         val manager = context.getSystemService(LocationManager::class.java)
         val enabled = manager.getProviders(true)
-        fun age(l: Location) = (SystemClock.elapsedRealtimeNanos() - l.elapsedRealtimeNanos) / 1_000_000L
         val last = enabled.mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }
             .minByOrNull { age(it) }
         val best = if (quick || (last != null && age(last) < FRESH_MS)) last else current(manager, enabled) ?: last
@@ -318,4 +361,31 @@ internal fun shortPlaceName(name: String): String {
     if (base == "Falu") return "Falun"
     if (base.endsWith("s") && base !in endsWithS) return base.dropLast(1)
     return base
+}
+
+/**
+ * Tar emot positionerna från [Follow.listen]. Har telefonen flyttat sig
+ * följer regnkollen och widgetarna med direkt, som efter larmet
+ * (RainReceiver).
+ */
+class FollowReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val app = context.applicationContext
+        @Suppress("DEPRECATION")
+        val l = intent.getParcelableExtra<Location>(LocationManager.KEY_LOCATION_CHANGED) ?: return
+        val pending = goAsync()
+        Thread {
+            try {
+                if (Follow.passive(app, l) { RainCheck.log(app, it) }) {
+                    RainCheck.check(app, force = true)
+                    runCatching { HomeWidgets.refresh(app) }
+                    HomeWidgets.updateAll(app)
+                }
+            } catch (e: Exception) {
+                RainCheck.log(app, "passiv: fel ${e.javaClass.simpleName}")
+            } finally {
+                pending.finish()
+            }
+        }.start()
+    }
 }

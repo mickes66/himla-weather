@@ -25,6 +25,12 @@
   tjek køre. Alarmen går så, også selvom notifikationerne er slået fra.
   Positionen forlader telefonen præcis som før: afrundet til omkring en
   kilometer, og kun når du har flyttet dig.
+- **Positionen fra andre apps:** med Følg med i baggrunden får appen
+  også de positioner, en anden app alligevel har hentet, for eksempel
+  kortet eller en anden vejrapps widget. Det koster ingen ekstra energi
+  og kommer uden at vente på appens egne tjek (Android lukker dem
+  igennem nogle gange i timen). Samme afrunding gælder, og intet forlader
+  telefonen, før du har flyttet dig et par kilometer.
 
 ## 1.9.3-alpha (2026-11-23)
 

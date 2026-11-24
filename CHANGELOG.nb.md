@@ -25,6 +25,12 @@
   kontroll. Alarmen går da selv om varslene er av. Posisjonen forlater
   telefonen akkurat som før: avrundet til omtrent en kilometer, og bare
   når du har flyttet deg.
+- **Posisjonen fra andre apper:** med Følg med i bakgrunnen får appen
+  også posisjonene en annen app likevel har hentet, for eksempel kartet
+  eller en annen værapps modul. Det koster ingen ekstra energi og kommer
+  uten å vente på appens egne kontroller (Android slipper dem til noen
+  ganger i timen). Samme avrunding gjelder, og ingenting forlater
+  telefonen før du har flyttet deg et par kilometer.
 
 ## 1.9.3-alpha (2026-11-23)
 

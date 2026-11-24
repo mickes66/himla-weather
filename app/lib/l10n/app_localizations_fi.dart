@@ -290,7 +290,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get setFollowText =>
-      'Kun tämä on käytössä, sovellus lukee puhelimen sijainnin myös silloin, kun sovellus on suljettu, noin 15 minuutin välein. Silloin widgetit, sadeilmoitus, säävaroitukset ja päivän sää koskevat paikkaa, jossa olet, eivätkä paikkaa, jossa avasit sovelluksen viimeksi.\n\nSijainti pyöristetään noin kilometrin tarkkuuteen ennen kuin se lähtee puhelimesta, ja sovellus vaihtaa paikkaa vasta, kun olet siirtynyt pari kilometriä. Ennuste haetaan suoraan Open-Meteolta, joka saa pyöristetyn sijainnin. Sadetutka, varoitukset ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta. Sovellus ei tallenna sijaintihistoriaa eikä käynnistä satelliittipaikannusta itse tätä varten.\n\nAndroid kysyy, saako sovellus käyttää sijaintia koko ajan. Voit poistaa tämän käytöstä täällä tai puhelimen asetuksissa milloin tahansa.';
+      'Kun tämä on käytössä, sovellus lukee puhelimen sijainnin myös silloin, kun sovellus on suljettu, noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen. Silloin widgetit, sadeilmoitus, säävaroitukset ja päivän sää koskevat paikkaa, jossa olet, eivätkä paikkaa, jossa avasit sovelluksen viimeksi.\n\nSijainti pyöristetään noin kilometrin tarkkuuteen ennen kuin se lähtee puhelimesta, ja sovellus vaihtaa paikkaa vasta, kun olet siirtynyt pari kilometriä. Ennuste haetaan suoraan Open-Meteolta, joka saa pyöristetyn sijainnin. Sadetutka, varoitukset ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta. Sovellus ei tallenna sijaintihistoriaa eikä käynnistä satelliittipaikannusta itse tätä varten.\n\nAndroid kysyy, saako sovellus käyttää sijaintia koko ajan. Voit poistaa tämän käytöstä täällä tai puhelimen asetuksissa milloin tahansa.';
 
   @override
   String get setFollowTurnOn => 'Ota käyttöön';
@@ -523,7 +523,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Lähettämäsi palaute välitetään sieltä sähköpostilla sovelluksen tekijälle.';
+      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Lähettämäsi palaute välitetään sieltä sähköpostilla sovelluksen tekijälle.';
 
   @override
   String get aboutSourcesHeading => 'Lähteet';
@@ -2456,7 +2456,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com).';
+      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com).';
 
   @override
   String placeNorth(String city) {
