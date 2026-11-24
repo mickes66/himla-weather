@@ -11,6 +11,13 @@
   faktisk regner eller snør. Tallene blir ofte lavere enn før: når appen sier 30 %,
   regner eller snør det omtrent hver tredje gang. I vår sammenligning over en måned
   traff sjansen bedre enn både SMHIs og Yrs.
+- **Regnvarselet i tide også når telefonen ligger i ro:** Android setter
+  appens kontroller på pause når telefonen har ligget urørt en stund,
+  noen ganger i over en time, så varselet kunne komme for sent. Nå
+  vekker appen telefonen hvert 10.–15. minutt for å se på radaren (ikke
+  under Stille om natten, og bare når Regnvarsel eller Snart opphold er
+  på). Ser radaren regn på vei, ser appen hver gang, selv om prognosen
+  sier tørt.
 
 ## 1.9.3-alpha (2026-11-23)
 

@@ -154,4 +154,53 @@ class RainCheckTest {
         assertEquals(0, RainCheck.fetchEvery(12, wet = false, dryAhead = false))
         assertEquals(0, RainCheck.fetchEvery(12, wet = true, dryAhead = true))
     }
+
+    /** Väckarklockan: var 15:e minut, närmare när radarn ser regn på väg. */
+    @Test
+    fun larmet() {
+        val min = 60_000L
+        // Inget regn: om en kvart.
+        assertEquals(now + 15 * min, RainCheck.nextAlarm(now, 0, null))
+        // Regn långt bort (varningen om 40 min): en vanlig kvart.
+        assertEquals(now + 15 * min, RainCheck.nextAlarm(now, now + 40 * min, null))
+        // Varningen om 12 min: då, inte först om en kvart.
+        assertEquals(now + 12 * min, RainCheck.nextAlarm(now, now + 12 * min, null))
+        // Regn nära eller nu: om tio minuter, som uppföljningen.
+        assertEquals(now + 10 * min, RainCheck.nextAlarm(now, now + 3 * min, null))
+        assertEquals(now + 10 * min, RainCheck.nextAlarm(now, now - 20 * min, null))
+        // Gammalt värde från ett regn för länge sedan räknas inte.
+        assertEquals(now + 15 * min, RainCheck.nextAlarm(now, now - 2 * 60 * min, null))
+        // Tyst tid: när den slutar.
+        assertEquals(now + 9 * 60 * min, RainCheck.nextAlarm(now, now + 3 * min, now + 9 * 60 * min))
+    }
+
+    /** Larm utan exakt tid: tidigt nog att komma senast när det ska. */
+    @Test
+    fun larmUtanExaktTid() {
+        val min = 60_000L
+        for (ahead in listOf(10L, 12L, 15L, 60L, 105L, 9 * 60L)) {
+            val at = now + ahead * min
+            val t = RainCheck.inexactAt(now, at)
+            // Android kan skjuta upp det 75 % av väntan, högst en timme.
+            val latest = t + minOf((t - now) * 3 / 4, 60 * min)
+            assert(latest <= at + min / 2) { "$ahead min: senast ${(latest - now) / min} min" }
+            assert(t - now >= 6 * min || t == at) { "$ahead min: för tidigt" }
+        }
+        // En kvart: tidigast efter 8,6 min.
+        assertEquals(now + 15 * min * 4 / 7, RainCheck.inexactAt(now, now + 15 * min))
+    }
+
+    @Test
+    fun tystTidensSlut() {
+        val stockholm = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Stockholm"))
+        try {
+            // 14:00 → 07:00 nästa dag; 06:00 → 07:00 samma dag.
+            val seven = RainCheck.nextMinuteOfDay(now, 7 * 60)
+            assertEquals(17 * 60 * 60_000L, seven - now)
+            assertEquals(60 * 60_000L, RainCheck.nextMinuteOfDay(now - 8 * 60 * 60_000L, 7 * 60) - (now - 8 * 60 * 60_000L))
+        } finally {
+            TimeZone.setDefault(stockholm)
+        }
+    }
 }

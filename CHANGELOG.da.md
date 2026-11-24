@@ -11,6 +11,13 @@
   regner eller sner. Tallene bliver ofte lavere end før: når appen siger 30 %,
   regner eller sner det omtrent hver tredje gang. I vores sammenligning over en
   måned ramte risikoen bedre end både SMHI's og Yr's.
+- **Regnvarslet til tiden, også når telefonen ligger stille:** Android
+  sætter appens tjek på pause, når telefonen har ligget urørt et stykke
+  tid, nogle gange i over en time, så varslet kunne komme for sent. Nu
+  vækker appen telefonen hvert 10.–15. minut for at kigge på radaren
+  (ikke under Lydløs om natten, og kun når Regnvarsel eller Snart
+  tørvejr er slået til). Ser radaren regn på vej, kigger appen hver
+  gang, også selvom prognosen siger tørvejr.
 
 ## 1.9.3-alpha (2026-11-23)
 

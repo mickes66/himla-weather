@@ -1,9 +1,11 @@
 package com.himlaweather.app
 
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -52,6 +54,10 @@ import kotlin.math.sqrt
  *   - Hemskärmens widgetar ritas om efter varje kontroll (HomeWidgets).
  * Medan det regnar eller regn är nära kollar den var 10:e minut. Ett
  * uppehåll är minst 15 minuter torrt; kortare glapp hör till samma regn.
+ * Kontrollerna körs både av jobbkön (RainWorker) och av en väckarklocka
+ * (RainReceiver, arm): jobbkön skjuts upp när telefonen ligger still
+ * (Doze; regnloggen på Pixeln 20–24 nov: 26 glapp över en timme, dagtid
+ * upp till två), larm som får gå i djupsömnen gör det inte.
  * Snö eller snöblandat avgörs av temperaturen.
  * Båda går att stänga av, och nätterna kan vara tysta (inställningarna i
  * appen, kanalen "vader/rain" i HimlaActivity).
@@ -83,14 +89,100 @@ object RainCheck {
      * (~96 om dygnet med hämtning var 15:e minut). Användarens beslut
      * 2026-11-09:
      *   - kl. 00–05 var 90:e minut, oavsett väder (få är ute då);
-     *   - när det inte regnar och prognosen är torr de närmaste 3 timmarna
-     *     en gång i timmen (en skur ingen modell såg kan då få en sen notis);
+     *   - när det inte regnar, radarn inte såg regn på väg och prognosen är
+     *     torr de närmaste 3 timmarna en gång i timmen (en skur ingen modell
+     *     såg kan då få en sen notis);
      *   - annars varje kontroll (15 min, 10 när det regnar).
      */
     fun fetchEvery(hour: Int, wet: Boolean, dryAhead: Boolean): Int = when {
         hour < 5 -> 90
         !wet && dryAhead -> 60
         else -> 0
+    }
+
+    // ------------------------------------------------------- väckarklockan
+
+    private const val ALARM = 41 // PendingIntent-kod för RainReceiver
+    private const val EVERY = 15 * 60_000L
+    private const val SOON = 10 * 60_000L
+    private const val RECENT = 5 * 60_000L // kollat så nyligen: hoppa över
+    private val lock = Any()
+
+    /**
+     * En kontroll från jobbkön eller larmet. Båda kan komma nästan samtidigt;
+     * då gör bara den första kontrollen (låset, så att ingen notis kommer
+     * två gånger). [force]: platsen har just bytts (Följ med).
+     */
+    fun check(context: Context, fromAlarm: Boolean = false, force: Boolean = false) = synchronized(lock) {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        if (!force && now - prefs.getLong("kollad", 0) in 0L until RECENT) return@synchronized
+        prefs.edit().putLong("kollad", now).apply()
+        run(context, tag = if (fromAlarm) "larm: " else "")
+    }
+
+    /**
+     * Ställer nästa larm (RainReceiver): var 15:e minut, var 10:e när regn
+     * är nära, och så att kollen kommer när radarns regn är inom
+     * varningsavståndet (regn_varna, run). Under tyst tid: när den slutar.
+     * Larm som får gå i djupsömnen räknas inte mot gränserna för appar som
+     * används sällan, högst 72 i timmen (AlarmManagerService i AOSP).
+     */
+    fun arm(context: Context) {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val alarms = context.getSystemService(AlarmManager::class.java) ?: return
+        val pending = PendingIntent.getBroadcast(
+            context, ALARM, Intent(context, RainReceiver::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val on = prefs.getBoolean("rain", true) || prefs.getBoolean("stop", true)
+        if (!on || prefs.getFloat("lat", Float.NaN).isNaN()) {
+            alarms.cancel(pending)
+            return
+        }
+        val now = System.currentTimeMillis()
+        val quietEnd = if (quiet(prefs)) nextMinuteOfDay(now, prefs.getInt("quietTo", 7 * 60)) else null
+        val at = nextAlarm(now, prefs.getLong("regn_varna", 0), quietEnd)
+        val exact = DailyNotice.canExact(context) && runCatching {
+            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+        }.isSuccess
+        if (!exact) alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, inexactAt(now, at), pending)
+    }
+
+    /**
+     * När nästa larm ska gå, efter en kontroll kl. [now]. [warnAt]: då regnet
+     * radarn såg är så nära att varningen ska komma (0: inget regn); ett
+     * gammalt värde (mer än en timme) räknas inte. [quietEnd]: tyst till dess.
+     */
+    internal fun nextAlarm(now: Long, warnAt: Long, quietEnd: Long?): Long {
+        if (quietEnd != null) return quietEnd
+        if (warnAt <= 0 || warnAt < now - 60 * 60_000L) return now + EVERY
+        return warnAt.coerceIn(now + SOON, now + EVERY)
+    }
+
+    /**
+     * Ett larm utan exakt tid kan komma upp till 75 % av väntetiden för sent
+     * (högst en timme; maxTriggerTime i AlarmManagerService). Det ställs
+     * därför så tidigt att det kommer senast [at] (en halv minut hit eller
+     * dit), men inte före 6 minuter (då hoppar check() inte över det).
+     */
+    internal fun inexactAt(now: Long, at: Long): Long {
+        val ahead = at - now
+        if (ahead > 105 * 60_000L) return at - 60 * 60_000L
+        return now + maxOf(ahead * 4 / 7, minOf(ahead, 6 * 60_000L))
+    }
+
+    /** Nästa gång klockan är [minutes] efter midnatt (telefonens tid). */
+    internal fun nextMinuteOfDay(now: Long, minutes: Int): Long {
+        val cal = Calendar.getInstance().apply {
+            timeInMillis = now
+            set(Calendar.HOUR_OF_DAY, minutes / 60)
+            set(Calendar.MINUTE, minutes % 60)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        if (cal.timeInMillis <= now) cal.add(Calendar.DAY_OF_MONTH, 1)
+        return cal.timeInMillis
     }
 
     class Step(val time: Long, val rate: Double)
@@ -163,6 +255,7 @@ object RainCheck {
         edit.apply()
         if (values["sprak"] is String && values["sprak"] != lang) Lang.renameChannels(context)
         DailyNotice.schedule(context)
+        arm(context)
     }
 
     /** Tyst just nu? Tiderna i minuter efter midnatt; kan gå över midnatt. */
@@ -192,6 +285,7 @@ object RainCheck {
         WorkManager.getInstance(context)
             .enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, request)
         DailyNotice.schedule(context)
+        arm(context)
     }
 
     /**
@@ -215,7 +309,9 @@ object RainCheck {
      * och fast den redan visats); finns inget regn på radarn blir det ett
      * påhittat exempel.
      */
-    fun run(context: Context, demo: Boolean = false) {
+    fun run(context: Context, demo: Boolean = false, tag: String = "") {
+        // [tag]: "larm: " när kollen kom från väckarklockan, så att loggen
+        // visar vilken väg som kör.
         // Dagens väder: klockorna ställs om här också, så att de finns kvar
         // efter en omstart (WorkManager startar regnkollen igen).
         if (!demo) runCatching { DailyNotice.schedule(context) }
@@ -236,12 +332,16 @@ object RainCheck {
         // minuter tillgodo, eftersom kontrollerna inte kommer på minuten.
         if (!demo && !lat.isNaN() && metCovers(lat.toDouble(), lon.toDouble())) {
             val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-            val every = fetchEvery(hour, prefs.getBoolean("regnade", false), HomeWidgets.dryAhead(context, now))
+            // Såg radarn regn på väg förra gången (regn_varna) glesas det inte
+            // ut, fast modellerna säger torrt: 2026-11-24 såg den regn om 90
+            // min kl. 15:22 och hoppade sedan över tre hämtningar.
+            val wet = prefs.getBoolean("regnade", false) || prefs.getLong("regn_varna", 0) > 0
+            val every = fetchEvery(hour, wet, HomeWidgets.dryAhead(context, now))
             val last = prefs.getLong("nc_hamtad", 0)
             if (every > 0 && now - last < (every - 2) * 60_000L) {
                 // Syns i loggen, så att det går att se att kollerna går.
                 val at = SimpleDateFormat("HH:mm", Locale.ROOT).format(last)
-                log(context, "radar: hoppar över (${if (hour < 5) "natt" else "torrt"}, var $every:e min, senast $at)")
+                log(context, tag + "radar: hoppar över (${if (hour < 5) "natt" else "torrt"}, var $every:e min, senast $at)")
                 return
             }
             prefs.edit().putLong("nc_hamtad", now).apply()
@@ -266,7 +366,12 @@ object RainCheck {
         // bara ger en notis.
         val inRain = event != null && event.first < GAP
         val wasWet = prefs.getBoolean("regnade", false)
-        if (cast != null) prefs.edit().putBoolean("regnade", inRain).apply()
+        if (cast != null) {
+            // När regnet radarn ser är nära nog för varningen: dit ställs
+            // nästa larm (arm), så att varningen hinner komma.
+            val warnAt = event?.let { steps[it.first].time - (warnLead + 20) * 60_000L } ?: 0L
+            prefs.edit().putBoolean("regnade", inRain).putLong("regn_varna", warnAt).apply()
+        }
         if (!demo && !notifying) return
 
         val words = Lang.words(context)
@@ -280,7 +385,7 @@ object RainCheck {
         val state = "regn=${event?.first?.times(5)}–${event?.second?.times(5)} min " +
             "nu=$inRain förut=$wasWet steg=${steps.size}"
         if (event == null) {
-            log(context, if (cast == null) "ingen radar" else "uppehåll ($state${if (forecast) ", prognos" else ""})")
+            log(context, tag + (if (cast == null) "ingen radar" else "uppehåll ($state${if (forecast) ", prognos" else ""})"))
             return
         }
         val (start, end) = event
@@ -295,7 +400,7 @@ object RainCheck {
         ) {
             markWarned(prefs, cast, now, threshold)
             notify(context, text, cast, now, false, CHANNEL)
-            log(context, "regnvarning \"$text\" ($state)")
+            log(context, tag + "regnvarning \"$text\" ($state)")
             return
         }
         // Snart uppehåll: det regnar nu och slutar inom en halvtimme.
@@ -305,13 +410,13 @@ object RainCheck {
             prefs.edit().putLong("slut_varnat", steps[end].time + 30 * 60_000L).apply()
             val stop = stopText(cast, steps, end, now, words, threshold)
             notify(context, stop, cast, now, false, CHANNEL_STOP)
-            log(context, "snart uppehåll \"$stop\" ($state)")
+            log(context, tag + "snart uppehåll \"$stop\" ($state)")
             return
         }
         val clock = SimpleDateFormat("HH:mm", Locale.ROOT)
         log(
             context,
-            "ingen notis ($state, tyst till ${clock.format(prefs.getLong("tyst_till", 0))}, " +
+            tag + "ingen notis ($state, tyst till ${clock.format(prefs.getLong("tyst_till", 0))}, " +
                 "uppehållsnotis tyst till ${clock.format(prefs.getLong("slut_varnat", 0))})",
         )
     }
@@ -806,14 +911,18 @@ class RainWorker(context: Context, params: WorkerParameters) : Worker(context, p
         if (!waitForDns()) return Result.retry()
         // Följ med i bakgrunden: platsen först, så att allt nedan gäller där
         // telefonen är (Follow.kt).
-        runCatching { Follow.update(applicationContext) { RainCheck.log(applicationContext, it) } }
-        RainCheck.run(applicationContext)
+        val moved = runCatching { Follow.update(applicationContext) { RainCheck.log(applicationContext, it) } }
+            .getOrDefault(false)
+        RainCheck.check(applicationContext, force = moved)
         // Appens prognos högst en timme gammal när den öppnas.
         runCatching { AppForecast.refresh(applicationContext) { RainCheck.log(applicationContext, it) } }
         // Egen prognos om appens är äldre än en timme; timmarna flyttas
         // fram, radarn och varningarna är nya.
         runCatching { HomeWidgets.refresh(applicationContext) }
         HomeWidgets.updateAll(applicationContext)
+        // Larmet igen efter en omstart eller uppdatering (då försvinner det),
+        // och med det senaste om regnet.
+        runCatching { RainCheck.arm(applicationContext) }
         return Result.success()
     }
 
@@ -832,5 +941,32 @@ class RainWorker(context: Context, params: WorkerParameters) : Worker(context, p
         val ok = resolves()
         RainCheck.log(applicationContext, "nätet: namnuppslag misslyckades, efter 8 s " + if (ok) "ok" else "fel, körs om (försök ${runAttemptCount + 1})")
         return ok
+    }
+}
+
+/**
+ * Väckarklockan för regnkollen (RainCheck.arm): går också när telefonen
+ * ligger still och jobbkön väntar. Kollen görs direkt, under de sekunder
+ * Android ger efter ett larm (nätet är öppet då), som DailyReceiver.
+ */
+class RainReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val app = context.applicationContext
+        // Nästa larm först, så att kedjan håller även om kollen avbryts.
+        runCatching { RainCheck.arm(app) }
+        val pending = goAsync()
+        Thread {
+            try {
+                val moved = runCatching { Follow.update(app, quick = true) { RainCheck.log(app, it) } }
+                    .getOrDefault(false)
+                RainCheck.check(app, fromAlarm = true, force = moved)
+                HomeWidgets.updateAll(app)
+            } catch (e: Exception) {
+                RainCheck.log(app, "larm: fel ${e.javaClass.simpleName}")
+            } finally {
+                runCatching { RainCheck.arm(app) }
+                pending.finish()
+            }
+        }.start()
     }
 }

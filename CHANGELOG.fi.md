@@ -14,6 +14,14 @@
   kun sovellus sanoo 30 %, sataa vettä tai lunta suunnilleen joka kolmas kerta.
   Kuukauden mittaisessa vertailussamme todennäköisyys osui
   paremmin kuin sekä SMHI:n että Yr:n.
+- **Sadeilmoitus ajoissa myös, kun puhelin on paikallaan:** Android
+  keskeyttää sovelluksen tarkistukset, kun puhelin on ollut koskematta
+  jonkin aikaa, joskus yli tunnin, joten ilmoitus saattoi tulla liian
+  myöhään. Nyt sovellus herättää puhelimen 10–15 minuutin välein
+  katsomaan sadetutkaa (ei Hiljaisen yön aikana, ja vain kun
+  Sadeilmoitus tai Pian poutaa on päällä). Jos tutka näkee sateen
+  olevan tulossa, sovellus katsoo joka kerta, vaikka ennuste lupaisi
+  poutaa.
 
 ## 1.9.3-alpha (2026-11-23)
 

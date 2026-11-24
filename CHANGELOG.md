@@ -8,6 +8,13 @@
   när appen säger 30 % regnar eller snöar det ungefär var tredje gång.
   I vår jämförelse under en månad träffade risken bättre än både SMHI:s
   och Yr:s.
+- **Regnvarningen i tid även när telefonen ligger still:** Android
+  pausar appens kontroller när telefonen legat orörd en stund, ibland i
+  över en timme, så varningen kunde komma för sent. Nu väcker appen
+  telefonen var 10:e–15:e minut för att titta på radarn (inte under
+  Tyst på natten, och bara när Regnvarning eller Snart uppehåll är
+  på). Ser radarn regn på väg tittar appen varje gång, även om
+  prognosen säger torrt.
 
 ## 1.9.3-alpha (2026-11-23)
 

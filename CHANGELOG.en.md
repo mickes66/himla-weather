@@ -13,6 +13,13 @@
   when the app says 30 %, it rains or snows about one time in three. In our
   one-month comparison, the chance was more accurate than both
   SMHI's and Yr's.
+- **Rain alert on time even when the phone lies still:** Android pauses
+  the app's checks when the phone has been left untouched for a while,
+  sometimes for over an hour, so the alert could come too late. The app
+  now wakes the phone every 10–15 minutes to look at the radar (not
+  during Quiet at night, and only when Rain alert or Rain stopping soon
+  is on). When the radar sees rain coming, the app looks every time,
+  even if the forecast says dry.
 
 ## 1.9.3-alpha (2026-11-23)
 
