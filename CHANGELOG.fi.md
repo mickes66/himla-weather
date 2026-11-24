@@ -22,6 +22,13 @@
   Sadeilmoitus tai Pian poutaa on päällä). Jos tutka näkee sateen
   olevan tulossa, sovellus katsoo joka kerta, vaikka ennuste lupaisi
   poutaa.
+- **Widgetit pysyvät nopeammin mukana matkalla:** kun Seuraa taustalla
+  on päällä, yllä mainittu herätys lukee myös sijainnin, ja kun olet
+  siirtynyt pari kilometriä, widgetit saavat uuden paikan ennusteen ja
+  paikannimen heti, eikä vasta kun Android päästää sovelluksen
+  tarkistuksen käyntiin. Herätys toimii silloin, vaikka ilmoitukset
+  olisivat pois päältä. Sijainti lähtee puhelimesta aivan kuten ennenkin:
+  noin kilometrin tarkkuuteen pyöristettynä ja vain, kun olet siirtynyt.
 
 ## 1.9.3-alpha (2026-11-23)
 

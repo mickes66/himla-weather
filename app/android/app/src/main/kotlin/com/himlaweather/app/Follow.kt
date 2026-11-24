@@ -31,7 +31,8 @@ import kotlin.math.sqrt
  *
  * Kräver att appen får använda platsen hela tiden
  * (ACCESS_BACKGROUND_LOCATION, Android 10 och senare; HimlaActivity ber om
- * den). Bakgrundskollen (RainWorker, var 15:e minut) och dagens väder
+ * den). Bakgrundskollen (RainWorker, var 15:e minut), regnkollens larm
+ * (RainReceiver, går även när jobbkön väntar) och dagens väder
  * anropar [update]:
  *   - telefonens senast kända position; är den äldre än [FRESH_MS] frågas
  *     telefonen om en ny ur wifi och mobilmaster (låg energi, aldrig GPS:en);

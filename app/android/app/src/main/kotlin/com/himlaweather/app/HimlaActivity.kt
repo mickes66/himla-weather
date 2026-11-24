@@ -321,6 +321,8 @@ class HimlaActivity : FlutterActivity() {
      */
     private fun setFollow(on: Boolean, done: (Map<String, Boolean>) -> Unit) {
         Follow.set(applicationContext, on)
+        // Larmet följer läget (RainCheck.arm: Följ med med widgetar räcker).
+        runCatching { RainCheck.arm(applicationContext) }
         if (!on) return done(followReply(false))
         withPermission { granted ->
             when {

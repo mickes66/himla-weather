@@ -18,6 +18,13 @@
   (ikke under Lydløs om natten, og kun når Regnvarsel eller Snart
   tørvejr er slået til). Ser radaren regn på vej, kigger appen hver
   gang, også selvom prognosen siger tørvejr.
+- **Widgets følger hurtigere med på rejsen:** med Følg med i
+  baggrunden læser vækningen ovenfor også positionen, og når du har
+  flyttet dig et par kilometer, får dine widgets prognosen og stednavnet
+  for det nye sted med det samme, i stedet for når Android lader appens
+  tjek køre. Alarmen går så, også selvom notifikationerne er slået fra.
+  Positionen forlader telefonen præcis som før: afrundet til omkring en
+  kilometer, og kun når du har flyttet dig.
 
 ## 1.9.3-alpha (2026-11-23)
 

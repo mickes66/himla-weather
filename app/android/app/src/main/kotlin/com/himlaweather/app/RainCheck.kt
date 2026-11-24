@@ -15,6 +15,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.os.Build
+import android.os.PowerManager
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -135,7 +136,10 @@ object RainCheck {
             context, ALARM, Intent(context, RainReceiver::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val on = prefs.getBoolean("rain", true) || prefs.getBoolean("stop", true)
+        // Följ med och widgetar: larmet flyttar widgetarna efter även när
+        // notiserna är av (RainReceiver).
+        val on = prefs.getBoolean("rain", true) || prefs.getBoolean("stop", true) ||
+            (Follow.on(context) && HomeWidgets.any(context))
         if (!on || prefs.getFloat("lat", Float.NaN).isNaN()) {
             alarms.cancel(pending)
             return
@@ -947,7 +951,8 @@ class RainWorker(context: Context, params: WorkerParameters) : Worker(context, p
 /**
  * Väckarklockan för regnkollen (RainCheck.arm): går också när telefonen
  * ligger still och jobbkön väntar. Kollen görs direkt, under de sekunder
- * Android ger efter ett larm (nätet är öppet då), som DailyReceiver.
+ * Android ger efter ett larm (nätet är öppet då), som DailyReceiver. Med
+ * Följ med flyttar den också widgetarna efter.
  */
 class RainReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -957,9 +962,18 @@ class RainReceiver : BroadcastReceiver() {
         val pending = goAsync()
         Thread {
             try {
-                val moved = runCatching { Follow.update(app, quick = true) { RainCheck.log(app, it) } }
+                // En ny position om den senast kända är gammal, utom i
+                // djupsömnen: då ligger telefonen still och den senast kända
+                // gäller, och kollen ska hinna inom larmets sekunder.
+                val idle = app.getSystemService(PowerManager::class.java)?.isDeviceIdleMode ?: false
+                val moved = runCatching { Follow.update(app, quick = idle) { RainCheck.log(app, it) } }
                     .getOrDefault(false)
                 RainCheck.check(app, fromAlarm = true, force = moved)
+                // Ny plats: widgetarnas prognos och ortnamn direkt, inte
+                // först när bakgrundskollen hinner (Sony-testaren 2026-11-24:
+                // widgeten flyttade efter under resa, men långsammare än
+                // andra väderappars).
+                if (moved) runCatching { HomeWidgets.refresh(app) }
                 HomeWidgets.updateAll(app)
             } catch (e: Exception) {
                 RainCheck.log(app, "larm: fel ${e.javaClass.simpleName}")

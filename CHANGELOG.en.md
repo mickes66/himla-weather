@@ -20,6 +20,13 @@
   during Quiet at night, and only when Rain alert or Rain stopping soon
   is on). When the radar sees rain coming, the app looks every time,
   even if the forecast says dry.
+- **Widgets keep up faster when you travel:** with Follow along in the
+  background, the wake-up above also reads the location, and when you
+  have moved a couple of kilometres the widgets get the forecast and
+  place name for the new place right away, instead of when Android lets
+  the app's check run. The alarm then runs even if the notifications
+  are off. The location leaves the phone just as before: rounded to
+  about a kilometre, and only when you have moved.
 
 ## 1.9.3-alpha (2026-11-23)
 

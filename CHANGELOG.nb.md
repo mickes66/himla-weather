@@ -18,6 +18,13 @@
   under Stille om natten, og bare når Regnvarsel eller Snart opphold er
   på). Ser radaren regn på vei, ser appen hver gang, selv om prognosen
   sier tørt.
+- **Modulene følger etter raskere på reise:** med Følg med i
+  bakgrunnen leser vekkingen over også posisjonen, og når du har flyttet
+  deg et par kilometer, får modulene prognosen og stedsnavnet for det nye
+  stedet med en gang, i stedet for når Android slipper til appens
+  kontroll. Alarmen går da selv om varslene er av. Posisjonen forlater
+  telefonen akkurat som før: avrundet til omtrent en kilometer, og bare
+  når du har flyttet deg.
 
 ## 1.9.3-alpha (2026-11-23)
 

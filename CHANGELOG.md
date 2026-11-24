@@ -15,6 +15,13 @@
   Tyst på natten, och bara när Regnvarning eller Snart uppehåll är
   på). Ser radarn regn på väg tittar appen varje gång, även om
   prognosen säger torrt.
+- **Widgetarna flyttar efter snabbare under resa:** med Följ med i
+  bakgrunden läser väckarklockan ovan också platsen, och flyttar du dig
+  ett par kilometer får widgetarna prognosen och ortnamnet för den nya
+  platsen direkt, i stället för när Android släpper fram appens
+  kontroll. Larmet går då även om notiserna är av. Platsen lämnar
+  telefonen precis som förut: avrundad till ungefär en kilometer, och
+  bara när du flyttat dig.
 
 ## 1.9.3-alpha (2026-11-23)
 
