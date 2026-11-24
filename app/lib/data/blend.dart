@@ -16,6 +16,61 @@ const wakeFrom = 6, wakeTo = 20;
 
 bool isWaking(DateTime t) => t.hour >= wakeFrom && t.hour < wakeTo;
 
+/// Andelen modeller med regn är ingen sannolikhet: när hälften av dem ger
+/// regn regnar det bara var femte gång. Tabellerna (andel → hur ofta det
+/// regnade) är anpassade mot SMHI:s mätningar i Eskilstuna, Göteborg och
+/// Stockholm 2024-09..2026-10 (timmar: ledtid 0–2 dygn; dygn: 06–20 med
+/// ≥ 1 mm), monotont och utan att se framåt. Prövade på året som inte
+/// användes till anpassningen och på en månads insamlade prognoser.
+const _hourChances = [
+  (0.000, 0.003),
+  (0.085, 0.020),
+  (0.156, 0.043),
+  (0.249, 0.081),
+  (0.352, 0.114),
+  (0.467, 0.186),
+  (0.565, 0.248),
+  (0.663, 0.314),
+  (0.771, 0.413),
+  (0.864, 0.513),
+  (0.977, 0.774),
+];
+const _dayChances = [
+  (0.000, 0.011),
+  (0.088, 0.057),
+  (0.151, 0.093),
+  (0.265, 0.160),
+  (0.356, 0.186),
+  (0.461, 0.296),
+  (0.573, 0.368),
+  (0.666, 0.481),
+  (0.759, 0.545),
+  (0.870, 0.638),
+  (0.989, 0.858),
+];
+
+/// Regnrisken för en timme när [share] av modellerna ger ≥ 0,1 mm.
+double hourChance(double share) => _interpolate(_hourChances, share);
+
+/// Regnrisken för ett dygn när [share] av modellerna ger ≥ 1 mm.
+double dayChance(double share) => _interpolate(_dayChances, share);
+
+/// Timmens regnrisk när hälften av modellerna ger regn: gränsen för en
+/// "blöt" timme i sammanfattningen och widgetarna (HomeWidgets.kt).
+const likelyRain = 0.2;
+
+double _interpolate(List<(double, double)> table, double x) {
+  if (x <= table.first.$1) return table.first.$2;
+  for (var i = 1; i < table.length; i++) {
+    final (x1, y1) = table[i];
+    if (x <= x1) {
+      final (x0, y0) = table[i - 1];
+      return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+    }
+  }
+  return table.last.$2;
+}
+
 class Hour {
   Hour({
     required this.time,
@@ -133,6 +188,11 @@ class Day {
     DateTime start,
   ) {
     if (perModel.isEmpty) return (0, 0);
+    // Inga timmar kvar (efter 20): inget kan regna, inte ens tabellens
+    // grundrisk.
+    if (!perModel.any((hs) => hs.any((h) => !h.$1.isBefore(start)))) {
+      return (0, 0);
+    }
     // Avrundad till 0,01 mm, så att gränsen 1 mm inte hänger på hur
     // decimaltalen råkar summeras (Python och Dart summerar olika exakt).
     final sums = [
@@ -142,7 +202,10 @@ class Day {
                 .roundToDouble() /
             100,
     ];
-    return (median(sums), sums.where((s) => s >= rainDay).length / sums.length);
+    return (
+      median(sums),
+      dayChance(sums.where((s) => s >= rainDay).length / sums.length),
+    );
   }
 
   /// Idag: regnet bara för den vakna tiden som är kvar (från timmen som
@@ -244,7 +307,7 @@ List<Hour> blendHours(ModelForecast f) {
         tempLow: percentile(temps, 0.1),
         tempHigh: percentile(temps, 0.9),
         precipitation: p,
-        rainChance: raining.length / rows.length,
+        rainChance: hourChance(raining.length / rows.length),
         wind: mean(v('wind_speed_10m')),
         gusts: mean(v('wind_gusts_10m')),
         windFrom: meanDirection(v('wind_direction_10m')),

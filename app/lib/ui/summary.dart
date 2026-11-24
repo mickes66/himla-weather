@@ -24,7 +24,7 @@ String summary(
   final start = DateTime(now.year, now.month, now.day, now.hour);
   final next = hours.where((h) => !h.time.isBefore(start)).take(24).toList();
   if (next.isEmpty) return '';
-  bool wet(Hour h) => h.precipitation >= rainHour && h.rainChance >= 0.5;
+  bool wet(Hour h) => h.precipitation >= rainHour && h.rainChance >= likelyRain;
   final snowy = next.where(wet).any((h) => h.snowShare >= 0.7);
   final kind = snowy ? 'snow' : 'rain';
 

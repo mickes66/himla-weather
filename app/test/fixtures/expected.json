@@ -7,7 +7,7 @@
    "tempLow": 10.0,
    "tempHigh": 10.9,
    "precipitation": 0.7,
-   "rainChance": 1.0,
+   "rainChance": 0.774,
    "wind": 3.3945454545454545
   },
   {
@@ -17,7 +17,7 @@
    "tempLow": 3.9,
    "tempHigh": 5.8,
    "precipitation": 0.0,
-   "rainChance": 0.0,
+   "rainChance": 0.003,
    "wind": 1.6518181818181819
   },
   {
@@ -27,7 +27,7 @@
    "tempLow": 11.0,
    "tempHigh": 11.9,
    "precipitation": 0.0,
-   "rainChance": 0.0,
+   "rainChance": 0.003,
    "wind": 4.442727272727272
   },
   {
@@ -37,7 +37,7 @@
    "tempLow": 8.7,
    "tempHigh": 9.7,
    "precipitation": 0.2,
-   "rainChance": 0.5454545454545454,
+   "rainChance": 0.23563450834879407,
    "wind": 8.602727272727273
   },
   {
@@ -47,7 +47,7 @@
    "tempLow": 5.98,
    "tempHigh": 7.989999999999999,
    "precipitation": 0.0,
-   "rainChance": 0.0,
+   "rainChance": 0.003,
    "wind": 4.07625
   },
   {
@@ -57,7 +57,7 @@
    "tempLow": 6.6,
    "tempHigh": 9.8,
    "precipitation": 0.0,
-   "rainChance": 0.0,
+   "rainChance": 0.003,
    "wind": 3.6083333333333334
   },
   {
@@ -67,7 +67,7 @@
    "tempLow": 7.7,
    "tempHigh": 10.100000000000001,
    "precipitation": 0.0,
-   "rainChance": 0.0,
+   "rainChance": 0.003,
    "wind": 4.556666666666667
   }
  ],
@@ -80,7 +80,7 @@
    "highHigh": 11.9,
    "low": 4.9363636363636365,
    "precipitation": 0.1,
-   "rainChance": 0.09090909090909091
+   "rainChance": 0.058662337662337666
   },
   {
    "date": "2026-10-25",
@@ -90,7 +90,7 @@
    "highHigh": 10.4,
    "low": 7.554545454545455,
    "precipitation": 4.9,
-   "rainChance": 1.0
+   "rainChance": 0.858
   },
   {
    "date": "2026-10-26",
@@ -100,7 +100,7 @@
    "highHigh": 11.1,
    "low": 7.809090909090909,
    "precipitation": 0.9,
-   "rainChance": 0.45454545454545453
+   "rainChance": 0.2892380952380952
   },
   {
    "date": "2026-10-27",
@@ -110,7 +110,7 @@
    "highHigh": 12.15,
    "low": 6.5125,
    "precipitation": 0.3,
-   "rainChance": 0.25
+   "rainChance": 0.15118421052631578
   },
   {
    "date": "2026-10-28",
@@ -120,7 +120,7 @@
    "highHigh": 12.540000000000001,
    "low": 7.714285714285714,
    "precipitation": 0.0,
-   "rainChance": 0.0
+   "rainChance": 0.011
   },
   {
    "date": "2026-10-29",
@@ -130,7 +130,7 @@
    "highHigh": 12.68,
    "low": 6.4,
    "precipitation": 0.0,
-   "rainChance": 0.0
+   "rainChance": 0.011
   },
   {
    "date": "2026-10-30",
@@ -140,7 +140,7 @@
    "highHigh": 11.84,
    "low": 4.92,
    "precipitation": 0.0,
-   "rainChance": 0.0
+   "rainChance": 0.011
   },
   {
    "date": "2026-10-31",
@@ -150,7 +150,7 @@
    "highHigh": 10.48,
    "low": 6.566666666666667,
    "precipitation": 0.0,
-   "rainChance": 0.3333333333333333
+   "rainChance": 0.17952380952380953
   },
   {
    "date": "2026-11-01",
@@ -160,7 +160,7 @@
    "highHigh": 10.64,
    "low": 5.966666666666667,
    "precipitation": 0.0,
-   "rainChance": 0.0
+   "rainChance": 0.011
   },
   {
    "date": "2026-11-02",
@@ -170,7 +170,7 @@
    "highHigh": 11.08,
    "low": 5.8999999999999995,
    "precipitation": 0.0,
-   "rainChance": 0.3333333333333333
+   "rainChance": 0.17952380952380953
   }
  ]
 }

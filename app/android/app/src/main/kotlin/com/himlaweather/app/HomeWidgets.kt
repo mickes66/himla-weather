@@ -94,8 +94,8 @@ object HomeWidgets {
         val dir: Double,
         val snow: Double,
     ) {
-        /** Som wet() i appens sammanfattning. */
-        val wet get() = mm >= 0.1 && chance >= 0.5
+        /** Som wet() i appens sammanfattning (likelyRain i blend.dart). */
+        val wet get() = mm >= 0.1 && chance >= 0.2
     }
 
     class Day(
@@ -216,14 +216,15 @@ object HomeWidgets {
     /**
      * Torrt de närmaste [hours] timmarna enligt prognosen appen (eller
      * widgetarnas egen hämtning) sparat: ingen timme med minst 0,1 mm och
-     * minst 20 % chans. Saknas prognosen för timmarna: inte torrt.
+     * minst 6 % chans (appens regnrisk när en femtedel av modellerna ger
+     * regn). Saknas prognosen för timmarna: inte torrt.
      */
     fun dryAhead(context: Context, now: Long, hours: Int = 3): Boolean {
         val ahead = load(context)?.hours
             ?.filter { it.time + 3_600_000L > now && it.time < now + hours * 3_600_000L }
             .orEmpty()
         if (ahead.size < hours) return false
-        return ahead.none { it.mm >= 0.1 && it.chance >= 0.2 }
+        return ahead.none { it.mm >= 0.1 && it.chance >= 0.06 }
     }
 
     /** Finns någon widget på hemskärmen? */

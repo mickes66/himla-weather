@@ -64,6 +64,33 @@ void main() {
     }
   });
 
+  // Andelen modeller är ingen sannolikhet: hälften av dem ger regn ungefär
+  // var femte gång (mätt mot SMHI 2024–2026).
+  test('regnrisken är kalibrerad, inte andelen modeller', () {
+    expect(hourChance(0), lessThan(0.01));
+    expect(hourChance(0.5), closeTo(0.21, 0.01));
+    expect(hourChance(1), closeTo(0.77, 0.01));
+    expect(dayChance(0.5), closeTo(0.32, 0.01));
+    expect(dayChance(1), closeTo(0.86, 0.01));
+    // Hälften av 8, 12 eller 13 modeller räknas som blött, en modell
+    // färre inte (summaryns och widgetarnas gräns).
+    for (final n in [8, 12, 13]) {
+      final half = (n / 2).ceil();
+      expect(hourChance(half / n), greaterThanOrEqualTo(likelyRain));
+      expect(hourChance((half - 1) / n), lessThan(likelyRain));
+    }
+    for (var i = 1; i <= 100; i++) {
+      expect(
+        hourChance(i / 100),
+        greaterThanOrEqualTo(hourChance((i - 1) / 100)),
+      );
+      expect(
+        dayChance(i / 100),
+        greaterThanOrEqualTo(dayChance((i - 1) / 100)),
+      );
+    }
+  });
+
   test('idag: bara den vakna tiden som är kvar räknas', () {
     final d = days.firstWhere((d) => d.precipitation > 0);
     DateTime at(int hour) => d.date.add(Duration(hours: hour));
