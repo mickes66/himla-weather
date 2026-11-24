@@ -55,7 +55,9 @@ object Follow {
     private const val PASSIVE_MS = 5 * 60_000L
     private const val PASSIVE_M = 1_000f
     private const val PREFS = "regn"
+    private const val ASKED_MS = 60_000L
     private val lock = Any()
+    private var asked = -ASKED_MS
 
     /** Får appen läsa platsen när den är stängd? Före Android 10 räcker vanlig plats. */
     fun allowed(context: Context): Boolean {
@@ -82,6 +84,12 @@ object Follow {
      */
     fun update(context: Context, quick: Boolean = false, log: (String) -> Unit = {}): Boolean = synchronized(lock) {
         if (!on(context)) return false
+        // Larmet och bakgrundskollen kommer ofta samma sekund (Android
+        // släpper fram den uppskjutna kollen när larmet väcker telefonen):
+        // en fråga om platsen räcker, den första har redan bytt den.
+        val now = SystemClock.elapsedRealtime()
+        if (now - asked in 0L until ASKED_MS) return false
+        asked = now
         val l = runCatching { locate(context, quick) }.getOrNull()
         if (l == null) {
             log("följ: ingen ny position")
