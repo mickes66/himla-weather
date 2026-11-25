@@ -1475,6 +1475,15 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String sumFallingNear(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'snow': 'Lätt snöfall i närheten, några flingor kan komma hit också',
+      'other': 'Lätt regn i närheten, några droppar kan komma hit också',
+    });
+    return '$_temp0.';
+  }
+
+  @override
   String get sumDryGrey => 'Grått men torrt.';
 
   @override

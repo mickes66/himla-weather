@@ -168,4 +168,18 @@ void main() {
     expect(nearestPrecip(all, 60.5, 16.45, now), isNull);
     expect(wetBefore(null), isFalse);
   });
+
+  test('väderkod: bara 140–199 betyder att det faller något nu', () {
+    Station k(double code) =>
+        Station('k', 59.38, 16.45, DateTime.utc(2026, 11, 25, 13), code);
+    expect(fallingNow(k(161)), isTrue); // lätt regn (sensorn vid +0,6°)
+    expect(fallingNow(k(171)), isTrue); // lätt snö
+    expect(fallingNow(k(185)), isTrue); // snöby
+    expect(fallingNow(k(151)), isTrue); // duggregn
+    expect(fallingNow(k(100)), isFalse); // inget väder
+    expect(fallingNow(k(110)), isFalse); // dis
+    expect(fallingNow(k(124)), isFalse); // snö senaste timmen, inte nu
+    expect(fallingNow(k(133)), isFalse); // dimma
+    expect(fallingNow(null), isFalse);
+  });
 }

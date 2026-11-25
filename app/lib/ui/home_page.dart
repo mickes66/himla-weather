@@ -103,8 +103,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// torr.
   Station? _precipStation;
 
-  /// Radarn med stationens nyss uppmätta nederbörd.
-  Nowcast? get _radarNow => _nowcast?.withWetBefore(wetBefore(_precipStation));
+  /// Närmaste SMHI-station med väderkod (fetchWeatherStation), eller null:
+  /// säger den att det faller något nu blir det inte 0 % fast radarn är torr.
+  Station? _weatherStation;
+
+  /// Radarn med stationens nyss uppmätta nederbörd och väderkod.
+  Nowcast? get _radarNow => _nowcast
+      ?.withWetBefore(wetBefore(_precipStation))
+      .withFallingNear(fallingNow(_weatherStation));
   RoadReport? _roads;
   List<Warning> _warnings = const [];
   DateTime? _warningsFetched;
@@ -204,6 +210,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         'nbStationMm': ps.value,
         'nbStationTid': ps.time.toIso8601String(),
       },
+      if (_weatherStation case final ws?) ...{
+        'kodStation': ws.id,
+        'vaderkod': ws.value.round(),
+        'kodTid': ws.time.toIso8601String(),
+      },
       if (st != null) ...{
         'station': st.id,
         'stationMoln': st.value.round(),
@@ -241,6 +252,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     setState(() {
       _nowcast = null;
       _precipStation = null;
+      _weatherStation = null;
       _pollen = null;
       _roads = null;
       _warnings = const [];
@@ -575,6 +587,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     });
     fetchPrecipStation(p.lat, p.lon).then((s) {
       if (mounted) setState(() => _precipStation = s);
+    });
+    fetchWeatherStation(p.lat, p.lon).then((s) {
+      if (mounted) setState(() => _weatherStation = s);
     });
   }
 

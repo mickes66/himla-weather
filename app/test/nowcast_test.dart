@@ -272,4 +272,37 @@ void main() {
     final rainy = fake(now, rain(0, 12, 1)).withWetBefore(true);
     expect(rainy.over(hours, now).first.rainChance, 0.9);
   });
+
+  test(
+    'torr radar men väderkoden säger nederbörd nu: 30 % nu och nästa timme',
+    () {
+      Hour h(int hour, double chance) => Hour(
+        time: DateTime(2026, 10, 25, hour),
+        models: 13,
+        temperature: 0.6,
+        tempLow: 0,
+        tempHigh: 1,
+        precipitation: 0,
+        rainChance: chance,
+        wind: 3,
+        gusts: 5,
+        windFrom: 20,
+        cloud: 100,
+        snowShare: 1,
+      );
+      // Modellerna 0 % (som 2026-11-25): ändå 30 % timmen som pågår och nästa.
+      final hours = [h(14, 0), h(15, 0), h(16, 0)];
+      final dry = fake(now, List.filled(24, 0.0));
+      final falling = dry.withFallingNear(true);
+      expect(falling.over(hours, now).map((h) => h.rainChance), [0.3, 0.3, 0]);
+      expect(falling.over(hours, now).first.precipitation, 0);
+      // Högre modellrisk sänks inte under regeln för nyss blött.
+      final both = falling.withWetBefore(true);
+      expect(both.over([h(14, 0.85)], now).first.rainChance, 0.3);
+      // Koden tar inte bort radarns regn.
+      final rainy = fake(now, rain(0, 12, 1)).withFallingNear(true);
+      expect(rainy.over(hours, now).first.rainChance, 0.9);
+      expect(dry.withFallingNear(false), same(dry));
+    },
+  );
 }

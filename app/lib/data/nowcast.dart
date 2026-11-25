@@ -20,6 +20,12 @@ const nowcastRain = 0.1;
 /// (högst; modellernas om den är lägre). Se observed.dart, wetBefore.
 const justWetChance = 0.2;
 
+/// Risken för timmen som pågår och nästa när radarn är torr men närmaste
+/// stationens väderkod säger nederbörd nu (observed.dart, [fallingNow]).
+/// vader/scripts/vaderkod.py: en månad i Eskilstuna och Göteborg föll det
+/// något nästa timme i 33–43 % av de fallen, mot ~1 % när koden säger inget.
+const fallingNearChance = 0.3;
+
 /// Ett uppehåll är minst så här många torra steg i rad (15 min), eller
 /// torrt resten av fönstret; ett kortare glapp hör till samma regn.
 const nowcastGap = 3;
@@ -84,23 +90,34 @@ class Nowcast {
     this.temperature,
     this.radar = true,
     this.wetBefore = false,
+    this.fallingNear = false,
   });
 
   /// Närmaste stationen mätte nederbörd senaste timmen (observed.dart,
   /// [wetBefore]): torrt på radarn är då inte säkert torrt.
   final bool wetBefore;
 
+  /// Närmaste stationens väderkod säger att det faller något just nu
+  /// (observed.dart, [fallingNow]): lätt nederbörd radarn inte ser.
+  final bool fallingNear;
+
   /// Samma radar, med eller utan nyss uppmätt nederbörd.
-  Nowcast withWetBefore(bool wet) => wet == wetBefore
-      ? this
-      : Nowcast(
-          updated,
-          steps,
-          coverage: coverage,
-          temperature: temperature,
-          radar: radar,
-          wetBefore: wet,
-        );
+  Nowcast withWetBefore(bool wet) =>
+      wet == wetBefore ? this : _with(wet, fallingNear);
+
+  /// Samma radar, med eller utan nederbörd i stationens väderkod.
+  Nowcast withFallingNear(bool falling) =>
+      falling == fallingNear ? this : _with(wetBefore, falling);
+
+  Nowcast _with(bool wet, bool falling) => Nowcast(
+    updated,
+    steps,
+    coverage: coverage,
+    temperature: temperature,
+    radar: radar,
+    wetBefore: wet,
+    fallingNear: falling,
+  );
 
   /// När radarbilden räknades (prognosen: när den hämtades).
   final DateTime updated;
@@ -249,19 +266,26 @@ class Nowcast {
   /// summary() (timmar som börjar före radarns sista steg, minst sex steg
   /// framåt), så att timraden inte visar 100 % regn när meningen säger
   /// uppehåll. Torrt på radarn blir 0 % (har stationen nyss mätt
-  /// nederbörd: modellernas risk men högst [justWetChance]), regn minst
-  /// 90 %; senare timmar och timmar radarn inte når är modellernas.
+  /// nederbörd: modellernas risk men högst [justWetChance]; säger stationens
+  /// väderkod nederbörd nu: minst [fallingNearChance] för timmen som pågår
+  /// och nästa), regn minst 90 %; senare timmar och timmar radarn inte når
+  /// är modellernas.
   List<Hour> over(List<Hour> hours, DateTime now) {
     final s = coverage ? from(now) : const <(DateTime, double)>[];
     if (s.length < 6) return hours;
     final end = s.last.$1.add(const Duration(minutes: 5));
+    // Timmen som pågår och nästa (timmarna märks med sin start).
+    final near = DateTime(now.year, now.month, now.day, now.hour + 2);
     return [
       for (final h in hours)
-        if (!h.time.isBefore(end)) h else _radarHour(h, s),
+        if (!h.time.isBefore(end))
+          h
+        else
+          _radarHour(h, s, fallingNear && h.time.isBefore(near)),
     ];
   }
 
-  Hour _radarHour(Hour h, List<(DateTime, double)> s) {
+  Hour _radarHour(Hour h, List<(DateTime, double)> s, bool falling) {
     final next = h.time.add(const Duration(hours: 1));
     final rates = [
       for (final (t, r) in s)
@@ -269,7 +293,8 @@ class Nowcast {
     ];
     if (rates.isEmpty) return h;
     if (!rates.any((r) => r >= nowcastRain)) {
-      return h.withRain(0, wetBefore ? min(h.rainChance, justWetChance) : 0);
+      final chance = wetBefore ? min(h.rainChance, justWetChance) : 0.0;
+      return h.withRain(0, falling ? max(chance, fallingNearChance) : chance);
     }
     // Snittakten under timmens radarsteg (mm/h, alltså ungefär mm).
     final mm = rates.reduce((a, b) => a + b) / rates.length;

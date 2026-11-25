@@ -1483,6 +1483,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sumFallingNear(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'snow': 'Light snow nearby, a few flakes may fall here too',
+      'other': 'Light rain nearby, a few drops may fall here too',
+    });
+    return '$_temp0.';
+  }
+
+  @override
   String get sumDryGrey => 'Grey but dry.';
 
   @override

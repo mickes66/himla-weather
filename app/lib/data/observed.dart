@@ -46,9 +46,9 @@ List<Station> parseSmhiLatest(String raw) {
   ];
 }
 
-/// SMHI-parametrarna appen läser: lufttemperatur, total molnmängd och
-/// nederbörd senaste timmen.
-const smhiTemperature = 1, smhiCloud = 16, smhiPrecip = 7;
+/// SMHI-parametrarna appen läser: lufttemperatur, total molnmängd,
+/// nederbörd senaste timmen och rådande väder (väderkod).
+const smhiTemperature = 1, smhiCloud = 16, smhiPrecip = 7, smhiWeather = 13;
 
 /// SMHI:s senaste timme för en parameter, alla stationer i ett anrop.
 /// Sparas tills nästa timmes mätning bör finnas (se [smhiFresh]).
@@ -400,6 +400,27 @@ Station? nearestPrecip(
 
 /// Stationen mätte nederbörd senaste timmen (minst 0,1 mm).
 bool wetBefore(Station? s) => s != null && s.value >= 0.1;
+
+// Faller nu: väderkoden ser lätt nederbörd som varken radarn eller
+// regnmätaren ser (2026-11-25 i Eskilstuna: snö ~20 min, radarn torr,
+// mätaren 0,0 mm, koden 161 och sedan 124 "snö senaste timmen").
+// vader/scripts/vaderkod.py, resultat/vaderkod.txt: radarn torr men koden
+// säger nederbörd nu i ~3,5 % av timmarna; det var alltid verkligt, och
+// nästa timme föll det något i 33–43 % (mot ~1 % när koden säger inget).
+// Koden får inte ta bort radarns regn: när radarn är blöt och koden säger
+// inget föll det ändå något i 65–96 % (koden är upp till en timme gammal).
+
+/// Närmaste SMHI-station inom [precipKm] med en färsk väderkod, eller null.
+/// Bara Sverige; mäts en gång i timmen på automatstationerna.
+Future<Station?> fetchWeatherStation(double lat, double lon) async {
+  final all = await fetchSmhiLatest(smhiWeather);
+  return nearestPrecip(all, lat, lon, DateTime.now());
+}
+
+/// Väderkoden säger att det faller något nu: WMO 4680 + 100, 140–199
+/// (nederbörd, duggregn, regn, snö, skurar, åska). 121–125 = senaste
+/// timmen men inte nu, räknas inte.
+bool fallingNow(Station? s) => s != null && s.value >= 140 && s.value <= 199;
 
 double distanceKm(double lat1, double lon1, double lat2, double lon2) {
   const r = 6371.0;

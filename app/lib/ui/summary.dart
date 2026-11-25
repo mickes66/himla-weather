@@ -148,7 +148,9 @@ String _withRadar(
   if (event == null) {
     // Stationen mätte nederbörd senaste timmen fast radarn är torr (lätt
     // snö syns dåligt): inte "torrt" (2026-11-18).
+    // Stationens väderkod säger att det faller något nu (2026-11-25).
     if (laterWet < 0) {
+      if (radar.fallingNear) return tr.sumFallingNear(kind);
       return radar.wetBefore ? tr.sumJustWet(kind) : _dry(next, now, night);
     }
     final at = later[laterWet].time;

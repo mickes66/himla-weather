@@ -137,6 +137,33 @@ void main() {
     );
   });
 
+  test('radarn torr men stationens väderkod säger nederbörd nu', () {
+    expect(
+      summary(hours([0]), now, radar: radar([]).withFallingNear(true)),
+      startsWith('Lätt regn i närheten, några droppar kan komma hit också.'),
+    );
+    final snow = Nowcast(
+      now,
+      radar([]).steps,
+      temperature: 0.4,
+      fallingNear: true,
+      wetBefore: true,
+    );
+    expect(
+      summary(hours([0], snow: 1, temperature: 0), now, radar: snow),
+      startsWith('Lätt snöfall i närheten, några flingor kan komma hit också.'),
+    );
+    // Kommer det mer senare säger meningen det, som förut.
+    expect(
+      summary(
+        hours([1, 1, 0, 0, 0, 1]),
+        now,
+        radar: radar([]).withFallingNear(true),
+      ),
+      startsWith('Uppehåll de närmaste timmarna, men regnet kommer'),
+    );
+  });
+
   test('regnar hela radarns fönster: modellerna säger när det slutar', () {
     expect(
       summary(hours([1, 1, 1, 1, 1]), now, radar: radar(List.filled(24, 2.0))),
