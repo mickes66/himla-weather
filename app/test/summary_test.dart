@@ -153,6 +153,17 @@ void main() {
       summary(hours([0], snow: 1, temperature: 0), now, radar: snow),
       startsWith('Lätt snöfall i närheten, några flingor kan komma hit också.'),
     );
+    // +0,6° (2026-11-25): snöblandat, inte "regn".
+    final sleet = Nowcast(
+      now,
+      radar([]).steps,
+      temperature: 0.6,
+      fallingNear: true,
+    );
+    expect(
+      summary(hours([0], temperature: 0.6), now, radar: sleet),
+      startsWith('Lätt snöblandat regn i närheten, lite kan komma hit också.'),
+    );
     // Kommer det mer senare säger meningen det, som förut.
     expect(
       summary(

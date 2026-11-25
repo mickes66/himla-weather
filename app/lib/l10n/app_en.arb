@@ -383,7 +383,7 @@
   "sumDrySunny": "Sunny and dry.",
   "sumDryPartly": "Partly cloudy and dry.",
   "sumJustWet": "A break after the {kind, select, snow{snow} other{rain}}, but {kind, select, snow{a few flakes} other{a few drops}} may still fall.",
-  "sumFallingNear": "{kind, select, snow{Light snow nearby, a few flakes may fall here too} other{Light rain nearby, a few drops may fall here too}}.",
+  "sumFallingNear": "{kind, select, snow{Light snow nearby, a few flakes may fall here too} sleet{Light sleet nearby, a little may fall here too} other{Light rain nearby, a few drops may fall here too}}.",
   "sumDryGrey": "Grey but dry.",
   "repeatWeather": "rain;snow;shower;drizzle;sleet",
   "repeatTimes": "evening|tonight;overnight;morning;today",

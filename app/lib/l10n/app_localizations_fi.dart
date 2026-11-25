@@ -1486,6 +1486,7 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'snow':
           'Lähistöllä sataa heikosti lunta, muutama hiutale voi tulla tännekin',
+      'sleet': 'Lähistöllä sataa heikosti räntää, sitä voi tulla tännekin',
       'other': 'Lähistöllä sataa heikosti, muutama pisara voi tulla tännekin',
     });
     return '$_temp0.';

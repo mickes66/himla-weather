@@ -2405,7 +2405,7 @@ abstract class AppLocalizations {
   /// Radarn torr men närmaste stationens väderkod säger att det faller lätt nederbörd nu (radarn ser den inte), inget mer väntas.
   ///
   /// In sv, this message translates to:
-  /// **'{kind, select, snow{Lätt snöfall i närheten, några flingor kan komma hit också} other{Lätt regn i närheten, några droppar kan komma hit också}}.'**
+  /// **'{kind, select, snow{Lätt snöfall i närheten, några flingor kan komma hit också} sleet{Lätt snöblandat regn i närheten, lite kan komma hit också} other{Lätt regn i närheten, några droppar kan komma hit också}}.'**
   String sumFallingNear(String kind);
 
   /// Uppehåll, mulet.

@@ -1485,6 +1485,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String sumFallingNear(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'snow': 'Let sne i nærheden, et par fnug kan også komme her',
+      'sleet': 'Let slud i nærheden, lidt kan også komme her',
       'other': 'Let regn i nærheden, et par dråber kan også komme her',
     });
     return '$_temp0.';

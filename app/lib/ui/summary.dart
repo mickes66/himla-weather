@@ -150,7 +150,7 @@ String _withRadar(
     // snö syns dåligt): inte "torrt" (2026-11-18).
     // Stationens väderkod säger att det faller något nu (2026-11-25).
     if (laterWet < 0) {
-      if (radar.fallingNear) return tr.sumFallingNear(kind);
+      if (radar.fallingNear) return tr.sumFallingNear(radar.kind.name);
       return radar.wetBefore ? tr.sumJustWet(kind) : _dry(next, now, night);
     }
     final at = later[laterWet].time;

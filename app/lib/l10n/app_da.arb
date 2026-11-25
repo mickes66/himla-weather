@@ -383,7 +383,7 @@
   "sumDrySunny": "Sol og tørvejr.",
   "sumDryPartly": "Skiftende skydække og tørvejr.",
   "sumJustWet": "Ophold efter {kind, select, snow{sneen} other{regnen}}, men {kind, select, snow{et par fnug} other{et par dråber}} kan komme.",
-  "sumFallingNear": "{kind, select, snow{Let sne i nærheden, et par fnug kan også komme her} other{Let regn i nærheden, et par dråber kan også komme her}}.",
+  "sumFallingNear": "{kind, select, snow{Let sne i nærheden, et par fnug kan også komme her} sleet{Let slud i nærheden, lidt kan også komme her} other{Let regn i nærheden, et par dråber kan også komme her}}.",
   "sumDryGrey": "Gråt, men tørt.",
   "repeatWeather": "regn;sne;byge;støvregn;slud",
   "repeatTimes": "aften;nat;morgen;i dag",
