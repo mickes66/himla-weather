@@ -12,6 +12,7 @@ Where Himla Weather's data comes from, under which license, and the limits the a
 
 - **SMHI** open data (CC BY 4.0), no key and no stated limit: measurements in Sweden, cached for 20 minutes. The correction costs one extra Open-Meteo call (the models at the stations), cached for an hour.
 - **MET Norway (Frost), FMI and DMI** (CC BY 4.0): cloud cover right now in Norway, Finland and Denmark, fetched by the server per country (without a position) and cached for 10 minutes.
+- **EUMETSAT** (CC BY 4.0, "Contains modified EUMETSAT Meteosat data"): the hourly MTG FCI infrared image (10.5 µm) through EUMETView's WMS, read at a point by the server for a ~10 km square and cached until the next hourly image. Cold cloud tops stop a nearby station's gaps from lowering the cloud cover (the station's ceilometer misses thick high cloud). Only the hourly images: under EUMETSAT's data policy those are Core data, free and open; the 10-minute images are not.
 
 ## Rain radar
 

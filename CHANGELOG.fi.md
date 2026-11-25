@@ -6,6 +6,16 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## Tulossa
+
+- **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari
+  ei näe paksua pilvikerrosta korkealla, joten sovellus saattoi sanoa
+  puolipilvistä täysin harmaan taivaan alla. Nyt sovellus katsoo myös
+  satelliitin lämpökuvaa (EUMETSAT, kerran tunnissa): jos pilvien huiput
+  ovat jääkylmiä, aseman näkemät aukot eivät voi tehdä taivaasta
+  ennustetta selkeämpää. Sovelluksen palvelin kysyy noin 10 km:n
+  ruudulle, joten EUMETSAT saa vain karkean ruudun, ei sijaintiasi.
+
 ## 1.9.4-alpha (2026-11-25)
 
 - **Tarkempi sateen ja lumisateen todennäköisyys:** prosenttiluku on

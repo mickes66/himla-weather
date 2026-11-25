@@ -4,6 +4,16 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## Kommende
+
+- **Skyerne lige nu med satellit:** skymåleren på SMHI-stationen ser
+  ikke et tykt skydække højt oppe, så appen kunne sige delvis skyet
+  under en helt grå himmel. Nu ser appen også på satellittens
+  varmebillede (EUMETSAT, én gang i timen): er skytoppene iskolde, kan
+  stationens huller ikke gøre himlen klarere end prognosen. Appens
+  server spørger for et felt på omkring 10 km, så EUMETSAT får kun et
+  groft felt, ikke din placering.
+
 ## 1.9.4-alpha (2026-11-25)
 
 - **Mere præcis risiko for regn og sne:** procenten er regnet om ud

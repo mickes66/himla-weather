@@ -5,6 +5,16 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **Clouds right now with satellite:** the ceilometer at SMHI's station
+  doesn't see a thick cloud deck high up, so the app could say partly
+  cloudy under a completely grey sky. Now the app also looks at the
+  satellite's infrared image (EUMETSAT, once an hour): if the cloud tops
+  are ice-cold, the station's gaps can't make the sky clearer than the
+  forecast. The app's server asks for a square of about 10 km, so
+  EUMETSAT only gets a rough square, not your location.
+
 ## 1.9.4-alpha (2026-11-25)
 
 - **More accurate chance of rain and snow:** the percentage has been

@@ -531,7 +531,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aboutSources =>
-      'Prognoser: Open-Meteo (CC BY 4.0), med modeller fra ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA og CMA. Målinger: SMHI (CC BY 4.0). Vejrvarsler: SMHI, MET Norway og FMI (CC BY 4.0), DMI og resten af Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varselområderne Eurostat GISCO, © EuroGeographics for de administrative grænser. Skyerne lige nu i nabolandene: DMI, FMI og MET Norway (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), uden for Norden Open-Meteos kvartersprognose. Pollen: CAMS via Open-Meteo. Vejvejr: Trafikverket. Nordlys: NOAA Space Weather Prediction Center. Formørkelser: USNO og NASA. Stednavne: telefonens egen tjeneste, ellers OpenStreetMap.';
+      'Prognoser: Open-Meteo (CC BY 4.0), med modeller fra ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA og CMA. Målinger: SMHI (CC BY 4.0). Vejrvarsler: SMHI, MET Norway og FMI (CC BY 4.0), DMI og resten af Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varselområderne Eurostat GISCO, © EuroGeographics for de administrative grænser. Skyerne lige nu i nabolandene: DMI, FMI og MET Norway (CC BY 4.0). Satellitbilledet for skyerne: indeholder modificerede EUMETSAT Meteosat-data 2026 (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), uden for Norden Open-Meteos kvartersprognose. Pollen: CAMS via Open-Meteo. Vejvejr: Trafikverket. Nordlys: NOAA Space Weather Prediction Center. Formørkelser: USNO og NASA. Stednavne: telefonens egen tjeneste, ellers OpenStreetMap.';
 
   @override
   String get aboutNews => 'Nyt i appen';

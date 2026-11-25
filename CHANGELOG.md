@@ -1,5 +1,15 @@
 # Ändringar
 
+## Kommande
+
+- **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser
+  inte ett tjockt molntäcke högt upp, så appen kunde säga halvklart
+  under en helt grå himmel. Nu tittar appen också på satellitens
+  värmebild (EUMETSAT, en gång i timmen): är molntopparna iskalla får
+  stationens luckor inte göra himlen klarare än prognosen. Appens server
+  frågar för en ruta på ungefär en mil, så EUMETSAT får bara en grov
+  ruta, inte din plats.
+
 ## 1.9.4-alpha (2026-11-25)
 
 - **Träffsäkrare risk för regn och snö:** procenten är omräknad efter

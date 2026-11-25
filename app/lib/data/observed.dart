@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api.dart';
-import 'open_meteo.dart' show models;
+import 'open_meteo.dart' show coarse, models;
 
 // Temperaturen just nu rättad med SMHI:s stationer (resultat/nu-temp.txt).
 //
@@ -262,9 +262,21 @@ Future<double?> fetchTemperatureCorrection(double lat, double lon) async {
 // (dimma, dis). Där väger mätningen bara 0,5: Mulet i solsken 15 → 12 %
 // (egen station) och 30 → 27 % (granne), felet mot stationerna oförändrat.
 
+// Satelliten (2026-11-25, vader/scripts/satellit_ir.py,
+// resultat/satellit-ir.txt): stationens molnmätare ser inte ett tjockt
+// molntäcke högt upp och säger luckor (16, 18 och 23 nov: appen sa
+// "Halvklart" eller "Mest moln" under grå himmel). Satellitens värmebild
+// såg då kalla molntoppar, −25 … −50 °C, medan klart är marken (0 … +5 °C).
+// Säger satelliten så kalla toppar får stationen inte sänka molnen under
+// modellernas. Låga moln och tunna slöjor (−5 … −17 °C) går inte att
+// skilja åt i värmebilden; där ser molnmätaren rätt och regeln slår inte
+// till. Känt fel: tjockare cirrus kan vara lika kall (15 nov kl 12 UTC,
+// −40 °C, solen sken igenom).
+
 /// Molnen just nu (%) med mätningen från [station] vägd in, eller [model]
-/// när ingen station finns.
-double cloudNow(double model, Station? station, DateTime now) {
+/// när ingen station finns. Med [sat] (kalla toppar, [thickHigh]) blir
+/// det aldrig mindre än [model].
+double cloudNow(double model, Station? station, DateTime now, {SatTop? sat}) {
   if (station == null) return model;
   final measured = station.value.clamp(0, 100).toDouble();
   final w = measured - model >= cloudierGap
@@ -272,7 +284,67 @@ double cloudNow(double model, Station? station, DateTime now) {
       : now.difference(station.time) <= const Duration(minutes: 90)
       ? 0.9
       : 0.7;
-  return (1 - w) * model + w * measured;
+  final blended = (1 - w) * model + w * measured;
+  return thickHigh(sat, now) ? max(blended, model) : blended;
+}
+
+/// Satellitens värmebild vid platsen (Workern, EUMETSAT MTG IR 10,5 µm,
+/// timbilden): den kallaste av rutan och punkten norr om den (parallax).
+class SatTop {
+  const SatTop(this.time, this.temp);
+
+  /// Bildens tid (UTC).
+  final DateTime time;
+
+  /// Molntoppens (eller markens) temperatur, °C.
+  final double temp;
+}
+
+/// Så kalla toppar betyder tjocka moln högt upp.
+const satCold = -25.0;
+
+/// Så gammal får bilden vara (timbilden kommer ~40 min efter).
+const satAge = Duration(minutes: 130);
+
+bool thickHigh(SatTop? sat, DateTime now) =>
+    sat != null &&
+    now.toUtc().difference(sat.time) <= satAge &&
+    sat.temp <= satCold;
+
+/// Workerns svar: {"time", "temp", "tempNorth"} (°C, null om punkten
+/// saknas), eller null.
+SatTop? parseSatellite(String raw) {
+  try {
+    final json = jsonDecode(raw) as Map<String, dynamic>;
+    final time = DateTime.tryParse('${json['time']}');
+    final temps = [
+      for (final k in ['temp', 'tempNorth'])
+        if (json[k] is num) (json[k] as num).toDouble(),
+    ];
+    if (time == null || temps.isEmpty) return null;
+    return SatTop(time.toUtc(), temps.reduce(min));
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Satellitens värmebild för platsen via Workern (som avrundar vidare till
+/// en ruta på ~1 mil innan EUMETSAT frågas), eller null.
+Future<SatTop?> fetchSatellite(double lat, double lon) async {
+  try {
+    final response = await http
+        .get(
+          Uri.https(apiHost, '/v1/satellite', {
+            'lat': coarse(lat).toString(),
+            'lon': coarse(lon).toString(),
+          }),
+        )
+        .timeout(const Duration(seconds: 20));
+    if (response.statusCode != 200) return null;
+    return parseSatellite(utf8.decode(response.bodyBytes));
+  } catch (_) {
+    return null;
+  }
 }
 
 /// Så mycket mer moln (procentenheter) än modellerna som stationen får säga

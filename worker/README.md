@@ -5,6 +5,7 @@ Himla Weather's server on Cloudflare Workers (api.himlaweather.com). It:
 - holds Trafikverket's key and the MET Norway Frost ID, so they're not in the app,
 - caches MET Norway's nowcast, Trafikverket's road conditions and Nominatim's place names per area (about 1 km), so the limits that apply to the whole app last for many users,
 - fetches the cloud cover right now in Denmark, Finland and Norway (DMI, FMI, Frost) per country, without a position, cached for 10 minutes,
+- reads EUMETSAT's hourly infrared satellite image (EUMETView WMS) at a ~10 km square for the clouds right now, cached until the next hourly image,
 - fetches the weather warnings for Norway and Finland (MET Norway's MetAlerts and FMI's CAP feed) every 15 minutes with ETag, and parses them only when something has changed; Denmark's (DMI via MeteoAlarm, with the areas in `data/meteoalarm-dk.json`) every 4 minutes, as MeteoAlarm's terms require. The rest of Europe (`src/europe.js`): MeteoAlarm's feed per country, every 4 minutes while someone asks from there, parsed only when the answer has changed; Germany from DWD per point; Switzerland from MeteoAlarm's Atom feed. The areas are in `data/europe-areas.js` (built by `scripts/meteoalarm_areas.py`, see `data/NOTICE.md`). The app asks with its position and gets only the warnings that apply there, in its language (`src/warnings.js`),
 - sends the feedback from the testers' app as e-mail to the developer (Email Routing; the address is the secret `FEEDBACK_ADDRESS`).
 

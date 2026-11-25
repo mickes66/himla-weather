@@ -182,4 +182,39 @@ void main() {
     expect(fallingNow(k(133)), isFalse); // dimma
     expect(fallingNow(null), isFalse);
   });
+
+  test('molnen: satellitens kalla toppar hindrar stationens luckor', () {
+    // 2026-11-23 13 UTC: Eskilstuna A 75 %, modellerna 100 %, satelliten
+    // −43 °C, gråmulet hemma.
+    final obs = DateTime.utc(2026, 11, 23, 13);
+    final now = obs.add(const Duration(minutes: 40));
+    final gaps = Station('96190', 0, 0, obs, 75);
+    final cold = SatTop(obs, -43);
+    expect(cloudNow(100, gaps, now), closeTo(77.5, 1e-9));
+    expect(cloudNow(100, gaps, now, sat: cold), 100);
+    // Varma toppar (låga moln, tunn slöja, klart): stationen som förut.
+    expect(cloudNow(100, gaps, now, sat: SatTop(obs, -9)), closeTo(77.5, 1e-9));
+    // Gammal bild räknas inte.
+    final late = obs.add(const Duration(hours: 3));
+    expect(thickHigh(cold, late), isFalse);
+    // Satelliten gör aldrig molnen mindre än stationen säger.
+    final full = Station('96190', 0, 0, obs, 100);
+    expect(cloudNow(60, full, now, sat: cold), closeTo(0.1 * 60 + 90, 1e-9));
+  });
+
+  test('satelliten: Workerns svar, kallaste punkten', () {
+    final s = parseSatellite(
+      '{"time":"2026-11-25T14:00:00Z","temp":-41.2,"tempNorth":-43.9}',
+    )!;
+    expect(s.time, DateTime.utc(2026, 11, 25, 14));
+    expect(s.temp, -43.9);
+    expect(
+      parseSatellite(
+        '{"time":"2026-11-25T14:00:00Z","temp":4.1,"tempNorth":null}',
+      )?.temp,
+      4.1,
+    );
+    expect(parseSatellite('{"time":"2026-11-25T14:00:00Z"}'), isNull);
+    expect(parseSatellite('inte json'), isNull);
+  });
 }

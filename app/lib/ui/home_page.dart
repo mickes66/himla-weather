@@ -98,6 +98,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// Närmaste SMHI-station med molnmängd (molnen just nu), eller null.
   Station? _cloudStation;
 
+  /// Satellitens värmebild vid platsen (fetchSatellite), eller null: kalla
+  /// molntoppar hindrar stationen från att säga luckor.
+  SatTop? _satTop;
+
   /// Närmaste SMHI-station med timnederbörd (fetchPrecipStation), eller
   /// null: har den mätt nederbörd säger appen inte "torrt" fast radarn är
   /// torr.
@@ -209,6 +213,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         'nbStation': ps.id,
         'nbStationMm': ps.value,
         'nbStationTid': ps.time.toIso8601String(),
+      },
+      if (_satTop case final sat?) ...{
+        'satTopp': sat.temp,
+        'satTid': sat.time.toIso8601String(),
       },
       if (_weatherStation case final ws?) ...{
         'kodStation': ws.id,
@@ -499,6 +507,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _position = p;
     _correction = null;
     _cloudStation = null;
+    _satTop = null;
     _fetchCorrection(p);
     _fetchExtras(p);
     _fetchNowcast(p);
@@ -585,6 +594,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     fetchCloudStation(p.lat, p.lon).then((s) {
       if (mounted) setState(() => _cloudStation = s);
     });
+    fetchSatellite(p.lat, p.lon).then((s) {
+      if (mounted) setState(() => _satTop = s);
+    });
     fetchPrecipStation(p.lat, p.lon).then((s) {
       if (mounted) setState(() => _precipStation = s);
     });
@@ -661,7 +673,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final modelCloud = h0.cloud;
     // Molnen just nu med närmaste stationens mätning (bara timmen nu).
     if (!_preview && _cloudStation != null) {
-      h0 = h0.withCloud(cloudNow(h0.cloud, _cloudStation, DateTime.now()));
+      h0 = h0.withCloud(
+        cloudNow(h0.cloud, _cloudStation, DateTime.now(), sat: _satTop),
+      );
       if (upcoming.isNotEmpty) upcoming[0] = h0;
     }
     final sunNow = _sun(f, now);

@@ -15,6 +15,8 @@
  *   GET  /v1/place?lat=&lon=[&lang=] Nominatims reverse (zoom 14, svenska eller lang), oförändrad JSON
  *   GET  /v1/clouds?country=dk|fi|no  senaste molnmängden vid alla stationer
  *                                i landet (DMI, FMI, MET:s Frost), egen JSON
+ *   GET  /v1/satellite?lat=&lon= satellitens värmebild (EUMETSAT) i en ruta på
+ *                                0,1°, egen JSON (se satellite.js)
  *   GET  /v1/warnings?lat=&lon=[&lang=]  vädervarningarna som gäller punkten utanför
  *                                Sverige: MET Norway, FMI, DMI och resten av Europa
  *                                (MeteoAlarm, DWD), egen JSON (se warnings.js, europe.js)
@@ -31,6 +33,7 @@
  * Workers delar IP med många andra, så det blev 429.)
  */
 
+import { grayToC, parseGray, SAT_DELAY_MS, SAT_NORTH, satCell, satHour, satUrl } from "./satellite.js";
 import { DWD_SECONDS, dwdUrl, europeAreaName, europeAt, europeFeed, europeLang, parseDwd, parseSwissCap } from "./europe.js";
 import {
   dkAreasAt,
@@ -75,6 +78,8 @@ export async function handle(request, env, ctx, deps = {}) {
         return await place(url, ctx, net, cache);
       case "GET /v1/clouds":
         return await clouds(url, env, ctx, net, cache);
+      case "GET /v1/satellite":
+        return await satellite(url, ctx, net, cache);
       case "GET /v1/warnings":
         return await warnings(url, ctx, net, cache);
       case "POST /v1/feedback":
@@ -277,6 +282,48 @@ async function clouds(url, env, ctx, net, cache) {
   });
   store(ctx, cache, key, response, CLOUDS_SECONDS);
   return response;
+}
+
+/**
+ * Satellitens värmebild i rutan (0,1°) och 0,13° norr om den, från senaste
+ * timbilden (finns den inte än: timmen före). Svaret:
+ * {"time" (UTC, ISO), "temp", "tempNorth" (°C, null om punkten saknas)},
+ * sparat tills nästa timbild bör finnas. 502 om ingen bild svarar (appen
+ * räknar då molnen som förut).
+ */
+async function satellite(url, ctx, net, cache) {
+  const [lat0, lon0] = position(url);
+  const lat = satCell(lat0);
+  const lon = satCell(lon0);
+  const key = new Request(`${url.origin}/cache/satellite/${lat}/${lon}`);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const now = Date.now();
+  const gray = async (la, time) => {
+    const r = await net(satUrl(la, lon, time), { headers: { "User-Agent": USER_AGENT } });
+    return r.status === 200 ? parseGray(await r.text()) : null;
+  };
+  for (const t of [satHour(now), satHour(now) - 3600 * 1000]) {
+    const time = new Date(t).toISOString().slice(0, 19) + "Z";
+    const [a, b] = await Promise.all([gray(lat, time), gray(lat + SAT_NORTH, time)]);
+    if (a === null && b === null) continue;
+    const response = new Response(
+      JSON.stringify({
+        time,
+        temp: a === null ? null : grayToC(a),
+        tempNorth: b === null ? null : grayToC(b),
+      }),
+      { headers: { "Content-Type": "application/json; charset=utf-8" } },
+    );
+    // Till nästa timbild; är det timmen före (den nya är sen) bara fem
+    // minuter, så att den nya kommer med när den finns.
+    const seconds = t === satHour(now)
+      ? Math.max(60, Math.round((t + 3600 * 1000 + SAT_DELAY_MS - now) / 1000))
+      : 300;
+    store(ctx, cache, key, response, seconds);
+    return response;
+  }
+  return text(502, "Källan svarade inte");
 }
 
 /**

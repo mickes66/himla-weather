@@ -284,3 +284,50 @@ test("clouds: okänt land 400, källan nere 502 och inget sparas", async () => {
   assert.equal((await call("/v1/clouds?country=dk", { net, cache })).status, 502);
   assert.equal(cache.items.size, 0);
 });
+
+test("satellite: ruta 0,1°, timbilden, punkten norrut, cachas till nästa timbild", async () => {
+  const cache = memoryCache();
+  const real = Date.now;
+  Date.now = () => Date.parse("2026-11-25T14:50:00Z");
+  try {
+    const { calls, net } = upstream((url) => {
+      const lat = Number(new URL(url).searchParams.get("BBOX").split(",")[0]);
+      return json({ features: [{ properties: { GRAY_INDEX: lat > 59.4 ? 70 : 74 } }] });
+    });
+    const r = await call("/v1/satellite?lat=59.37123&lon=16.5089", { net, cache });
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), { time: "2026-11-25T14:00:00Z", temp: -48.1, tempNorth: -49.8 });
+    assert.equal(calls.length, 2);
+    const q = new URL(calls[0].url).searchParams;
+    assert.equal(q.get("LAYERS"), "mtg_fd:ir105_hrfi");
+    assert.equal(q.get("TIME"), "2026-11-25T14:00:00Z");
+    assert.equal(q.get("BBOX"), "59.35,16.45,59.45,16.55"); // rutan 59,4/16,5, inte telefonens position
+    assert.equal(calls[0].init.headers["User-Agent"], USER_AGENT);
+    await call("/v1/satellite?lat=59.41&lon=16.46", { net, cache }); // samma ruta
+    assert.equal(calls.length, 2);
+  } finally {
+    Date.now = real;
+  }
+});
+
+test("satellite: timbilden inte ute än → timmen före; ingen bild → 502", async () => {
+  const real = Date.now;
+  Date.now = () => Date.parse("2026-11-25T14:50:00Z");
+  try {
+    const { calls, net } = upstream((url) =>
+      url.includes("T14%3A00") ? text200("<ServiceExceptionReport/>") : json({ features: [{ properties: { GRAY_INDEX: 195 } }] }),
+    );
+    const r = await call("/v1/satellite?lat=59.37&lon=16.51", { net, cache: memoryCache() });
+    assert.deepEqual(await r.json(), { time: "2026-11-25T13:00:00Z", temp: 4.1, tempNorth: 4.1 });
+    assert.equal(calls.length, 4);
+    const none = upstream(() => text200("<ServiceExceptionReport/>"));
+    const bad = await call("/v1/satellite?lat=59.37&lon=16.51", { net: none.net, cache: memoryCache() });
+    assert.equal(bad.status, 502);
+  } finally {
+    Date.now = real;
+  }
+});
+
+function text200(body) {
+  return new Response(body, { status: 200, headers: { "Content-Type": "text/xml" } });
+}
