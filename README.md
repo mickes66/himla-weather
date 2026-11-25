@@ -69,7 +69,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 <img src="docs/assets/screenshots/05-notifications.png" alt="Notifications: rain on its way, the morning weather, winter tyres" width="300">
 <img src="docs/assets/screenshots/06-warning.png" alt="An orange wind warning" width="300">
 <img src="docs/assets/screenshots/10-road-sheet.png" alt="All road stretches nearby with slippery roads, from Trafikverket" width="300">
-<img src="docs/assets/screenshots/08-settings.png" alt="Settings for notifications" width="300">
+<img src="docs/assets/screenshots/08-notification-settings.png" alt="Notification settings" width="300">
 </div>
 
 ## Privacy

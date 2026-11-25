@@ -69,7 +69,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 <img src="docs/assets/screenshots/05-notifications.png" alt="Notiser: regn på väg, dagens väder på morgonen, vinterdäck" width="300">
 <img src="docs/assets/screenshots/06-warning.png" alt="En orange varning för vind" width="300">
 <img src="docs/assets/screenshots/10-road-sheet.png" alt="Alla vägsträckor i närheten med halka, från Trafikverket" width="300">
-<img src="docs/assets/screenshots/08-settings.png" alt="Inställningar för notiser" width="300">
+<img src="docs/assets/screenshots/08-notification-settings.png" alt="Inställningar för notiser" width="300">
 </div>
 
 ## Integritet
