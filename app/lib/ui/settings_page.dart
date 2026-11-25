@@ -4,15 +4,16 @@ import '../data/app_info.dart';
 import '../data/app_settings.dart';
 import '../data/country.dart';
 import '../data/follow.dart';
-import '../data/notify_settings.dart';
 import '../data/tips.dart';
 import 'look.dart';
+import 'settings_kit.dart';
 import '../data/language.dart';
 import '../data/links.dart';
 
-/// Inställningarna: notiserna (regnvarning, snart uppehåll, känslighet, hur
-/// långt innan, tysta nätter), platsen (Följ med i bakgrunden), utseendet (ljust/mörkt, rörlig himmel,
-/// årstidsfigurer, appikon) och enheterna.
+/// Inställningarna: platsen (Följ med i bakgrunden), vägarna, tipsen,
+/// helgdagarna, utseendet (ljust/mörkt, rörlig himmel, årstidsfigurer,
+/// appikon), språket och enheterna. Notiserna har en egen sida
+/// (notifications_page.dart).
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.sky});
 
@@ -25,9 +26,6 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage>
     with WidgetsBindingObserver {
-  NotifySettings? _s;
-  bool _loaded = false;
-
   /// Appikonen ("light" eller "dark"); null utan Android.
   String? _icon;
 
@@ -69,23 +67,20 @@ class _SettingsPageState extends State<SettingsPage>
     }
   }
 
-  /// Tillbaka från telefonens inställningar: läs om notiserna nu är på.
+  /// Tillbaka från telefonens inställningar: läs om platsen nu tillåts.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) _load();
   }
 
   Future<void> _load() async {
-    final s = await NotifySettings.load();
     final icon = await appIcon();
     final follow = await Follow.isOn();
     await _loadCountryName();
     if (mounted) {
       setState(() {
-        _s = s;
         _icon = icon;
         _follow = follow;
-        _loaded = true;
       });
     }
   }
@@ -114,34 +109,6 @@ class _SettingsPageState extends State<SettingsPage>
     if (ok != true) return;
     await setAppIcon(icon);
     if (mounted) setState(() => _icon = icon);
-  }
-
-  void _set(NotifySettings s) {
-    setState(() => _s = s);
-    s.save();
-  }
-
-  /// Dagens väder slogs på men appen får inte ställa larm på minuten: fråga
-  /// om telefonens inställning (annars kommer notisen inom en timme).
-  Future<void> _askExact() async {
-    final open = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(tr.setExactDialogTitle),
-        content: Text(tr.setExactDialogText),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(tr.notNow),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(tr.openSettings),
-          ),
-        ],
-      ),
-    );
-    if (open == true) await NotifySettings.openExactAlarmSettings();
   }
 
   /// Vad Följ med i bakgrunden gör och vad som lämnar telefonen: från
@@ -189,350 +156,28 @@ class _SettingsPageState extends State<SettingsPage>
     }
   }
 
-  Future<int?> _pickTime(int minutes) async {
-    final t = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-        child: child!,
-      ),
-    );
-    return t == null ? null : t.hour * 60 + t.minute;
-  }
-
-  static String _clock(int m) => hhmm(DateTime(2000, 1, 1, m ~/ 60, m % 60));
-
   @override
   Widget build(BuildContext context) {
     final app = AppSettings.current;
-    final p = widget.sky.forAppearance(app.appearance);
-    final background = p.dark
-        ? const Color(0xFF12172C)
-        : const Color(0xFFF2F5FA);
-    final accent = p.dark ? const Color(0xFFFFC46B) : const Color(0xFF3D6A96);
-    TextStyle style(double size, FontWeight w, {bool soft = false}) =>
-        TextStyle(
-          fontFamily: 'Nunito',
-          fontSize: size,
-          fontWeight: w,
-          color: soft ? p.inkSoft : p.ink,
-          height: 1.3,
-        );
-    Widget heading(String text) => Padding(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
-      child: Text(text, style: style(14, FontWeight.w800, soft: true)),
-    );
-    Widget toggle(
-      String title,
-      String text,
-      bool value,
-      ValueChanged<bool> onChanged,
-    ) => SwitchListTile(
-      title: Text(title, style: style(17, FontWeight.w800)),
-      subtitle: Text(text, style: style(14, FontWeight.w600, soft: true)),
-      value: value,
-      activeThumbColor: Colors.white,
-      activeTrackColor: accent,
-      onChanged: onChanged,
-    );
-    // En knapp i ett val: fylld när den är vald.
-    Widget chip(String label, bool on, VoidCallback onTap) => Semantics(
-      selected: on,
-      button: true,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: on ? accent : Colors.transparent,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: accent, width: 1.5),
-          ),
-          child: Text(
-            label,
-            style: style(15, FontWeight.w800).copyWith(
-              color: on
-                  ? (p.dark ? const Color(0xFF12172C) : Colors.white)
-                  : p.ink,
-            ),
-          ),
-        ),
-      ),
-    );
-    // Rubrik, förklaring och knappar i rad.
-    Widget chips(
-      String title,
-      String text,
-      List<Widget> buttons, {
-      bool indent = false,
-    }) => Padding(
-      padding: EdgeInsets.fromLTRB(indent ? 40 : 16, 10, 16, 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: style(indent ? 16 : 17, FontWeight.w800)),
-          Text(text, style: style(14, FontWeight.w600, soft: true)),
-          const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 8, children: buttons),
-        ],
-      ),
-    );
-    // Ett val bland några.
-    Widget choice<T>(
-      String title,
-      String text,
-      List<(T, String)> options,
-      T value,
-      ValueChanged<T> onChanged, {
-      bool indent = false,
-    }) => chips(title, text, [
-      for (final (option, label) in options)
-        chip(label, option == value, () => onChanged(option)),
-    ], indent: indent);
-
-    final s = _s;
+    final k = SettingsKit(widget.sky);
+    final p = k.p;
+    final accent = k.accent;
+    final style = k.style;
+    final heading = k.heading;
+    final toggle = k.toggle;
+    final chip = k.chip;
+    final chips = k.chips;
     // Högtiderna: landet där man är och länderna som visas.
     final home = HomeCountry.current;
     final calendar = app.calendarCountries(home);
     final general = app.holidaysHere ? home.general : null;
     return Scaffold(
-      backgroundColor: background,
-      appBar: AppBar(
-        backgroundColor: background,
-        foregroundColor: p.ink,
-        surfaceTintColor: Colors.transparent,
-        title: Text(tr.menuSettings, style: style(20, FontWeight.w800)),
-      ),
+      backgroundColor: k.background,
+      appBar: k.appBar(tr.menuSettings),
       body: ListView(
         children: [
-          heading(tr.setNotificationsHeading.toUpperCase()),
-          if (!_loaded)
-            const SizedBox(height: 48)
-          else if (s == null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Text(
-                tr.setNotificationsAndroidOnly,
-                style: style(16, FontWeight.w600),
-              ),
-            )
-          else ...[
-            if (!s.allowed)
-              ListTile(
-                leading: Icon(Icons.notifications_off_rounded, color: accent),
-                title: Text(
-                  tr.setNotificationsOff,
-                  style: style(16, FontWeight.w800),
-                ),
-                subtitle: Text(
-                  tr.setNotificationsOffHint,
-                  style: style(14, FontWeight.w600, soft: true),
-                ),
-                onTap: NotifySettings.openSystemSettings,
-              ),
-            // Bara när det behövs: någon notis på och telefonen sparar
-            // batteri på appen (bakgrundsjobben kan då bli timmar sena).
-            if (s.allowed &&
-                s.optimized &&
-                (s.warnings ||
-                    s.rain ||
-                    s.stop ||
-                    s.dayMorning ||
-                    s.dayMidday ||
-                    s.dayEvening))
-              ListTile(
-                leading: Icon(Icons.battery_alert_rounded, color: accent),
-                title: Text(tr.setBattery, style: style(16, FontWeight.w800)),
-                subtitle: Text(
-                  tr.setBatteryHint,
-                  style: style(14, FontWeight.w600, soft: true),
-                ),
-                onTap: NotifySettings.openBatterySettings,
-              ),
-            toggle(
-              tr.setWarnings,
-              tr.setWarningsHint,
-              s.warnings,
-              (v) => _set(s.copyWith(warnings: v)),
-            ),
-            toggle(
-              tr.setRain,
-              tr.setRainHint,
-              s.rain,
-              (v) => _set(s.copyWith(rain: v)),
-            ),
-            toggle(
-              tr.setStop,
-              tr.setStopHint,
-              s.stop,
-              (v) => _set(s.copyWith(stop: v)),
-            ),
-            if (s.rain || s.stop) ...[
-              choice(
-                tr.setLead,
-                tr.setLeadHint,
-                [(15, '15 min'), (30, '30 min'), (60, tr.setLeadHour)],
-                s.lead,
-                (v) => _set(s.copyWith(lead: v)),
-                indent: true,
-              ),
-              choice(
-                tr.setSensitivity,
-                s.light ? tr.setSensitivityLight : tr.setSensitivityRain,
-                [
-                  (true, tr.setSensitivityLightOption),
-                  (false, tr.setSensitivityRainOption),
-                ],
-                s.light,
-                (v) => _set(s.copyWith(light: v)),
-                indent: true,
-              ),
-            ],
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(tr.setDaily, style: style(17, FontWeight.w800)),
-                  Text(
-                    tr.setDailyHint,
-                    style: style(14, FontWeight.w600, soft: true),
-                  ),
-                ],
-              ),
-            ),
-            for (final (title, text, on, at, set, setAt) in [
-              (
-                tr.setDailyMorning,
-                tr.setDailyMorningHint,
-                s.dayMorning,
-                s.dayMorningAt,
-                (bool v) => s.copyWith(dayMorning: v),
-                (int m) => s.copyWith(dayMorningAt: m),
-              ),
-              (
-                tr.setDailyMidday,
-                tr.setDailyMiddayHint,
-                s.dayMidday,
-                s.dayMiddayAt,
-                (bool v) => s.copyWith(dayMidday: v),
-                (int m) => s.copyWith(dayMiddayAt: m),
-              ),
-              (
-                tr.setDailyEvening,
-                app.tips.contains(TipKind.aurora)
-                    ? tr.setDailyEveningHintAurora
-                    : tr.setDailyEveningHint,
-                s.dayEvening,
-                s.dayEveningAt,
-                (bool v) => s.copyWith(dayEvening: v),
-                (int m) => s.copyWith(dayEveningAt: m),
-              ),
-            ])
-              ListTile(
-                contentPadding: const EdgeInsets.only(left: 40, right: 24),
-                title: Text(title, style: style(16, FontWeight.w700)),
-                subtitle: Text(
-                  text,
-                  style: style(14, FontWeight.w600, soft: true),
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextButton(
-                      onPressed: () async {
-                        final m = await _pickTime(at);
-                        if (m != null) _set(setAt(m));
-                      },
-                      child: Text(
-                        _clock(at),
-                        style: style(
-                          16,
-                          FontWeight.w800,
-                        ).copyWith(color: on ? p.ink : p.inkSoft),
-                      ),
-                    ),
-                    Switch(
-                      value: on,
-                      activeThumbColor: Colors.white,
-                      activeTrackColor: accent,
-                      onChanged: (v) {
-                        _set(set(v));
-                        if (v && !s.exact) _askExact();
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            if (!s.exact && (s.dayMorning || s.dayMidday || s.dayEvening))
-              ListTile(
-                contentPadding: const EdgeInsets.only(left: 40, right: 24),
-                leading: Icon(Icons.schedule_rounded, color: accent),
-                title: Text(tr.setNotExact, style: style(15, FontWeight.w800)),
-                subtitle: Text(
-                  tr.setNotExactHint,
-                  style: style(14, FontWeight.w600, soft: true),
-                ),
-                onTap: NotifySettings.openExactAlarmSettings,
-              ),
-            toggle(
-              tr.setTyres,
-              tr.setTyresHint(HomeCountry.current.tyres?.name ?? 'other'),
-              s.tyres,
-              (v) => _set(s.copyWith(tyres: v)),
-            ),
-            toggle(
-              tr.setQuiet,
-              s.quiet
-                  ? tr.setQuietOn(_clock(s.quietFrom), _clock(s.quietTo))
-                  : tr.setQuietOff,
-              s.quiet,
-              (v) => _set(s.copyWith(quiet: v)),
-            ),
-            if (s.quiet) ...[
-              ListTile(
-                contentPadding: const EdgeInsets.only(left: 40, right: 24),
-                title: Text(tr.setQuietFrom, style: style(16, FontWeight.w700)),
-                trailing: Text(
-                  _clock(s.quietFrom),
-                  style: style(17, FontWeight.w800),
-                ),
-                onTap: () async {
-                  final m = await _pickTime(s.quietFrom);
-                  if (m != null) _set(s.copyWith(quietFrom: m));
-                },
-              ),
-              ListTile(
-                contentPadding: const EdgeInsets.only(left: 40, right: 24),
-                title: Text(tr.setQuietTo, style: style(16, FontWeight.w700)),
-                trailing: Text(
-                  _clock(s.quietTo),
-                  style: style(17, FontWeight.w800),
-                ),
-                onTap: () async {
-                  final m = await _pickTime(s.quietTo);
-                  if (m != null) _set(s.copyWith(quietTo: m));
-                },
-              ),
-            ],
-            ListTile(
-              leading: Icon(Icons.notifications_active_rounded, color: accent),
-              title: Text(tr.setDemo, style: style(16, FontWeight.w800)),
-              onTap: NotifySettings.demo,
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-              child: Text(
-                tr.setNotificationsAbout,
-                style: style(14, FontWeight.w600, soft: true),
-              ),
-            ),
-          ],
           if (_follow case final follow?) ...[
-            heading(tr.setLocationHeading.toUpperCase()),
+            heading(tr.setLocationHeading),
             ListTile(
               contentPadding: const EdgeInsets.only(left: 16, right: 24),
               title: Text(tr.setFollow, style: style(17, FontWeight.w800)),
@@ -563,14 +208,14 @@ class _SettingsPageState extends State<SettingsPage>
               onTap: () => _setFollow(!follow),
             ),
           ],
-          heading(tr.setRoadsHeading.toUpperCase()),
+          heading(tr.setRoadsHeading),
           toggle(
             tr.setRoads,
             tr.setRoadsHint,
             app.roads,
             (v) => app.copyWith(roads: v).save(),
           ),
-          heading(tr.setTipsHeading.toUpperCase()),
+          heading(tr.setTipsHeading),
           for (final (kind, title, text) in [
             (TipKind.car, tr.setTipCar, tr.setTipCarHint),
             (TipKind.garden, tr.setTipGarden, tr.setTipGardenHint),
@@ -589,7 +234,7 @@ class _SettingsPageState extends State<SettingsPage>
                   )
                   .save(),
             ),
-          heading(tr.setHolidaysHeading.toUpperCase()),
+          heading(tr.setHolidaysHeading),
           toggle(
             tr.setHolidaysHere,
             tr.setHolidaysHereHint(
@@ -628,8 +273,8 @@ class _SettingsPageState extends State<SettingsPage>
               app.themeDays,
               (v) => app.copyWith(themeDays: v).save(),
             ),
-          heading(tr.setLookHeading.toUpperCase()),
-          choice(
+          heading(tr.setLookHeading),
+          k.choice(
             tr.setTheme,
             switch (app.appearance) {
               Appearance.sky => tr.setThemeSkyHint,
@@ -657,7 +302,7 @@ class _SettingsPageState extends State<SettingsPage>
             (v) => app.copyWith(figures: v).save(),
           ),
           if (_icon case final icon?)
-            choice(
+            k.choice(
               tr.setIcon,
               icon == 'dark' ? tr.setIconDarkHint : tr.setIconLightHint,
               [('light', tr.setIconLight), ('dark', tr.setIconDark)],
@@ -666,8 +311,8 @@ class _SettingsPageState extends State<SettingsPage>
             ),
           // Språket: bara när fler än ett är färdigt (TODO.md, Språk).
           if (Language.ready.length > 1) ...[
-            heading(tr.settingsLanguage.toUpperCase()),
-            choice<String?>(
+            heading(tr.settingsLanguage),
+            k.choice<String?>(
               tr.settingsLanguage,
               // Språk på prov (finskan): säg det och be om feedback.
               Language.trial.contains(Language.current)
@@ -682,7 +327,7 @@ class _SettingsPageState extends State<SettingsPage>
           ],
           // 12 eller 24 h: bara på engelska, de nordiska språken har 24 h.
           if (Language.current == 'en')
-            choice<ClockFormat>(
+            k.choice<ClockFormat>(
               tr.settingsClock,
               tr.settingsClockHint,
               [
@@ -693,8 +338,8 @@ class _SettingsPageState extends State<SettingsPage>
               app.clock,
               (v) => app.copyWith(clock: v).save(),
             ),
-          heading(tr.setUnitsHeading.toUpperCase()),
-          choice(
+          heading(tr.setUnitsHeading),
+          k.choice(
             tr.setWind,
             tr.setWindHint,
             [

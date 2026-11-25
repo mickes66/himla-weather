@@ -20,7 +20,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuSettings => 'Settings';
 
   @override
-  String get menuSettingsHint => 'Notifications, theme and units';
+  String get menuSettingsHint => 'Location, theme, tips and units';
+
+  @override
+  String get menuNotificationsHint => 'Rain, warnings and today\'s weather';
+
+  @override
+  String get notifyFollowOff =>
+      'The notifications are for the place where you last opened the app. To have them follow you, turn on Follow along in the background in Settings.';
+
+  @override
+  String get notifyFollowOn =>
+      'The notifications follow you (Follow along in the background in Settings).';
 
   @override
   String get menuWidgets => 'Widgets';
@@ -268,7 +279,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setNotificationsAbout =>
-      'Notifications are for the place where you last opened the app, or where you are with Follow along in the background on (under Location). The phone checks the rain radar about every 15 minutes, and every 10 when it is raining.\n\nThe radar does not reach outside the Nordics. In large parts of Western and Central Europe (roughly from Ireland, England and Madrid to Poland and Rome) a forecast is used instead: proper rain only, and the rain alert comes half an hour earlier because the forecast can be off on timing. Further away there are no rain notifications.';
+      'The phone checks the rain radar about every 15 minutes, and every 10 when it is raining.\n\nThe radar does not reach outside the Nordics. In large parts of Western and Central Europe (roughly from Ireland, England and Madrid to Poland and Rome) a forecast is used instead: proper rain only, and the rain alert comes half an hour earlier because the forecast can be off on timing. Further away there are no rain notifications.';
 
   @override
   String get setLocationHeading => 'Location';
@@ -1099,7 +1110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyAskText =>
-      'A short notification with the weather for the morning, afternoon and evening, at 06, 12 and 18 (you can change the times in Settings).\n\nFor the notifications the app needs the Alarms & reminders permission, so they arrive on time.';
+      'A short notification with the weather for the morning, afternoon and evening, at 06, 12 and 18 (you can change the times under Notifications).\n\nFor the notifications the app needs the Alarms & reminders permission, so they arrive on time.';
 
   @override
   String get dailyAskYes => 'Yes, allow';
@@ -2405,7 +2416,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeAskText =>
-      'In a moment your phone asks about your location and notifications. Choose precise location so the app keeps up when you are driving, for example. The precise location stays on your phone. For your privacy it is rounded to about a kilometre before anything is sent, so the servers only get an approximate, anonymous location and store nothing about you.\n\nThe notifications tell you when rain is on its way, about weather warnings and when it\'s time to change tyres, and give today\'s weather morning, midday and evening. You can change it all under Settings.';
+      'In a moment your phone asks about your location and notifications. Choose precise location so the app keeps up when you are driving, for example. The precise location stays on your phone. For your privacy it is rounded to about a kilometre before anything is sent, so the servers only get an approximate, anonymous location and store nothing about you.\n\nThe notifications tell you when rain is on its way, about weather warnings and when it\'s time to change tyres, and give today\'s weather morning, midday and evening. You can change it all under Notifications in the menu.';
 
   @override
   String get welcomeSkip => 'Skip';

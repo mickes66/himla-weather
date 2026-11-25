@@ -9,6 +9,9 @@
   stationens luckor inte göra himlen klarare än prognosen. Appens server
   frågar för en ruta på ungefär en mil, så EUMETSAT får bara en grov
   ruta, inte din plats.
+- **Notiser har ett eget val i menyn:** inställningarna hade blivit
+  långa, så allt om notiserna ligger nu under Notiser, mellan Platser och
+  Inställningar.
 
 ## 1.9.4-alpha (2026-11-25)
 

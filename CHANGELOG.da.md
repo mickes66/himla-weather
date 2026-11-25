@@ -13,6 +13,9 @@
   stationens huller ikke gøre himlen klarere end prognosen. Appens
   server spørger for et felt på omkring 10 km, så EUMETSAT får kun et
   groft felt, ikke din placering.
+- **Notifikationer har deres eget punkt i menuen:** indstillingerne var
+  blevet lange, så alt om notifikationerne ligger nu under
+  Notifikationer, mellem Steder og Indstillinger.
 
 ## 1.9.4-alpha (2026-11-25)
 

@@ -13,6 +13,9 @@
   stasjonen ser gjøre himmelen klarere enn prognosen. Appens server spør
   for en rute på omtrent en mil, så EUMETSAT får bare en grov rute, ikke
   posisjonen din.
+- **Varsler har et eget valg i menyen:** innstillingene var blitt
+  lange, så alt om varslene ligger nå under Varsler, mellom Steder og
+  Innstillinger.
 
 ## 1.9.4-alpha (2026-11-25)
 

@@ -37,6 +37,7 @@ import 'package:vader/data/tips.dart';
 import 'package:vader/data/warnings.dart';
 import 'package:vader/ui/tips_tile.dart';
 import 'package:vader/ui/places_page.dart';
+import 'package:vader/ui/notifications_page.dart';
 import 'package:vader/ui/settings_page.dart';
 
 import 'package:vader/ui/sky_scene.dart';
@@ -1169,8 +1170,12 @@ void main() {
   // bakgrund (himmel) för en adaptiv ikon, plus en vanlig ikon för äldre
   // Android. Skalas till varje täthet med magick efteråt.
   // Inställningarna med låtsade värden från Android-sidan.
-  for (final (name, dark) in [('ljus', false), ('mork', true)]) {
-    testWidgets('bild installningar $name', skip: dir == null, (tester) async {
+  for (final (page, name, dark) in [
+    for (final page in ['installningar', 'notiser'])
+      for (final (name, dark) in [('ljus', false), ('mork', true)])
+        (page, name, dark),
+  ]) {
+    testWidgets('bild $page $name', skip: dir == null, (tester) async {
       await tester.runAsync(loadFonts);
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         const MethodChannel('vader/rain'),
@@ -1188,6 +1193,11 @@ void main() {
               }
             : null,
       );
+      // Följ med i bakgrunden av: raden längst ner på Notiser syns.
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('vader/position'),
+        (call) async => call.method == 'follow' ? false : null,
+      );
       tester.view.physicalSize = const Size(412 * 3, 1640 * 3);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
@@ -1198,13 +1208,21 @@ void main() {
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: ThemeData(fontFamily: 'Nunito'),
-            home: SettingsPage(
-              sky: Palette(
-                skyTop: Colors.black,
-                skyBottom: Colors.black,
-                dark: dark,
-              ),
-            ),
+            home: page == 'notiser'
+                ? NotificationsPage(
+                    sky: Palette(
+                      skyTop: Colors.black,
+                      skyBottom: Colors.black,
+                      dark: dark,
+                    ),
+                  )
+                : SettingsPage(
+                    sky: Palette(
+                      skyTop: Colors.black,
+                      skyBottom: Colors.black,
+                      dark: dark,
+                    ),
+                  ),
           ),
         ),
       );
@@ -1221,7 +1239,7 @@ void main() {
         clipped(tester, boundary);
         final image = await boundary.toImage(pixelRatio: 2);
         final png = await image.toByteData(format: ui.ImageByteFormat.png);
-        File('$dir/installningar-$name.png')
+        File('$dir/$page-$name.png')
             .writeAsBytesSync(png!.buffer.asUint8List());
       });
     });

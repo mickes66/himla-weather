@@ -20,7 +20,18 @@ class AppLocalizationsDa extends AppLocalizations {
   String get menuSettings => 'Indstillinger';
 
   @override
-  String get menuSettingsHint => 'Notifikationer, tema og enheder';
+  String get menuSettingsHint => 'Position, tema, tips og enheder';
+
+  @override
+  String get menuNotificationsHint => 'Regn, varsler og dagens vejr';
+
+  @override
+  String get notifyFollowOff =>
+      'Notifikationerne gælder stedet, hvor du sidst åbnede appen. Skal de følge med dig, så slå Følg med i baggrunden til under Indstillinger.';
+
+  @override
+  String get notifyFollowOn =>
+      'Notifikationerne følger med dig (Følg med i baggrunden under Indstillinger).';
 
   @override
   String get menuWidgets => 'Widgets';
@@ -268,7 +279,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get setNotificationsAbout =>
-      'Notifikationerne gælder stedet, hvor du sidst åbnede appen, eller der, hvor du er, med Følg med i baggrunden slået til (under Sted). Telefonen tjekker regnradaren omtrent hvert 15. minut, og hvert 10., når det regner.\n\nUden for Norden når radaren ikke frem. I store dele af Vest- og Centraleuropa (omtrent fra Irland, England og Madrid til Polen og Rom) bruges en prognose i stedet: kun rigtig regn, og regnvarslet kommer en halv time tidligere, fordi prognosen kan ramme forkert på tidspunktet. Længere væk kommer der ingen regnnotifikationer.';
+      'Telefonen tjekker regnradaren omtrent hvert 15. minut, og hvert 10., når det regner.\n\nUden for Norden når radaren ikke frem. I store dele af Vest- og Centraleuropa (omtrent fra Irland, England og Madrid til Polen og Rom) bruges en prognose i stedet: kun rigtig regn, og regnvarslet kommer en halv time tidligere, fordi prognosen kan ramme forkert på tidspunktet. Længere væk kommer der ingen regnnotifikationer.';
 
   @override
   String get setLocationHeading => 'Sted';
@@ -1099,7 +1110,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get dailyAskText =>
-      'En kort notifikation med vejret for formiddagen, eftermiddagen og aftenen, kl. 06, 12 og 18 (tidspunkterne ændrer du i Indstillinger).\n\nTil notifikationerne skal appen have tilladelsen Alarmer og påmindelser, så de kommer til tiden.';
+      'En kort notifikation med vejret for formiddagen, eftermiddagen og aftenen, kl. 06, 12 og 18 (tidspunkterne ændrer du under Notifikationer).\n\nTil notifikationerne skal appen have tilladelsen Alarmer og påmindelser, så de kommer til tiden.';
 
   @override
   String get dailyAskYes => 'Ja, giv tilladelse';
@@ -2397,7 +2408,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get welcomeAskText =>
-      'Om lidt spørger telefonen om din position og om notifikationer. Vælg gerne præcis position, så følger appen med, når du for eksempel kører bil. Den præcise position bliver på telefonen. Af hensyn til dit privatliv rundes den af til omkring en kilometer, før noget sendes, så serverne kun får en omtrentlig og anonym position og intet gemmer om dig.\n\nNotifikationerne siger til, når der er regn på vej, ved vejrvarsler og når det er tid til at skifte dæk, og giver dagens vejr morgen, middag og aften. Alt kan ændres under Indstillinger.';
+      'Om lidt spørger telefonen om din position og om notifikationer. Vælg gerne præcis position, så følger appen med, når du for eksempel kører bil. Den præcise position bliver på telefonen. Af hensyn til dit privatliv rundes den af til omkring en kilometer, før noget sendes, så serverne kun får en omtrentlig og anonym position og intet gemmer om dig.\n\nNotifikationerne siger til, når der er regn på vej, ved vejrvarsler og når det er tid til at skifte dæk, og giver dagens vejr morgen, middag og aften. Alt kan ændres under Notifikationer i menuen.';
 
   @override
   String get welcomeSkip => 'Spring over';

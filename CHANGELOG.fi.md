@@ -15,6 +15,9 @@
   ovat jääkylmiä, aseman näkemät aukot eivät voi tehdä taivaasta
   ennustetta selkeämpää. Sovelluksen palvelin kysyy noin 10 km:n
   ruudulle, joten EUMETSAT saa vain karkean ruudun, ei sijaintiasi.
+- **Ilmoituksilla on oma kohta valikossa:** asetuksista oli tullut
+  pitkät, joten kaikki ilmoituksiin liittyvä on nyt kohdassa Ilmoitukset,
+  Paikkojen ja Asetusten välissä.
 
 ## 1.9.4-alpha (2026-11-25)
 

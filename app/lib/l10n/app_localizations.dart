@@ -125,8 +125,26 @@ abstract class AppLocalizations {
   /// Raden under Inställningar i menyn.
   ///
   /// In sv, this message translates to:
-  /// **'Notiser, tema och enheter'**
+  /// **'Plats, tema, tips och enheter'**
   String get menuSettingsHint;
+
+  /// Raden under Notiser i menyn.
+  ///
+  /// In sv, this message translates to:
+  /// **'Regn, varningar och dagens väder'**
+  String get menuNotificationsHint;
+
+  /// Notiser: längst ner när Följ med i bakgrunden är av; tryck öppnar Inställningar.
+  ///
+  /// In sv, this message translates to:
+  /// **'Notiserna gäller platsen där du senast öppnade appen. Ska de följa med dig, slå på Följ med i bakgrunden under Inställningar.'**
+  String get notifyFollowOff;
+
+  /// Notiser: längst ner när Följ med i bakgrunden är på.
+  ///
+  /// In sv, this message translates to:
+  /// **'Notiserna följer med dig (Följ med i bakgrunden under Inställningar).'**
+  String get notifyFollowOn;
 
   /// Menyn och sidrubriken: hemskärmens widgetar.
   ///
@@ -515,7 +533,7 @@ abstract class AppLocalizations {
   /// Förklaring under notiserna.
   ///
   /// In sv, this message translates to:
-  /// **'Notiserna gäller platsen där du senast öppnade appen, eller där du är med Följ med i bakgrunden på (under Plats). Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.'**
+  /// **'Telefonen kollar regnradarn ungefär var 15:e minut, och var 10:e när det regnar.\n\nUtanför Norden når inte radarn. I stora delar av Väst- och Centraleuropa (ungefär från Irland, England och Madrid till Polen och Rom) används en prognos i stället: bara riktigt regn, och regnvarningen kommer en halvtimme tidigare eftersom prognosen kan slå fel på tiden. Längre bort kommer inga regnnotiser.'**
   String get setNotificationsAbout;
 
   /// Rubrik (versaler): Följ med i bakgrunden.
@@ -1907,7 +1925,7 @@ abstract class AppLocalizations {
   /// Frågan efter Nytt-rutan.
   ///
   /// In sv, this message translates to:
-  /// **'En kort notis med vädret för förmiddagen, eftermiddagen och kvällen, kl. 06, 12 och 18 (tiderna ändrar du i Inställningar).\n\nFör notiserna behöver appen tillståndet Alarm och påminnelser, så att de kommer på tiden.'**
+  /// **'En kort notis med vädret för förmiddagen, eftermiddagen och kvällen, kl. 06, 12 och 18 (tiderna ändrar du under Notiser).\n\nFör notiserna behöver appen tillståndet Alarm och påminnelser, så att de kommer på tiden.'**
   String get dailyAskText;
 
   /// Knapp.
@@ -3497,7 +3515,7 @@ abstract class AppLocalizations {
   /// Välkomsten, sida 3.
   ///
   /// In sv, this message translates to:
-  /// **'Strax frågar telefonen om din plats och om notiser. Välj gärna exakt plats, så hänger appen med när du till exempel kör bil. Den exakta platsen stannar i telefonen. För din integritet avrundas den till ungefär en kilometer innan något skickas, så servrarna får bara en ungefärlig och anonym plats och sparar inget om dig.\n\nNotiserna säger till när regn är på väg, vid vädervarningar och när det är dags att byta däck, och ger dagens väder morgon, middag och kväll. Allt går att ändra under Inställningar.'**
+  /// **'Strax frågar telefonen om din plats och om notiser. Välj gärna exakt plats, så hänger appen med när du till exempel kör bil. Den exakta platsen stannar i telefonen. För din integritet avrundas den till ungefär en kilometer innan något skickas, så servrarna får bara en ungefärlig och anonym plats och sparar inget om dig.\n\nNotiserna säger till när regn är på väg, vid vädervarningar och när det är dags att byta däck, och ger dagens väder morgon, middag och kväll. Allt går att ändra under Notiser i menyn.'**
   String get welcomeAskText;
 
   /// Knapp i välkomsten.

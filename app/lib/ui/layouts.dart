@@ -30,6 +30,7 @@ import 'hourly_sheet.dart';
 import 'tips_tile.dart';
 import 'warning_now.dart';
 import 'widgets_page.dart';
+import 'notifications_page.dart';
 import 'settings_page.dart';
 import 'sky_scene.dart';
 import 'summary.dart';
@@ -355,6 +356,17 @@ class MenuButton extends StatelessWidget {
                     context,
                     MaterialPageRoute<void>(
                       builder: (_) => PlacesPage(sky: sky),
+                    ),
+                  ),
+                ),
+                (
+                  Icons.notifications_none_rounded,
+                  tr.setNotificationsHeading,
+                  tr.menuNotificationsHint,
+                  (BuildContext context) => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => NotificationsPage(sky: sky),
                     ),
                   ),
                 ),

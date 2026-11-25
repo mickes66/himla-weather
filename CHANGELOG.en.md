@@ -14,6 +14,9 @@
   are ice-cold, the station's gaps can't make the sky clearer than the
   forecast. The app's server asks for a square of about 10 km, so
   EUMETSAT only gets a rough square, not your location.
+- **Notifications have their own menu item:** the settings had grown
+  long, so everything about notifications is now under Notifications,
+  between Places and Settings.
 
 ## 1.9.4-alpha (2026-11-25)
 

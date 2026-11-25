@@ -19,7 +19,18 @@ class AppLocalizationsFi extends AppLocalizations {
   String get menuSettings => 'Asetukset';
 
   @override
-  String get menuSettingsHint => 'Ilmoitukset, teema ja yksiköt';
+  String get menuSettingsHint => 'Sijainti, teema, vinkit ja yksiköt';
+
+  @override
+  String get menuNotificationsHint => 'Sade, varoitukset ja päivän sää';
+
+  @override
+  String get notifyFollowOff =>
+      'Ilmoitukset koskevat paikkaa, jossa avasit sovelluksen viimeksi. Jos haluat niiden seuraavan mukana, ota Seuraa taustalla käyttöön asetuksista.';
+
+  @override
+  String get notifyFollowOn =>
+      'Ilmoitukset seuraavat mukana (Seuraa taustalla asetuksissa).';
 
   @override
   String get menuWidgets => 'Widgetit';
@@ -269,7 +280,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get setNotificationsAbout =>
-      'Ilmoitukset koskevat paikkaa, jossa avasit sovelluksen viimeksi, tai paikkaa, jossa olet, kun Seuraa taustalla on käytössä (kohdassa Sijainti). Puhelin tarkistaa sadetutkan noin 15 minuutin välein ja sateen aikana 10 minuutin välein.\n\nTutka ei ulotu Pohjoismaiden ulkopuolelle. Suuressa osassa Länsi- ja Keski-Eurooppaa (suunnilleen Irlannista, Englannista ja Madridista Puolaan ja Roomaan) käytetään sen sijaan ennustetta: vain kunnon sade, ja sadeilmoitus tulee puoli tuntia aikaisemmin, koska ennusteen ajoitus voi heittää. Kauempana sadeilmoituksia ei tule.';
+      'Puhelin tarkistaa sadetutkan noin 15 minuutin välein ja sateen aikana 10 minuutin välein.\n\nTutka ei ulotu Pohjoismaiden ulkopuolelle. Suuressa osassa Länsi- ja Keski-Eurooppaa (suunnilleen Irlannista, Englannista ja Madridista Puolaan ja Roomaan) käytetään sen sijaan ennustetta: vain kunnon sade, ja sadeilmoitus tulee puoli tuntia aikaisemmin, koska ennusteen ajoitus voi heittää. Kauempana sadeilmoituksia ei tule.';
 
   @override
   String get setLocationHeading => 'Sijainti';
@@ -1098,7 +1109,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get dailyAskText =>
-      'Lyhyt ilmoitus aamupäivän, iltapäivän ja illan säästä klo 6, 12 ja 18 (ajat voit muuttaa asetuksissa).\n\nIlmoituksia varten sovellus tarvitsee luvan Hälytykset ja muistutukset, jotta ne tulevat ajallaan.';
+      'Lyhyt ilmoitus aamupäivän, iltapäivän ja illan säästä klo 6, 12 ja 18 (ajat voit muuttaa kohdassa Ilmoitukset).\n\nIlmoituksia varten sovellus tarvitsee luvan Hälytykset ja muistutukset, jotta ne tulevat ajallaan.';
 
   @override
   String get dailyAskYes => 'Kyllä, anna lupa';
@@ -2406,7 +2417,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get welcomeAskText =>
-      'Kohta puhelin pyytää lupaa sijaintiin ja ilmoituksiin. Valitse mieluiten tarkka sijainti, niin sovellus pysyy mukana esimerkiksi autolla ajaessa. Tarkka sijainti pysyy puhelimessa. Yksityisyytesi suojaamiseksi se pyöristetään noin kilometrin tarkkuuteen ennen kuin mitään lähetetään, joten palvelimet saavat vain likimääräisen ja nimettömän sijainnin eivätkä tallenna sinusta mitään.\n\nIlmoitukset kertovat, kun sade on tulossa, säävaroituksista ja kun on aika vaihtaa renkaat, ja kertovat päivän sään aamulla, keskipäivällä ja illalla. Kaiken voi muuttaa asetuksissa.';
+      'Kohta puhelin pyytää lupaa sijaintiin ja ilmoituksiin. Valitse mieluiten tarkka sijainti, niin sovellus pysyy mukana esimerkiksi autolla ajaessa. Tarkka sijainti pysyy puhelimessa. Yksityisyytesi suojaamiseksi se pyöristetään noin kilometrin tarkkuuteen ennen kuin mitään lähetetään, joten palvelimet saavat vain likimääräisen ja nimettömän sijainnin eivätkä tallenna sinusta mitään.\n\nIlmoitukset kertovat, kun sade on tulossa, säävaroituksista ja kun on aika vaihtaa renkaat, ja kertovat päivän sään aamulla, keskipäivällä ja illalla. Kaiken voi muuttaa valikon kohdassa Ilmoitukset.';
 
   @override
   String get welcomeSkip => 'Ohita';

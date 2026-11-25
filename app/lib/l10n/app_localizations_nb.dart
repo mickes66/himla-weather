@@ -20,7 +20,18 @@ class AppLocalizationsNb extends AppLocalizations {
   String get menuSettings => 'Innstillinger';
 
   @override
-  String get menuSettingsHint => 'Varsler, tema og enheter';
+  String get menuSettingsHint => 'Posisjon, tema, tips og enheter';
+
+  @override
+  String get menuNotificationsHint => 'Regn, farevarsler og dagens vær';
+
+  @override
+  String get notifyFollowOff =>
+      'Varslene gjelder stedet der du sist åpnet appen. Skal de følge med deg, slå på Følg med i bakgrunnen under Innstillinger.';
+
+  @override
+  String get notifyFollowOn =>
+      'Varslene følger med deg (Følg med i bakgrunnen under Innstillinger).';
 
   @override
   String get menuWidgets => 'Moduler';
@@ -268,7 +279,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get setNotificationsAbout =>
-      'Varslene gjelder stedet der du sist åpnet appen, eller der du er med Følg med i bakgrunnen på (under Sted). Telefonen sjekker regnradaren omtrent hvert 15. minutt, og hvert 10. når det regner.\n\nUtenfor Norden når ikke radaren frem. I store deler av Vest- og Sentral-Europa (omtrent fra Irland, England og Madrid til Polen og Roma) brukes en prognose i stedet: bare ordentlig regn, og regnvarselet kommer en halvtime tidligere fordi prognosen kan bomme på tiden. Lenger unna kommer ingen regnvarsler.';
+      'Telefonen sjekker regnradaren omtrent hvert 15. minutt, og hvert 10. når det regner.\n\nUtenfor Norden når ikke radaren frem. I store deler av Vest- og Sentral-Europa (omtrent fra Irland, England og Madrid til Polen og Roma) brukes en prognose i stedet: bare ordentlig regn, og regnvarselet kommer en halvtime tidligere fordi prognosen kan bomme på tiden. Lenger unna kommer ingen regnvarsler.';
 
   @override
   String get setLocationHeading => 'Sted';
@@ -1097,7 +1108,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get dailyAskText =>
-      'Et kort varsel med været for formiddagen, ettermiddagen og kvelden, kl. 06, 12 og 18 (tidene endrer du i Innstillinger).\n\nFor varslene trenger appen tillatelsen Alarmer og påminnelser, slik at de kommer i tide.';
+      'Et kort varsel med været for formiddagen, ettermiddagen og kvelden, kl. 06, 12 og 18 (tidene endrer du under Varsler).\n\nFor varslene trenger appen tillatelsen Alarmer og påminnelser, slik at de kommer i tide.';
 
   @override
   String get dailyAskYes => 'Ja, gi tillatelse';
@@ -2395,7 +2406,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get welcomeAskText =>
-      'Snart spør telefonen om posisjonen din og om varsler. Velg gjerne nøyaktig posisjon, så henger appen med når du for eksempel kjører bil. Den nøyaktige posisjonen blir på telefonen. Av hensyn til personvernet ditt rundes den av til omtrent én kilometer før noe sendes, så serverne får bare en omtrentlig og anonym posisjon og lagrer ingenting om deg.\n\nVarslene sier fra når regn er på vei, ved farevarsler og når det er på tide å bytte dekk, og gir dagens vær morgen, middag og kveld. Alt kan endres under Innstillinger.';
+      'Snart spør telefonen om posisjonen din og om varsler. Velg gjerne nøyaktig posisjon, så henger appen med når du for eksempel kjører bil. Den nøyaktige posisjonen blir på telefonen. Av hensyn til personvernet ditt rundes den av til omtrent én kilometer før noe sendes, så serverne får bare en omtrentlig og anonym posisjon og lagrer ingenting om deg.\n\nVarslene sier fra når regn er på vei, ved farevarsler og når det er på tide å bytte dekk, og gir dagens vær morgen, middag og kveld. Alt kan endres under Varsler i menyen.';
 
   @override
   String get welcomeSkip => 'Hopp over';
