@@ -5,7 +5,7 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
-## Upcoming
+## 1.9.4-alpha (2026-11-25)
 
 - **More accurate chance of rain and snow:** the percentage has been
   recalculated from two years of SMHI measurements, so that it matches
@@ -39,6 +39,14 @@
   Now the old weather stays whole until the new one is saved, and if it
   is missing anyway the widgets fetch a new forecast themselves. The
   location is stored only on the phone, as before.
+- **Light snow the radar misses:** when a little snow or rain falls from
+  low clouds the radar often doesn't see it, and the app said "Grey but
+  dry". Now the app also looks at the nearest SMHI station's weather
+  code (within 15 km): if it says something is falling, the app shows
+  about 30 % for this hour and the next and says, for example, "Light
+  snow nearby". The app fetches all stations' codes at once and picks
+  the nearest on the phone, so your location is not sent to SMHI. Sweden
+  only.
 
 ## 1.9.3-alpha (2026-11-23)
 

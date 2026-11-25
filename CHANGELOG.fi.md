@@ -6,7 +6,7 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 1.9.4-alpha (2026-11-25)
 
 - **Tarkempi sateen ja lumisateen todennäköisyys:** prosenttiluku on
   laskettu uudelleen SMHI:n kahden vuoden mittausten perusteella, joten
@@ -42,6 +42,14 @@
   Nyt vanha sää säilyy ehjänä, kunnes uusi on tallennettu, ja jos se
   silti puuttuu, widgetit hakevat uuden ennusteen itse. Sijainti
   tallennetaan vain puhelimeen, kuten ennenkin.
+- **Kevyt lumisade, jota tutka ei näe:** kun matalista pilvistä sataa
+  vähän lunta tai vettä, tutka ei usein näe sitä, ja sovellus sanoi
+  ”Harmaata mutta poutaa”. Nyt sovellus katsoo myös lähimmän SMHI-aseman
+  sääkoodia (15 km:n säteellä): jos sen mukaan jotain sataa, sovellus
+  näyttää noin 30 % tälle ja seuraavalle tunnille ja kirjoittaa
+  esimerkiksi ”Lähistöllä sataa heikosti lunta”. Sovellus hakee kaikkien
+  asemien koodit kerralla ja valitsee lähimmän puhelimessa, joten
+  sijaintiasi ei lähetetä SMHI:lle. Vain Ruotsissa.
 
 ## 1.9.3-alpha (2026-11-23)
 

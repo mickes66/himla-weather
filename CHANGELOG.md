@@ -1,6 +1,6 @@
 # Ändringar
 
-## Kommande
+## 1.9.4-alpha (2026-11-25)
 
 - **Träffsäkrare risk för regn och snö:** procenten är omräknad efter
   två års mätningar från SMHI, så att den stämmer med hur ofta det
@@ -34,6 +34,13 @@
   gamla vädret kvar helt tills det nya är sparat, och saknas det ändå
   hämtar widgetarna en ny prognos själva. Platsen sparas bara i
   telefonen, som förut.
+- **Lätt snö som radarn missar:** när det faller lite snö eller regn ur
+  låga moln ser radarn det ofta inte, och appen sa "Grått men torrt". Nu
+  tittar appen också på närmaste SMHI-stations väderkod (inom 1,5 mil):
+  säger den att det faller något visar appen ungefär 30 % för den här
+  och nästa timme och skriver till exempel "Lätt snöfall i närheten".
+  Appen hämtar alla stationers koder på en gång och väljer den närmaste
+  i telefonen, så din plats skickas inte till SMHI. Bara i Sverige.
 
 ## 1.9.3-alpha (2026-11-23)
 

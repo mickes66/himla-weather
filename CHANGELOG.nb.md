@@ -4,7 +4,7 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
-## Kommende
+## 1.9.4-alpha (2026-11-25)
 
 - **Mer treffsikker sjanse for regn og snø:** prosenten er regnet om
   etter to års målinger fra SMHI, slik at den stemmer med hvor ofte det
@@ -37,6 +37,13 @@
   været helt igjen til det nye er lagret, og mangler det likevel, henter
   modulene en ny prognose selv. Posisjonen lagres bare på telefonen,
   som før.
+- **Lett snø som radaren går glipp av:** når det faller litt snø eller
+  regn fra lave skyer ser radaren det ofte ikke, og appen sa «Grått, men
+  tørt». Nå ser appen også på værkoden fra nærmeste SMHI-stasjon (innen
+  15 km): sier den at noe faller, viser appen rundt 30 % for denne og
+  neste time og skriver for eksempel «Lett snøfall i nærheten». Appen
+  henter kodene for alle stasjonene på én gang og velger den nærmeste på
+  telefonen, så posisjonen din sendes ikke til SMHI. Bare i Sverige.
 
 ## 1.9.3-alpha (2026-11-23)
 

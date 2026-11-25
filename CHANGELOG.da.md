@@ -4,7 +4,7 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
-## Kommende
+## 1.9.4-alpha (2026-11-25)
 
 - **Mere præcis risiko for regn og sne:** procenten er regnet om ud
   fra to års målinger fra SMHI, så den passer med, hvor ofte det faktisk
@@ -37,6 +37,14 @@
   ligger det gamle vejr helt tilbage, til det nye er gemt, og mangler
   det alligevel, henter dine widgets selv en ny prognose. Positionen
   gemmes kun på telefonen, som før.
+- **Let sne, som radaren overser:** når der falder lidt sne eller regn
+  fra lave skyer, ser radaren det ofte ikke, og appen sagde »Gråt, men
+  tørt«. Nu ser appen også på vejrkoden fra den nærmeste SMHI-station
+  (inden for 15 km): siger den, at der falder noget, viser appen omkring
+  30 % for denne og næste time og skriver for eksempel »Let sne i
+  nærheden«. Appen henter alle stationers koder på én gang og vælger den
+  nærmeste på telefonen, så din placering sendes ikke til SMHI. Kun i
+  Sverige.
 
 ## 1.9.3-alpha (2026-11-23)
 
