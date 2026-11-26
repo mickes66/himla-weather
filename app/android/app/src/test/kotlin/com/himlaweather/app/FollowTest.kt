@@ -28,8 +28,8 @@ class FollowTest {
         assertTrue(Follow.fresh(saved, saved + 2 * h))
         assertFalse(Follow.fresh(saved, saved + 2 * h + 1))
         assertFalse(Follow.fresh(saved, saved + 4 * h))
-        // Sparad av en äldre version (ingen tid): som förut.
-        assertTrue(Follow.fresh(0, saved))
+        // Sparad av en äldre version (ingen tid): okänd ålder, flyttar inte.
+        assertFalse(Follow.fresh(0, saved))
     }
 
     // Samma nyckel som place.dart, så att appens sparade namn hittas.

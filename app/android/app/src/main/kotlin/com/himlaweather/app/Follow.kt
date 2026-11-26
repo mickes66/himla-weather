@@ -158,10 +158,13 @@ object Follow {
      * i Strängnäs utan nät, widgeten kunde inte hämta prognosen där, och
      * timmar senare (hemma, med wifi men ingen ny position) hade den annars
      * hoppat till Strängnäs. Gammal plats: widgeten står kvar där den är.
-     * [savedAt] 0 = sparad av en äldre version utan tid: som förut.
+     * [savedAt] 0 = sparad av en äldre version utan tid: okänd ålder, räknas
+     * som gammal (OnePlus samma kväll: Strängnäs utan tid hade annars
+     * flyttat widgeten ändå). Nästa position, även på samma plats, ger
+     * platsen en tid (take).
      */
     internal fun fresh(savedAt: Long, now: Long): Boolean =
-        savedAt == 0L || now - savedAt <= MAX_AGE_MS
+        savedAt > 0L && now - savedAt <= MAX_AGE_MS
 
     private fun age(l: Location) = (SystemClock.elapsedRealtimeNanos() - l.elapsedRealtimeNanos) / 1_000_000L
 
