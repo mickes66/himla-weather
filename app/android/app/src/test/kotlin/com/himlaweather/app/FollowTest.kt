@@ -18,6 +18,20 @@ class FollowTest {
         assertEquals(1.1, km(59.37, 16.5, 59.37, 16.52), 0.05)
     }
 
+    // OnePlus 2026-11-26: Strängnäs sparades 14:25 utan nät; hemma 18:20
+    // ska widgeten inte hoppa dit. Inom två timmar får den.
+    @Test
+    fun widgeten_flyttar_bara_till_en_farsk_plats() {
+        val h = 3_600_000L
+        val saved = 1_000 * h
+        assertTrue(Follow.fresh(saved, saved + h))
+        assertTrue(Follow.fresh(saved, saved + 2 * h))
+        assertFalse(Follow.fresh(saved, saved + 2 * h + 1))
+        assertFalse(Follow.fresh(saved, saved + 4 * h))
+        // Sparad av en äldre version (ingen tid): som förut.
+        assertTrue(Follow.fresh(0, saved))
+    }
+
     // Samma nyckel som place.dart, så att appens sparade namn hittas.
     @Test
     fun appens_nyckel_for_ortnamnet() {

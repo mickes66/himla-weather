@@ -16,6 +16,13 @@
 - **Notifikationer har deres eget punkt i menuen:** indstillingerne var
   blevet lange, så alt om notifikationerne ligger nu under
   Notifikationer, mellem Steder og Indstillinger.
+- **Følg med hopper ikke til et gammelt sted:** fik telefonen en
+  position undervejs men intet net, kunne widgetten flytte dertil
+  først timer senere, når du allerede var hjemme. Nu flytter widgetten
+  kun til et sted, der højst er to timer gammelt; ellers bliver den,
+  hvor den er, indtil telefonen ved, hvor den er. Appen gemmer kun,
+  hvornår positionen blev taget, på telefonen, og sender ikke mere end
+  før.
 
 ## 1.9.4-alpha (2026-11-25)
 

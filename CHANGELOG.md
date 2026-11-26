@@ -12,6 +12,12 @@
 - **Notiser har ett eget val i menyn:** inställningarna hade blivit
   långa, så allt om notiserna ligger nu under Notiser, mellan Platser och
   Inställningar.
+- **Följ med hoppar inte till en gammal plats:** fick telefonen en
+  position på resande fot men inget nät, kunde widgeten flytta dit först
+  timmar senare, när du redan var hemma. Nu flyttar widgeten bara till en
+  plats som är högst två timmar gammal; annars står den kvar tills
+  telefonen vet var den är. Appen sparar bara när platsen togs, på
+  telefonen, och skickar inget mer än förut.
 
 ## 1.9.4-alpha (2026-11-25)
 

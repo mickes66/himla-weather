@@ -18,6 +18,12 @@
 - **Ilmoituksilla on oma kohta valikossa:** asetuksista oli tullut
   pitkät, joten kaikki ilmoituksiin liittyvä on nyt kohdassa Ilmoitukset,
   Paikkojen ja Asetusten välissä.
+- **Seuraa ei hyppää vanhaan paikkaan:** jos puhelin sai sijainnin
+  matkalla mutta ei verkkoa, widget saattoi siirtyä sinne vasta tunteja
+  myöhemmin, kun olit jo kotona. Nyt widget siirtyy vain paikkaan, joka
+  on enintään kaksi tuntia vanha; muuten se pysyy paikallaan, kunnes
+  puhelin tietää, missä se on. Sovellus tallentaa vain sijainnin
+  ottoajan, puhelimeen, eikä lähetä mitään entistä enempää.
 
 ## 1.9.4-alpha (2026-11-25)
 

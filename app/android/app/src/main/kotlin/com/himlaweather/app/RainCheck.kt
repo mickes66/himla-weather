@@ -274,11 +274,16 @@ object RainCheck {
         return if (from <= to) m in from until to else m >= from || m < to
     }
 
-    /** Sparar platsen (avrundad till ~1 km) som notisen gäller. */
-    fun savePosition(context: Context, lat: Double, lon: Double) {
+    /**
+     * Sparar platsen (avrundad till ~1 km) som notisen gäller.
+     * [at]: när positionen togs (väggklockan). Med den vet Följ med hur
+     * gammal den sparade platsen är (Follow.moved).
+     */
+    fun savePosition(context: Context, lat: Double, lon: Double, at: Long = System.currentTimeMillis()) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putFloat("lat", coarse(lat).toFloat())
             .putFloat("lon", coarse(lon).toFloat())
+            .putLong(Follow.SAVED_AT, at)
             .apply()
     }
 

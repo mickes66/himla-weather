@@ -49,6 +49,7 @@ import kotlin.math.sqrt
 object Follow {
     const val KEY = "follow"
     const val MOVE_KM = 2.0
+    const val SAVED_AT = "pos_tid"
     private const val FRESH_MS = 10 * 60_000L
     private const val MAX_AGE_MS = 2 * 3_600_000L
     private const val WAIT_MS = 10_000L
@@ -114,8 +115,15 @@ object Follow {
         val oldLat = prefs.getFloat("lat", Float.NaN)
         val oldLon = prefs.getFloat("lon", Float.NaN)
         val km = if (oldLat.isNaN()) null else km(oldLat.toDouble(), oldLon.toDouble(), lat, lon)
-        if (km != null && km < MOVE_KM) return false
-        RainCheck.savePosition(context, lat, lon)
+        // När positionen togs, inte när den kom fram (en passiv kan vara
+        // några minuter gammal).
+        val at = System.currentTimeMillis() - age(l)
+        if (km != null && km < MOVE_KM) {
+            // Kvar på samma plats: den sparade platsen gäller fortfarande.
+            prefs.edit().putLong(SAVED_AT, at).apply()
+            return false
+        }
+        RainCheck.savePosition(context, lat, lon, at)
         // Radarn och varningarna hämtas direkt för den nya platsen, inte
         // först när deras vanliga intervall gått.
         prefs.edit().putLong("nc_hamtad", 0).putLong("varn_tid", 0).apply()
@@ -139,9 +147,21 @@ object Follow {
         val savedLat = prefs.getFloat("lat", Float.NaN)
         val savedLon = prefs.getFloat("lon", Float.NaN)
         if (savedLat.isNaN()) return null
+        if (!fresh(prefs.getLong(SAVED_AT, 0), System.currentTimeMillis())) return null
         val here = RainCheck.coarse(savedLat.toDouble()) to RainCheck.coarse(savedLon.toDouble())
         return here.takeIf { km(lat, lon, it.first, it.second) >= MOVE_KM }
     }
+
+    /**
+     * Får widgetarna flytta till den sparade platsen? Bara om den är högst
+     * [MAX_AGE_MS] gammal. OnePlus utan simkort 2026-11-26: platsen sparades
+     * i Strängnäs utan nät, widgeten kunde inte hämta prognosen där, och
+     * timmar senare (hemma, med wifi men ingen ny position) hade den annars
+     * hoppat till Strängnäs. Gammal plats: widgeten står kvar där den är.
+     * [savedAt] 0 = sparad av en äldre version utan tid: som förut.
+     */
+    internal fun fresh(savedAt: Long, now: Long): Boolean =
+        savedAt == 0L || now - savedAt <= MAX_AGE_MS
 
     private fun age(l: Location) = (SystemClock.elapsedRealtimeNanos() - l.elapsedRealtimeNanos) / 1_000_000L
 

@@ -17,6 +17,12 @@
 - **Notifications have their own menu item:** the settings had grown
   long, so everything about notifications is now under Notifications,
   between Places and Settings.
+- **Follow along doesn't jump to an old place:** if the phone got a
+  position on the road but had no connection, the widget could move
+  there hours later, when you were already home. Now the widget only
+  moves to a place that is at most two hours old; otherwise it stays put
+  until the phone knows where it is. The app only stores when the
+  position was taken, on the phone, and sends nothing more than before.
 
 ## 1.9.4-alpha (2026-11-25)
 

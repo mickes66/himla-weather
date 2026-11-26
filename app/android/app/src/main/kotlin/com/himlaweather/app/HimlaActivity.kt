@@ -438,7 +438,7 @@ class HimlaActivity : FlutterActivity() {
     private fun toMap(l: Location): Map<String, Any> {
         val lat = RainCheck.coarse(l.latitude)
         val lon = RainCheck.coarse(l.longitude)
-        RainCheck.savePosition(applicationContext, lat, lon)
+        RainCheck.savePosition(applicationContext, lat, lon, if (l.time > 0) l.time else System.currentTimeMillis())
         return mapOf(
             "lat" to lat,
             "lon" to lon,

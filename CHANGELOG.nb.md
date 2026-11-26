@@ -16,6 +16,12 @@
 - **Varsler har et eget valg i menyen:** innstillingene var blitt
   lange, så alt om varslene ligger nå under Varsler, mellom Steder og
   Innstillinger.
+- **Følg med hopper ikke til et gammelt sted:** fikk telefonen en
+  posisjon underveis men ikke nett, kunne modulen flytte dit først
+  timer senere, når du allerede var hjemme. Nå flytter modulen bare
+  til et sted som er høyst to timer gammelt; ellers blir den stående
+  til telefonen vet hvor den er. Appen lagrer bare når posisjonen ble
+  tatt, på telefonen, og sender ikke mer enn før.
 
 ## 1.9.4-alpha (2026-11-25)
 
