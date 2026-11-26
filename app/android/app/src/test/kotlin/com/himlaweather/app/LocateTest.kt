@@ -25,4 +25,14 @@ class LocateTest {
         assertEquals("fused", locateProvider(listOf("fused", "passive"), network = false))
         assertEquals(null, locateProvider(listOf("passive"), network = false))
     }
+
+    // OnePlus utan simkort 2026-11-26: nätverksplatsen påslagen men tom.
+    @Test
+    fun gps_efter_tom_natverksplats_bara_i_bakgrundskollen() {
+        val all = listOf("fused", "network", "gps", "passive")
+        assertEquals(true, gpsAfterNetwork(patient = true, provider = "fused", enabled = all))
+        assertEquals(false, gpsAfterNetwork(patient = false, provider = "fused", enabled = all))
+        assertEquals(false, gpsAfterNetwork(patient = true, provider = "gps", enabled = all))
+        assertEquals(false, gpsAfterNetwork(patient = true, provider = "fused", enabled = listOf("fused", "network")))
+    }
 }

@@ -5,6 +5,15 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **The right place when network location doesn't answer:** on phones
+  where location is switched on but gives no position (for example
+  without a SIM card) the app showed the last known place, which could
+  be hours old. Now the app asks the GPS after a while, while the
+  weather is already showing. The position stays on the phone as
+  before.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Clouds right now with satellite:** the ceilometer at SMHI's station

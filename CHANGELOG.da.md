@@ -4,6 +4,15 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## Kommende
+
+- **Det rigtige sted, når netværksplaceringen ikke svarer:** på
+  telefoner, hvor placering er slået til men ikke giver nogen position
+  (for eksempel uden SIM-kort), viste appen det senest kendte sted, som
+  kunne være flere timer gammelt. Nu spørger appen GPS'en efter et
+  stykke tid, mens vejret allerede vises. Positionen bliver på
+  telefonen som før.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyerne lige nu med satellit:** skymåleren på SMHI-stationen ser

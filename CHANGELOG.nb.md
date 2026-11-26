@@ -4,6 +4,14 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## Kommende
+
+- **Riktig sted når nettverksposisjonen ikke svarer:** på telefoner der
+  posisjon er slått på men ikke gir noen posisjon (for eksempel uten
+  SIM-kort), viste appen det sist kjente stedet, som kunne være flere
+  timer gammelt. Nå spør appen GPS-en etter en stund, mens været
+  allerede vises. Posisjonen blir på telefonen som før.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyene akkurat nå med satellitt:** skymåleren på SMHI-stasjonen ser

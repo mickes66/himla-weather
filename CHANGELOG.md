@@ -1,5 +1,13 @@
 # Ändringar
 
+## Kommande
+
+- **Rätt plats när nätverksplatsen inte svarar:** på telefoner där
+  platstjänsten är påslagen men inte ger någon position (till exempel
+  utan simkort) visade appen den senast kända platsen, som kunde vara
+  flera timmar gammal. Nu frågar appen GPS:en efter en stund, medan
+  vädret redan syns. Positionen stannar på telefonen som förut.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser

@@ -6,6 +6,14 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## Tulossa
+
+- **Oikea paikka, kun verkkosijainti ei vastaa:** puhelimissa, joissa
+  sijainti on päällä mutta se ei anna sijaintia (esimerkiksi ilman
+  SIM-korttia), sovellus näytti viimeksi tunnetun paikan, joka saattoi
+  olla tunteja vanha. Nyt sovellus kysyy GPS:ltä hetken kuluttua, kun
+  sää jo näkyy. Sijainti pysyy puhelimessa kuten ennenkin.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari

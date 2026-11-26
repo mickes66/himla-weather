@@ -372,18 +372,32 @@ class HimlaActivity : FlutterActivity() {
     private fun networkLocation(): Boolean =
         runCatching { manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) }.getOrDefault(false)
 
-    @Suppress("MissingPermission", "DEPRECATION")
+    @Suppress("MissingPermission")
     private fun current(patient: Boolean = false, done: (Location?) -> Unit) {
         val network = networkLocation()
-        val provider = locateProvider(providers(), network) ?: return done(last())
+        val enabled = providers()
+        val provider = locateProvider(enabled, network) ?: return done(last())
         val wait = locateTimeoutMs(patient, network)
+        ask(provider, wait) { location ->
+            if (location == null && gpsAfterNetwork(patient, provider, enabled)) {
+                // Nätverksplatsen sa ingenting: GPS:en resten av minuten.
+                ask(LocationManager.GPS_PROVIDER, PATIENT_MS - wait) { done(it ?: last()) }
+            } else {
+                done(location ?: last())
+            }
+        }
+    }
+
+    /** En position från [provider], eller null efter [wait] ms. */
+    @Suppress("MissingPermission", "DEPRECATION")
+    private fun ask(provider: String, wait: Long, done: (Location?) -> Unit) {
         val cancel = CancellationSignal()
         var finished = false
         val finish = { location: Location? ->
             if (!finished) {
                 finished = true
                 cancel.cancel()
-                done(location ?: last())
+                done(location)
             }
         }
         handler.postDelayed({ cancel.cancel(); finish(null) }, wait)
@@ -477,6 +491,16 @@ internal fun locateTimeoutMs(patient: Boolean, network: Boolean): Long =
  * fick ingen position på en hel dag (2026-11-20). Android gör GPS:ens
  * position grov om användaren bara gett ungefärlig plats.
  */
+/**
+ * GPS:en efter en tom nätverksplats, bara i kollen om telefonen flyttat
+ * sig ([patient], håller inte upp skärmen). OnePlus med LineageOS och
+ * microG utan simkort 2026-11-26: nätverksplatsen var påslagen men gav
+ * aldrig något, så appen tog telefonens senast kända position, en
+ * GPS-punkt i Strängnäs fyra timmar gammal, fast telefonen låg hemma.
+ */
+internal fun gpsAfterNetwork(patient: Boolean, provider: String, enabled: List<String>): Boolean =
+    patient && provider != LocationManager.GPS_PROVIDER && LocationManager.GPS_PROVIDER in enabled
+
 internal fun locateProvider(enabled: List<String>, network: Boolean): String? =
     if (!network && LocationManager.GPS_PROVIDER in enabled) {
         LocationManager.GPS_PROVIDER
