@@ -1,6 +1,6 @@
 # Ändringar
 
-## Kommande
+## 1.9.5-alpha (2026-11-26)
 
 - **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser
   inte ett tjockt molntäcke högt upp, så appen kunde säga halvklart

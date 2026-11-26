@@ -4,7 +4,7 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
-## Kommende
+## 1.9.5-alpha (2026-11-26)
 
 - **Skyerne lige nu med satellit:** skymåleren på SMHI-stationen ser
   ikke et tykt skydække højt oppe, så appen kunne sige delvis skyet

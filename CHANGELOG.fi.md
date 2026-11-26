@@ -6,7 +6,7 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 1.9.5-alpha (2026-11-26)
 
 - **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari
   ei näe paksua pilvikerrosta korkealla, joten sovellus saattoi sanoa
