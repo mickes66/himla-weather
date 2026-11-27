@@ -388,6 +388,8 @@
   "sumJustWet": "{kind, select, snow{Lumisade} other{Sade}} on tauonnut, mutta {kind, select, snow{muutama hiutale} other{muutama pisara}} voi vielä tulla.",
   "sumFallingNear": "{kind, select, snow{Lähistöllä sataa heikosti lunta, muutama hiutale voi tulla tännekin} sleet{Lähistöllä sataa heikosti räntää, sitä voi tulla tännekin} other{Lähistöllä sataa heikosti, muutama pisara voi tulla tännekin}}.",
   "sumDryGrey": "Harmaata mutta poutaa.",
+  "sumDryClearing": "Pilvistä nyt, mutta poutaa ja {sky, select, night{tähtikirkasta} other{aurinkoista}} {when}.",
+  "sumDryClouding": "{sky, select, night{Tähtikirkasta} other{Aurinkoista}} nyt, mutta pilvistyy {when}.",
   "repeatWeather": "sade|sate|sata;lumi|lunta|lume;kuuro;tihku;räntä",
   "repeatTimes": "illalla|iltana;yöllä|yönä;aamu;tänään",
   "repeatAllDay": "loppuvuorokauden",

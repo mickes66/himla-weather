@@ -14,6 +14,12 @@
   olla tunteja vanha. Nyt sovellus kysyy GPS:ltä hetken kuluttua, kun
   sää jo näkyy. Sijainti pysyy puhelimessa kuten ennenkin.
 
+- **Sään alla oleva lause, kun taivas muuttuu:** kun näkymässä luki
+  "Pilvistä", mutta taivas selkenisi parin tunnin päästä, lause saattoi
+  sanoa "Poutaa ja tähtikirkasta.". Nyt se kertoo molemmat, esimerkiksi
+  "Pilvistä nyt, mutta poutaa ja tähtikirkasta illalla noin klo 22." (ja
+  päinvastoin, kun pilvistyy).
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari

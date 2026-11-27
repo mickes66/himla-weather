@@ -8,6 +8,11 @@
   flera timmar gammal. Nu frågar appen GPS:en efter en stund, medan
   vädret redan syns. Positionen stannar på telefonen som förut.
 
+- **Meningen under vädret när himlen slår om:** stod det "Mulet" men
+  skulle klarna om ett par timmar kunde meningen säga "Torrt och
+  stjärnklart.". Nu säger den båda, till exempel "Mulet nu, men torrt och
+  stjärnklart ikväll runt kl. 22." (och tvärtom när det mulnar på).
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser

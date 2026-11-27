@@ -14,6 +14,12 @@
   weather is already showing. The position stays on the phone as
   before.
 
+- **The sentence under the weather when the sky changes:** when it said
+  "Cloudy" but would clear in a couple of hours, the sentence could say
+  "Dry and starry.". Now it says both, for example "Cloudy now, but dry
+  and starry this evening around 22:00." (and the other way round when
+  it clouds over).
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Clouds right now with satellite:** the ceilometer at SMHI's station

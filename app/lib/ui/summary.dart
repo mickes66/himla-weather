@@ -117,7 +117,29 @@ String _dry(List<Hour> next, DateTime now, bool Function(DateTime) night) {
     final light = hs.takeWhile((h) => !night(h.time)).toList();
     hs = light.length >= 3 ? light : hs.take(3).toList();
   }
-  final cloud = hs.map((h) => h.cloud).reduce((a, b) => a + b) / hs.length;
+  double mean(Iterable<Hour> xs) =>
+      xs.map((h) => h.cloud).reduce((a, b) => a + b) / xs.length;
+
+  // Himlen slår om: säg båda, annars stod det "Torrt och stjärnklart."
+  // under "Mulet" när det klarnade först om två timmar (2026-11-26 20:50).
+  // Omslaget ska hålla i sig (minst två timmar kvar i fönstret).
+  final nowCover = Look.coverFor(hs.first.cloud);
+  final grey = nowCover == Cover.mostly || nowCover == Cover.overcast;
+  if (grey || nowCover == Cover.clear) {
+    for (var i = 1; i <= hs.length - 2; i++) {
+      final tail = mean(hs.skip(i));
+      final turned = grey
+          ? hs[i].cloud < 25 && tail < 25
+          : hs[i].cloud >= 65 && tail >= 65;
+      if (!turned) continue;
+      final when = _when(hs[i].time, now);
+      return grey
+          ? tr.sumDryClearing(night(hs[i].time) ? 'night' : 'day', when)
+          : tr.sumDryClouding(dark ? 'night' : 'day', when);
+    }
+  }
+
+  final cloud = mean(hs);
   return switch (Look.coverFor(cloud)) {
     Cover.clear => dark ? tr.sumDryStarry : tr.sumDrySunny,
     Cover.partly => tr.sumDryPartly,

@@ -2034,6 +2034,30 @@
   "@sumDryGrey": {
     "description": "Uppehåll, mulet."
   },
+  "sumDryClearing": "Mulet nu, men torrt och {sky, select, night{stjärnklart} other{soligt}} {when}.",
+  "@sumDryClearing": {
+    "description": "Uppehåll, mulet nu men klart om några timmar (sky: night/day för den klara timmen).",
+    "placeholders": {
+      "sky": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumDryClouding": "{sky, select, night{Stjärnklart} other{Sol}} nu, men det mulnar på {when}.",
+  "@sumDryClouding": {
+    "description": "Uppehåll, klart nu men mulet om några timmar (sky: night/day just nu).",
+    "placeholders": {
+      "sky": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "repeatWeather": "regn;snö;skur;dugg",
   "@repeatWeather": {
     "description": "Inte en text som visas: ordstammar för väder i sammanfattningen, grupper skilda med ; och alternativ i samma grupp med |. Tipset hoppas över när det nämner samma väder vid samma tid som första meningen."

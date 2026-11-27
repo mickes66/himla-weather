@@ -2432,6 +2432,18 @@ abstract class AppLocalizations {
   /// **'Grått men torrt.'**
   String get sumDryGrey;
 
+  /// Uppehåll, mulet nu men klart om några timmar (sky: night/day för den klara timmen).
+  ///
+  /// In sv, this message translates to:
+  /// **'Mulet nu, men torrt och {sky, select, night{stjärnklart} other{soligt}} {when}.'**
+  String sumDryClearing(String sky, String when);
+
+  /// Uppehåll, klart nu men mulet om några timmar (sky: night/day just nu).
+  ///
+  /// In sv, this message translates to:
+  /// **'{sky, select, night{Stjärnklart} other{Sol}} nu, men det mulnar på {when}.'**
+  String sumDryClouding(String sky, String when);
+
   /// Inte en text som visas: ordstammar för väder i sammanfattningen, grupper skilda med ; och alternativ i samma grupp med |. Tipset hoppas över när det nämner samma väder vid samma tid som första meningen.
   ///
   /// In sv, this message translates to:

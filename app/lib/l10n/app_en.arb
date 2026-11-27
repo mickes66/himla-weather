@@ -388,6 +388,8 @@
   "sumJustWet": "A break after the {kind, select, snow{snow} other{rain}}, but {kind, select, snow{a few flakes} other{a few drops}} may still fall.",
   "sumFallingNear": "{kind, select, snow{Light snow nearby, a few flakes may fall here too} sleet{Light sleet nearby, a little may fall here too} other{Light rain nearby, a few drops may fall here too}}.",
   "sumDryGrey": "Grey but dry.",
+  "sumDryClearing": "Cloudy now, but dry and {sky, select, night{starry} other{sunny}} {when}.",
+  "sumDryClouding": "{sky, select, night{Clear} other{Sunny}} now, but clouding over {when}.",
   "repeatWeather": "rain;snow;shower;drizzle;sleet",
   "repeatTimes": "evening|tonight;overnight;morning;today",
   "repeatAllDay": "rest of the day",

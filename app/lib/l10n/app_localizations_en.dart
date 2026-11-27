@@ -1507,6 +1507,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sumDryGrey => 'Grey but dry.';
 
   @override
+  String sumDryClearing(String sky, String when) {
+    String _temp0 = intl.Intl.selectLogic(sky, {
+      'night': 'starry',
+      'other': 'sunny',
+    });
+    return 'Cloudy now, but dry and $_temp0 $when.';
+  }
+
+  @override
+  String sumDryClouding(String sky, String when) {
+    String _temp0 = intl.Intl.selectLogic(sky, {
+      'night': 'Clear',
+      'other': 'Sunny',
+    });
+    return '$_temp0 now, but clouding over $when.';
+  }
+
+  @override
   String get repeatWeather => 'rain;snow;shower;drizzle;sleet';
 
   @override

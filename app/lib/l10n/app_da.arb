@@ -388,6 +388,8 @@
   "sumJustWet": "Ophold efter {kind, select, snow{sneen} other{regnen}}, men {kind, select, snow{et par fnug} other{et par dråber}} kan komme.",
   "sumFallingNear": "{kind, select, snow{Let sne i nærheden, et par fnug kan også komme her} sleet{Let slud i nærheden, lidt kan også komme her} other{Let regn i nærheden, et par dråber kan også komme her}}.",
   "sumDryGrey": "Gråt, men tørt.",
+  "sumDryClearing": "Overskyet nu, men tørt og {sky, select, night{stjerneklart} other{solrigt}} {when}.",
+  "sumDryClouding": "{sky, select, night{Stjerneklart} other{Sol}} nu, men det bliver overskyet {when}.",
   "repeatWeather": "regn;sne;byge;støvregn;slud",
   "repeatTimes": "aften;nat;morgen;i dag",
   "repeatAllDay": "resten af døgnet",

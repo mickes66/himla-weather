@@ -827,4 +827,64 @@ void main() {
       startsWith(tr.sumDryStarry),
     );
   });
+
+  List<Hour> clouds(List<double> cs, DateTime from) => [
+    for (final (i, h) in hours([], from: from).indexed)
+      Hour(
+        time: h.time,
+        models: 13,
+        temperature: -3,
+        tempLow: -4,
+        tempHigh: -2,
+        precipitation: 0,
+        rainChance: 0,
+        wind: 2,
+        gusts: 4,
+        windFrom: 0,
+        cloud: i < cs.length ? cs[i] : 0.0,
+        snowShare: 0,
+      ),
+  ];
+
+  test('mulet nu, klart senare ikväll: säg båda (2026-11-26 20:50)', () {
+    // Nu-timmen 100 % (stationen), 21 halvklart, sedan klart: snittet blev
+    // "klart" och det stod "Torrt och stjärnklart." under "Mulet".
+    final hs = clouds([100, 40, 5, 5, 5, 5], DateTime(2026, 11, 26, 20));
+    bool night(DateTime t) => t.hour >= 16 || t.hour < 8;
+    expect(
+      summary(hs, DateTime(2026, 11, 26, 20, 50), isNight: night),
+      startsWith('Mulet nu, men torrt och stjärnklart inom kort.'),
+    );
+    expect(
+      summary(hs, DateTime(2026, 11, 26, 20, 10), isNight: night),
+      startsWith('Mulet nu, men torrt och stjärnklart ikväll runt kl. 22.'),
+    );
+  });
+
+  test('sol nu, mulnar på i eftermiddag', () {
+    final hs = clouds([5, 10, 80, 95, 95, 95], DateTime(2026, 11, 26, 10));
+    expect(
+      summary(hs, DateTime(2026, 11, 26, 10, 5), isNight: (t) => t.hour >= 16),
+      startsWith('Sol nu, men det mulnar på i eftermiddag runt kl. 12.'),
+    );
+  });
+
+  test('kort glimt av klart räknas inte som omslag', () {
+    final hs = clouds([
+      100,
+      100,
+      100,
+      100,
+      10,
+      100,
+    ], DateTime(2026, 11, 26, 20));
+    expect(
+      summary(
+        hs,
+        DateTime(2026, 11, 26, 20, 50),
+        isNight: (t) => t.hour >= 16 || t.hour < 8,
+      ),
+      startsWith(tr.sumDryGrey),
+    );
+  });
 }

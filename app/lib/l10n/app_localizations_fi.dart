@@ -1507,6 +1507,24 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sumDryGrey => 'Harmaata mutta poutaa.';
 
   @override
+  String sumDryClearing(String sky, String when) {
+    String _temp0 = intl.Intl.selectLogic(sky, {
+      'night': 'tähtikirkasta',
+      'other': 'aurinkoista',
+    });
+    return 'Pilvistä nyt, mutta poutaa ja $_temp0 $when.';
+  }
+
+  @override
+  String sumDryClouding(String sky, String when) {
+    String _temp0 = intl.Intl.selectLogic(sky, {
+      'night': 'Tähtikirkasta',
+      'other': 'Aurinkoista',
+    });
+    return '$_temp0 nyt, mutta pilvistyy $when.';
+  }
+
+  @override
   String get repeatWeather =>
       'sade|sate|sata;lumi|lunta|lume;kuuro;tihku;räntä';
 

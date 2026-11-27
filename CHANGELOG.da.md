@@ -13,6 +13,12 @@
   stykke tid, mens vejret allerede vises. Positionen bliver på
   telefonen som før.
 
+- **Sætningen under vejret, når himlen skifter:** stod der "Overskyet",
+  men skulle det klare op om et par timer, kunne sætningen sige "Tørt og
+  stjerneklart.". Nu siger den begge dele, for eksempel "Overskyet nu,
+  men tørt og stjerneklart i aften omkring kl. 22." (og omvendt, når det
+  bliver overskyet).
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyerne lige nu med satellit:** skymåleren på SMHI-stationen ser

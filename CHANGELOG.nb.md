@@ -12,6 +12,12 @@
   timer gammelt. Nå spør appen GPS-en etter en stund, mens været
   allerede vises. Posisjonen blir på telefonen som før.
 
+- **Setningen under været når himmelen skifter:** sto det "Overskyet",
+  men skulle klarne om et par timer, kunne setningen si "Tørt og
+  stjerneklart.". Nå sier den begge deler, for eksempel "Overskyet nå,
+  men tørt og stjerneklart i kveld rundt kl. 22." (og omvendt når det
+  blir overskyet).
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyene akkurat nå med satellitt:** skymåleren på SMHI-stasjonen ser
