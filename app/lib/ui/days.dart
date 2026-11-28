@@ -225,10 +225,10 @@ class _Periods extends StatelessWidget {
         if (h.time.hour >= from && h.time.hour < to) h,
     ];
     final parts = [
-      (tr.setDailyMorning, between(day.hours, 6, 12)),
-      (tr.setDailyMidday, between(day.hours, 12, 18)),
-      (tr.setDailyEvening, between(day.hours, 18, 24)),
-      (tr.night, between(nextDay?.hours ?? const [], 0, 6)),
+      (tr.setDailyMorning, between(day.hours, 6, 12), true),
+      (tr.setDailyMidday, between(day.hours, 12, 18), true),
+      (tr.setDailyEvening, between(day.hours, 18, 24), false),
+      (tr.night, between(nextDay?.hours ?? const [], 0, 6), false),
     ].where((part) => part.$2.isNotEmpty);
     final label = TextStyle(
       fontFamily: 'Nunito',
@@ -238,12 +238,18 @@ class _Periods extends StatelessWidget {
     );
     return Row(
       children: [
-        for (final (name, hs) in parts)
+        for (final (name, hs, daySide) in parts)
           Expanded(
             child: Builder(
               builder: (context) {
-                final mid = hs[hs.length ~/ 2].time;
-                final look = Look.period(hs, night: sunFor(mid).isNight(mid));
+                final look = Look.period(
+                  hs,
+                  night: periodIsNight(
+                    [for (final h in hs) h.time],
+                    sunFor,
+                    daySide: daySide,
+                  ),
+                );
                 final temp =
                     hs.fold(0.0, (a, h) => a + h.temperature) / hs.length;
                 final rain = hs.map((h) => h.rainChance).reduce(max);

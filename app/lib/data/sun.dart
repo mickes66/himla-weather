@@ -22,6 +22,20 @@ class SunTimes {
       rise != null && set != null ? set!.difference(rise!) : null;
 }
 
+/// Ska en del av dygnet ritas som natt? Förmiddag och eftermiddag
+/// ([daySide]) är dag om solen är uppe någon av timmarna, så en klar
+/// vintereftermiddag får sol fast mittimmen (15) redan är mörk. Kväll och
+/// natt följer mittimmen: en kväll är dag bara om solen är uppe till nio.
+bool periodIsNight(
+  List<DateTime> hours,
+  SunTimes Function(DateTime) sunFor, {
+  required bool daySide,
+}) {
+  if (daySide) return hours.every((t) => sunFor(t).isNight(t));
+  final mid = hours[hours.length ~/ 2];
+  return sunFor(mid).isNight(mid);
+}
+
 double _rad(double d) => d * pi / 180;
 double _deg(double r) => r * 180 / pi;
 double _wrap(double x, double m) => ((x % m) + m) % m;

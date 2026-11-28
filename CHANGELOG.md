@@ -13,6 +13,12 @@
   stjärnklart.". Nu säger den båda, till exempel "Mulet nu, men torrt och
   stjärnklart ikväll runt kl. 22." (och tvärtom när det mulnar på).
 
+- **Sol på klara vintereftermiddagar:** i dygnen längre fram, delade i
+  förmiddag, eftermiddag, kväll och natt, fick eftermiddagen en måne när
+  solen gick ner före kl. 15, fast det var ljust halva eftermiddagen. Nu
+  får förmiddag och eftermiddag sol om solen är uppe någon gång under
+  dem. Kvällen har sol som förut bara om solen är uppe till kl. 21.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser

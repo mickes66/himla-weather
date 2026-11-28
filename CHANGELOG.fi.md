@@ -20,6 +20,13 @@
   "Pilvistä nyt, mutta poutaa ja tähtikirkasta illalla noin klo 22." (ja
   päinvastoin, kun pilvistyy).
 
+- **Aurinko kirkkaina talvi-iltapäivinä:** tulevissa vuorokausissa,
+  jotka on jaettu aamupäivään, iltapäivään, iltaan ja yöhön, iltapäivä
+  sai kuun, kun aurinko laski ennen klo 15, vaikka puolet iltapäivästä
+  oli valoisaa. Nyt aamupäivä ja iltapäivä saavat auringon, jos aurinko
+  on ylhäällä jossain vaiheessa niiden aikana. Ilta saa auringon
+  edelleen vain, jos aurinko on ylhäällä klo 21 asti.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari

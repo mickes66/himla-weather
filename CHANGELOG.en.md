@@ -20,6 +20,13 @@
   and starry this evening around 22:00." (and the other way round when
   it clouds over).
 
+- **Sun on clear winter afternoons:** in the days further ahead, split
+  into morning, afternoon, evening and night, the afternoon showed a
+  moon when the sun set before 15:00, although it was light for half the
+  afternoon. Now morning and afternoon show a sun if the sun is up at
+  some point during them. The evening still shows a sun only if the sun
+  is up until 21:00.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Clouds right now with satellite:** the ceilometer at SMHI's station

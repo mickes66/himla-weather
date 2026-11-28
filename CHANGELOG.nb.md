@@ -18,6 +18,12 @@
   men tørt og stjerneklart i kveld rundt kl. 22." (og omvendt når det
   blir overskyet).
 
+- **Sol på klare vinterettermiddager:** i døgnene lenger fram, delt i
+  formiddag, ettermiddag, kveld og natt, fikk ettermiddagen en måne når
+  sola gikk ned før kl. 15, selv om det var lyst halve ettermiddagen. Nå
+  får formiddag og ettermiddag sol hvis sola er oppe en gang i løpet av
+  dem. Kvelden har sol som før bare hvis sola er oppe til kl. 21.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyene akkurat nå med satellitt:** skymåleren på SMHI-stasjonen ser
