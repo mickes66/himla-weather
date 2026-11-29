@@ -18,7 +18,7 @@ How to build, test and find your way around the code. The code comments are in S
 
 ## Requirements
 
-- Flutter 3.47 (stable) and the Android SDK
+- Flutter 3.47 (stable; the exact version is pinned in `app/.fvmrc`) and the Android SDK
 - JDK 17
 - Node.js, only for `worker/`
 - For the spelling test (optional, skipped if missing): Hunspell with Norwegian and Danish dictionaries, and Voikko for Finnish
