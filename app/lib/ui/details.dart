@@ -278,7 +278,11 @@ class UvBlock extends StatelessWidget {
         if (e.value >= 2.5) e.key,
     ];
     final String text;
-    if (strong.isEmpty) {
+    if (peak < 0.5) {
+      // Polarnatten: en tiondel diffust ljus mitt på dagen, ingen sol. Förut
+      // "högst runt kl. 9 imorgon" i Tromsø (AI-testrundan 2026-11-29).
+      text = tr.uvNoSun;
+    } else if (strong.isEmpty) {
       final top = hours.firstWhere((e) => e.value == peak).key;
       text = tr.uvPeakNoProtection(clockHour(top.hour), day);
     } else {

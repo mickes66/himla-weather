@@ -271,7 +271,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _warnings = const [];
     });
     _target().then((p) {
-      if (mounted) _update(p);
+      if (!mounted) return;
+      // En annan ort: inte den förra ortens väder under det nya namnet medan
+      // det nya hämtas (Berlins väder under "München", AI-testrundan
+      // 2026-11-29). Laddningen visas i stället.
+      final f = _forecast;
+      if (f != null && kmBetween(Position(f.lat, f.lon), p) > 5) {
+        setState(() => _forecast = null);
+      }
+      _update(p);
     });
   }
 

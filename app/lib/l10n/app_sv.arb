@@ -1625,7 +1625,7 @@
   "@night": {
     "description": "Del av dygnet."
   },
-  "daySpoken": "{day}: {weather}, högst {high} grader, lägst {low}, regnrisk {rain} procent",
+  "daySpoken": "{day}: {weather}, högst {high}, lägst {low}, regnrisk {rain} procent",
   "@daySpoken": {
     "description": "Skärmläsaren.",
     "placeholders": {
@@ -1636,17 +1636,17 @@
         "type": "String"
       },
       "high": {
-        "type": "int"
+        "type": "String"
       },
       "low": {
-        "type": "int"
+        "type": "String"
       },
       "rain": {
         "type": "int"
       }
     }
   },
-  "partSpoken": "{part}: {weather}, {temp} grader, regnrisk {rain} procent",
+  "partSpoken": "{part}: {weather}, {temp}, regnrisk {rain} procent",
   "@partSpoken": {
     "description": "Skärmläsaren.",
     "placeholders": {
@@ -1657,7 +1657,7 @@
         "type": "String"
       },
       "temp": {
-        "type": "int"
+        "type": "String"
       },
       "rain": {
         "type": "int"
@@ -1784,7 +1784,7 @@
   "@msSpoken": {
     "description": "Skärmläsaren."
   },
-  "hourSpoken": "Klockan {hour}, {temp} grader, regnrisk {rain} procent, vind {wind}",
+  "hourSpoken": "Klockan {hour}, {temp}, regnrisk {rain} procent, vind {wind}",
   "@hourSpoken": {
     "description": "Skärmläsaren.",
     "placeholders": {
@@ -1792,7 +1792,7 @@
         "type": "int"
       },
       "temp": {
-        "type": "int"
+        "type": "String"
       },
       "rain": {
         "type": "int"
@@ -1802,7 +1802,7 @@
       }
     }
   },
-  "hourSpokenRain": "Klockan {hour}, {temp} grader, {mm} millimeter, regnrisk {rain} procent, vind {wind}",
+  "hourSpokenRain": "Klockan {hour}, {temp}, {mm} millimeter, regnrisk {rain} procent, vind {wind}",
   "@hourSpokenRain": {
     "description": "Skärmläsaren.",
     "placeholders": {
@@ -1810,7 +1810,7 @@
         "type": "int"
       },
       "temp": {
-        "type": "int"
+        "type": "String"
       },
       "mm": {
         "type": "String"
@@ -1821,6 +1821,14 @@
       "wind": {
         "type": "String"
       }
+    }
+  },
+  "degreesSpoken": "{count, plural, =1{{value} grad} other{{value} grader}}",
+  "@degreesSpoken": {
+    "description": "Skärmläsaren: en temperatur med rätt böjning (1 grad, 2 grader). count är beloppet utan tecken, value talet som det läses.",
+    "placeholders": {
+      "count": {"type": "int"},
+      "value": {"type": "String"}
     }
   },
   "compassNorth": "N",

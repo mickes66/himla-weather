@@ -25,6 +25,18 @@ void main() {
     }
   });
 
+  // Engelska: samma "04:00" i meningarna som i övriga klockslag (förut
+  // "4:00" och "09:00" på samma skärm, AI-testrundan 2026-11-29).
+  test('timmen i en mening per språk', () {
+    final want = {'sv': '4', 'en': '04:00', 'da': '4', 'nb': '4', 'fi': '4'};
+    for (final MapEntry(key: lang, value: hour) in want.entries) {
+      Language.force(lang);
+      expect(clockHour(4), hour, reason: lang);
+    }
+    Language.force('en', clock: ClockFormat.h12);
+    expect(clockHour(16), '4\u00A0PM');
+  });
+
   test('långt datum med punkt på norska, danska och finska', () {
     final t = DateTime(2026, 11, 8);
     final want = {

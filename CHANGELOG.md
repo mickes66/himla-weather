@@ -52,6 +52,14 @@
   är lättare att träffa (minst 48 dp), och brytarna för dagens väder har
   namn för skärmläsaren.
 
+- **Mörkertid och fler småsaker från testrundan:** i polarnatten (till
+  exempel Tromsø i december) fick dygnen i listan sol som ikon och
+  UV-rutan en topptid fast solen inte går upp; nu måne och "ingen sol att
+  tala om". Byter du till en sparad ort långt bort visas inte längre den
+  förra ortens väder under det nya namnet medan det nya hämtas.
+  Skärmläsaren säger "1 grad" i stället för "1 grader", och på engelska
+  står klockslagen som "04:00" överallt.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser

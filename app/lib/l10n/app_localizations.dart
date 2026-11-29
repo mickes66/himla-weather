@@ -2135,14 +2135,20 @@ abstract class AppLocalizations {
   /// Skärmläsaren.
   ///
   /// In sv, this message translates to:
-  /// **'{day}: {weather}, högst {high} grader, lägst {low}, regnrisk {rain} procent'**
-  String daySpoken(String day, String weather, int high, int low, int rain);
+  /// **'{day}: {weather}, högst {high}, lägst {low}, regnrisk {rain} procent'**
+  String daySpoken(
+    String day,
+    String weather,
+    String high,
+    String low,
+    int rain,
+  );
 
   /// Skärmläsaren.
   ///
   /// In sv, this message translates to:
-  /// **'{part}: {weather}, {temp} grader, regnrisk {rain} procent'**
-  String partSpoken(String part, String weather, int temp, int rain);
+  /// **'{part}: {weather}, {temp}, regnrisk {rain} procent'**
+  String partSpoken(String part, String weather, String temp, int rain);
 
   /// SMHI:s nivå.
   ///
@@ -2267,14 +2273,26 @@ abstract class AppLocalizations {
   /// Skärmläsaren.
   ///
   /// In sv, this message translates to:
-  /// **'Klockan {hour}, {temp} grader, regnrisk {rain} procent, vind {wind}'**
-  String hourSpoken(int hour, int temp, int rain, String wind);
+  /// **'Klockan {hour}, {temp}, regnrisk {rain} procent, vind {wind}'**
+  String hourSpoken(int hour, String temp, int rain, String wind);
 
   /// Skärmläsaren.
   ///
   /// In sv, this message translates to:
-  /// **'Klockan {hour}, {temp} grader, {mm} millimeter, regnrisk {rain} procent, vind {wind}'**
-  String hourSpokenRain(int hour, int temp, String mm, int rain, String wind);
+  /// **'Klockan {hour}, {temp}, {mm} millimeter, regnrisk {rain} procent, vind {wind}'**
+  String hourSpokenRain(
+    int hour,
+    String temp,
+    String mm,
+    int rain,
+    String wind,
+  );
+
+  /// Skärmläsaren: en temperatur med rätt böjning (1 grad, 2 grader). count är beloppet utan tecken, value talet som det läses.
+  ///
+  /// In sv, this message translates to:
+  /// **'{count, plural, =1{{value} grad} other{{value} grader}}'**
+  String degreesSpoken(int count, String value);
 
   /// Väderstreck, en bokstav.
   ///

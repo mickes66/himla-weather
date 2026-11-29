@@ -61,6 +61,14 @@
   48 dp), and the switches for the daily weather have names for the screen
   reader.
 
+- **Polar night and more small things from the test round:** in the
+  polar night (for example Tromsø in December) the days in the list got a
+  sun icon and the UV tile a peak hour although the sun doesn't rise; now
+  a moon and "no sun to speak of". Switching to a saved place far away no
+  longer shows the previous place's weather under the new name while the
+  new one loads. The screen reader says "1 degree" instead of "1
+  degrees", and times read "04:00" everywhere.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Clouds right now with satellite:** the ceilometer at SMHI's station

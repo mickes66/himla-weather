@@ -87,10 +87,12 @@ class Look {
   }
 
   /// Dagen (molnen 06–18, regnet 06–20): under 1 mm räknas som uppehåll,
-  /// under 4 mm som lätt.
-  factory Look.day(Day d) => Look(
+  /// under 4 mm som lätt. [night]: polarnatt, solen går inte upp alls; då
+  /// måne i stället för sol (mørketid i Tromsø, AI-testrundan 2026-11-29).
+  factory Look.day(Day d, {bool night = false}) => Look(
     coverFor(d.cloud),
     _fall(d.precipitation, 4, rainDay, d.snowShare),
+    night: night,
     thunder: d.thunderShare >= 0.3,
   );
 

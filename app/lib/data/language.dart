@@ -122,6 +122,10 @@ abstract final class Language {
 /// Appens texter på det språk som gäller.
 AppLocalizations get tr => Language._tr;
 
+/// En temperatur för skärmläsaren med rätt böjning: "1 grad", "−1 grad",
+/// "2 grader" (förut "1 grader").
+String spokenDegrees(int n) => tr.degreesSpoken(n.abs(), '$n');
+
 /// Ett tal med [digits] decimaler på språkets sätt ("2,5" eller "2.5").
 String dec(num v, [int digits = 1]) => NumberFormat.decimalPatternDigits(
   locale: Language.current,
@@ -175,9 +179,13 @@ String longDate(DateTime t) => DateFormat(
 String _nbsp(String s) => s.replaceAll(' ', '\u00A0');
 
 /// Timmen i en mening: "15" (svenska "kl. 15"), "15:00" eller "3 PM".
-String clockHour(int h) => Language.use24
-    ? tr.clockHour(h)
-    : _nbsp(DateFormat('h a').format(DateTime(2000, 1, 1, h)));
+/// Engelska med 24 timmar som övriga klockslag, "04:00": förut stod "4:00"
+/// och "09:00" på samma skärm (AI-testrundan 2026-11-29).
+String clockHour(int h) => !Language.use24
+    ? _nbsp(DateFormat('h a').format(DateTime(2000, 1, 1, h)))
+    : Language.current == 'en'
+    ? hhmm(DateTime(2000, 1, 1, h))
+    : tr.clockHour(h);
 
 /// Som DateFormat för klockslag, så att `_clock.format(t)` fungerar som förut.
 class Clock {

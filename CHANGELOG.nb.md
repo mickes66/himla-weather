@@ -57,6 +57,13 @@
   lettere å treffe (minst 48 dp), og bryterne for dagens vær har navn for
   skjermleseren.
 
+- **Mørketid og flere småting fra testrunden:** i mørketiden (for
+  eksempel Tromsø i desember) fikk dagene i listen sol som ikon og
+  UV-ruten et toppunkt selv om solen ikke står opp; nå måne og «ingen sol
+  å snakke om». Bytter du til et lagret sted langt unna, vises ikke
+  lenger været for det forrige stedet under det nye navnet mens det nye
+  hentes. Skjermleseren sier «1 grad» i stedet for «1 grader».
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyene akkurat nå med satellitt:** skymåleren på SMHI-stasjonen ser

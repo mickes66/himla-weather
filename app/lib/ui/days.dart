@@ -87,9 +87,9 @@ class _DaysListState extends State<DaysList> {
           Semantics(
             label: tr.daySpoken(
               dayName(d.date, widget.now),
-              Look.day(d).text,
-              d.high.round(),
-              d.low.round(),
+              Look.day(d, night: widget.sunFor(d.date).polarNight).text,
+              spokenDegrees(d.high.round()),
+              spokenDegrees(d.low.round()),
               rainPercent(d.rainChance),
             ),
             button: true,
@@ -119,7 +119,10 @@ class _DaysListState extends State<DaysList> {
                           ),
                         ),
                       ),
-                      WeatherIcon(Look.day(d), size: 44),
+                      WeatherIcon(
+                        Look.day(d, night: widget.sunFor(d.date).polarNight),
+                        size: 44,
+                      ),
                       SizedBox(
                         width: 44,
                         child: Text(
@@ -267,7 +270,7 @@ class _Periods extends StatelessWidget {
                   label: tr.partSpoken(
                     name,
                     look.text,
-                    temp.round(),
+                    spokenDegrees(temp.round()),
                     rainPercent(rain),
                   ),
                   excludeSemantics: true,

@@ -668,7 +668,7 @@ void main() {
       List<double> at(int i) => [for (var j = 0; j <= i; j++) j == i ? 1 : 0];
       expect(
         summary(hours(at(11)), now),
-        'Rain arrives overnight around 3:00, about 1 mm. '
+        'Rain arrives overnight around 03:00, about 1 mm. '
         'Most of it falls while you sleep.',
       );
       expect(

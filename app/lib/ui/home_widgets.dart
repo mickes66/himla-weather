@@ -144,7 +144,7 @@ Future<void> updateHomeWidgets({
         ])
           {
             'date': _ms(d.date),
-            ..._look(Look.day(d)),
+            ..._look(Look.day(d, night: sunFor(d.date).polarNight)),
             'lo': d.low,
             'hi': d.high,
             'mm': d.precipitation,

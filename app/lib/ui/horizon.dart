@@ -93,14 +93,14 @@ class _HorizonStripState extends State<HorizonStrip> {
             label: h.precipitation >= rainHour
                 ? tr.hourSpokenRain(
                     h.time.hour,
-                    h.temperature.round(),
+                    spokenDegrees(h.temperature.round()),
                     dec(h.precipitation),
                     rainPercent(h.rainChance),
                     '${windValue(h.wind)} $windUnitSpoken',
                   )
                 : tr.hourSpoken(
                     h.time.hour,
-                    h.temperature.round(),
+                    spokenDegrees(h.temperature.round()),
                     rainPercent(h.rainChance),
                     '${windValue(h.wind)} $windUnitSpoken',
                   ),

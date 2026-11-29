@@ -1236,13 +1236,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get night => 'Natt';
 
   @override
-  String daySpoken(String day, String weather, int high, int low, int rain) {
-    return '$day: $weather, högst $high grader, lägst $low, regnrisk $rain procent';
+  String daySpoken(
+    String day,
+    String weather,
+    String high,
+    String low,
+    int rain,
+  ) {
+    return '$day: $weather, högst $high, lägst $low, regnrisk $rain procent';
   }
 
   @override
-  String partSpoken(String part, String weather, int temp, int rain) {
-    return '$part: $weather, $temp grader, regnrisk $rain procent';
+  String partSpoken(String part, String weather, String temp, int rain) {
+    return '$part: $weather, $temp, regnrisk $rain procent';
   }
 
   @override
@@ -1327,13 +1333,30 @@ class AppLocalizationsSv extends AppLocalizations {
   String get msSpoken => 'meter per sekund';
 
   @override
-  String hourSpoken(int hour, int temp, int rain, String wind) {
-    return 'Klockan $hour, $temp grader, regnrisk $rain procent, vind $wind';
+  String hourSpoken(int hour, String temp, int rain, String wind) {
+    return 'Klockan $hour, $temp, regnrisk $rain procent, vind $wind';
   }
 
   @override
-  String hourSpokenRain(int hour, int temp, String mm, int rain, String wind) {
-    return 'Klockan $hour, $temp grader, $mm millimeter, regnrisk $rain procent, vind $wind';
+  String hourSpokenRain(
+    int hour,
+    String temp,
+    String mm,
+    int rain,
+    String wind,
+  ) {
+    return 'Klockan $hour, $temp, $mm millimeter, regnrisk $rain procent, vind $wind';
+  }
+
+  @override
+  String degreesSpoken(int count, String value) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$value grader',
+      one: '$value grad',
+    );
+    return '$_temp0';
   }
 
   @override

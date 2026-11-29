@@ -59,6 +59,13 @@
   knapperne nederst er lettere at ramme (mindst 48 dp), og kontakterne
   til dagens vejr har navne til skærmlæseren.
 
+- **Mørketid og flere småting fra testrunden:** i polarnatten (for
+  eksempel Tromsø i december) fik dagene i listen sol som ikon og
+  UV-feltet et toppunkt, selvom solen ikke står op; nu måne og »ingen sol
+  at tale om«. Skifter du til et gemt sted langt væk, vises vejret for
+  det forrige sted ikke længere under det nye navn, mens det nye hentes.
+  Skærmlæseren siger »1 grad« i stedet for »1 grader«.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyerne lige nu med satellit:** skymåleren på SMHI-stationen ser

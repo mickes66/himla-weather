@@ -61,6 +61,13 @@
   painikkeet alhaalla on helpompi osua (vähintään 48 dp), ja päivän sään
   kytkimillä on nimet ruudunlukijalle.
 
+- **Kaamos ja muita pieniä asioita testikierrokselta:** kaamoksessa
+  (esimerkiksi Tromssassa joulukuussa) päivien listassa oli aurinko ja
+  UV-ruudussa huippuhetki, vaikka aurinko ei nouse; nyt kuu ja "ei
+  mainittavasti aurinkoa". Kun vaihdat kauas tallennettuun paikkaan,
+  edellisen paikan säätä ei enää näytetä uuden nimen alla, kun uutta
+  haetaan. Ruudunlukija sanoo "1 aste" eikä "1 astetta".
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari
