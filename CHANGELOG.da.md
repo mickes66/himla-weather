@@ -26,6 +26,12 @@
   på et tidspunkt i løbet af dem. Aftenen har som før kun sol, hvis
   solen er oppe til kl. 21.
 
+- **Menuen på lave skærme:** på en foldbar telefon som Pixel Fold, eller
+  en telefon på tværs, var der ikke plads til menuen, og de sidste
+  rækker (for eksempel Om Himla Vejr) kunne ikke nås. Nu tager menuen
+  den højde, den har brug for, og kan rulles, når skærmen stadig er for
+  lav.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyerne lige nu med satellit:** skymåleren på SMHI-stationen ser

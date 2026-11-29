@@ -24,6 +24,11 @@
   får formiddag og ettermiddag sol hvis sola er oppe en gang i løpet av
   dem. Kvelden har sol som før bare hvis sola er oppe til kl. 21.
 
+- **Menyen på lave skjermer:** på en sammenleggbar telefon som Pixel
+  Fold, eller en telefon på tvers, fikk ikke menyen plass, og de siste
+  radene (for eksempel Om Himla Vær) kunne ikke nås. Nå tar menyen den
+  høyden den trenger, og den kan rulles når skjermen likevel er for lav.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyene akkurat nå med satellitt:** skymåleren på SMHI-stasjonen ser

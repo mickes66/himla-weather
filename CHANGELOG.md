@@ -19,6 +19,11 @@
   får förmiddag och eftermiddag sol om solen är uppe någon gång under
   dem. Kvällen har sol som förut bara om solen är uppe till kl. 21.
 
+- **Menyn på låga skärmar:** på en vikbar telefon som Pixel Fold, eller
+  en telefon på tvären, fick menyn inte plats och de sista raderna (till
+  exempel Om Himla Väder) gick inte att nå. Nu tar menyn den höjd den
+  behöver och går att rulla när skärmen ändå är för låg.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser

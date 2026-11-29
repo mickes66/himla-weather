@@ -338,11 +338,15 @@ class MenuButton extends StatelessWidget {
       context: context,
       backgroundColor: sheet,
       showDragHandle: true,
+      // Annars får arket bara 9/16 av höjden, och på låga skärmar (Fold,
+      // liggande) klipptes Hjälp och Om bort. Nu får det ta höjden det
+      // behöver och rullar när inte ens hela skärmen räcker.
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       builder: (context) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,

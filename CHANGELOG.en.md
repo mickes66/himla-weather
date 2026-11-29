@@ -27,6 +27,11 @@
   some point during them. The evening still shows a sun only if the sun
   is up until 21:00.
 
+- **The menu on short screens:** on a foldable like the Pixel Fold, or a
+  phone turned sideways, the menu didn't fit and the last rows (such as
+  About Himla Weather) couldn't be reached. Now the menu takes the height
+  it needs and scrolls when the screen is still too short.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Clouds right now with satellite:** the ceilometer at SMHI's station

@@ -27,6 +27,12 @@
   on ylhäällä jossain vaiheessa niiden aikana. Ilta saa auringon
   edelleen vain, jos aurinko on ylhäällä klo 21 asti.
 
+- **Valikko matalilla näytöillä:** taittuvassa puhelimessa, kuten Pixel
+  Foldissa, tai vaakasuuntaisessa puhelimessa valikko ei mahtunut
+  näytölle, eikä viimeisiin riveihin (esimerkiksi Tietoja sovelluksesta)
+  päässyt. Nyt valikko saa tarvitsemansa korkeuden ja sitä voi vierittää,
+  jos näyttö on silti liian matala.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari
