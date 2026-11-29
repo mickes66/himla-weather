@@ -33,6 +33,14 @@
   päässyt. Nyt valikko saa tarvitsemansa korkeuden ja sitä voi vierittää,
   jos näyttö on silti liian matala.
 
+- **Suurin tekstikoko:** kun puhelimen teksti oli 200 % pienessä
+  puhelimessa, tuntinauha valui yli, päivien alin lämpötila leikkautui ja
+  sanat katkesivat keskeltä. Nyt tuntinauha ja päivät kasvavat 130 %:iin
+  asti ja tekevät tilaa tekstille, aloitusnäytön ruudut ovat allekkain
+  eivätkä kaksittain, tuulikiekko kasvaa tekstin mukana, ja sana, joka ei
+  mahdu, pienenee hieman katkeamisen sijaan. Tervetulokortti häivyttyy
+  alareunasta, kun vieritettävää on lisää.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari

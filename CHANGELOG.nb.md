@@ -29,6 +29,14 @@
   radene (for eksempel Om Himla Vær) kunne ikke nås. Nå tar menyen den
   høyden den trenger, og den kan rulles når skjermen likevel er for lav.
 
+- **Den største tekststørrelsen:** med telefonens tekst på 200 % på en
+  mindre telefon fløt timestripen over, dagenes laveste temperatur ble
+  kuttet, og ord ble delt midt i. Nå vokser timestripen og dagene opp til
+  130 % og gjør plass til teksten, rutene på startsiden står under
+  hverandre i stedet for to og to, vindskiven vokser med teksten, og et
+  ord som ikke får plass, krymper litt i stedet for å deles. Velkomstkortet
+  toner ut nederst når det er mer å rulle til.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyene akkurat nå med satellitt:** skymåleren på SMHI-stasjonen ser

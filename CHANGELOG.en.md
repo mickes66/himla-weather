@@ -32,6 +32,15 @@
   About Himla Weather) couldn't be reached. Now the menu takes the height
   it needs and scrolls when the screen is still too short.
 
+- **The largest text size:** with the phone's text at 200% on a smaller
+  phone the hour strip overflowed, the days' low temperature was cut off
+  and words broke in the middle. Now the hour strip and the days grow up
+  to 130% and make room for the text, the tiles on the main screen stand
+  one below the other instead of two by two, the wind dial grows with the
+  text, and a word that doesn't fit shrinks a little instead of breaking.
+  The welcome card fades out at the bottom when there's more to scroll
+  to.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Clouds right now with satellite:** the ceilometer at SMHI's station

@@ -32,6 +32,14 @@
   den højde, den har brug for, og kan rulles, når skærmen stadig er for
   lav.
 
+- **Den største tekststørrelse:** med telefonens tekst på 200 % på en
+  mindre telefon løb timestriben over, dagenes laveste temperatur blev
+  skåret af, og ord blev delt midt i. Nu vokser timestriben og dagene op
+  til 130 % og gør plads til teksten, felterne på startskærmen står under
+  hinanden i stedet for to og to, vindskiven vokser med teksten, og et
+  ord, der ikke er plads til, krymper lidt i stedet for at blive delt.
+  Velkomstkortet toner ud forneden, når der er mere at rulle til.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyerne lige nu med satellit:** skymåleren på SMHI-stationen ser

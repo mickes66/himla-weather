@@ -390,43 +390,54 @@ class WindDial extends StatelessWidget {
   @override
   // Rubrik överst, ratten i mitten och texten längst ner när rutan är högre
   // än innehållet (bredvid Sol och måne).
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      _header(Glyph.wind, tr.detWind, p),
-      Padding(
-        padding: EdgeInsets.symmetric(vertical: compact ? 4 : 8),
-        child: Center(
-          child: SizedBox.square(
-            dimension: compact ? 100 : 128,
-            child: CustomPaint(
-              painter: _DialPainter(h.windFrom, p, _dialValue, _dialUnit),
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(windValue(h.wind), style: _dialValue),
-                    Text(windUnitLabel, style: _dialUnit),
-                  ],
+  Widget build(BuildContext context) {
+    // Ratten växer med texten (högst 160 %), annars krockade siffran i
+    // mitten med väderstrecken.
+    final k = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        _header(Glyph.wind, tr.detWind, p),
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: compact ? 4 : 8),
+          child: Center(
+            child: SizedBox.square(
+              dimension: k.scale(compact ? 100 : 128),
+              child: CustomPaint(
+                // Skaftet mäter siffran i samma storlek som den visas.
+                painter: _DialPainter(
+                  h.windFrom,
+                  p,
+                  _dialValue.copyWith(fontSize: k.scale(_dialValue.fontSize!)),
+                  _dialUnit.copyWith(fontSize: k.scale(_dialUnit.fontSize!)),
+                ),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(windValue(h.wind), style: _dialValue, textScaler: k),
+                      Text(windUnitLabel, style: _dialUnit, textScaler: k),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
         ),
-      ),
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(windWord(h.wind), style: _style(p, 16, FontWeight.w700)),
-          Text(
-            tr.detGusts('${windValue(h.gusts)} $windUnitLabel'),
-            style: _style(p, 13, FontWeight.w600, soft: true),
-          ),
-        ],
-      ),
-    ],
-  );
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(windWord(h.wind), style: _style(p, 16, FontWeight.w700)),
+            Text(
+              tr.detGusts('${windValue(h.gusts)} $windUnitLabel'),
+              style: _style(p, 13, FontWeight.w600, soft: true),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
 class _DialPainter extends CustomPainter {

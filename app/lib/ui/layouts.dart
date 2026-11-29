@@ -191,10 +191,10 @@ Widget buildLayout(
   final body = switch (layout) {
     Layout.sky => _skyLayout(v),
     Layout.cards => _cardsLayout(v),
-    Layout.bento => _bentoLayout(v),
-    Layout.bentoOpen => _bentoLayout(v, open: true),
+    Layout.bento => _bento(v),
+    Layout.bentoOpen => _bento(v, open: true),
     Layout.pastel => _pastelLayout(v),
-    Layout.bentoGlass => _bentoLayout(v, glass: true),
+    Layout.bentoGlass => _bento(v, glass: true),
   };
   final background = switch (layout) {
     Layout.sky || Layout.bento || Layout.bentoOpen => SkyBackground(
@@ -466,9 +466,16 @@ Widget _heroRow(ScreenData v, Palette p, {bool icon = true}) => Row(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '${v.h0.temperature.round()}°',
-            style: textStyle(p, 88, FontWeight.w300).copyWith(height: 1),
+          // Krymper hellre än bryter: med stor text i telefonen hamnade
+          // gradtecknet på en egen rad.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              '${v.h0.temperature.round()}°',
+              maxLines: 1,
+              style: textStyle(p, 88, FontWeight.w300).copyWith(height: 1),
+            ),
           ),
           Text(v.look.text, style: textStyle(p, 22, FontWeight.w700)),
           if (v.today != null)
@@ -809,7 +816,24 @@ Widget _tile(
   ),
 );
 
-Widget _bentoLayout(ScreenData v, {bool open = false, bool glass = false}) {
+/// Rutorna i par bredvid varandra, eller under varandra när telefonens
+/// text är stor (över 140 %): i en halv bredd bröts orden mitt i
+/// ("Fullmån-e") på en liten telefon med 200 % text.
+Widget _bento(ScreenData v, {bool open = false, bool glass = false}) => Builder(
+  builder: (context) => _bentoLayout(
+    v,
+    open: open,
+    glass: glass,
+    stacked: MediaQuery.textScalerOf(context).scale(10) > 14,
+  ),
+);
+
+Widget _bentoLayout(
+  ScreenData v, {
+  bool open = false,
+  bool glass = false,
+  bool stacked = false,
+}) {
   // Rutorna efter inställningen Ljust/mörkt; det som står direkt på himlen
   // (ortnamnet, glasrutan, texten längst ner) efter himlen.
   final p = v.ui;
@@ -817,16 +841,22 @@ Widget _bentoLayout(ScreenData v, {bool open = false, bool glass = false}) {
   const gap = SizedBox(width: 10, height: 10);
   // Rutorna i ett par blir lika höga (den högsta bestämmer), så att det inte
   // blir glapp under den kortare.
-  Widget pair(Widget a, Widget b) => IntrinsicHeight(
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(child: a),
-        gap,
-        Expanded(child: b),
-      ],
-    ),
-  );
+  Widget pair(Widget a, Widget b) => stacked
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [a, gap, b],
+        )
+      : IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: a),
+              gap,
+              Expanded(child: b),
+            ],
+          ),
+        );
+  Widget fill(Widget w) => stacked ? w : Expanded(child: w);
   // Vädret nu, timmarna, kommande dagar, sedan resten.
   return ListView(
     // Alla rutor byggs och ritas direkt (de är få): annars ritades varje
@@ -938,8 +968,10 @@ Widget _bentoLayout(ScreenData v, {bool open = false, bool glass = false}) {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: HourlyTap(
+            // Vinden fyller ut höjden bredvid Sol och måne; under varandra
+            // finns ingen höjd att fylla.
+            fill(
+              HourlyTap(
                 Hourly.wind,
                 v.next24,
                 p,

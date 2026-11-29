@@ -97,75 +97,85 @@ class _DaysListState extends State<DaysList> {
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
               onTap: () => setState(() => _open = _open == i ? null : i),
-              child: SizedBox(
-                height: 56,
-                child: Row(
-                  children: [
-                    // Krymper hellre än bryter raden: finskans "Huomenna"
-                    // (imorgon) är bredare än kolumnen på smala skärmar.
-                    SizedBox(
-                      width: 96,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
+              // Raden har fasta kolumner: över 130 % textstorlek delades
+              // siffrorna ("1 5°") och nattens lägsta kapades.
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.3,
+                child: SizedBox(
+                  height: 56,
+                  child: Row(
+                    children: [
+                      // Krymper hellre än bryter raden: finskans "Huomenna"
+                      // (imorgon) är bredare än kolumnen på smala skärmar.
+                      SizedBox(
+                        width: 96,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            dayName(d.date, widget.now),
+                            style: body,
+                            maxLines: 1,
+                          ),
+                        ),
+                      ),
+                      WeatherIcon(Look.day(d), size: 44),
+                      SizedBox(
+                        width: 44,
                         child: Text(
-                          dayName(d.date, widget.now),
-                          style: body,
-                          maxLines: 1,
+                          d.rainChance >= 0.2
+                              ? '${(d.rainChance * 10).round() * 10}%'
+                              : '',
+                          textAlign: TextAlign.center,
+                          style: small,
                         ),
                       ),
-                    ),
-                    WeatherIcon(Look.day(d), size: 44),
-                    SizedBox(
-                      width: 44,
-                      child: Text(
-                        d.rainChance >= 0.2
-                            ? '${(d.rainChance * 10).round() * 10}%'
-                            : '',
-                        textAlign: TextAlign.center,
-                        style: small,
-                      ),
-                    ),
-                    // Dagens högsta först och störst, nattens lägsta efter
-                    // stapeln.
-                    SizedBox(
-                      width: 38,
-                      child: Text(
-                        '${d.high.round()}°',
-                        textAlign: TextAlign.right,
-                        style: body.copyWith(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
+                      // Dagens högsta först och störst, nattens lägsta efter
+                      // stapeln.
+                      SizedBox(
+                        width: 38,
+                        child: Text(
+                          '${d.high.round()}°',
+                          textAlign: TextAlign.right,
+                          style: body.copyWith(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: CustomPaint(
-                          size: const Size.fromHeight(10),
-                          painter: _RangePainter(d, lo, hi, p),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: CustomPaint(
+                            size: const Size.fromHeight(10),
+                            painter: _RangePainter(d, lo, hi, p),
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 30,
-                      child: Text(
-                        '${d.low.round()}°',
-                        style: small.copyWith(fontSize: 15),
+                      SizedBox(
+                        width: 30,
+                        child: Text(
+                          '${d.low.round()}°',
+                          style: small.copyWith(fontSize: 15),
+                        ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 44,
-                      child: Text(
-                        d.precipitation >= rainDay
-                            ? '${d.precipitation.round()} mm'
-                            : '',
-                        textAlign: TextAlign.right,
-                        style: small,
+                      SizedBox(
+                        width: 44,
+                        // En rad: "5 mm" delades på två i stor text.
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerRight,
+                          child: Text(
+                            d.precipitation >= rainDay
+                                ? '${d.precipitation.round()} mm'
+                                : '',
+                            maxLines: 1,
+                            style: small,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -263,7 +273,15 @@ class _Periods extends StatelessWidget {
                   excludeSemantics: true,
                   child: Column(
                     children: [
-                      Text(name, style: label),
+                      // Krymper hellre än bryter ("Förmidda-g" i stor text
+                      // på en smal telefon).
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(name, style: label, maxLines: 1),
+                        ),
+                      ),
                       const SizedBox(height: 2),
                       WeatherIcon(look, size: 40),
                       Text(
@@ -300,6 +318,9 @@ class _RangePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // På en smal telefon (360 dp) med stor text blir stapeln bara några
+    // punkter bred: då ritades den som en prick över nattens lägsta.
+    if (size.width < 24) return;
     // Varmt till vänster (vid högsta), kallt till höger (vid lägsta).
     double x(double t) => (hi - t) / max(hi - lo, 1) * size.width;
     final mid = size.height / 2;

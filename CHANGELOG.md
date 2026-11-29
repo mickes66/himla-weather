@@ -24,6 +24,15 @@
   exempel Om Himla Väder) gick inte att nå. Nu tar menyn den höjd den
   behöver och går att rulla när skärmen ändå är för låg.
 
+- **Största textstorleken:** med telefonens text på 200 % på en mindre
+  telefon flödade timremsan över, dagarnas lägsta temperatur kapades och
+  ord bröts mitt i ("Välkomm-en", "Vädervarning-ar"). Nu växer timremsan
+  och dagarna upp till 130 % och gör plats för texten, rutorna på
+  startsidan står under varandra i stället för två och två, vindratten
+  växer med texten, och ett ord som inte får plats krymper lite i stället
+  för att brytas. Välkomstkortet tonar ut nertill när det finns mer att
+  rulla till.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser

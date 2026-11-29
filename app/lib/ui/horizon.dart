@@ -15,8 +15,6 @@ const _timeH = 20.0,
     _barH = 40.0,
     _riskH = 22.0,
     _windH = 22.0;
-const _curveTop = _timeH + _iconH;
-const stripHeight = _curveTop + _curveH + _barH + _riskH + _windH;
 
 /// Timmarna som en remsa att svepa i: tid, ikon, temperaturkurva, regn
 /// (stapelns höjd = mängd, täthet = risk), risk och vind. Kurvan ritas fram
@@ -57,11 +55,27 @@ class _HorizonStripState extends State<HorizonStrip> {
     super.dispose();
   }
 
+  // Kolumnerna är en sjundedel av bredden: över 130 % textstorlek fick
+  // siffrorna inte plats. Timvyn (tryck på en ruta) visar samma timmar i
+  // full storlek.
   @override
-  Widget build(BuildContext context) =>
-      LayoutBuilder(builder: (context, c) => _strip((c.maxWidth - 8) / 6.5));
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 1.3,
+    child: LayoutBuilder(
+      builder: (context, c) => _strip(
+        (c.maxWidth - 8) / 6.5,
+        MediaQuery.textScalerOf(context).scale(10) / 10,
+      ),
+    ),
+  );
 
-  Widget _strip(double col) {
+  /// [k]: telefonens textstorlek (högst 1,3); textraderna blir högre med
+  /// den, annars kapades tiderna och procenten.
+  Widget _strip(double col, double k) {
+    final timeH = (_timeH * k).ceilToDouble(),
+        riskH = (_riskH * k).ceilToDouble(),
+        windH = (_windH * k).ceilToDouble();
+    final curveTop = timeH + _iconH;
     final hours = widget.hours,
         palette = widget.palette,
         nowLabel = widget.nowLabel;
@@ -96,7 +110,7 @@ class _HorizonStripState extends State<HorizonStrip> {
               child: Column(
                 children: [
                   SizedBox(
-                    height: _timeH,
+                    height: timeH,
                     child: Text(
                       i == 0 && nowLabel
                           ? tr.now
@@ -129,53 +143,60 @@ class _HorizonStripState extends State<HorizonStrip> {
                   ),
                   const SizedBox(height: _curveH + _barH),
                   SizedBox(
-                    height: _riskH,
+                    height: riskH,
                     // Regnrisken för varje timme, med en droppe som blir
                     // tydligare ju större risken är: från 30 % blått och fetare.
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.water_drop_rounded,
-                          size: 11,
-                          color: palette.rain.withValues(
-                            alpha: 0.25 + 0.75 * h.rainChance,
+                    // Krymper hellre än flödar över ("100%" i stor text).
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.water_drop_rounded,
+                            size: 11,
+                            color: palette.rain.withValues(
+                              alpha: 0.25 + 0.75 * h.rainChance,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 1),
-                        Text(
-                          '${(h.rainChance * 10).round() * 10}%',
-                          style: h.rainChance >= 0.3
-                              ? small.copyWith(
-                                  color: palette.rain,
-                                  fontWeight: FontWeight.w800,
-                                )
-                              : small.copyWith(
-                                  color: palette.inkSoft.withValues(
-                                    alpha: 0.55,
+                          const SizedBox(width: 1),
+                          Text(
+                            '${(h.rainChance * 10).round() * 10}%',
+                            style: h.rainChance >= 0.3
+                                ? small.copyWith(
+                                    color: palette.rain,
+                                    fontWeight: FontWeight.w800,
+                                  )
+                                : small.copyWith(
+                                    color: palette.inkSoft.withValues(
+                                      alpha: 0.55,
+                                    ),
                                   ),
-                                ),
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   SizedBox(
-                    height: _windH,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (h.windFrom != null)
-                          Transform.rotate(
-                            angle: (h.windFrom! + 180) * pi / 180,
-                            child: Icon(
-                              Icons.navigation_rounded,
-                              size: 12,
-                              color: palette.inkSoft,
+                    height: windH,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (h.windFrom != null)
+                            Transform.rotate(
+                              angle: (h.windFrom! + 180) * pi / 180,
+                              child: Icon(
+                                Icons.navigation_rounded,
+                                size: 12,
+                                color: palette.inkSoft,
+                              ),
                             ),
-                          ),
-                        const SizedBox(width: 2),
-                        Text(windValue(h.wind), style: small),
-                      ],
+                          const SizedBox(width: 2),
+                          Text(windValue(h.wind), style: small),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -185,7 +206,14 @@ class _HorizonStripState extends State<HorizonStrip> {
       ],
     );
     Widget painted(double progress) => CustomPaint(
-      painter: _CurvePainter(hours, palette, progress, col, nowDot: nowLabel),
+      painter: _CurvePainter(
+        hours,
+        palette,
+        progress,
+        col,
+        curveTop,
+        nowDot: nowLabel,
+      ),
       child: columns,
     );
     final strip = SingleChildScrollView(
@@ -197,7 +225,7 @@ class _HorizonStripState extends State<HorizonStrip> {
       child: RepaintBoundary(
         child: SizedBox(
           width: hours.length * col,
-          height: stripHeight,
+          height: curveTop + _curveH + _barH + riskH + windH,
           child: widget.animate
               ? TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: 1),
@@ -283,13 +311,16 @@ class _CurvePainter extends CustomPainter {
     this.hours,
     this.palette,
     this.progress,
-    this.col, {
+    this.col,
+    this.curveTop, {
     required this.nowDot,
   });
 
   final List<Hour> hours;
   final Palette palette;
-  final double progress, col;
+
+  /// [curveTop]: kurvans överkant, under tiderna och ikonerna.
+  final double progress, col, curveTop;
   final bool nowDot;
 
   TextPainter _text(String s, double size, FontWeight w, Color c) =>
@@ -313,7 +344,7 @@ class _CurvePainter extends CustomPainter {
     double x(int i) => i * col + col / 2;
     // Plats ovanför kurvan för siffrorna.
     double y(double t) =>
-        _curveTop + 22 + (1 - (t - lo) / (hi - lo)) * (_curveH - 30);
+        curveTop + 22 + (1 - (t - lo) / (hi - lo)) * (_curveH - 30);
     final points = [
       for (var i = 0; i < hours.length; i++) Offset(x(i), y(temps[i])),
     ];
@@ -350,7 +381,7 @@ class _CurvePainter extends CustomPainter {
     }
     canvas.save();
     canvas.clipRect(Rect.fromLTWH(0, 0, size.width * progress, size.height));
-    final bottom = _curveTop + _curveH;
+    final bottom = curveTop + _curveH;
     final fill = Path.from(path)
       ..lineTo(points.last.dx, bottom)
       ..lineTo(points.first.dx, bottom)
@@ -365,7 +396,7 @@ class _CurvePainter extends CustomPainter {
             palette.warm.withValues(alpha: 0.32),
             palette.warm.withValues(alpha: 0),
           ],
-        ).createShader(Rect.fromLTRB(0, _curveTop, size.width, bottom)),
+        ).createShader(Rect.fromLTRB(0, curveTop, size.width, bottom)),
     );
     canvas.drawPath(
       path,
@@ -440,5 +471,6 @@ class _CurvePainter extends CustomPainter {
       old.progress != progress ||
       old.hours != hours ||
       old.palette != palette ||
-      old.col != col;
+      old.col != col ||
+      old.curveTop != curveTop;
 }

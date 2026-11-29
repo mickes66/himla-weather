@@ -201,18 +201,66 @@ class _WelcomePageState extends State<WelcomePage> {
 }
 
 /// En sida: bild överst, sedan rubrik och text på ett ljust kort.
-class _Page extends StatelessWidget {
+class _Page extends StatefulWidget {
   const _Page({required this.art, required this.title, required this.text});
 
   final Widget art;
   final String title, text;
 
   @override
+  State<_Page> createState() => _PageState();
+}
+
+class _PageState extends State<_Page> {
+  /// Mer text nedanför: kortet tonar ut nertill, annars såg det avklippt ut
+  /// (stor text i telefonen, AI-testaren gunnar 2026-11-29).
+  bool _more = false;
+
+  bool _check(ScrollMetrics m) {
+    final more = m.extentAfter > 1;
+    if (more != _more) setState(() => _more = more);
+    return false;
+  }
+
+  @override
   Widget build(BuildContext context) {
     const p = _WelcomePageState._p;
+    final _Page(:art, :title, :text) = widget;
+    // Med stor text i telefonen: mindre bild, så att kortet syns, och
+    // rubriken växer bara till 150 % (vid 200 % bröts "Välkomm-en").
+    final big = MediaQuery.textScalerOf(context).scale(10) > 14;
+    final card = Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 26),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.84),
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: textStyle(p, 26, FontWeight.w800),
+            textScaler: MediaQuery.textScalerOf(context)
+                .clamp(maxScaleFactor: 1.5),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            text,
+            style: textStyle(
+              p,
+              16,
+              FontWeight.w600,
+              soft: true,
+            ).copyWith(height: 1.45),
+          ),
+        ],
+      ),
+    );
     // Får kortet inte plats (stor text i telefonen, kort skärm) går sidan
     // att skrolla i stället för att kapas.
-    return LayoutBuilder(
+    final page = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: ConstrainedBox(
@@ -221,35 +269,36 @@ class _Page extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(height: 160, child: Center(child: art)),
-                const SizedBox(height: 28),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 26),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.84),
-                    borderRadius: BorderRadius.circular(28),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: textStyle(p, 26, FontWeight.w800)),
-                      const SizedBox(height: 12),
-                      Text(
-                        text,
-                        style: textStyle(
-                          p,
-                          16,
-                          FontWeight.w600,
-                          soft: true,
-                        ).copyWith(height: 1.45),
-                      ),
-                    ],
-                  ),
+                SizedBox(
+                  height: big ? 96 : 160,
+                  child: Center(child: art),
                 ),
+                SizedBox(height: big ? 16 : 28),
+                card,
               ],
             ),
           ),
+        ),
+      ),
+    );
+    return NotificationListener<ScrollMetricsNotification>(
+      onNotification: (n) => _check(n.metrics),
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (n) =>
+            n.metrics.axis == Axis.vertical && _check(n.metrics),
+        child: ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (r) => LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.black,
+              Colors.black,
+              _more ? Colors.transparent : Colors.black,
+            ],
+            stops: [0, 1 - 64 / r.height, 1],
+          ).createShader(r),
+          child: page,
         ),
       ),
     );

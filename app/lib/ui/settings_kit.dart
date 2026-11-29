@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/app_settings.dart';
 import 'look.dart';
+import 'whole_words.dart';
 
 /// Utseendet och byggstenarna som Inställningar och Notiser delar: färger
 /// efter Ljust/mörkt, rubriker, brytare och val bland knappar.
@@ -46,7 +47,7 @@ class SettingsKit {
     bool value,
     ValueChanged<bool> onChanged,
   ) => SwitchListTile(
-    title: Text(title, style: style(17, FontWeight.w800)),
+    title: WholeWords(title, style: style(17, FontWeight.w800)),
     subtitle: Text(text, style: style(14, FontWeight.w600, soft: true)),
     value: value,
     activeThumbColor: Colors.white,

@@ -9,6 +9,7 @@ import '../data/tips.dart';
 import 'look.dart';
 import 'settings_kit.dart';
 import 'settings_page.dart';
+import 'whole_words.dart';
 
 /// Notiserna: vädervarningar, regnvarning och snart uppehåll (hur långt
 /// innan, känslighet), dagens väder morgon, middag och kväll, däckbyte och
@@ -119,6 +120,21 @@ class _NotificationsPageState extends State<NotificationsPage>
     final style = k.style;
     final toggle = k.toggle;
     final s = _s;
+    final big = MediaQuery.textScalerOf(context).scale(10) > 14;
+    Widget time(int at, NotifySettings Function(int) setAt, bool on) =>
+        TextButton(
+          onPressed: () async {
+            final m = await _pickTime(at);
+            if (m != null) _set(setAt(m));
+          },
+          child: Text(
+            _clock(at),
+            style: style(
+              16,
+              FontWeight.w800,
+            ).copyWith(color: on ? p.ink : p.inkSoft),
+          ),
+        );
     return Scaffold(
       backgroundColor: k.background,
       appBar: k.appBar(tr.setNotificationsHeading),
@@ -250,27 +266,20 @@ class _NotificationsPageState extends State<NotificationsPage>
             ])
               ListTile(
                 contentPadding: const EdgeInsets.only(left: 40, right: 24),
-                title: Text(title, style: style(16, FontWeight.w700)),
-                subtitle: Text(
-                  text,
-                  style: style(14, FontWeight.w600, soft: true),
+                title: WholeWords(title, style: style(16, FontWeight.w700)),
+                // Med stor text står klockslaget under texten: bredvid
+                // brytaren blev texten en smal remsa ("Förmidd-agen").
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(text, style: style(14, FontWeight.w600, soft: true)),
+                    if (big) time(at, setAt, on),
+                  ],
                 ),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    TextButton(
-                      onPressed: () async {
-                        final m = await _pickTime(at);
-                        if (m != null) _set(setAt(m));
-                      },
-                      child: Text(
-                        _clock(at),
-                        style: style(
-                          16,
-                          FontWeight.w800,
-                        ).copyWith(color: on ? p.ink : p.inkSoft),
-                      ),
-                    ),
+                    if (!big) time(at, setAt, on),
                     Switch(
                       value: on,
                       activeThumbColor: Colors.white,
