@@ -189,7 +189,13 @@ class _SettingsPageState extends State<SettingsPage>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
-                    icon: Icon(Icons.info_outline_rounded, color: p.inkSoft),
+                    // Namnet också på ikonen: skärmläsaren och Androids
+                    // tillgänglighetskoll läser inte alltid tooltip.
+                    icon: Icon(
+                      Icons.info_outline_rounded,
+                      color: p.inkSoft,
+                      semanticLabel: tr.setFollowInfo,
+                    ),
                     tooltip: tr.setFollowInfo,
                     onPressed: () async {
                       if (await _followInfo(offer: !follow) == true) {

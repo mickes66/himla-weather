@@ -37,6 +37,26 @@
   ord som ikke får plass, krymper litt i stedet for å deles. Velkomstkortet
   toner ut nederst når det er mer å rulle til.
 
+- **Første oppstart leter etter posisjonen din:** uten lagret værvarsel
+  viste appen været i Eskilstuna til telefonen hadde funnet seg selv, også
+  for den som var i Umeå eller London. Nå står det «Finner posisjonen
+  din…» til posisjonen er der; bare hvis telefonen ikke gir noen i det
+  hele tatt, vises Eskilstuna som før. Posisjonen blir på telefonen som
+  før.
+
+- **Stedssøket sier fra når det ikke kom fram:** uten nett, eller når
+  tjenesten ikke svarte, sto det «Finner ikke noe sted som heter det», som
+  om stedet ikke fantes. Nå står det at søket ikke gikk, med en knapp for
+  å prøve igjen.
+
+- **Mindre ting:** «Aarhus fjernet / Angre» forsvinner etter noen
+  sekunder og blir ikke med til andre sider, og synes bedre i mørk modus.
+  Skjermleseren sier samme regnrisiko som står på skjermen (før 86 prosent
+  der det sto 90 %). Vinden time for time viser enheten. Valgene i
+  Innstillinger og Varsler, stedsnavnet øverst og knappene nederst er
+  lettere å treffe (minst 48 dp), og bryterne for dagens vær har navn for
+  skjermleseren.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyene akkurat nå med satellitt:** skymåleren på SMHI-stasjonen ser

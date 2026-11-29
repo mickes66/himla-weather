@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vader/data/places.dart';
 
@@ -52,5 +54,24 @@ void main() {
     await Places.now.restore(1, stugan, wasShown: true);
     expect(Places.now.saved.map((p) => p.name), ['Hem', 'Stugan', 'Jobb']);
     expect(Places.now.current?.name, 'Stugan');
+  });
+
+  // Ett fel hos ortsökningen är inte samma sak som "ingen ort": "London"
+  // såg ut att inte finnas när tjänsten inte svarade (AI-testrundan).
+  test('sökningen skiljer på fel och inga träffar', () async {
+    Future<List<SavedPlace>?> search(int status, String body) =>
+        http.runWithClient(
+          () => searchPlaces('London'),
+          () => MockClient((_) async => http.Response(body, status)),
+        );
+    expect(await search(429, ''), isNull);
+    expect(await search(200, '{}'), isEmpty);
+    final found = await search(
+      200,
+      '{"results":[{"name":"London","latitude":51.5,"longitude":-0.13,'
+      '"admin1":"England","country":"United Kingdom"}]}',
+    );
+    expect(found!.single.name, 'London');
+    expect(found.single.detail, 'England, United Kingdom');
   });
 }

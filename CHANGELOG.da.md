@@ -40,6 +40,25 @@
   ord, der ikke er plads til, krymper lidt i stedet for at blive delt.
   Velkomstkortet toner ud forneden, når der er mere at rulle til.
 
+- **Første start leder efter din position:** uden gemt vejrudsigt viste
+  appen vejret i Eskilstuna, indtil telefonen havde fundet sig selv, også
+  for den, der var i Umeå eller London. Nu står der »Finder din
+  position…«, indtil positionen er der; kun hvis telefonen slet ikke giver
+  nogen, vises Eskilstuna som før. Positionen bliver på telefonen som før.
+
+- **Stedsøgningen siger til, når den ikke kom igennem:** uden net, eller
+  når tjenesten ikke svarede, stod der »Kan ikke finde et sted, der hedder
+  sådan«, som om stedet ikke fandtes. Nu står der, at søgningen ikke
+  lykkedes, med en knap til at prøve igen.
+
+- **Mindre ting:** »Aarhus fjernet / Fortryd« forsvinder efter nogle
+  sekunder og følger ikke med til andre sider, og ses bedre i mørk
+  tilstand. Skærmlæseren siger samme regnrisiko, som står på skærmen (før
+  86 procent, hvor der stod 90 %). Vinden time for time viser enheden.
+  Valgene i Indstillinger og Notifikationer, stednavnet øverst og
+  knapperne nederst er lettere at ramme (mindst 48 dp), og kontakterne
+  til dagens vejr har navne til skærmlæseren.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Skyerne lige nu med satellit:** skymåleren på SMHI-stationen ser

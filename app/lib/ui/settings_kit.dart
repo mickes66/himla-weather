@@ -55,27 +55,37 @@ class SettingsKit {
     onChanged: onChanged,
   );
 
-  /// En knapp i ett val: fylld när den är vald.
+  /// En knapp i ett val: fylld när den är vald. Ser ut som förut (38 dp
+  /// hög), men trycket fångas 48 dp högt: Androids minsta mått för något
+  /// man trycker på (AI-testrundan 2026-11-29).
   Widget chip(String label, bool on, VoidCallback onTap) => Semantics(
     selected: on,
     button: true,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(20),
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: true,
       onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: on ? accent : Colors.transparent,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: InkWell(
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: accent, width: 1.5),
-        ),
-        child: Text(
-          label,
-          style: style(15, FontWeight.w800).copyWith(
-            color: on
-                ? (p.dark ? const Color(0xFF12172C) : Colors.white)
-                : p.ink,
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: on ? accent : Colors.transparent,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: accent, width: 1.5),
+            ),
+            child: Text(
+              label,
+              style: style(15, FontWeight.w800).copyWith(
+                color: on
+                    ? (p.dark ? const Color(0xFF12172C) : Colors.white)
+                    : p.ink,
+              ),
+            ),
           ),
         ),
       ),
@@ -95,8 +105,8 @@ class SettingsKit {
       children: [
         Text(title, style: style(indent ? 16 : 17, FontWeight.w800)),
         Text(text, style: style(14, FontWeight.w600, soft: true)),
-        const SizedBox(height: 8),
-        Wrap(spacing: 8, runSpacing: 8, children: buttons),
+        const SizedBox(height: 3),
+        Wrap(spacing: 8, children: buttons),
       ],
     ),
   );

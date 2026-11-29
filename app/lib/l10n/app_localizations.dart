@@ -1610,6 +1610,18 @@ abstract class AppLocalizations {
   /// **'Hittar ingen ort som heter så.'**
   String get placesNotFound;
 
+  /// Sökningen gick inte att göra (inget nät, eller tjänsten svarade inte), inte samma sak som att orten saknas.
+  ///
+  /// In sv, this message translates to:
+  /// **'Kunde inte söka just nu. Kolla nätet och försök igen.'**
+  String get placesSearchFailed;
+
+  /// Knapp: sök igen efter ett misslyckat försök.
+  ///
+  /// In sv, this message translates to:
+  /// **'Försök igen'**
+  String get placesSearchRetry;
+
   /// Där telefonen är.
   ///
   /// In sv, this message translates to:
@@ -2047,6 +2059,12 @@ abstract class AppLocalizations {
   /// In sv, this message translates to:
   /// **'Uppdaterar…'**
   String get homeUpdating;
+
+  /// Första start utan sparat väder: appen letar efter telefonens position (i stället för att visa Eskilstuna).
+  ///
+  /// In sv, this message translates to:
+  /// **'Hittar din plats…'**
+  String get homeFindingPlace;
 
   /// Under ortnamnet.
   ///

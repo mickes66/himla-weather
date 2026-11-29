@@ -137,6 +137,15 @@ void main() {
     expect(median([1, 2, 3, 4]), 2.5);
     expect(percentile([0, 10], 0.1), closeTo(1, 1e-9));
   });
+
+  // Skärmen och skärmläsaren säger samma siffra (förut 90 % mot "86
+  // procent", AI-testrundan 2026-11-29).
+  test('regnrisken avrundas till tiotal', () {
+    expect(rainPercent(0.44), 40);
+    expect(rainPercent(0.86), 90);
+    expect(rainPercent(0.35), 40);
+    expect(rainPercent(0.02), 0);
+  });
 }
 
 /// Går igenom två listor parvis.

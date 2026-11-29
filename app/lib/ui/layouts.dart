@@ -272,19 +272,25 @@ Widget _placeAndStatus(
           context,
           MaterialPageRoute<void>(builder: (_) => PlacesPage(sky: v.sky)),
         ),
-        child: Column(
-          crossAxisAlignment: center
-              ? CrossAxisAlignment.center
-              : CrossAxisAlignment.start,
-          children: [
-            Text(v.place, style: textStyle(p, 22, FontWeight.w700)),
-            if (v.clock case final clock?)
-              Text(clock, style: textStyle(p, 14, FontWeight.w700)),
-            Text(
-              v.status,
-              style: textStyle(p, 13, FontWeight.w600, soft: true),
-            ),
-          ],
+        // Minst 48 dp högt att trycka på (var 46).
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: center
+                ? CrossAxisAlignment.center
+                : CrossAxisAlignment.start,
+            children: [
+              Text(v.place, style: textStyle(p, 22, FontWeight.w700)),
+              if (v.clock case final clock?)
+                Text(clock, style: textStyle(p, 14, FontWeight.w700)),
+              Text(
+                v.status,
+                style: textStyle(p, 13, FontWeight.w600, soft: true),
+              ),
+            ],
+          ),
         ),
       ),
     ),

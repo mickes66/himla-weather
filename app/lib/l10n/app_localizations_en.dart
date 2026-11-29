@@ -931,6 +931,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placesNotFound => 'No place found with that name.';
 
   @override
+  String get placesSearchFailed =>
+      'Could not search right now. Check your connection and try again.';
+
+  @override
+  String get placesSearchRetry => 'Try again';
+
+  @override
   String get placesMyPosition => 'My position';
 
   @override
@@ -1187,6 +1194,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeUpdating => 'Updating…';
+
+  @override
+  String get homeFindingPlace => 'Finding your location…';
 
   @override
   String homeUpdateFailed(String time) {

@@ -113,7 +113,7 @@ class InfoBlock extends StatelessWidget {
       title: tr.detPrecipitation,
       value: rain >= 0.1 ? '${dec(rain)} mm' : tr.detDry,
       text: rain >= 0.1
-          ? tr.detPrecipitationChance((chance * 10).round() * 10)
+          ? tr.detPrecipitationChance(rainPercent(chance))
           : tr.detNoRain,
     );
   }

@@ -1165,6 +1165,14 @@
   "@placesNotFound": {
     "description": "Tomt sökresultat."
   },
+  "placesSearchFailed": "Kunde inte söka just nu. Kolla nätet och försök igen.",
+  "@placesSearchFailed": {
+    "description": "Sökningen gick inte att göra (inget nät, eller tjänsten svarade inte), inte samma sak som att orten saknas."
+  },
+  "placesSearchRetry": "Försök igen",
+  "@placesSearchRetry": {
+    "description": "Knapp: sök igen efter ett misslyckat försök."
+  },
   "placesMyPosition": "Min position",
   "@placesMyPosition": {
     "description": "Där telefonen är."
@@ -1553,6 +1561,10 @@
   "homeUpdating": "Uppdaterar…",
   "@homeUpdating": {
     "description": "Under ortnamnet."
+  },
+  "homeFindingPlace": "Hittar din plats…",
+  "@homeFindingPlace": {
+    "description": "Första start utan sparat väder: appen letar efter telefonens position (i stället för att visa Eskilstuna)."
   },
   "homeUpdateFailed": "Kunde inte uppdatera, visar {time}",
   "@homeUpdateFailed": {

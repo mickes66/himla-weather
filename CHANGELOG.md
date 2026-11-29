@@ -33,6 +33,25 @@
   för att brytas. Välkomstkortet tonar ut nertill när det finns mer att
   rulla till.
 
+- **Första start letar efter din plats:** utan sparat väder visade appen
+  Eskilstunas väder tills telefonen hittat sig, också för den som var i
+  Umeå eller London. Nu står det "Hittar din plats…" tills positionen
+  finns; bara om telefonen inte ger någon alls visas Eskilstuna som förut.
+  Positionen stannar på telefonen som förut.
+
+- **Ortsökningen säger när den inte kom fram:** utan nät, eller när
+  tjänsten inte svarade, stod det "Hittar ingen ort som heter så", som om
+  orten inte fanns. Nu står det att sökningen inte gick, med en knapp för
+  att försöka igen.
+
+- **Mindre saker:** "Århus borttagen / Ångra" försvinner efter några
+  sekunder och följer inte med till andra sidor, och syns bättre i mörkt
+  läge. Skärmläsaren säger samma regnrisk som står på skärmen (förut 86
+  procent där det stod 90 %). Vinden timme för timme visar enheten. Valen
+  i Inställningar och Notiser, ortnamnet överst och knapparna längst ner
+  är lättare att träffa (minst 48 dp), och brytarna för dagens väder har
+  namn för skärmläsaren.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Molnen just nu med satellit:** molnmätaren på SMHI:s station ser

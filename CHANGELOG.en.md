@@ -41,6 +41,26 @@
   The welcome card fades out at the bottom when there's more to scroll
   to.
 
+- **First start looks for your location:** without a saved forecast the
+  app showed the weather in Eskilstuna until the phone had found itself,
+  also for someone in Umeå or London. Now it says "Finding your location…"
+  until there is a position; only if the phone gives none at all is
+  Eskilstuna shown as before. The position stays on the phone as before.
+
+- **The place search says when it couldn't connect:** without a
+  connection, or when the service didn't answer, it said "No place found
+  with that name", as if the place didn't exist. Now it says the search
+  didn't work, with a button to try again.
+
+- **Smaller things:** "Aarhus removed / Undo" disappears after a few
+  seconds and doesn't follow you to other screens, and is easier to see in
+  dark mode. The screen reader says the same chance of rain as the screen
+  (it said 86 percent where the screen said 90%). Wind hour by hour shows
+  the unit. The choices in Settings and Notifications, the place name at
+  the top and the buttons at the bottom are easier to hit (at least
+  48 dp), and the switches for the daily weather have names for the screen
+  reader.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Clouds right now with satellite:** the ceilometer at SMHI's station

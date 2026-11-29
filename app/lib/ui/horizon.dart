@@ -95,13 +95,13 @@ class _HorizonStripState extends State<HorizonStrip> {
                     h.time.hour,
                     h.temperature.round(),
                     dec(h.precipitation),
-                    (h.rainChance * 100).round(),
+                    rainPercent(h.rainChance),
                     '${windValue(h.wind)} $windUnitSpoken',
                   )
                 : tr.hourSpoken(
                     h.time.hour,
                     h.temperature.round(),
-                    (h.rainChance * 100).round(),
+                    rainPercent(h.rainChance),
                     '${windValue(h.wind)} $windUnitSpoken',
                   ),
             excludeSemantics: true,
@@ -161,7 +161,7 @@ class _HorizonStripState extends State<HorizonStrip> {
                           ),
                           const SizedBox(width: 1),
                           Text(
-                            '${(h.rainChance * 10).round() * 10}%',
+                            '${rainPercent(h.rainChance)}%',
                             style: h.rainChance >= 0.3
                                 ? small.copyWith(
                                     color: palette.rain,

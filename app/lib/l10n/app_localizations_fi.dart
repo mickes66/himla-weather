@@ -930,6 +930,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get placesNotFound => 'Sen nimistä paikkaa ei löytynyt.';
 
   @override
+  String get placesSearchFailed =>
+      'Haku ei onnistunut juuri nyt. Tarkista yhteys ja yritä uudelleen.';
+
+  @override
+  String get placesSearchRetry => 'Yritä uudelleen';
+
+  @override
   String get placesMyPosition => 'Oma sijainti';
 
   @override
@@ -1186,6 +1193,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get homeUpdating => 'Päivitetään…';
+
+  @override
+  String get homeFindingPlace => 'Haetaan sijaintiasi…';
 
   @override
   String homeUpdateFailed(String time) {

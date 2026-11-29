@@ -55,6 +55,10 @@ double hourChance(double share) => _interpolate(_hourChances, share);
 /// Regnrisken för ett dygn när [share] av modellerna ger ≥ 1 mm.
 double dayChance(double share) => _interpolate(_dayChances, share);
 
+/// Regnrisken i procent som den visas: i tiotal, för den är inte exaktare
+/// än så. Skärmläsaren säger samma siffra (sa förut 86 där det stod 90 %).
+int rainPercent(double chance) => (chance * 10).round() * 10;
+
 /// Timmens regnrisk när hälften av modellerna ger regn: gränsen för en
 /// "blöt" timme i sammanfattningen och widgetarna (HomeWidgets.kt).
 const likelyRain = 0.2;

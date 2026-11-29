@@ -931,6 +931,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get placesNotFound => 'Kan ikke finde et sted, der hedder sådan.';
 
   @override
+  String get placesSearchFailed =>
+      'Kunne ikke søge lige nu. Tjek forbindelsen, og prøv igen.';
+
+  @override
+  String get placesSearchRetry => 'Prøv igen';
+
+  @override
   String get placesMyPosition => 'Min position';
 
   @override
@@ -1187,6 +1194,9 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get homeUpdating => 'Opdaterer…';
+
+  @override
+  String get homeFindingPlace => 'Finder din position…';
 
   @override
   String homeUpdateFailed(String time) {

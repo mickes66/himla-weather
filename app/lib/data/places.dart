@@ -123,8 +123,10 @@ class Places {
 }
 
 /// Orter som matchar [query], från Open-Meteos ortsökning (namnen på appens
-/// språk: "Göteborg" / "Gothenburg"); tom lista om det inte går.
-Future<List<SavedPlace>> searchPlaces(String query) async {
+/// språk: "Göteborg" / "Gothenburg"). Null när sökningen inte gick att göra
+/// (inget nät, tjänsten svarade inte): sidan sa förut "Hittar ingen ort"
+/// även då, och "London" såg ut att inte finnas (AI-testrundan 2026-11-29).
+Future<List<SavedPlace>?> searchPlaces(String query) async {
   if (query.trim().length < 2) return const [];
   try {
     final response = await http
@@ -136,7 +138,7 @@ Future<List<SavedPlace>> searchPlaces(String query) async {
           }),
         )
         .timeout(const Duration(seconds: 10));
-    if (response.statusCode != 200) return const [];
+    if (response.statusCode != 200) return null;
     final json =
         jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     return [
@@ -152,6 +154,6 @@ Future<List<SavedPlace>> searchPlaces(String query) async {
         ),
     ];
   } catch (_) {
-    return const [];
+    return null;
   }
 }

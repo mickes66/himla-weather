@@ -280,14 +280,18 @@ class _NotificationsPageState extends State<NotificationsPage>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (!big) time(at, setAt, on),
-                    Switch(
-                      value: on,
-                      activeThumbColor: Colors.white,
-                      activeTrackColor: accent,
-                      onChanged: (v) {
-                        _set(set(v));
-                        if (v && !s.exact) _askExact();
-                      },
+                    // Brytaren står för sig: namnet åt skärmläsaren.
+                    Semantics(
+                      label: title,
+                      child: Switch(
+                        value: on,
+                        activeThumbColor: Colors.white,
+                        activeTrackColor: accent,
+                        onChanged: (v) {
+                          _set(set(v));
+                          if (v && !s.exact) _askExact();
+                        },
+                      ),
                     ),
                   ],
                 ),

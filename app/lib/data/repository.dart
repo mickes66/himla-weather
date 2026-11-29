@@ -60,6 +60,12 @@ Future<Position?> _ask(String method, [Map<String, Object?>? args]) async {
   }
 }
 
+/// Ingen position alls (nekad behörighet, ingen leverantör): Eskilstuna.
+const noPosition = _eskilstuna;
+
+/// Senast kända position, eller null om telefonen inte har någon.
+Future<Position?> lastKnownPosition() => _ask('last');
+
 /// Senast kända position direkt, annars en ny, annars Eskilstuna.
 Future<Position> lastPosition() async =>
     await _ask('last') ?? await currentPosition();

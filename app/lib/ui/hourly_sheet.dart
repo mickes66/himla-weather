@@ -125,6 +125,14 @@ void showHourly(
               GlyphIcon(glyph),
               const SizedBox(width: 10),
               Text(title, style: style(22, FontWeight.w800)),
+              // Siffrorna i raderna står utan enhet: den står här.
+              if (kind == Hourly.wind) ...[
+                const SizedBox(width: 8),
+                Text(
+                  windUnitLabel,
+                  style: style(16, FontWeight.w700, soft: true),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 4),
@@ -269,7 +277,7 @@ List<Widget> _row(
       return [
         Expanded(child: _Bar(h.rainChance / scale, p, p.rain)),
         right(mm >= 0.1 ? '${dec(mm)} mm' : '–', value, 64),
-        right('${(h.rainChance * 10).round() * 10}%', soft, 48),
+        right('${rainPercent(h.rainChance)}%', soft, 48),
       ];
     case Hourly.humidity:
       final dew = h.dewPoint;

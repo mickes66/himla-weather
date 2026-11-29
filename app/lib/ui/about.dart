@@ -352,24 +352,28 @@ class _AboutFooterState extends State<AboutFooter> {
                     ),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.info_outline_rounded,
-                          size: 18,
-                          color: p.ink,
-                        ),
-                        const SizedBox(width: 6),
-                        // Får radbrytas: längre på engelska och med stor text.
-                        Flexible(
-                          child: Text(
-                            tr.footerMore(appName),
-                            style: style(FontWeight.w800, soft: false),
+                    padding: const EdgeInsets.fromLTRB(12, 0, 14, 0),
+                    // Minst 48 dp högt att trycka på.
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.info_outline_rounded,
+                            size: 18,
+                            color: p.ink,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 6),
+                          // Får radbrytas: längre på engelska och med stor text.
+                          Flexible(
+                            child: Text(
+                              tr.footerMore(appName),
+                              style: style(FontWeight.w800, soft: false),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -382,23 +386,26 @@ class _AboutFooterState extends State<AboutFooter> {
                     customBorder: const StadiumBorder(),
                     onTap: () => openLink(coffeeUrl),
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.local_cafe_outlined,
-                            size: 18,
-                            color: p.ink,
-                          ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              tr.aboutCoffee,
-                              style: style(FontWeight.w800, soft: false),
+                      padding: const EdgeInsets.fromLTRB(12, 0, 14, 0),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.local_cafe_outlined,
+                              size: 18,
+                              color: p.ink,
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                tr.aboutCoffee,
+                                style: style(FontWeight.w800, soft: false),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

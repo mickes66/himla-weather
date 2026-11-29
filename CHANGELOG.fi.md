@@ -41,6 +41,26 @@
   mahdu, pienenee hieman katkeamisen sijaan. Tervetulokortti häivyttyy
   alareunasta, kun vieritettävää on lisää.
 
+- **Ensimmäinen käynnistys etsii sijaintisi:** ilman tallennettua
+  ennustetta sovellus näytti Eskilstunan sään, kunnes puhelin löysi
+  sijaintinsa, myös Uumajassa tai Lontoossa olevalle. Nyt siinä lukee
+  "Haetaan sijaintiasi…", kunnes sijainti on selvillä; vain jos puhelin ei
+  anna sijaintia lainkaan, näytetään Eskilstuna kuten ennen. Sijainti
+  pysyy puhelimessa kuten ennenkin.
+
+- **Paikkahaku kertoo, kun yhteys ei toiminut:** ilman verkkoa tai kun
+  palvelu ei vastannut, siinä luki "Sen nimistä paikkaa ei löytynyt",
+  ikään kuin paikkaa ei olisi. Nyt siinä lukee, että haku ei onnistunut,
+  ja painike uutta yritystä varten.
+
+- **Pienempiä asioita:** "Tampere poistettu / Kumoa" katoaa muutaman
+  sekunnin päästä eikä seuraa muille sivuille, ja näkyy paremmin tummassa
+  tilassa. Ruudunlukija sanoo saman sadetodennäköisyyden kuin näytöllä
+  (ennen 86 prosenttia, kun näytöllä luki 90 %). Tuuli tunneittain näyttää
+  yksikön. Asetusten ja Ilmoitusten valinnat, paikan nimi ylhäällä ja
+  painikkeet alhaalla on helpompi osua (vähintään 48 dp), ja päivän sään
+  kytkimillä on nimet ruudunlukijalle.
+
 ## 1.9.5-alpha (2026-11-26)
 
 - **Pilvisyys juuri nyt satelliitin avulla:** SMHI:n aseman pilvimittari

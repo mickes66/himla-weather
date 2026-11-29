@@ -128,6 +128,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   String? _error;
   bool _fallback = false;
   bool _loading = false;
+
+  /// Första start utan sparat väder: appen letar efter positionen och
+  /// visar "Hittar din plats…" i stället för Eskilstunas väder, som
+  /// förvirrade i London och Umeå (AI-testrundan 2026-11-29).
+  bool _finding = false;
   // Per datum OCH plats: annars fick man förra platsens solnedgång efter
   // en resa (Eskilstuna 16:12 i Göteborg, där solen går ner 16:36).
   final _suns = <(DateTime, double, double), SunTimes>{};
@@ -423,7 +428,21 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         _pollen = usable ? pollen : null;
       });
     }
-    await _update(await _target());
+    if (place == null && _forecast == null && !_preview) {
+      setState(() => _finding = true);
+      // Den senast kända direkt, annars en ny (med GPS upp till en minut);
+      // först när ingen finns alls: Eskilstuna.
+      final last = await lastKnownPosition();
+      final found = last ?? await newPosition();
+      if (!mounted) return;
+      setState(() => _finding = false);
+      // En ny position: _checkMoved behöver inte fråga igen direkt (den
+      // senast kända kan vara gammal, då frågar den).
+      if (last == null && found != null) _located = DateTime.now();
+      await _update(found ?? noPosition);
+    } else {
+      await _update(await _target());
+    }
     await _checkMoved();
   }
 
@@ -640,7 +659,19 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               ),
             ),
             Center(
-              child: _error == null
+              child: _error == null && _finding
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const CircularProgressIndicator(),
+                        const SizedBox(height: 20),
+                        Text(
+                          tr.homeFindingPlace,
+                          style: textStyle(p, 18, FontWeight.w700),
+                        ),
+                      ],
+                    )
+                  : _error == null
                   ? const CircularProgressIndicator()
                   : Padding(
                       padding: const EdgeInsets.all(32),

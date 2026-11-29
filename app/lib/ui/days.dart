@@ -90,7 +90,7 @@ class _DaysListState extends State<DaysList> {
               Look.day(d).text,
               d.high.round(),
               d.low.round(),
-              (d.rainChance * 100).round(),
+              rainPercent(d.rainChance),
             ),
             button: true,
             excludeSemantics: true,
@@ -124,7 +124,7 @@ class _DaysListState extends State<DaysList> {
                         width: 44,
                         child: Text(
                           d.rainChance >= 0.2
-                              ? '${(d.rainChance * 10).round() * 10}%'
+                              ? '${rainPercent(d.rainChance)}%'
                               : '',
                           textAlign: TextAlign.center,
                           style: small,
@@ -268,7 +268,7 @@ class _Periods extends StatelessWidget {
                     name,
                     look.text,
                     temp.round(),
-                    (rain * 100).round(),
+                    rainPercent(rain),
                   ),
                   excludeSemantics: true,
                   child: Column(
@@ -293,7 +293,7 @@ class _Periods extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        rain >= 0.2 ? '${(rain * 10).round() * 10}%' : '',
+                        rain >= 0.2 ? '${rainPercent(rain)}%' : '',
                         style: label.copyWith(
                           color: rain >= 0.3 ? p.rain : p.inkSoft,
                         ),

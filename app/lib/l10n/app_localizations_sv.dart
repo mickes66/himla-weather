@@ -928,6 +928,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get placesNotFound => 'Hittar ingen ort som heter så.';
 
   @override
+  String get placesSearchFailed =>
+      'Kunde inte söka just nu. Kolla nätet och försök igen.';
+
+  @override
+  String get placesSearchRetry => 'Försök igen';
+
+  @override
   String get placesMyPosition => 'Min position';
 
   @override
@@ -1184,6 +1191,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get homeUpdating => 'Uppdaterar…';
+
+  @override
+  String get homeFindingPlace => 'Hittar din plats…';
 
   @override
   String homeUpdateFailed(String time) {
