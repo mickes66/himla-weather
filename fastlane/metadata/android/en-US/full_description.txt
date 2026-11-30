@@ -4,7 +4,7 @@ Free and open source. No ads, no account, no tracking.
 
 • Forecast from up to 13 weather models, weighted by our own test against observations
 • 48 hours and 10 days, with chance of rain, wind and how certain the forecast is
-• Rain radar two hours ahead in the Nordics: "Light rain in 15 min". Elsewhere in Europe, a forecast every 15 minutes
+• Rain radar two hours ahead in the Nordics: "Light rain in 15 min". Elsewhere in Europe, a forecast every 15 minutes, and in most countries EUMETNET's radar image shows how it is right now
 • Weather warnings from SMHI, MET Norway, FMI and DMI: yellow, orange and red, in the app and as a notification
 • The temperature right now, corrected with nearby weather stations, plus pollen, UV index, humidity, feels like, sun and moon
 • Five home-screen widgets, all resizable

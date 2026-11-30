@@ -4,7 +4,7 @@ Ilmainen ja avoimen lähdekoodin sovellus. Ei mainoksia, ei tiliä, ei seurantaa
 
 • Ennuste jopa 13 säämallista, painotettuna sen mukaan, miten hyvin mallit ovat osuneet mittauksiin omassa testissämme
 • 48 tuntia ja 10 päivää: sateen todennäköisyys, tuuli ja ennusteen varmuus
-• Sadetutka kaksi tuntia eteenpäin Pohjoismaissa: ”Heikkoa sadetta 15 min päästä”. Muualla Euroopassa ennuste vartin välein
+• Sadetutka kaksi tuntia eteenpäin Pohjoismaissa: ”Heikkoa sadetta 15 min päästä”. Muualla Euroopassa ennuste vartin välein, ja useimmissa maissa EUMETNET:in tutkakuva kertoo, millainen sää on juuri nyt
 • Säävaroitukset SMHI:ltä, MET Norwaylta, Ilmatieteen laitokselta ja DMI:ltä: keltainen, oranssi ja punainen, sovelluksessa ja ilmoituksena
 • Lämpötila juuri nyt, korjattuna lähistön sääasemien mittauksilla, lisäksi siitepöly, UV-indeksi, ilmankosteus, tuntuu kuin, aurinko ja kuu
 • Viisi widgetiä aloitusnäytölle, kaikkien kokoa voi muuttaa

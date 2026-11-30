@@ -4,7 +4,7 @@ Gratis och öppen källkod. Ingen reklam, inget konto, ingen spårning.
 
 • Prognos från upp till 13 vädermodeller, vägda efter vårt eget test mot mätningar
 • 48 timmar och 10 dygn, med risk för regn, vind och hur säker prognosen är
-• Regnradar två timmar framåt i Norden: "Lätt regn om 15 min". I resten av Europa en prognos per kvart
+• Regnradar två timmar framåt i Norden: "Lätt regn om 15 min". I resten av Europa en prognos per kvart, och i de flesta länder visar EUMETNET:s radarbild hur det är just nu
 • Vädervarningar från SMHI, MET Norway, FMI och DMI: gult, orange och rött, i appen och som notis
 • Temperaturen just nu, rättad med väderstationer i närheten, plus pollen, UV-index, luftfuktighet, känns som, sol och måne
 • Fem widgetar för hemskärmen, alla går att ändra storlek på
