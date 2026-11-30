@@ -434,6 +434,27 @@ void main() {
     );
   });
 
+  test('paraplyet bara när timraden också har regn (München 2026-11-30)', () {
+    final at = DateTime(2026, 11, 30, 14, 33);
+    // Modellerna: duggregn 14–16, sedan torrt.
+    final drizzle = hours([0.3, 0.3, 0.3], from: DateTime(2026, 11, 30, 14));
+    Nowcast ahead(double rate) => Nowcast(
+      at,
+      [
+        for (var i = 0; i < 30; i++)
+          (DateTime(2026, 11, 30, 14, 30).add(Duration(minutes: 5 * i)), rate),
+      ],
+      radar: false,
+      temperature: 2,
+    );
+    // Kvartsprognosen (eller radarn) torr hela fönstret: inget paraply.
+    expect(summary(drizzle, at, radar: ahead(0)), 'Grått men torrt.');
+    // Regnar det där: paraplyet som förut.
+    expect(summary(drizzle, at, radar: ahead(0.5)), contains('Paraplyet'));
+    // Utan radar: modellerna, som förut.
+    expect(summary(drizzle, at), contains('Paraplyet'));
+  });
+
   test('regntipset efter när det regnar', () {
     List<double> at(int i) => [for (var j = 0; j <= i; j++) j == i ? 1 : 0];
     // Kl. 19 och 20: två blöta timmar på kvällen.

@@ -2,6 +2,11 @@
 
 ## Kommande
 
+- **Paraplytipset följer regnradarn:** det kunde stå "Grått men torrt.
+  Paraplyet är en bra följeslagare idag." när bara modellerna hade lite
+  regn de närmaste timmarna och radarn (utanför Norden kvartsprognosen)
+  var torr. Nu räknar tipset med samma timmar som timraden.
+
 - **Tiderna när man bläddrar mellan platser:** bläddrade man från en plats
   i en annan tidszon (London, New York) till till exempel München kunde
   varningen och regnradarn där få den förra platsens tid, som "Gäller nu

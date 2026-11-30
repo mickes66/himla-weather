@@ -7,6 +7,12 @@
 
 ## Upcoming
 
+- **The umbrella tip follows the rain radar:** the summary could say it was
+  grey but dry and still add "An umbrella will be good company today."
+  when only the models had a little rain in the next few hours and the
+  radar (outside the Nordics the 15-minute forecast) was dry. Now the tip
+  uses the same hours as the hourly row.
+
 - **Times when switching between places:** switching from a place in
   another time zone (London, New York) to, say, Munich could give the
   warning and the rain radar there the previous place's time, such as "In

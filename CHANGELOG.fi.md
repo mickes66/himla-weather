@@ -8,6 +8,12 @@
 
 ## Tulossa
 
+- **Sateenvarjovinkki seuraa sadetutkaa:** yhteenveto saattoi sanoa
+  harmaata mutta poutaa ja silti "Sateenvarjo on tänään hyvä
+  seuralainen.", kun vain malleissa oli vähän sadetta lähitunteina ja
+  tutka (Pohjoismaiden ulkopuolella vartin välein tehty ennuste) oli
+  kuiva. Nyt vinkki laskee samoilla tunneilla kuin tuntirivi.
+
 - **Ajat paikasta toiseen selatessa:** kun selasi toisella
   aikavyöhykkeellä olevasta paikasta (Lontoo, New York) esimerkiksi
   Müncheniin, varoitus ja sadetutkaruutu saattoivat saada edellisen paikan

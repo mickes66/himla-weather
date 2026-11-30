@@ -70,7 +70,11 @@ String summary(
     }
   }
 
-  final tip = _tip(next, now, wet);
+  // Tipset räknar med samma timmar som timraden: radarns (utanför Norden
+  // kvartsprognosens) regn där den når, modellernas efter. Annars kunde det
+  // stå "Grått men torrt. Paraplyet är en bra följeslagare idag." när bara
+  // modellerna hade duggregn de närmaste timmarna (München 2026-11-30).
+  final tip = _tip(radar == null ? next : radar.over(next, now), now, wet);
   // Säger tipset bara samma sak igen (regnet ikväll, när första meningen
   // redan sagt det) hoppar vi över det.
   return tip == null || saysAgain(first, tip) ? first : '$first $tip';

@@ -6,6 +6,12 @@
 
 ## Kommende
 
+- **Paraplytipset følger regnradaren:** det kunne stå at det var grått og
+  tørt og likevel "Paraplyen er en god følgesvenn i dag." når bare
+  modellene hadde litt nedbør de nærmeste timene og radaren (utenfor
+  Norden kvartersprognosen) var tørr. Nå regner tipset med de samme
+  timene som timeraden.
+
 - **Tidene når du blar mellom steder:** blar du fra et sted i en annen
   tidssone (London, New York) til for eksempel München, kunne
   farevarselet og regnradaren der få det forrige stedets tid. Nå husker
