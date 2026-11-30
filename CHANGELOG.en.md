@@ -7,12 +7,13 @@
 
 ## Upcoming
 
-- **Warning times when switching between places:** switching from a place
-  in another time zone (London, New York) to, say, Munich could show the
-  warning there in the previous place's time, "In effect now until
-  tomorrow 05:00" instead of 20:00 until 11:00 the next morning. Now the
-  times are
-  converted to the place's clock when the warning is shown.
+- **Times when switching between places:** switching from a place in
+  another time zone (London, New York) to, say, Munich could give the
+  warning and the rain radar there the previous place's time, such as "In
+  effect now until tomorrow 05:00" instead of 20:00 until 11:00 the next
+  morning. Now the app remembers the places' time zones and switches
+  clock at once, and anything already fetched with the wrong clock is
+  redone.
 
 - **Rain in the right hour:** further ahead in the hourly row and the
   parts of the day, rain, snow, thunder and gusts showed up an hour late.

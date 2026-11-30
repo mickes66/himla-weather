@@ -12,6 +12,7 @@ import 'data/history.dart';
 import 'data/language.dart';
 import 'data/places.dart';
 import 'data/tips.dart';
+import 'data/place_zones.dart';
 import 'l10n/app_localizations.dart';
 import 'ui/home_page.dart';
 import 'ui/welcome.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
   await initializeDateFormatting();
   await AppSettings.load();
   await HomeCountry.load();
+  await PlaceZones.load();
   await Places.load();
   await TipDismissals.load();
   await SeasonFirsts.load();

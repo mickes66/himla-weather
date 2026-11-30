@@ -23,8 +23,6 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
-import 'place_time.dart';
-
 /// Filerna; den som svarade senast provas först. Den ordinarie adressen
 /// har varit tom flera gånger (2026-11-16, 11-30), reservadressen inte.
 const operaBases = [
@@ -221,7 +219,9 @@ OperaCells? cellsAt(Uint8List raw, int tile, int row, int col) {
 class OperaNow {
   const OperaNow(this.time, this.rate, {required this.echo});
 
-  /// Radarbildens tid (platsens klocka).
+  /// Radarbildens tid (UTC). Svaret sparas i minnet, så tiden räknas om
+  /// till platsens klocka först när den används (withOpera): appens klocka
+  /// kan byta plats medan svaret ligger kvar.
   final DateTime time;
 
   /// mm/h, snitt över 3×3 punkter (6×6 km).
@@ -305,9 +305,7 @@ Future<OperaNow?> fetchOperaNow(
         );
         return _remember(
           key,
-          cells == null
-              ? null
-              : OperaNow(PlaceTime.of(t), cells.rate, echo: cells.echo),
+          cells == null ? null : OperaNow(t, cells.rate, echo: cells.echo),
         );
       }
     }

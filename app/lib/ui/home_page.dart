@@ -29,6 +29,7 @@ import 'sky_scene.dart';
 import 'whats_new.dart';
 import '../data/place_time.dart';
 import '../data/language.dart';
+import '../data/place_zones.dart';
 
 Clock get _clock => const Clock();
 
@@ -121,6 +122,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   AuroraForecast? _aurora;
   DateTime? _roadsFetched;
   DateTime? _nowcastFetched;
+
+  /// Ett svar (regnet, pollenet) kastades för att appens klocka bytte plats
+  /// medan det hämtades; det hämtas igen när prognosen kommit.
+  bool _zoneDropped = false;
   Position? _position;
 
   /// När appen senast frågade telefonen efter en ny position (_checkMoved).
@@ -535,16 +540,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _correction = null;
     _cloudStation = null;
     _satTop = null;
+    // Platsens klocka direkt (känd sedan platsen visades förra gången), så
+    // att regnet och pollenet nedan räknas om med rätt tid. Okänd: prognosen
+    // byter klockan, och då hämtas de en gång till (nedan).
+    PlaceZones.useFor(p.lat, p.lon);
+    final zone = PlaceTime.zoneName;
     _fetchCorrection(p);
     _fetchExtras(p);
     _fetchNowcast(p);
     _fetchRoads(p);
     _fetchWarnings(p);
     _fetchAurora();
-    // Överallt för UV-index; pollenrutan visas ändå bara i Europa.
-    fetchPollen(p.lat, p.lon).then((pollen) {
-      if (mounted && pollen != null) setState(() => _pollen = pollen);
-    });
+    _fetchPollen(p);
     if (!force && _fresh(p)) {
       setState(() => _loading = false);
       return;
@@ -556,6 +563,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           _forecast = f;
           _error = null;
         });
+        // Prognosen bytte klockan (en plats i en annan tidszon som appen
+        // inte visat förut), eller ett svar kastades för att klockan bytte
+        // under hämtningen: regnet och pollenet räknas om (ur minnet).
+        if (PlaceTime.zoneName != zone || _zoneDropped) {
+          _zoneDropped = false;
+          _fetchNowcast(p);
+          _fetchPollen(p);
+        }
       }
     } catch (e) {
       if (mounted) setState(() => _error = '$e');
@@ -633,12 +648,33 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   void _fetchNowcast(Position p) {
+    final zone = PlaceTime.zoneName;
     fetchRainAhead(p.lat, p.lon).then((n) {
+      // Klockan bytte medan regnet hämtades (en ny plats i en annan
+      // tidszon): stegen kan ha fått fel tid; hämtas igen med prognosen.
       if (!mounted) return;
+      if (PlaceTime.zoneName != zone) {
+        _zoneDropped = true;
+        return;
+      }
       setState(() {
         _nowcast = n;
         _nowcastFetched = DateTime.now();
       });
+    });
+  }
+
+  /// Pollen och UV överallt (pollenrutan visas ändå bara i Europa); timmarna
+  /// på platsens klocka, så som regnet ovan.
+  void _fetchPollen(Position p) {
+    final zone = PlaceTime.zoneName;
+    fetchPollen(p.lat, p.lon).then((pollen) {
+      if (!mounted) return;
+      if (PlaceTime.zoneName != zone) {
+        _zoneDropped = true;
+        return;
+      }
+      if (pollen != null) setState(() => _pollen = pollen);
     });
   }
 

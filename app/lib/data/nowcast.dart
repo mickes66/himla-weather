@@ -427,7 +427,7 @@ Nowcast? withOpera(Nowcast? forecast, OperaNow? seen, DateTime now) {
   if (forecast == null || seen == null) return forecast;
   final rate = seen.verdict(forecast.temperature);
   if (rate == null) return forecast;
-  return forecast.withObserved(rate, seen.time, now);
+  return forecast.withObserved(rate, PlaceTime.of(seen.time), now);
 }
 
 /// OPERA:s bild om platsen ligger i ett av länderna, annars null.

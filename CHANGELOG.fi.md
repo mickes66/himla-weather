@@ -8,10 +8,11 @@
 
 ## Tulossa
 
-- **Varoituksen ajat paikasta toiseen selatessa:** kun selasi toisella
+- **Ajat paikasta toiseen selatessa:** kun selasi toisella
   aikavyöhykkeellä olevasta paikasta (Lontoo, New York) esimerkiksi
-  Müncheniin, varoitus saattoi näyttää ajat edellisen paikan ajassa. Nyt
-  ajat muunnetaan paikan kelloon, kun varoitus näytetään.
+  Müncheniin, varoitus ja sadetutkaruutu saattoivat saada edellisen paikan
+  ajan. Nyt sovellus muistaa paikkojen aikavyöhykkeet ja vaihtaa kellon
+  heti, ja väärällä kellolla jo haettu lasketaan uudelleen.
 
 - **Sade oikealla tunnilla:** tuntirivillä ja vuorokauden osissa
   kauempana sade, lumi, ukkonen ja puuskat näkyivät tuntia liian

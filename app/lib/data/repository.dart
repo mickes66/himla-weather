@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'blend.dart';
 import 'open_meteo.dart';
 import 'place_time.dart';
+import 'place_zones.dart';
 
 /// En färdig prognos för en punkt.
 class Forecast {
@@ -33,6 +34,7 @@ class Forecast {
     final json = jsonDecode(raw) as Map<String, dynamic>;
     final zone = json['timezone'] as String?;
     PlaceTime.use(zone);
+    PlaceZones.remember(lat, lon, zone);
     final f = ModelForecast.fromJson(json);
     final hours = blendHours(f);
     return Forecast(fetched, lat, lon, hours, blendDays(f, hours), zone: zone);
