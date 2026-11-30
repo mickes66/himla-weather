@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:vader/data/language.dart';
+import 'package:vader/data/place_time.dart';
 import 'package:vader/data/warnings.dart';
 import 'package:vader/ui/warning_now.dart';
 
@@ -186,5 +187,28 @@ void main() {
         expect(warningCountriesAt(lat, lon), want, reason: name);
       }
     });
+  });
+
+  // Varningen hämtades medan appens klocka stod på en annan plats (bläddrat
+  // från London eller New York till München): tiderna ska ändå bli
+  // Münchens när rutan ritas (2026-11-30).
+  test('varningens tider räknas om när de visas, inte när de hämtas', () {
+    const raw =
+        '{"warnings":[{"id":"x","source":"Deutscher Wetterdienst",'
+        '"level":"yellow","event":"Frost","area":"München",'
+        '"start":"2026-11-30T19:00:00.000Z","end":"2026-12-01T10:00:00.000Z",'
+        '"sections":[]}]}';
+    for (final other in [
+      'Europe/London',
+      'America/New_York',
+      'Europe/Berlin',
+    ]) {
+      PlaceTime.use(other);
+      final w = parseWorkerWarnings(raw, PlaceTime.now()).single;
+      PlaceTime.use('Europe/Berlin');
+      final now = PlaceTime.of(DateTime.utc(2026, 11, 30, 13, 33));
+      expect(warningTime(w, now), 'Idag 20:00 – imorgon 11:00', reason: other);
+    }
+    PlaceTime.use(null);
   });
 }

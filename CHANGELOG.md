@@ -2,6 +2,12 @@
 
 ## Kommande
 
+- **Varningens tider när man bläddrar mellan platser:** bläddrade man
+  från en plats i en annan tidszon (London, New York) till till exempel
+  München kunde varningen där visa tiderna i den förra platsens tid,
+  "Gäller nu till imorgon 05:00" i stället för "Idag 20:00 – imorgon
+  11:00". Nu räknas tiderna om till platsens klocka när varningen visas.
+
 - **Regnet i rätt timme:** längre fram i timraden och i dygnsdelarna
   hamnade regn, snö, åska och byar en timme för sent. Open-Meteo anger dem
   för timmen som just slutat, men appen visade dem för timmen som börjar.

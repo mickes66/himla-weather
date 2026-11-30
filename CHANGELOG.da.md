@@ -6,6 +6,11 @@
 
 ## Kommende
 
+- **Varslets tider, når du bladrer mellem steder:** bladrede du fra et
+  sted i en anden tidszone (London, New York) til for eksempel München,
+  kunne varslet der vise tiderne i det forrige steds tid. Nu regnes
+  tiderne om til stedets ur, når varslet vises.
+
 - **Nedbøren i den rigtige time:** længere fremme i timerækken og i
   dagens dele kom regn, sne, torden og vindstød en time for sent.
   Open-Meteo angiver dem for den time, der lige er slut, men appen viste

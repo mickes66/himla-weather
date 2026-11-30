@@ -6,6 +6,11 @@
 
 ## Kommende
 
+- **Farevarselets tider når du blar mellom steder:** blar du fra et sted i
+  en annen tidssone (London, New York) til for eksempel München, kunne
+  varselet der vise tidene i det forrige stedets tid. Nå regnes tidene om
+  til stedets klokke når varselet vises.
+
 - **Nedbøren i riktig time:** lenger frem i timeraden og i delene av
   døgnet kom regn, snø, torden og vindkast en time for sent. Open-Meteo
   oppgir dem for timen som nettopp er slutt, men appen viste dem for timen

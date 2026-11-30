@@ -25,8 +25,8 @@ class Warning {
     required this.level,
     required this.event,
     required this.area,
-    required this.start,
-    required this.end,
+    required this._start,
+    required this._end,
     required this.sections,
   });
 
@@ -43,10 +43,23 @@ class Warning {
 
   /// "Södra Jämtlands-fjällen".
   final String area;
-  final DateTime start;
+
+  /// Källans tider: ögonblick i UTC, eller redan platsens klocka (testerna,
+  /// "nu" när källan inte säger när).
+  final DateTime _start;
+  final DateTime? _end;
+
+  /// När varningen börjar, på platsens klocka. Räknas om när den läses, inte
+  /// när varningen hämtades: hämtningen kan bli klar medan appens klocka
+  /// fortfarande står på platsen man nyss bläddrade från (München med
+  /// London-tid: "19:00" i stället för 20:00, med New York-tid "Gäller nu
+  /// till imorgon 05:00"; 2026-11-30).
+  DateTime get start => _place(_start);
 
   /// null: tills vidare.
-  final DateTime? end;
+  DateTime? get end => _end == null ? null : _place(_end);
+
+  static DateTime _place(DateTime t) => t.isUtc ? PlaceTime.of(t) : t;
 
   /// Rubrikerna och texterna i källans ordning: koden (SMHI: HAPPENS,
   /// INCIDENT, WHERE, AFFECT; Workern: HAPPENS, AFFECT, ADVICE), rubriken
@@ -101,11 +114,8 @@ List<Warning> parseWarnings(
         _ => null,
       };
       if (level == null) continue;
-      final end = switch (DateTime.tryParse('${a['approximateEnd']}')) {
-        final t? => PlaceTime.of(t),
-        null => null,
-      };
-      if (end != null && end.isBefore(now)) continue;
+      final end = DateTime.tryParse('${a['approximateEnd']}')?.toUtc();
+      if (end != null && PlaceTime.of(end).isBefore(now)) continue;
       if (!_inside(a['area']?['geometry'], lat, lon)) continue;
       found.add(
         Warning(
@@ -117,10 +127,7 @@ List<Warning> parseWarnings(
                 : pick(w['event']),
           ),
           area: _clean(pick(a['areaName'])),
-          start: switch (DateTime.tryParse('${a['approximateStart']}')) {
-            final t? => PlaceTime.of(t),
-            null => now,
-          },
+          start: DateTime.tryParse('${a['approximateStart']}')?.toUtc() ?? now,
           end: end,
           sections: [
             for (final d in (a['descriptions'] as List? ?? const []))
@@ -206,11 +213,8 @@ List<Warning> parseWorkerWarnings(String raw, DateTime now) {
       _ => null,
     };
     if (level == null) continue;
-    final end = switch (DateTime.tryParse('${w['end']}')) {
-      final t? => PlaceTime.of(t),
-      null => null,
-    };
-    if (end != null && end.isBefore(now)) continue;
+    final end = DateTime.tryParse('${w['end']}')?.toUtc();
+    if (end != null && PlaceTime.of(end).isBefore(now)) continue;
     found.add(
       Warning(
         id: '${w['id']}',
@@ -218,10 +222,7 @@ List<Warning> parseWorkerWarnings(String raw, DateTime now) {
         level: level,
         event: '${w['event'] ?? ''}',
         area: '${w['area'] ?? ''}',
-        start: switch (DateTime.tryParse('${w['start']}')) {
-          final t? => PlaceTime.of(t),
-          null => now,
-        },
+        start: DateTime.tryParse('${w['start']}')?.toUtc() ?? now,
         end: end,
         sections: [
           for (final s in (w['sections'] as List? ?? const []).cast<Map>())

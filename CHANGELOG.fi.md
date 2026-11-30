@@ -8,6 +8,11 @@
 
 ## Tulossa
 
+- **Varoituksen ajat paikasta toiseen selatessa:** kun selasi toisella
+  aikavyöhykkeellä olevasta paikasta (Lontoo, New York) esimerkiksi
+  Müncheniin, varoitus saattoi näyttää ajat edellisen paikan ajassa. Nyt
+  ajat muunnetaan paikan kelloon, kun varoitus näytetään.
+
 - **Sade oikealla tunnilla:** tuntirivillä ja vuorokauden osissa
   kauempana sade, lumi, ukkonen ja puuskat näkyivät tuntia liian
   myöhään. Open-Meteo ilmoittaa ne juuri päättyneelle tunnille, mutta
