@@ -194,7 +194,11 @@ void main() {
         await loadFonts();
         await initializeDateFormatting();
       });
-      var raw = File('test/fixtures/eskilstuna.json').readAsStringSync();
+      // Fixturen (23 okt–2 nov 2026) flyttad till idag, som glasbilderna:
+      // annars fanns inga timmar framåt efter november (TODO 2026-11-30).
+      var raw = fixtureFromToday(
+        File('test/fixtures/eskilstuna.json').readAsStringSync(),
+      );
       if (name.startsWith('detaljer')) {
         // Fixturen är från innan fukten hämtades: lägg till en rå höstdag.
         final json = jsonDecode(raw) as Map<String, dynamic>;
@@ -250,12 +254,20 @@ void main() {
       );
       await tester.pumpAndSettle();
       if (name.contains('svept')) {
+        // Regnradarns ruta kan skjuta timremsan under kanten: rulla fram den.
+        await tester.scrollUntilVisible(
+          find.byType(HorizonStrip),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
         // Svep timremsan åt vänster: fler timmar fram.
         await tester.drag(
-          find.descendant(
-            of: find.byType(HorizonStrip).first,
-            matching: find.byType(SingleChildScrollView),
-          ),
+          find
+              .descendant(
+                of: find.byType(HorizonStrip).first,
+                matching: find.byType(Scrollable),
+              )
+              .first,
           const Offset(-1400, 0),
         );
         await tester.pumpAndSettle();
@@ -428,7 +440,7 @@ void main() {
         ],
       ),
     );
-    tester.view.physicalSize = const Size(660 * 2, 860 * 2);
+    tester.view.physicalSize = const Size(660 * 2, 1100 * 2);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     final key = GlobalKey();
@@ -445,13 +457,12 @@ void main() {
               Container(
                 color: const Color(0xFFF7FAFD),
                 padding: const EdgeInsets.all(12),
-                child: Row(
+                // Glyferna har blivit fler än en rad rymmer: radbryts.
+                child: Wrap(
+                  spacing: 24,
+                  runSpacing: 12,
                   children: [
-                    for (final g in Glyph.values)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 24),
-                        child: GlyphIcon(g, size: 72),
-                      ),
+                    for (final g in Glyph.values) GlyphIcon(g, size: 72),
                   ],
                 ),
               ),
