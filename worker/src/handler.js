@@ -34,7 +34,20 @@
  */
 
 import { grayToC, parseGray, SAT_DELAY_MS, SAT_NORTH, satCell, satHour, satUrl } from "./satellite.js";
-import { DWD_SECONDS, dwdUrl, europeAreaName, europeAt, europeFeed, europeLang, parseDwd, parseSwissCap } from "./europe.js";
+import {
+  addDwdEnglish,
+  DWD_EN_URL,
+  DWD_SECONDS,
+  dwdStamp,
+  dwdUrl,
+  europeAreaName,
+  europeAt,
+  europeFeed,
+  europeLang,
+  parseDwd,
+  parseSwissCap,
+  zipEntries,
+} from "./europe.js";
 import {
   dkAreasAt,
   DK_FRESH_MS,
@@ -362,8 +375,8 @@ async function warnings(url, ctx, net, cache) {
 }
 
 /**
- * Tysklands varningar för rutan (DWD per punkt), sparade DWD_SECONDS.
- * null om DWD inte svarar.
+ * Tysklands varningar för rutan (DWD per punkt), sparade DWD_SECONDS, med
+ * den engelska texten när punkten har varningar. null om DWD inte svarar.
  */
 async function dwdWarnings(url, ctx, net, cache, lat, lon) {
   const key = cacheKey(url, "dwd", lat, lon);
@@ -371,9 +384,48 @@ async function dwdWarnings(url, ctx, net, cache, lat, lon) {
   if (hit) return hit.json();
   const r = await net(dwdUrl(lat, lon), { headers: { "User-Agent": USER_AGENT } });
   if (r.status !== 200) return null;
-  const list = parseDwd(await r.json(), Date.now());
+  let list = parseDwd(await r.json(), Date.now());
+  if (list.length) list = addDwdEnglish(list, await dwdEnglish(net, list));
   store(ctx, cache, key, new Response(JSON.stringify(list)), DWD_SECONDS);
   return list;
+}
+
+/**
+ * DWD:s engelska CAP-filer för varningarna i [list]: arkivet i minnet
+ * DWD_SECONDS, därefter frågas DWD om det ändrats (If-Modified-Since).
+ * Bara filerna med varningarnas tidsstämpel packas upp, en gång. Går det
+ * inte: de förra, eller inga (varningarna står då på tyska).
+ */
+let dwdEn = null;
+
+async function dwdEnglish(net, list) {
+  const now = Date.now();
+  if (!dwdEn || now - dwdEn.at >= DWD_SECONDS * 1000) {
+    try {
+      const headers = { "User-Agent": USER_AGENT };
+      if (dwdEn?.modified) headers["If-Modified-Since"] = dwdEn.modified;
+      const r = await net(DWD_EN_URL, { headers });
+      if (r.status === 200) {
+        dwdEn = { at: now, modified: r.headers.get("Last-Modified"), entries: zipEntries(await r.arrayBuffer()) };
+      } else if (dwdEn) {
+        dwdEn.at = now; // 304, eller fel: de förra i fem minuter till
+      }
+    } catch {
+      // DWD svarade inte: tyskan räcker
+    }
+  }
+  const stamps = new Set(list.map((w) => w.stamp).filter(Boolean));
+  const out = [];
+  for (const e of dwdEn?.entries ?? []) {
+    if (!stamps.has(dwdStamp(e.name))) continue;
+    try {
+      e.text ??= await e.read();
+      out.push(e.text);
+    } catch {
+      // trasig fil: den varningen står på tyska
+    }
+  }
+  return out;
 }
 
 /**
@@ -423,6 +475,7 @@ const parsed = new Map();
 export const forgetWarnings = () => {
   parsed.clear();
   swissCaps.clear();
+  dwdEn = null;
 };
 
 /** [feed]: övriga Europas flöde (europeFeed); de frågas var 4:e minut som Danmark. */

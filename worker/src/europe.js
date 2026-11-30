@@ -4,7 +4,10 @@
  * samma tolkning som Danmark, se warnings.js), utom:
  *  - Tyskland: MeteoAlarms flöde är 10 MB. DWD:s WFS svarar i stället per
  *    punkt (kommunerna), ~1 kB; källan DWD anges (GeoNutzV), inget
- *    realtidskrav. Sparas per ruta (~1 km) i DWD_SECONDS.
+ *    realtidskrav. Sparas per ruta (~1 km) i DWD_SECONDS. WFS:en har bara
+ *    tyska, så texten tas på engelska ur DWD:s CAP-arkiv (DWD_EN_URL, alla
+ *    Tysklands varningar, ~300 kB zip) när punkten har en varning; som
+ *    övriga Europa. Saknas den står den tyska kvar.
  *  - Schweiz: MeteoAlarms JSON är 23 MB (alla ytor på fem språk).
  *    Atom-flödet (~1–2 MB) har en yta per varning men ingen text; texten
  *    hämtas bara för varningarna som gäller punkten, ur varningens CAP
@@ -32,6 +35,7 @@ import {
   hash,
   LEVELS,
   METEOALARM_TYPES,
+  param,
   parseMeteoAlarm,
   sections,
   tag,
@@ -85,8 +89,11 @@ export const COUNTRIES = {
   uk: { slug: "united-kingdom", tz: "Europe/London", service: "Met Office" },
 };
 
-/** Källans språk: DWD har bara tyska, övriga engelska (MeteoAlarm har nästan alltid en-GB). */
-export const europeLang = (country) => (country === "de" ? "de-DE" : "en-GB");
+/**
+ * Källans språk: engelska (MeteoAlarm har en-GB i alla länder, kollat
+ * 2026-11-30; Tyskland via DWD:s engelska CAP, annars tyskan som finns).
+ */
+export const europeLang = () => "en-GB";
 
 // Områdena och gränserna tolkas först när en punkt ligger i landets ruta,
 // och sparas sedan så länge isolatet lever.
@@ -405,8 +412,8 @@ export function dwdUrl(lat, lon) {
     outputFormat: "application/json",
     CQL_FILTER: `CONTAINS(THE_GEOM,POINT(${lat} ${lon}))`,
     propertyName: [
-      "AREADESC", "IDENTIFIER", "SENT", "STATUS", "MSGTYPE", "EVENT", "SEVERITY", "EC_GROUP",
-      "EFFECTIVE", "ONSET", "EXPIRES", "HEADLINE", "DESCRIPTION", "INSTRUCTION",
+      "AREADESC", "WARNCELLID", "IDENTIFIER", "SENT", "STATUS", "MSGTYPE", "EVENT", "SEVERITY",
+      "EC_GROUP", "EC_II", "EFFECTIVE", "ONSET", "EXPIRES", "HEADLINE", "DESCRIPTION", "INSTRUCTION",
     ].join(","),
   });
   return `https://maps.dwd.de/geoserver/dwd/ows?${q}`;
@@ -450,8 +457,104 @@ export function parseDwd(json, now = 0) {
       note: "dwd",
       tz: COUNTRIES.de.tz,
       matches: true,
+      // För att hitta samma varning i den engelska CAP:en (dwdEnglish).
+      stamp: dwdStamp(p.IDENTIFIER),
+      cell: p.WARNCELLID != null ? String(p.WARNCELLID) : null,
+      ii: p.EC_II != null ? String(p.EC_II) : null,
     });
   }
   return out;
+}
+
+/** DWD:s CAP-arkiv på engelska: Tysklands alla gällande varningar, en fil per varning. */
+export const DWD_EN_URL =
+  "https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_DWD_STAT/" +
+  "Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMDWD_COMMUNEUNION_EN.zip";
+
+/**
+ * Den engelska texten till DWD-varningarna i [list] (parseDwd) ur
+ * CAP-filerna [files] (unzip): samma kommun (WARNCELLID), samma händelse
+ * (II) och samma start. Varningar utan träff behåller bara tyskan.
+ */
+export function addDwdEnglish(list, files) {
+  return list.map((w) => {
+    if (!w.cell || !w.ii) return w;
+    const needle = `<value>${w.cell}</value>`;
+    for (const xml of files) {
+      if (!xml.includes(needle)) continue;
+      const cut = xml.indexOf("<area>");
+      const info = cut < 0 ? xml : xml.slice(0, cut);
+      if (param(info, "II") !== w.ii) continue; // eventCode II: DWD:s händelsenummer
+      const onset = Date.parse(tag(info, "onset") ?? tag(info, "effective") ?? "");
+      if (Date.parse(w.start ?? "") !== onset) continue;
+      const en = (name) => decode(tag(info, name) ?? "").trim();
+      const event = en("event");
+      const german = Object.fromEntries(w.sections);
+      // Kommunens namn i CAP:en är utskrivet ("München-Altstadt-Lehel"),
+      // WFS:ens förkortat ("M-Altst./Lehel").
+      const at = xml.indexOf(needle);
+      const name = clean(decode(xml.slice(xml.lastIndexOf("<areaDesc>", at), at).match(/<areaDesc>([^<]*)</)?.[1] ?? ""));
+      return {
+        ...w,
+        area: { ...w.area, ...(name ? { "en-GB": name } : {}) },
+        event: { ...w.event, ...(event ? { "en-GB": event[0].toUpperCase() + event.slice(1) } : {}) },
+        headline: { ...w.headline, ...(en("headline") ? { "en-GB": en("headline") } : {}) },
+        sections: sections([
+          ["HAPPENS", { ...german.HAPPENS, "en-GB": en("description") }],
+          ["ADVICE", { ...german.ADVICE, "en-GB": en("instruction") }],
+        ]),
+      };
+    }
+    return w;
+  });
+}
+
+/**
+ * DWD-varningens tidsstämpel ur dess id ("2.49.0.0.276.0.DWD.PVW.<ms>.<uuid>.DEU"):
+ * samma i alla språk och i CAP-filens namn, så bara de filerna behöver
+ * packas upp (hela arkivet, 3–4 MB, tar 10–40 ms).
+ */
+export const dwdStamp = (id) => /\.PVW\.(\d+)\./.exec(id ?? "")?.[1] ?? null;
+
+/**
+ * Ett zip-arkivs filer (bara "stored" och "deflate", som DWD:s):
+ * [{name, read}], där read() packar upp filen till text först när den
+ * behövs. Workern har inga beroenden, så läsaren är egen.
+ */
+export function zipEntries(buffer) {
+  const b = new Uint8Array(buffer);
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  let end = b.length - 22;
+  while (end >= 0 && v.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < 0) throw new Error("inte zip");
+  const count = v.getUint16(end + 10, true);
+  let p = v.getUint32(end + 16, true);
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error("trasig katalog");
+    const method = v.getUint16(p + 10, true);
+    const size = v.getUint32(p + 20, true);
+    const nameLen = v.getUint16(p + 28, true);
+    const name = new TextDecoder().decode(b.subarray(p + 46, p + 46 + nameLen));
+    const local = v.getUint32(p + 42, true);
+    const start = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
+    const data = b.subarray(start, start + size);
+    if (method === 0 || method === 8) {
+      out.push({
+        name,
+        read: async () => new TextDecoder().decode(method === 0 ? data : await inflateRaw(data)),
+      });
+    }
+    p += 46 + nameLen + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return out;
+}
+
+/** Alla filerna i arkivet som text (testerna). */
+export const unzip = async (buffer) => Promise.all(zipEntries(buffer).map((e) => e.read()));
+
+async function inflateRaw(data) {
+  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
