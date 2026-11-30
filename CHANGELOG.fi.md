@@ -8,6 +8,17 @@
 
 ## Tulossa
 
+- **Sadetutka suuressa osassa Eurooppaa:** Pohjoismaiden ulkopuolella
+  sovellus näytti sateen juuri nyt vain ennusteesta. Nyt se lukee myös
+  EUMETNET:in OPERA-tutkakuvaa niissä maissa, joissa se osui oikeaan
+  useammin kuin ennuste, kun sitä verrattiin marraskuussa kahden viikon
+  ajan 528 lentoaseman havaintoihin (muun muassa Iso-Britannia, Saksa,
+  Ranska, Espanja ja Puola). Kun tutka näyttää sadetta, sovellus kertoo
+  sateesta; kun se ei näe mitään ja on lämpimämpää kuin +2 °C, poutaa;
+  muuten ratkaisee ennuste kuten ennenkin. Puhelin hakee tutkakuvan
+  suoraan EUMETNET:iltä, joka näkee vain, mitä Euroopan osaa haku koskee
+  (noin 1 000 kilometrin ruutu), ei sitä, missä olet.
+
 - **Oikea paikka, kun verkkosijainti ei vastaa:** puhelimissa, joissa
   sijainti on päällä mutta se ei anna sijaintia (esimerkiksi ilman
   SIM-korttia), sovellus näytti viimeksi tunnetun paikan, joka saattoi

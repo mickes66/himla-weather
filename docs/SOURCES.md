@@ -18,6 +18,7 @@ Where Himla Weather's data comes from, under which license, and the limits the a
 
 - **MET Norway** nowcast (CC BY 4.0) in the Nordics. At most 20 calls per second for the whole app (all phones together), a User-Agent with contact details, and answers kept until they expire (`Expires`), then asked again with `If-Modified-Since`. The server caches the answers per area of about 1 km.
 - Elsewhere in Europe: Open-Meteo's 15-minute forecast.
+- **EUMETNET OPERA** (CC BY 4.0): the RATE composite (rain at the ground, every 15 minutes, 2 km), read by the phone itself from EUMETNET's files with HTTP Range: the GeoTIFF header (64 kB) and the one 512×512 tile the place is in (a square of about 1,000 km); no position is sent. Only in the countries where it beat the 15-minute forecast against 528 airports' METAR in November 2026 (`operaCountries` in `app/lib/data/opera.dart`): RATE ≥ 0.1 mm/h around the place means rain now, no echo at all and warmer than +2 °C means dry, otherwise the forecast decides. The DBZH reflectivity was tried first and was no better than the models (it also sees precipitation aloft).
 
 ## Weather warnings
 

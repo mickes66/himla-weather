@@ -34,3 +34,5 @@ runebergkake
 vappu
 DWD
 MeteoAlarm
+EUMETNET
+EUMETNETs

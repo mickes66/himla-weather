@@ -56,3 +56,6 @@ DWD
 MeteoAlarmin
 # Följ med i bakgrunden (setFollowText)
 Android
+EUMETNET
+iltä
+in

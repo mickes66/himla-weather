@@ -7,6 +7,17 @@
 
 ## Upcoming
 
+- **Rain radar across much of Europe:** outside the Nordics the app only
+  showed the forecast's rain right now. Now it also reads EUMETNET's OPERA
+  radar image, in the countries where it was right more often than the
+  forecast in a two-week comparison with 528 airports in November (among
+  them the UK, Germany, France, Spain and Poland). When the radar shows
+  rain, the app says rain; when it sees nothing at all and it is warmer
+  than +2 °C, it says dry; otherwise the forecast decides as before. The
+  phone fetches the radar image directly from EUMETNET, which only sees
+  which part of Europe it is for (a square of about 1,000 km), not where
+  you are.
+
 - **The right place when network location doesn't answer:** on phones
   where location is switched on but gives no position (for example
   without a SIM card) the app showed the last known place, which could

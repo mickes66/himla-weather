@@ -452,7 +452,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aboutRadarText =>
-      'Regnen de næste to timer: »Let regn om 15 min«. Uden for Norden en prognose i kvarterstrin i stedet.';
+      'Regnen de næste to timer: »Let regn om 15 min«. Uden for Norden en prognose i kvarterstrin i stedet, og i de fleste lande viser EUMETNETs radarbillede, hvordan det er lige nu.';
 
   @override
   String get aboutWarnings => 'Vejrvarsler';
@@ -535,14 +535,14 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, før den sendes. Ingen konto og ingen sporing. Slår du Følg med i baggrunden til (fra som standard), læses positionen også, når appen er lukket, omtrent hvert 15. minut og når en anden app alligevel har hentet den, afrundet på samme måde. Regnradaren, vejrvarslerne uden for Sverige, føret, skydækket lige nu og stednavne hentes anonymt via appens egen server (api.himlaweather.com). Feedback, du sender, går derfra som e-mail til den, der laver appen.';
+      'Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, før den sendes. Ingen konto og ingen sporing. Slår du Følg med i baggrunden til (fra som standard), læses positionen også, når appen er lukket, omtrent hvert 15. minut og når en anden app alligevel har hentet den, afrundet på samme måde. Regnradaren, vejrvarslerne uden for Sverige, føret, skydækket lige nu og stednavne hentes anonymt via appens egen server (api.himlaweather.com). Uden for Norden henter telefonen regnradaren direkte fra EUMETNET, som kun ser, hvilken del af Europa det gælder (et felt på omkring 1000 km), ikke hvor du er. Feedback, du sender, går derfra som e-mail til den, der laver appen.';
 
   @override
   String get aboutSourcesHeading => 'Kilder';
 
   @override
   String get aboutSources =>
-      'Prognoser: Open-Meteo (CC BY 4.0), med modeller fra ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA og CMA. Målinger: SMHI (CC BY 4.0). Vejrvarsler: SMHI, MET Norway og FMI (CC BY 4.0), DMI og resten af Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varselområderne Eurostat GISCO, © EuroGeographics for de administrative grænser. Skyerne lige nu i nabolandene: DMI, FMI og MET Norway (CC BY 4.0). Satellitbilledet for skyerne: indeholder modificerede EUMETSAT Meteosat-data 2026 (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), uden for Norden Open-Meteos kvartersprognose. Pollen: CAMS via Open-Meteo. Vejvejr: Trafikverket. Nordlys: NOAA Space Weather Prediction Center. Formørkelser: USNO og NASA. Stednavne: telefonens egen tjeneste, ellers OpenStreetMap.';
+      'Prognoser: Open-Meteo (CC BY 4.0), med modeller fra ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA og CMA. Målinger: SMHI (CC BY 4.0). Vejrvarsler: SMHI, MET Norway og FMI (CC BY 4.0), DMI og resten af Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varselområderne Eurostat GISCO, © EuroGeographics for de administrative grænser. Skyerne lige nu i nabolandene: DMI, FMI og MET Norway (CC BY 4.0). Satellitbilledet for skyerne: indeholder modificerede EUMETSAT Meteosat-data 2026 (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), uden for Norden EUMETNET OPERA (CC BY 4.0) for nedbøren lige nu og Open-Meteos kvartersprognose fremover. Pollen: CAMS via Open-Meteo. Vejvejr: Trafikverket. Nordlys: NOAA Space Weather Prediction Center. Formørkelser: USNO og NASA. Stednavne: telefonens egen tjeneste, ellers OpenStreetMap.';
 
   @override
   String get aboutNews => 'Nyt i appen';
@@ -1174,6 +1174,11 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String rainForecastSource(String time) {
     return 'Prognose fra Open-Meteo i kvarterstrin, $time';
+  }
+
+  @override
+  String rainObservedSource(String radar, String time) {
+    return 'Radaren nu fra EUMETNET, $radar. Prognose fra Open-Meteo, $time';
   }
 
   @override
@@ -2519,7 +2524,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, før den sendes. Ingen konto og ingen sporing. Slår du Følg med i baggrunden til (fra som standard), læses positionen også, når appen er lukket, omtrent hvert 15. minut og når en anden app alligevel har hentet den, afrundet på samme måde. Regnradaren, vejrvarslerne uden for Sverige, føret, skydækket lige nu og stednavne hentes anonymt via appens egen server (api.himlaweather.com).';
+      'Appen bruger kun omtrentlig position, afrundet til omkring en kilometer, før den sendes. Ingen konto og ingen sporing. Slår du Følg med i baggrunden til (fra som standard), læses positionen også, når appen er lukket, omtrent hvert 15. minut og når en anden app alligevel har hentet den, afrundet på samme måde. Regnradaren, vejrvarslerne uden for Sverige, føret, skydækket lige nu og stednavne hentes anonymt via appens egen server (api.himlaweather.com). Uden for Norden henter telefonen regnradaren direkte fra EUMETNET, som kun ser, hvilken del af Europa det gælder (et felt på omkring 1000 km), ikke hvor du er.';
 
   @override
   String placeNorth(String city) {

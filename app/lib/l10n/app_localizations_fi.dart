@@ -452,7 +452,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutRadarText =>
-      'Sade kahden seuraavan tunnin aikana: \"Heikkoa sadetta 15 min päästä\". Pohjoismaiden ulkopuolella sen sijaan ennuste vartin välein.';
+      'Sade kahden seuraavan tunnin aikana: \"Heikkoa sadetta 15 min päästä\". Pohjoismaiden ulkopuolella sen sijaan ennuste vartin välein, ja useimmissa maissa EUMETNET:in tutkakuva kertoo, millainen sää on juuri nyt.';
 
   @override
   String get aboutWarnings => 'Säävaroitukset';
@@ -534,14 +534,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Lähettämäsi palaute välitetään sieltä sähköpostilla sovelluksen tekijälle.';
+      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Pohjoismaiden ulkopuolella puhelin hakee sadetutkan suoraan EUMETNET:iltä, joka näkee vain, mitä Euroopan osaa haku koskee (noin 1 000 kilometrin ruutu), ei sitä, missä olet. Lähettämäsi palaute välitetään sieltä sähköpostilla sovelluksen tekijälle.';
 
   @override
   String get aboutSourcesHeading => 'Lähteet';
 
   @override
   String get aboutSources =>
-      'Ennusteet: Open-Meteo (CC BY 4.0), malleina ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA ja CMA. Mittaukset: SMHI (CC BY 4.0). Säävaroitukset: SMHI, MET Norway ja Ilmatieteen laitos (CC BY 4.0), DMI ja muu Eurooppa MeteoAlarmin kautta (EUMETNET, CC BY 4.0), Saksa DWD; varoitusalueet Eurostat GISCO, © EuroGeographics hallinnollisten rajojen osalta. Pilvisyys juuri nyt naapurimaissa: DMI, Ilmatieteen laitos ja MET Norway (CC BY 4.0). Pilvien satelliittikuva: sisältää muokattua EUMETSAT Meteosat -dataa 2026 (CC BY 4.0). Sadetutka: MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella Open-Meteon vartin välein tehty ennuste. Siitepöly: CAMS Open-Meteon kautta. Tiesää: Trafikverket (Ruotsin liikennevirasto). Revontulet: NOAA Space Weather Prediction Center. Pimennykset: USNO ja NASA. Paikannimet: puhelimen oma palvelu, muuten OpenStreetMap.';
+      'Ennusteet: Open-Meteo (CC BY 4.0), malleina ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA ja CMA. Mittaukset: SMHI (CC BY 4.0). Säävaroitukset: SMHI, MET Norway ja Ilmatieteen laitos (CC BY 4.0), DMI ja muu Eurooppa MeteoAlarmin kautta (EUMETNET, CC BY 4.0), Saksa DWD; varoitusalueet Eurostat GISCO, © EuroGeographics hallinnollisten rajojen osalta. Pilvisyys juuri nyt naapurimaissa: DMI, Ilmatieteen laitos ja MET Norway (CC BY 4.0). Pilvien satelliittikuva: sisältää muokattua EUMETSAT Meteosat -dataa 2026 (CC BY 4.0). Sadetutka: MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella EUMETNET OPERA (CC BY 4.0) sateelle juuri nyt ja Open-Meteon vartin välein tehty ennuste eteenpäin. Siitepöly: CAMS Open-Meteon kautta. Tiesää: Trafikverket (Ruotsin liikennevirasto). Revontulet: NOAA Space Weather Prediction Center. Pimennykset: USNO ja NASA. Paikannimet: puhelimen oma palvelu, muuten OpenStreetMap.';
 
   @override
   String get aboutNews => 'Uutta sovelluksessa';
@@ -1173,6 +1173,11 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String rainForecastSource(String time) {
     return 'Open-Meteon ennuste vartin välein, $time';
+  }
+
+  @override
+  String rainObservedSource(String radar, String time) {
+    return 'Tutka nyt: EUMETNET, $radar. Ennuste: Open-Meteo, $time';
   }
 
   @override
@@ -2529,7 +2534,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com).';
+      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Pohjoismaiden ulkopuolella puhelin hakee sadetutkan suoraan EUMETNET:iltä, joka näkee vain, mitä Euroopan osaa haku koskee (noin 1 000 kilometrin ruutu), ei sitä, missä olet.';
 
   @override
   String placeNorth(String city) {

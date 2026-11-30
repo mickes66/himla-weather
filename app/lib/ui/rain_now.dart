@@ -55,6 +55,11 @@ class RainNow extends StatelessWidget {
           Text(
             nowcast.radar
                 ? tr.rainRadarSource(_clock.format(nowcast.updated))
+                : nowcast.observed != null
+                ? tr.rainObservedSource(
+                    _clock.format(nowcast.observed!),
+                    _clock.format(nowcast.updated),
+                  )
                 : tr.rainForecastSource(_clock.format(nowcast.updated)),
             style: _style(12, FontWeight.w600, soft: true),
           ),

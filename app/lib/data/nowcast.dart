@@ -9,6 +9,8 @@ import 'api.dart';
 import 'blend.dart' show Hour, rainHour;
 import 'language.dart';
 import 'open_meteo.dart' show coarse;
+import 'opera.dart';
+import 'place.dart' show placeCountry;
 import 'place_time.dart';
 
 const _clock = Clock();
@@ -91,7 +93,40 @@ class Nowcast {
     this.radar = true,
     this.wetBefore = false,
     this.fallingNear = false,
+    this.observed,
   });
+
+  /// Utanför Norden: tiden för OPERA-radarbilden som har satt stegen runt
+  /// nu (se [withObserved]); null utan.
+  final DateTime? observed;
+
+  /// Radarn har sagt hur det är nu (MET:s radar, eller OPERA:s bild som
+  /// högst [operaMaxAge] gammal), så att stora rutan får följa [rateNow].
+  bool radarNow(DateTime now) {
+    if (radar) return true;
+    final o = observed;
+    return o != null && now.difference(o) <= operaMaxAge;
+  }
+
+  /// Prognosen med radarns regn [rate] (mm/h, bilden från [at]) i stegen
+  /// från bilden fram till steget som pågår nu. Senare steg är prognosens.
+  Nowcast withObserved(double rate, DateTime at, DateTime now) {
+    final from = at.subtract(const Duration(minutes: 5));
+    final to = now.isAfter(at) ? now : at; // steget som pågår börjar ≤ to
+    return Nowcast(
+      updated,
+      [
+        for (final (t, r) in steps)
+          (t, !t.isBefore(from) && !t.isAfter(to) ? rate : r),
+      ],
+      coverage: coverage,
+      temperature: temperature,
+      radar: radar,
+      wetBefore: wetBefore,
+      fallingNear: fallingNear,
+      observed: at,
+    );
+  }
 
   /// Närmaste stationen mätte nederbörd senaste timmen (observed.dart,
   /// [wetBefore]): torrt på radarn är då inte säkert torrt.
@@ -117,6 +152,7 @@ class Nowcast {
     radar: radar,
     wetBefore: wet,
     fallingNear: falling,
+    observed: observed,
   );
 
   /// När radarbilden räknades (prognosen: när den hämtades).
@@ -370,12 +406,39 @@ bool metRadarCovers(double lat, double lon) =>
 
 /// Regnet närmaste timmarna: MET:s radar i Norden, annars (eller utan
 /// radartäckning) Open-Meteos 15-minutersprognos.
+///
+/// Utan MET:s radar, i länderna där det hjälper ([operaCountries]), får
+/// OPERA:s radarbild säga hur det är nu när den vet ([OperaNow.verdict]).
 Future<Nowcast?> fetchRainAhead(double lat, double lon) async {
   if (metRadarCovers(lat, lon)) {
     final met = await fetchNowcast(lat, lon);
     if (met != null && met.coverage) return met;
   }
-  return await fetchMinutely(lat, lon);
+  final (minutely, seen) = await (
+    fetchMinutely(lat, lon),
+    _operaFor(lat, lon),
+  ).wait;
+  return withOpera(minutely, seen, PlaceTime.now());
+}
+
+/// Prognosen med OPERA:s besked om nu, när bilden ger ett (regn, eller
+/// uppehåll när det är varmt nog; temperaturen från prognosen).
+Nowcast? withOpera(Nowcast? forecast, OperaNow? seen, DateTime now) {
+  if (forecast == null || seen == null) return forecast;
+  final rate = seen.verdict(forecast.temperature);
+  if (rate == null) return forecast;
+  return forecast.withObserved(rate, seen.time, now);
+}
+
+/// OPERA:s bild om platsen ligger i ett av länderna, annars null.
+Future<OperaNow?> _operaFor(double lat, double lon) async {
+  try {
+    final code = await placeCountry(lat, lon);
+    if (code == null || !operaCountries.contains(code)) return null;
+    return await fetchOperaNow(lat, lon);
+  } catch (_) {
+    return null;
+  }
 }
 
 /// Modellerna med riktiga 15-minutersvärden som kan nå platsen, bästa

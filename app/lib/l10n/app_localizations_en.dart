@@ -452,7 +452,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutRadarText =>
-      'The rain for the next two hours: \"Light rain in 15 min\". Outside the Nordics a forecast in 15-minute steps instead.';
+      'The rain for the next two hours: \"Light rain in 15 min\". Outside the Nordics a forecast in 15-minute steps instead, and in most countries EUMETNET\'s radar image tells how it is right now.';
 
   @override
   String get aboutWarnings => 'Weather warnings';
@@ -535,14 +535,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes and whenever another app has already got it, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Feedback you send is emailed from there to the app\'s maker.';
+      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes and whenever another app has already got it, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Outside the Nordics the phone fetches the rain radar directly from EUMETNET, which only sees which part of Europe it is for (a square of about 1,000 km), not where you are. Feedback you send is emailed from there to the app\'s maker.';
 
   @override
   String get aboutSourcesHeading => 'Sources';
 
   @override
   String get aboutSources =>
-      'Forecasts: Open-Meteo (CC BY 4.0), with models from ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA and CMA. Measurements: SMHI (CC BY 4.0). Weather warnings: SMHI, MET Norway and FMI (CC BY 4.0), DMI and the rest of Europe via MeteoAlarm (EUMETNET, CC BY 4.0), Germany DWD; warning areas Eurostat GISCO, © EuroGeographics for the administrative boundaries. Clouds right now in the neighbouring countries: DMI, FMI and MET Norway (CC BY 4.0). Satellite image for the clouds: contains modified EUMETSAT Meteosat data 2026 (CC BY 4.0). Rain radar: MET Norway (CC BY 4.0), outside the Nordics Open-Meteo\'s 15-minute forecast. Pollen: CAMS via Open-Meteo. Road weather: Trafikverket (Swedish Transport Administration). Northern lights: NOAA Space Weather Prediction Center. Eclipses: USNO and NASA. Place names: the phone\'s own service, otherwise OpenStreetMap.';
+      'Forecasts: Open-Meteo (CC BY 4.0), with models from ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA and CMA. Measurements: SMHI (CC BY 4.0). Weather warnings: SMHI, MET Norway and FMI (CC BY 4.0), DMI and the rest of Europe via MeteoAlarm (EUMETNET, CC BY 4.0), Germany DWD; warning areas Eurostat GISCO, © EuroGeographics for the administrative boundaries. Clouds right now in the neighbouring countries: DMI, FMI and MET Norway (CC BY 4.0). Satellite image for the clouds: contains modified EUMETSAT Meteosat data 2026 (CC BY 4.0). Rain radar: MET Norway (CC BY 4.0), outside the Nordics EUMETNET OPERA (CC BY 4.0) for the rain right now and Open-Meteo\'s 15-minute forecast ahead. Pollen: CAMS via Open-Meteo. Road weather: Trafikverket (Swedish Transport Administration). Northern lights: NOAA Space Weather Prediction Center. Eclipses: USNO and NASA. Place names: the phone\'s own service, otherwise OpenStreetMap.';
 
   @override
   String get aboutNews => 'What\'s new';
@@ -1174,6 +1174,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String rainForecastSource(String time) {
     return 'Open-Meteo forecast in 15-minute steps, $time';
+  }
+
+  @override
+  String rainObservedSource(String radar, String time) {
+    return 'Radar now from EUMETNET, $radar. Forecast from Open-Meteo, $time';
   }
 
   @override
@@ -2527,7 +2532,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes and whenever another app has already got it, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com).';
+      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes and whenever another app has already got it, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Outside the Nordics the phone fetches the rain radar directly from EUMETNET, which only sees which part of Europe it is for (a square of about 1,000 km), not where you are.';
 
   @override
   String placeNorth(String city) {

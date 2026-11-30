@@ -721,7 +721,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final modelLook = Look.hour(h0, night: sunNow.isNight(now));
     // Bara radarn får säga hur det är nu; prognosen gör det inte bättre än
     // timmens.
-    final radar = (_nowcast?.radar ?? false) ? _nowcast!.rateNow(now) : null;
+    final radar = (_nowcast?.radarNow(now) ?? false)
+        ? _nowcast!.rateNow(now)
+        : null;
     final look =
         widget.previewLook ??
         (radar == null

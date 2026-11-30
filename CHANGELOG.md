@@ -2,6 +2,16 @@
 
 ## Kommande
 
+- **Regnradar i stora delar av Europa:** utanför Norden visade appen bara
+  prognosens regn just nu. Nu läser den också EUMETNET:s radarbild OPERA,
+  i de länder där den gav rätt oftare än prognosen i en jämförelse med 528
+  flygplatser under två veckor i november (bland andra Storbritannien,
+  Tyskland, Frankrike, Spanien och Polen). Visar radarn regn står det
+  regn, ser den ingenting alls och det är varmare än +2 °C står det
+  uppehåll; annars gäller prognosen som förut. Telefonen hämtar
+  radarbilden direkt från EUMETNET, som bara ser vilken del av Europa det
+  gäller (en ruta på ungefär 100 mil), inte var du är.
+
 - **Rätt plats när nätverksplatsen inte svarar:** på telefoner där
   platstjänsten är påslagen men inte ger någon position (till exempel
   utan simkort) visade appen den senast kända platsen, som kunde vara
