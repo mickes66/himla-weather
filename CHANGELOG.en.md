@@ -7,6 +7,12 @@
 
 ## Upcoming
 
+- **Rain in the right hour:** further ahead in the hourly row and the
+  parts of the day, rain, snow, thunder and gusts showed up an hour late.
+  Open-Meteo gives them for the hour that has just ended, but the app showed
+  them for the hour that begins. Now they are in the hour they belong to,
+  also in the widgets and in Today's weather.
+
 - **Rain radar across much of Europe:** outside the Nordics the app only
   showed the forecast's rain right now. Now it also reads EUMETNET's OPERA
   radar image, in the countries where it was right more often than the

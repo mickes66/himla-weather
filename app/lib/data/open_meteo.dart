@@ -43,6 +43,22 @@ const optionalVariables = [
 
 const forecastDays = 10;
 
+/// Open-Meteos summor och maxvärden gäller timmen FÖRE tiden ("preceding
+/// hour sum/max"), ögonblicksvärdena (temperatur, moln, vind, fukt) tiden
+/// själv. Appens timmar märks med sin start (14 = 14–15), så de här flyttas
+/// ett steg: timmen 14 får värdet Open-Meteo märker 15. Utan det kom regnet
+/// i timraden en timme för sent.
+const precedingHour = {'precipitation', 'snowfall', 'wind_gusts_10m'};
+
+/// weather_code gäller "nu" för moln och dimma men timmen före för
+/// nederbörden (och åskan): den flyttade serien sparas under det här namnet.
+const weatherCodeHour = 'weather_code_hour';
+
+/// Värdet märkt med nästa hela timme; den sista timmen behåller sitt eget
+/// (tio dygn fram, annars faller sista dygnet bort).
+List<double?> startOfHour(List<double?> xs) =>
+    xs.isEmpty ? xs : [...xs.skip(1), xs.last];
+
 /// Alla modellers timserier för en punkt. [times] är i UTC.
 class ModelForecast {
   ModelForecast(this.times, this.series);
@@ -68,10 +84,18 @@ class ModelForecast {
       for (final model in models) {
         final values = hourly['${variable}_$model'] as List?;
         if (values == null) continue;
-        perModel[model] = [for (final v in values) (v as num?)?.toDouble()];
+        final xs = [for (final v in values) (v as num?)?.toDouble()];
+        perModel[model] = precedingHour.contains(variable)
+            ? startOfHour(xs)
+            : xs;
       }
       series[variable] = perModel;
     }
+    series[weatherCodeHour] = {
+      for (final MapEntry(key: m, value: xs)
+          in (series['weather_code'] ?? const {}).entries)
+        m: startOfHour(xs),
+    };
     return ModelForecast(times, series);
   }
 }

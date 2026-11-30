@@ -1144,18 +1144,23 @@ object HomeWidgets {
             return t < rise || t >= set
         }
 
+        /** [code] vid timmens start (dimman), [hourCode] under timmen (åskan). */
         class Row(val t: Long, val temp: Double, val mm: Double, val chance: Double, val cloud: Double,
-                  val wind: Double, val gust: Double, val dir: Double, val code: Int) {
+                  val wind: Double, val gust: Double, val dir: Double, val code: Int, val hourCode: Int) {
             val snow get() = snowShare(this.temp)
-            val thunder get() = this.code in 95..99
+            val thunder get() = this.hourCode in 95..99
         }
         val rows = (0 until times.length()).map { i ->
-            val amount = mm.at(i)
+            // Regnet, regnrisken, byarna och åskan gäller timmen FÖRE tiden
+            // hos Open-Meteo; raden märks med sin start (14 = 14–15), så de
+            // tas från nästa tid (som open_meteo.dart, precedingHour).
+            val j = minOf(i + 1, times.length() - 1)
+            val amount = mm.at(j)
             Row(
                 times.getLong(i) * 1000, temp.at(i), amount,
                 // Utan sannolikhet: regnar det räknas det som troligt.
-                if (prob == null || prob.isNull(i)) (if (amount >= 0.1) 0.7 else 0.0) else prob.getDouble(i) / 100,
-                cloud.at(i), wind.at(i), gust.at(i, wind.at(i)), dir.at(i), code.at(i).toInt(),
+                if (prob == null || prob.isNull(j)) (if (amount >= 0.1) 0.7 else 0.0) else prob.getDouble(j) / 100,
+                cloud.at(i), wind.at(i), gust.at(j, wind.at(i)), dir.at(i), code.at(i).toInt(), code.at(j).toInt(),
             )
         }
         val hourStart = now - now % 3_600_000L

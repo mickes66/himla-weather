@@ -6,6 +6,12 @@
 
 ## Kommende
 
+- **Nedbøren i den rigtige time:** længere fremme i timerækken og i
+  dagens dele kom regn, sne, torden og vindstød en time for sent.
+  Open-Meteo angiver dem for den time, der lige er slut, men appen viste
+  dem for den time, der begynder. Nu står de i den time, de hører til, også
+  i widgets og i Dagens vejr.
+
 - **Regnradar i store dele af Europa:** uden for Norden viste appen kun
   prognosens nedbør lige nu. Nu læser den også EUMETNETs radarbillede
   OPERA i de lande, hvor det ramte rigtigt oftere end prognosen i en

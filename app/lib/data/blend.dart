@@ -295,9 +295,13 @@ List<Hour> blendHours(ModelForecast f) {
         ? 0.0
         : raining.where((r) => r['snowfall']! > 0).length / raining.length;
     final p = median(precip);
+    // Dimman gäller timmens start, åskan timmen (som regnet).
     final codes = [for (final m in models) ?f.series['weather_code']?[m]?[i]];
-    double share(bool Function(double) test) =>
-        codes.isEmpty ? 0 : codes.where(test).length / codes.length;
+    final hourCodes = [
+      for (final m in models) ?f.series[weatherCodeHour]?[m]?[i],
+    ];
+    double share(List<double> xs, bool Function(double) test) =>
+        xs.isEmpty ? 0 : xs.where(test).length / xs.length;
     double? optionalMean(String variable) {
       final xs = [for (final m in models) ?f.series[variable]?[m]?[i]];
       return xs.isEmpty ? null : mean(xs);
@@ -319,8 +323,8 @@ List<Hour> blendHours(ModelForecast f) {
         // medel av 100 % och 50 % blir "mest moln" fast de flesta säger mulet.
         cloud: median(v('cloud_cover')),
         snowShare: snowShare,
-        thunderShare: share((c) => c >= 95),
-        fogShare: share((c) => c == 45 || c == 48),
+        thunderShare: share(hourCodes, (c) => c >= 95),
+        fogShare: share(codes, (c) => c == 45 || c == 48),
         humidity: optionalMean('relative_humidity_2m'),
         dewPoint: optionalMean('dew_point_2m'),
       ),

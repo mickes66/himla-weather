@@ -8,6 +8,12 @@
 
 ## Tulossa
 
+- **Sade oikealla tunnilla:** tuntirivillä ja vuorokauden osissa
+  kauempana sade, lumi, ukkonen ja puuskat näkyivät tuntia liian
+  myöhään. Open-Meteo ilmoittaa ne juuri päättyneelle tunnille, mutta
+  sovellus näytti ne alkavalle tunnille. Nyt ne näkyvät sillä tunnilla,
+  jolle ne kuuluvat, myös widgeteissä ja Päivän sää -ilmoituksessa.
+
 - **Sadetutka suuressa osassa Eurooppaa:** Pohjoismaiden ulkopuolella
   sovellus näytti sateen juuri nyt vain ennusteesta. Nyt se lukee myös
   EUMETNET:in OPERA-tutkakuvaa niissä maissa, joissa se osui oikeaan

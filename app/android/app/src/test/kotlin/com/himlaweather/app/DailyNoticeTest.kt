@@ -148,4 +148,32 @@ class DailyNoticeTest {
         assertEquals(54.0, temp(nextMorning, 0, 6), 0.0)
         assertEquals(30.0, temp(nextMorning, -1, 6), 0.0)
     }
+
+    /**
+     * Open-Meteos regn och åska gäller timmen FÖRE tiden, timmarna här
+     * märks med sin start: regn märkt 15:00 är regn 14–15, dimma märkt 14:00
+     * gäller 14.
+     */
+    @Test
+    fun regnetITimmenDetFaller() {
+        val midnight = 1_794_441_600L - 3_600L // 2026-11-12 00:00 i Sverige
+        val times = (0 until 24).map { midnight + it * 3_600L }
+        fun col(at: Int, v: Double) = org.json.JSONArray((0 until 24).map { if (it == at) v else 0.0 })
+        val hourly = org.json.JSONObject()
+            .put("time", org.json.JSONArray(times))
+            .put("temperature_2m_ecmwf_ifs025", col(-1, 5.0))
+            .put("precipitation_ecmwf_ifs025", col(15, 1.2))
+            .put("snowfall_ecmwf_ifs025", col(-1, 0.0))
+            .put("weather_code_ecmwf_ifs025", org.json.JSONArray((0 until 24).map {
+                when (it) { 10 -> 45.0; 18 -> 95.0; else -> 0.0 }
+            }))
+        val body = org.json.JSONObject().put("utc_offset_seconds", 3_600).put("hourly", hourly).toString()
+        val hours = DailyNotice.parse(body, (midnight + 6 * 3_600L) * 1000).filter { it.day == 0 }
+        fun at(h: Int) = hours.first { it.hour == h }
+        assertEquals(1.2, at(14).mm, 0.0)
+        assertEquals(0.0, at(15).mm, 0.0)
+        assertEquals(45, at(10).code) // dimman: tiden själv
+        assertEquals(95, at(17).code) // åskan: timmen före 18
+        assertEquals(0, at(18).code)
+    }
 }

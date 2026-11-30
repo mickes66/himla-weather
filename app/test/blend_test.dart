@@ -64,6 +64,28 @@ void main() {
     }
   });
 
+  // Open-Meteos regn, snöfall och byar gäller timmen FÖRE tiden; appens
+  // timmar märks med sin start. Regn märkt 15:00 är alltså regn 14–15.
+  test('regnet hamnar i timmen det faller, dimman i timmens start', () {
+    final start = DateTime.utc(2026, 11, 30, 12);
+    final f = ModelForecast.fromJson(
+      twoModels(start, {
+        'temperature_2m': [5, 6, 7, 8],
+        'precipitation': [0, 0, 1.2, 0],
+        'wind_gusts_10m': [3, 4, 15, 5],
+        'weather_code': [45, 0, 95, 0],
+      }),
+    );
+    final hs = blendHours(f);
+    expect([for (final h in hs) h.precipitation], [0, 1.2, 0, 0]);
+    expect([for (final h in hs) h.gusts], [4, 15, 5, 5]);
+    // Åskan följer regnet (timmen före), dimman är ett ögonblick.
+    expect([for (final h in hs) h.thunderShare], [0, 1, 0, 0]);
+    expect([for (final h in hs) h.fogShare], [1, 0, 0, 0]);
+    // Temperaturen flyttas inte.
+    expect([for (final h in hs) h.temperature], [5, 6, 7, 8]);
+  });
+
   // Andelen modeller är ingen sannolikhet: hälften av dem ger regn ungefär
   // var femte gång (mätt mot SMHI 2024–2026).
   test('regnrisken är kalibrerad, inte andelen modeller', () {
@@ -149,6 +171,22 @@ void main() {
 }
 
 /// Går igenom två listor parvis.
+/// Två modeller, fyra timmar från [start] (unixtid), med samma värden.
+Map<String, dynamic> twoModels(DateTime start, Map<String, List<num?>> values) {
+  final hourly = <String, dynamic>{
+    'time': [
+      for (var i = 0; i < 4; i++)
+        start.add(Duration(hours: i)).millisecondsSinceEpoch ~/ 1000,
+    ],
+  };
+  for (final m in ['ecmwf_ifs025', 'icon_eu']) {
+    for (final v in [...variables, ...optionalVariables]) {
+      hourly['${v}_$m'] = values[v] ?? [0, 0, 0, 0];
+    }
+  }
+  return {'hourly': hourly};
+}
+
 Iterable<(A, B)> zip2<A, B>(List<A> a, List<B> b) sync* {
   for (var i = 0; i < a.length && i < b.length; i++) {
     yield (a[i], b[i]);

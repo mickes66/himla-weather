@@ -416,16 +416,23 @@ object DailyNotice {
             val local = t + offset
             val temps = values("temperature_2m", i)
             if (temps.isEmpty()) return@mapNotNull null
-            val precip = values("precipitation", i)
-            val snowfall = values("snowfall", i)
+            // Regnet, snöfallet, byarna och åskan gäller timmen FÖRE tiden hos
+            // Open-Meteo; timmen märks med sin start (14 = 14–15), så de tas
+            // från nästa tid (som open_meteo.dart, precedingHour). Dimman
+            // och molnen gäller tiden själv.
+            val j = minOf(i + 1, times.length() - 1)
+            val precip = values("precipitation", j)
+            val snowfall = values("snowfall", j)
             val codes = values("weather_code", i).map { it.toInt() }
+            val hourCodes = values("weather_code", j).map { it.toInt() }
             val raining = precip.count { it >= 0.1 }
-            fun share(test: (Int) -> Boolean) = if (codes.isEmpty()) 0.0 else codes.count(test).toDouble() / codes.size
+            fun share(xs: List<Int>, test: (Int) -> Boolean) =
+                if (xs.isEmpty()) 0.0 else xs.count(test).toDouble() / xs.size
             val snowy = raining > 0 && snowfall.count { it > 0 } * 2 >= raining
             val code = when {
-                share { it >= 95 } >= 0.3 -> 95
+                share(hourCodes) { it >= 95 } >= 0.3 -> 95
                 snowy -> 73
-                share { it == 45 || it == 48 } >= 0.5 -> 45
+                share(codes) { it == 45 || it == 48 } >= 0.5 -> 45
                 else -> 0
             }
             val dayIndex = Math.floorDiv(local - todayStart, 86_400_000L).toInt()
@@ -436,7 +443,7 @@ object DailyNotice {
                 mm = if (precip.isEmpty()) 0.0 else median(precip),
                 chance = if (precip.isEmpty()) 0 else raining * 100 / precip.size,
                 code = code,
-                gust = values("wind_gusts_10m", i).ifEmpty { listOf(0.0) }.average(),
+                gust = values("wind_gusts_10m", j).ifEmpty { listOf(0.0) }.average(),
                 cloud = values("cloud_cover", i).ifEmpty { listOf(50.0) }.let { median(it).roundToInt() },
                 isDay = values("is_day", i).firstOrNull() == 1.0,
                 time = t,

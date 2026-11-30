@@ -91,4 +91,19 @@ class HomeWidgetsTest {
         assertTrue(!place.has("hours") && !place.has("fetched"))
         assertEquals(0, place.getJSONArray("warnings").length())
     }
+
+    /** Regnet märkt 15:00 hos Open-Meteo faller 14–15: raden 14. */
+    @Test
+    fun regnetITimmenDetFaller() {
+        val o = JSONObject(raw)
+        val h = o.getJSONObject("hourly")
+        val times = h.getJSONArray("time")
+        val start = now - now % 3_600_000L
+        val i = (0 until times.length()).first { times.getLong(it) * 1000 == start + 3_600_000L }
+        val mm = h.getJSONArray("precipitation")
+        for (k in 0 until mm.length()) mm.put(k, if (k == i) 2.0 else 0.0)
+        val hours = HomeWidgets.fromOpenMeteo(o, now) { "text $it" }.getJSONArray("hours")
+        assertEquals(2.0, hours.getJSONObject(0).getDouble("mm"), 0.0)
+        assertEquals(0.0, hours.getJSONObject(1).getDouble("mm"), 0.0)
+    }
 }

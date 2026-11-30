@@ -2,6 +2,11 @@
 
 ## Kommande
 
+- **Regnet i rätt timme:** längre fram i timraden och i dygnsdelarna
+  hamnade regn, snö, åska och byar en timme för sent. Open-Meteo anger dem
+  för timmen som just slutat, men appen visade dem för timmen som börjar.
+  Nu står de i timmen de hör till, också i widgetarna och i Dagens väder.
+
 - **Regnradar i stora delar av Europa:** utanför Norden visade appen bara
   prognosens regn just nu. Nu läser den också EUMETNET:s radarbild OPERA,
   i de länder där den gav rätt oftare än prognosen i en jämförelse med 528
