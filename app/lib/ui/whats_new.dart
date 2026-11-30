@@ -10,12 +10,6 @@ import '../data/language.dart';
 /// Vid start: rutan med det som är nytt efter en uppdatering, annars
 /// rutan om att en nyare version finns att hämta.
 Future<void> announce(BuildContext context) async {
-  // Först: den gamla appen (annat app-id före 1.6.1-alpha) finns kvar.
-  if (await oldAppInstalled() ?? false) {
-    if (!context.mounted) return;
-    await showOldApp(context);
-    if (!context.mounted) return;
-  }
   final news = await newsSinceLastOpen();
   if (!context.mounted) return;
   if (news.isNotEmpty) {
@@ -47,42 +41,6 @@ Future<void> announceUpdate(BuildContext context) async {
     _updateShowing = false;
   }
 }
-
-/// Den gamla appen finns kvar bredvid den nya: be om att ta bort den, med
-/// en knapp som öppnar Androids avinstallation. "Senare" visar rutan igen
-/// nästa gång appen startar.
-Future<void> showOldApp(BuildContext context) => showDialog(
-  context: context,
-  barrierDismissible: false,
-  builder: (context) => AlertDialog(
-    title: Text(tr.oldAppTitle),
-    content: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          tr.oldAppReset,
-          style: const TextStyle(fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 12),
-        Text(tr.oldAppText),
-      ],
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: Text(tr.oldAppLater),
-      ),
-      FilledButton(
-        onPressed: () {
-          Navigator.pop(context);
-          removeOldApp();
-        },
-        child: Text(tr.oldAppRemove),
-      ),
-    ],
-  ),
-);
 
 /// "Nytt i Himla Väder 1.3.0" med punkterna ur ändringsloggen och OK. Efter
 /// en uppdatering stängs den bara med OK, så att ett tryck bredvid inte tar

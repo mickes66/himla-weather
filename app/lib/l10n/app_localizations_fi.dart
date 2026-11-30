@@ -2430,22 +2430,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get roadSnowSmoke => 'Lumipölyä';
 
   @override
-  String get oldAppTitle => 'Poista vanha sovellus';
-
-  @override
-  String get oldAppReset => 'Paikat, asetukset ja widgetit on nollattu.';
-
-  @override
-  String get oldAppText =>
-      'Julkaisua varten sovellus on saanut oman allekirjoitusavaimen, joten puhelimelle se on uusi sovellus. Lisää paikkasi ja widgetisi uudelleen. Vanha sovellus on yhä asennettuna ja lähettää ilmoitukset kahteen kertaan, joten poista se.';
-
-  @override
-  String get oldAppLater => 'Myöhemmin';
-
-  @override
-  String get oldAppRemove => 'Poista vanha';
-
-  @override
   String get pollenAbout =>
       'Vuorokauden korkein pitoisuus lajeittain Euroopan siitepölyennusteen (CAMS) mukaan';
 

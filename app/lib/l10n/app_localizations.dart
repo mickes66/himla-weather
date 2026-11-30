@@ -3494,36 +3494,6 @@ abstract class AppLocalizations {
   /// **'Snörök'**
   String get roadSnowSmoke;
 
-  /// Rutan i nya appen (com.himlaweather.app) när den gamla (se.mickes66.vader) finns kvar.
-  ///
-  /// In sv, this message translates to:
-  /// **'Ta bort den gamla appen'**
-  String get oldAppTitle;
-
-  /// Fet första rad i rutan om den gamla appen.
-  ///
-  /// In sv, this message translates to:
-  /// **'Platser, inställningar och widgetar är nollställda.'**
-  String get oldAppReset;
-
-  /// Rutan om den gamla appen.
-  ///
-  /// In sv, this message translates to:
-  /// **'Inför att appen släpps offentligt har den fått en egen signeringsnyckel, och då blir den en ny app för telefonen. Lägg till dina platser och widgetar igen. Den gamla appen finns kvar och skickar dubbla notiser, så ta bort den.'**
-  String get oldAppText;
-
-  /// Knapp: rutan kommer igen nästa gång.
-  ///
-  /// In sv, this message translates to:
-  /// **'Senare'**
-  String get oldAppLater;
-
-  /// Knapp: öppnar Androids avinstallation av den gamla appen.
-  ///
-  /// In sv, this message translates to:
-  /// **'Ta bort den gamla'**
-  String get oldAppRemove;
-
   /// Under rubriken i pollenbladet.
   ///
   /// In sv, this message translates to:

@@ -21,25 +21,6 @@ Future<bool?> newInstall() async {
   }
 }
 
-/// Sant om den gamla appen (se.mickes66.vader, före 1.6.1-alpha) finns kvar
-/// på telefonen; null utan Android.
-Future<bool?> oldAppInstalled() async {
-  try {
-    return await _channel.invokeMethod<bool>('oldApp');
-  } on MissingPluginException {
-    return null;
-  }
-}
-
-/// Öppnar Androids fråga om att avinstallera den gamla appen.
-Future<void> removeOldApp() async {
-  try {
-    await _channel.invokeMethod('removeOldApp');
-  } on MissingPluginException {
-    // Ingen gammal app i testerna.
-  }
-}
-
 /// Öppnar [url] i webbläsaren.
 Future<void> openLink(String url) async {
   try {

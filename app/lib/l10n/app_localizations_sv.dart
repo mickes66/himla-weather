@@ -2413,23 +2413,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get roadSnowSmoke => 'Snörök';
 
   @override
-  String get oldAppTitle => 'Ta bort den gamla appen';
-
-  @override
-  String get oldAppReset =>
-      'Platser, inställningar och widgetar är nollställda.';
-
-  @override
-  String get oldAppText =>
-      'Inför att appen släpps offentligt har den fått en egen signeringsnyckel, och då blir den en ny app för telefonen. Lägg till dina platser och widgetar igen. Den gamla appen finns kvar och skickar dubbla notiser, så ta bort den.';
-
-  @override
-  String get oldAppLater => 'Senare';
-
-  @override
-  String get oldAppRemove => 'Ta bort den gamla';
-
-  @override
   String get pollenAbout =>
       'Dygnets högsta halt per sort, enligt Europas pollenprognos (CAMS)';
 

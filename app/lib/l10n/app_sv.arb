@@ -3175,26 +3175,6 @@
   "@roadSnowSmoke": {
     "description": "Trafikverkets väglagstext \"Snörök\" (deras API har bara svenska), sedd i svaren (vaglagstexter.py, Warning)."
   },
-  "oldAppTitle": "Ta bort den gamla appen",
-  "@oldAppTitle": {
-    "description": "Rutan i nya appen (com.himlaweather.app) när den gamla (se.mickes66.vader) finns kvar."
-  },
-  "oldAppReset": "Platser, inställningar och widgetar är nollställda.",
-  "@oldAppReset": {
-    "description": "Fet första rad i rutan om den gamla appen."
-  },
-  "oldAppText": "Inför att appen släpps offentligt har den fått en egen signeringsnyckel, och då blir den en ny app för telefonen. Lägg till dina platser och widgetar igen. Den gamla appen finns kvar och skickar dubbla notiser, så ta bort den.",
-  "@oldAppText": {
-    "description": "Rutan om den gamla appen."
-  },
-  "oldAppLater": "Senare",
-  "@oldAppLater": {
-    "description": "Knapp: rutan kommer igen nästa gång."
-  },
-  "oldAppRemove": "Ta bort den gamla",
-  "@oldAppRemove": {
-    "description": "Knapp: öppnar Androids avinstallation av den gamla appen."
-  },
   "pollenAbout": "Dygnets högsta halt per sort, enligt Europas pollenprognos (CAMS)",
   "@pollenAbout": {
     "description": "Under rubriken i pollenbladet."

@@ -2429,22 +2429,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roadSnowSmoke => 'Blowing snow';
 
   @override
-  String get oldAppTitle => 'Remove the old app';
-
-  @override
-  String get oldAppReset => 'Places, settings and widgets have been reset.';
-
-  @override
-  String get oldAppText =>
-      'Ahead of the public release the app has its own signing key, which makes it a new app to your phone. Add your places and widgets again. The old app is still there and sends double notifications, so remove it.';
-
-  @override
-  String get oldAppLater => 'Later';
-
-  @override
-  String get oldAppRemove => 'Remove the old one';
-
-  @override
   String get pollenAbout =>
       'Each day\'s highest level per type, from Europe\'s pollen forecast (CAMS)';
 

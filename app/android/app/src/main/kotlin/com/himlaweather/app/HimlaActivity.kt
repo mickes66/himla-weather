@@ -134,19 +134,6 @@ class HimlaActivity : FlutterActivity() {
                         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(call.argument<String>("url"))))
                         result.success(null)
                     }
-                    // Den gamla appen (före 1.6.1-alpha) finns kvar.
-                    "oldApp" -> result.success(
-                        try {
-                            packageManager.getPackageInfo(OLD_APP, 0)
-                            true
-                        } catch (e: PackageManager.NameNotFoundException) {
-                            false
-                        }
-                    )
-                    "removeOldApp" -> {
-                        startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:$OLD_APP")))
-                        result.success(null)
-                    }
                     // Väderkontrollen (ObsCheck.kt), bara i bygget med OBS_CHECK.
                     "obsEnable" -> {
                         ObsCheck.setEnabled(applicationContext, call.argument<Boolean>("on") == true)
@@ -468,7 +455,6 @@ class HimlaActivity : FlutterActivity() {
         const val PATIENT_MS = 60_000L
 
         // Appens id före 1.6.1-alpha.
-        private const val OLD_APP = "se.mickes66.vader"
     }
 }
 

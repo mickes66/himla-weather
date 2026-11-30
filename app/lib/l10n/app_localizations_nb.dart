@@ -2419,22 +2419,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get roadSnowSmoke => 'Snørøyk';
 
   @override
-  String get oldAppTitle => 'Fjern den gamle appen';
-
-  @override
-  String get oldAppReset => 'Steder, innstillinger og moduler er nullstilt.';
-
-  @override
-  String get oldAppText =>
-      'Før appen slippes offentlig, har den fått en egen signeringsnøkkel, og da blir den en ny app for telefonen. Legg til stedene og modulene dine igjen. Den gamle appen er fortsatt installert og sender doble varsler, så fjern den.';
-
-  @override
-  String get oldAppLater => 'Senere';
-
-  @override
-  String get oldAppRemove => 'Fjern den gamle';
-
-  @override
   String get pollenAbout =>
       'Døgnets høyeste nivå per sort, ifølge Europas pollenvarsel (CAMS)';
 

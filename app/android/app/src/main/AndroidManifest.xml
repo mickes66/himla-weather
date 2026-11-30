@@ -14,10 +14,6 @@
     <!-- Dagens väder på minuten (DailyNotice.kt); utan den inom en timme.
          Användaren ger den själv i telefonens inställningar (Alarm och påminnelser). -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-    <!-- Knappen "Ta bort den gamla" (appen hette se.mickes66.vader före
-         1.6.1-alpha): öppnar Androids egen fråga om avinstallation. Tas bort
-         när alla testare har bytt, och före Play. -->
-    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
@@ -153,8 +149,6 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
-        <!-- Den gamla appen (se ovan), för att se om den finns kvar. -->
-        <package android:name="se.mickes66.vader"/>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
