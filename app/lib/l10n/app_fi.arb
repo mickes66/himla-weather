@@ -328,6 +328,8 @@
   "rainHeavy": "voimakas",
   "homeError": "Säätä ei saatu haettua. Vedä alas yrittääksesi uudelleen.\n\n{error}",
   "homeNoPosition": "Ei sijaintia, näytetään {place}",
+  "homeLocationOff": "Sijainti on pois päältä puhelimessa, näytetään {place}",
+  "homeLocationSettings": "Avaa sijaintiasetukset",
   "homeUpdating": "Päivitetään…",
   "homeFindingPlace": "Haetaan sijaintiasi…",
   "homeUpdateFailed": "Päivitys ei onnistunut, tiedot klo {time}",

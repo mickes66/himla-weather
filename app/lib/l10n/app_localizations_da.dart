@@ -1206,6 +1206,14 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String homeLocationOff(String place) {
+    return 'Placering er slået fra på telefonen, viser $place';
+  }
+
+  @override
+  String get homeLocationSettings => 'Åbn placeringsindstillingerne';
+
+  @override
   String get homeUpdating => 'Opdaterer…';
 
   @override

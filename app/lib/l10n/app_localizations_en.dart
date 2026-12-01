@@ -1206,6 +1206,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String homeLocationOff(String place) {
+    return 'Location is off on your phone, showing $place';
+  }
+
+  @override
+  String get homeLocationSettings => 'Open location settings';
+
+  @override
   String get homeUpdating => 'Updating…';
 
   @override

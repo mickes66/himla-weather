@@ -132,6 +132,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   DateTime? _located;
   String? _error;
   bool _fallback = false;
+
+  /// Reservplatsen visas för att telefonens platstjänst är avstängd: raden
+  /// under ortnamnet säger det och öppnar platsinställningarna.
+  bool _locationOff = false;
   bool _loading = false;
 
   /// Första start utan sparat väder: appen letar efter positionen och
@@ -468,7 +472,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Future<void> _checkMoved() async {
     if (_preview || Places.now.current != null) return;
     final last = _located;
-    if (last != null && DateTime.now().difference(last) < _locateEvery) {
+    // Reservplatsen visas: fråga varje gång (till exempel direkt när man
+    // kommer tillbaka efter att ha slagit på platsen).
+    final waiting = _position?.fallback ?? false;
+    if (!waiting &&
+        last != null &&
+        DateTime.now().difference(last) < _locateEvery) {
       return;
     }
     _located = DateTime.now();
@@ -518,7 +527,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     setState(() {
       _loading = true;
       _fallback = p.fallback;
+      if (!p.fallback) _locationOff = false;
     });
+    if (p.fallback) {
+      locationOn().then((on) {
+        if (mounted && _fallback) setState(() => _locationOff = !on);
+      });
+    }
     final saved = Places.now.current;
     if (saved != null) {
       _place = saved.name;
@@ -778,7 +793,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         d.date == today ? d.rest(now).withHours(_radar(d.hours, now)) : d,
     ];
     final status = _fallback
-        ? tr.homeNoPosition('Eskilstuna')
+        ? (_locationOff
+              ? tr.homeLocationOff('Eskilstuna')
+              : tr.homeNoPosition('Eskilstuna'))
         : _loading
         ? tr.homeUpdating
         : _error != null
@@ -807,6 +824,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       sunFor: (t) => _sun(f, t),
       place: _place ?? tr.homeYourPlace,
       status: status,
+      onStatus: _fallback && _locationOff ? openLocationSettings : null,
       clock: clock,
       animate: !_preview,
       openDay: widget.openDay,

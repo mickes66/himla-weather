@@ -85,6 +85,7 @@ class ScreenData {
     required this.sunFor,
     required this.place,
     required this.status,
+    this.onStatus,
     this.clock,
     required this.animate,
     required this.openDay,
@@ -112,6 +113,10 @@ class ScreenData {
   final SunTimes sunNow;
   final SunTimes Function(DateTime) sunFor;
   final String place, status;
+
+  /// Ett tryck på statusraden (platstjänsten avstängd: öppnar
+  /// platsinställningarna); null: raden öppnar Platser som ortnamnet.
+  final VoidCallback? onStatus;
 
   /// "Klockan är 10:56 där" när platsen har en annan tid än telefonen.
   final String? clock;
@@ -285,10 +290,28 @@ Widget _placeAndStatus(
               Text(v.place, style: textStyle(p, 22, FontWeight.w700)),
               if (v.clock case final clock?)
                 Text(clock, style: textStyle(p, 14, FontWeight.w700)),
-              Text(
-                v.status,
-                style: textStyle(p, 13, FontWeight.w600, soft: true),
-              ),
+              if (v.onStatus case final tap?)
+                Semantics(
+                  button: true,
+                  label: tr.homeLocationSettings,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: tap,
+                    child: Text(
+                      v.status,
+                      style: textStyle(
+                        p,
+                        13,
+                        FontWeight.w600,
+                      ).copyWith(decoration: TextDecoration.underline),
+                    ),
+                  ),
+                )
+              else
+                Text(
+                  v.status,
+                  style: textStyle(p, 13, FontWeight.w600, soft: true),
+                ),
             ],
           ),
         ),

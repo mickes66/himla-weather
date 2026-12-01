@@ -1205,6 +1205,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String homeLocationOff(String place) {
+    return 'Sijainti on pois päältä puhelimessa, näytetään $place';
+  }
+
+  @override
+  String get homeLocationSettings => 'Avaa sijaintiasetukset';
+
+  @override
   String get homeUpdating => 'Päivitetään…';
 
   @override

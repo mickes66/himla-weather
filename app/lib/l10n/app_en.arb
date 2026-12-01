@@ -328,6 +328,8 @@
   "rainHeavy": "heavy",
   "homeError": "Could not fetch the weather. Pull down to try again.\n\n{error}",
   "homeNoPosition": "No position, showing {place}",
+  "homeLocationOff": "Location is off on your phone, showing {place}",
+  "homeLocationSettings": "Open location settings",
   "homeUpdating": "Updating…",
   "homeFindingPlace": "Finding your location…",
   "homeUpdateFailed": "Could not update, showing {time}",

@@ -2072,6 +2072,18 @@ abstract class AppLocalizations {
   /// **'Ingen position, visar {place}'**
   String homeNoPosition(String place);
 
+  /// Under ortnamnet när telefonens platstjänst är avstängd. Ett tryck öppnar platsinställningarna.
+  ///
+  /// In sv, this message translates to:
+  /// **'Platsen är avstängd i telefonen, visar {place}'**
+  String homeLocationOff(String place);
+
+  /// Skärmläsarens etikett på raden homeLocationOff.
+  ///
+  /// In sv, this message translates to:
+  /// **'Öppna platsinställningarna'**
+  String get homeLocationSettings;
+
   /// Under ortnamnet.
   ///
   /// In sv, this message translates to:

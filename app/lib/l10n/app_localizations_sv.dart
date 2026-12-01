@@ -1203,6 +1203,14 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String homeLocationOff(String place) {
+    return 'Platsen är avstängd i telefonen, visar $place';
+  }
+
+  @override
+  String get homeLocationSettings => 'Öppna platsinställningarna';
+
+  @override
   String get homeUpdating => 'Uppdaterar…';
 
   @override

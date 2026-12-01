@@ -1583,6 +1583,19 @@
       }
     }
   },
+  "homeLocationOff": "Platsen är avstängd i telefonen, visar {place}",
+  "@homeLocationOff": {
+    "description": "Under ortnamnet när telefonens platstjänst är avstängd. Ett tryck öppnar platsinställningarna.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLocationSettings": "Öppna platsinställningarna",
+  "@homeLocationSettings": {
+    "description": "Skärmläsarens etikett på raden homeLocationOff."
+  },
   "homeUpdating": "Uppdaterar…",
   "@homeUpdating": {
     "description": "Under ortnamnet."

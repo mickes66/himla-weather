@@ -243,6 +243,15 @@ class HimlaActivity : FlutterActivity() {
                         val name = Locale("", code).getDisplayCountry(lang)
                         result.success(name.takeIf { it.isNotBlank() && it != code })
                     }
+                    // Telefonens platstjänst (snabbinställningen "Plats"). Är
+                    // den av får appen ingen position fast behörigheten finns,
+                    // och säger det i stället för bara "Ingen position"
+                    // (en användare i IzzyOnDroids ärende 2026-12-01).
+                    "locationOn" -> result.success(locationOn())
+                    "openLocationSettings" -> {
+                        runCatching { startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }
+                        result.success(null)
+                    }
                     "follow" -> result.success(Follow.on(applicationContext))
                     "setFollow" -> setFollow(call.argument<Boolean>("on") == true) { result.success(it) }
                     "last", "current" -> withPermission { granted ->
@@ -354,6 +363,17 @@ class HimlaActivity : FlutterActivity() {
     @Suppress("MissingPermission")
     private fun last(): Location? =
         providers().mapNotNull { manager.getLastKnownLocation(it) }.maxByOrNull { it.time }
+
+    /** Om platstjänsten är på (snabbinställningen "Plats"). */
+    @Suppress("DEPRECATION")
+    private fun locationOn(): Boolean = runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            manager.isLocationEnabled
+        } else {
+            Settings.Secure.getInt(contentResolver, Settings.Secure.LOCATION_MODE) !=
+                Settings.Secure.LOCATION_MODE_OFF
+        }
+    }.getOrDefault(true)
 
     /** Om telefonen kan ge en position ur wifi och mobilmaster (inte bara GPS). */
     private fun networkLocation(): Boolean =

@@ -65,6 +65,24 @@ Future<Position?> _ask(String method, [Map<String, Object?>? args]) async {
 /// Ingen position alls (nekad behörighet, ingen leverantör): Eskilstuna.
 const noPosition = _eskilstuna;
 
+/// Om telefonens platstjänst är på. Sant om det inte går att se (iPhone).
+Future<bool> locationOn() async {
+  try {
+    return await _channel.invokeMethod<bool>('locationOn') ?? true;
+  } on MissingPluginException {
+    return true;
+  }
+}
+
+/// Öppnar telefonens platsinställningar.
+Future<void> openLocationSettings() async {
+  try {
+    await _channel.invokeMethod<void>('openLocationSettings');
+  } on MissingPluginException {
+    // iPhone: inte byggt än
+  }
+}
+
 /// Senast kända position, eller null om telefonen inte har någon.
 Future<Position?> lastKnownPosition() => _ask('last');
 

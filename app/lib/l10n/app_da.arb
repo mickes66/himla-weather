@@ -328,6 +328,8 @@
   "rainHeavy": "kraftig",
   "homeError": "Kunne ikke hente vejret. Træk ned for at prøve igen.\n\n{error}",
   "homeNoPosition": "Ingen position, viser {place}",
+  "homeLocationOff": "Placering er slået fra på telefonen, viser {place}",
+  "homeLocationSettings": "Åbn placeringsindstillingerne",
   "homeUpdating": "Opdaterer…",
   "homeFindingPlace": "Finder din position…",
   "homeUpdateFailed": "Kunne ikke opdatere, viser {time}",
