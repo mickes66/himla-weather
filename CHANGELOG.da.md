@@ -4,7 +4,9 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
-## Kommende
+## 2.0.0 (2026-12-01)
+
+Den første offentlige version. Nyt siden 1.9.5-alpha:
 
 - **Paraplytippet følger regnradaren:** der kunne stå, at det var gråt og
   tørt, og alligevel "Paraplyen er en god følgesvend i dag.", når kun

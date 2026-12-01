@@ -4,7 +4,9 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
-## Kommende
+## 2.0.0 (2026-12-01)
+
+Den første offentlige versjonen. Nytt siden 1.9.5-alpha:
 
 - **Paraplytipset følger regnradaren:** det kunne stå at det var grått og
   tørt og likevel "Paraplyen er en god følgesvenn i dag." når bare

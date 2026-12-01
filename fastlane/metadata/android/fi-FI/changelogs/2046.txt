@@ -1,0 +1,7 @@
+Ensimmäinen julkinen versio.
+
+• Sadetutka suuressa osassa Eurooppaa (EUMETNETin OPERA)
+• Sade, lumi ja puuskat oikealla tunnilla
+• Oikeat ajat, kun selaat paikkoja eri aikavyöhykkeillä
+• Oikea sijainti, kun verkkosijainti ei vastaa
+• Korjauksia suureen tekstiin, mataliin näyttöihin ja sään alla olevaan lauseeseen

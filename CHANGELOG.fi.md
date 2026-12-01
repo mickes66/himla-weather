@@ -6,7 +6,9 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 2.0.0 (2026-12-01)
+
+Ensimmäinen julkinen versio. Uutta version 1.9.5-alpha jälkeen:
 
 - **Sateenvarjovinkki seuraa sadetutkaa:** yhteenveto saattoi sanoa
   harmaata mutta poutaa ja silti "Sateenvarjo on tänään hyvä

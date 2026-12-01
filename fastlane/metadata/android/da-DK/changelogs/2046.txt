@@ -1,0 +1,7 @@
+Den første offentlige version.
+
+• Regnradar i store dele af Europa (EUMETNETs OPERA)
+• Regn, sne og vindstød i den rigtige time
+• Rigtig tid, når du bladrer mellem steder i forskellige tidszoner
+• Rigtigt sted, når netværksplaceringen ikke svarer
+• Rettelser til stor tekst, lave skærme og sætningen under vejret

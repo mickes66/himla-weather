@@ -5,7 +5,9 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
-## Upcoming
+## 2.0.0 (2026-12-01)
+
+The first public version. New since 1.9.5-alpha:
 
 - **The umbrella tip follows the rain radar:** the summary could say it was
   grey but dry and still add "An umbrella will be good company today."

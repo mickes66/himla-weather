@@ -29,7 +29,7 @@ String _page(String sv, String en) =>
 /// länkarna dit i testarnas bygge, så att de inte får en sida som inte
 /// finns, och det offentliga bygget går till testsidan (samma sidor, se
 /// site/testsida.sh). Sätt true när hemsidan publiceras.
-const siteLive = false;
+const siteLive = true;
 
 /// Länkarna till hemsidan, supporten, integriteten och koden på Om appen:
 /// alltid i de offentliga byggena (så ser de ut vid släppet), hos testarna

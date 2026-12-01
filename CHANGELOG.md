@@ -1,6 +1,8 @@
 # Ändringar
 
-## Kommande
+## 2.0.0 (2026-12-01)
+
+Första offentliga versionen. Det här är nytt sedan 1.9.5-alpha:
 
 - **Paraplytipset följer regnradarn:** det kunde stå "Grått men torrt.
   Paraplyet är en bra följeslagare idag." när bara modellerna hade lite

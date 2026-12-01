@@ -1,0 +1,7 @@
+The first public version.
+
+• Rain radar in much of Europe (EUMETNET's OPERA)
+• Rain, snow and gusts in the right hour
+• Correct times when switching between places in different time zones
+• Right location when network location doesn't answer
+• Fixes for large text, short screens and the sentence under the weather

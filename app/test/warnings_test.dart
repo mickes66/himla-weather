@@ -204,7 +204,8 @@ void main() {
       'Europe/Berlin',
     ]) {
       PlaceTime.use(other);
-      final w = parseWorkerWarnings(raw, PlaceTime.now()).single;
+      final fetched = PlaceTime.of(DateTime.utc(2026, 11, 30, 13, 30));
+      final w = parseWorkerWarnings(raw, fetched).single;
       PlaceTime.use('Europe/Berlin');
       final now = PlaceTime.of(DateTime.utc(2026, 11, 30, 13, 33));
       expect(warningTime(w, now), 'Idag 20:00 – imorgon 11:00', reason: other);
