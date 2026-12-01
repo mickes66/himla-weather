@@ -1494,6 +1494,19 @@
       }
     }
   },
+  "testerThanksTitle": "Tack för att du har testat!",
+  "@testerThanksTitle": {
+    "description": "Dialog efter Nytt i 2.0.0, bara i testarnas bygge: tack för testet."
+  },
+  "testerThanksText": "Stort tack för att du har varit med och testat {app}! Nu är appen släppt för alla på GitHub och himlaweather.com, och snart finns den också i IzzyOnDroid och F-Droid.\n\nEn version för Google Play är på gång. För att bli godkänd där måste appen först testas en tid i Googles eget test, och vi blir glada om du vill vara med. Mer information kommer när det är dags.\n\nDu behöver inte göra något nu. Din app uppdateras som vanligt.",
+  "@testerThanksText": {
+    "description": "Dialog, se testerThanksTitle.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "later": "Senare",
   "@later": {
     "description": "Knapp."
@@ -1839,8 +1852,12 @@
   "@degreesSpoken": {
     "description": "Skärmläsaren: en temperatur med rätt böjning (1 grad, 2 grader). count är beloppet utan tecken, value talet som det läses.",
     "placeholders": {
-      "count": {"type": "int"},
-      "value": {"type": "String"}
+      "count": {
+        "type": "int"
+      },
+      "value": {
+        "type": "String"
+      }
     }
   },
   "compassNorth": "N",

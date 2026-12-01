@@ -59,3 +59,7 @@ Android
 EUMETNET
 iltä
 in
+# Butikerna i tacket till testarna (2.0.0)
+F-Droidista
+IzzyOnDroidista
+Play

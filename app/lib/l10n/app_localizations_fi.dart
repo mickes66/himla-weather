@@ -1151,6 +1151,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get testerThanksTitle => 'Kiitos testaamisesta!';
+
+  @override
+  String testerThanksText(String app) {
+    return 'Suuri kiitos, että olet ollut mukana testaamassa sovellusta $app! Nyt sovellus on julkaistu kaikille GitHubissa ja sivulla himlaweather.com, ja pian se löytyy myös IzzyOnDroidista ja F-Droidista.\n\nGoogle Play -versio on tulossa. Jotta se hyväksytään sinne, sovellusta on ensin testattava jonkin aikaa Googlen omassa testissä, ja olisimme iloisia, jos haluat olla mukana. Lisätietoa tulee, kun on sen aika.\n\nSinun ei tarvitse tehdä nyt mitään. Sovelluksesi päivittyy tavalliseen tapaan.';
+  }
+
+  @override
   String get later => 'Myöhemmin';
 
   @override

@@ -314,6 +314,8 @@
   "newsTitleVersion": "Nytt i {app} {version}",
   "updateTitle": "Ny versjon tilgjengelig",
   "updateText": "{app} {version} kan lastes ned. Last ned filen og åpne den for å oppdatere. Steder og innstillinger blir værende.",
+  "testerThanksTitle": "Takk for at du har testet!",
+  "testerThanksText": "Tusen takk for at du har vært med og testet {app}! Nå er appen lansert for alle på GitHub og himlaweather.com, og snart finnes den også på IzzyOnDroid og F-Droid.\n\nEn versjon for Google Play er på vei. For å bli godkjent der må appen først testes en stund i Googles egen test, og vi blir glade hvis du vil være med. Mer informasjon kommer når det er tid.\n\nDu trenger ikke gjøre noe nå. Appen din oppdateres som vanlig.",
   "later": "Senere",
   "download": "Last ned",
   "rainNoneTwoHours": "Ikke noe regn de neste to timene",

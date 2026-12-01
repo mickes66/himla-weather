@@ -314,6 +314,8 @@
   "newsTitleVersion": "New in {app} {version}",
   "updateTitle": "New version available",
   "updateText": "{app} {version} is available. Download the file and open it to update. Places and settings are kept.",
+  "testerThanksTitle": "Thank you for testing!",
+  "testerThanksText": "A big thank you for helping test {app}! The app is now released for everyone on GitHub and himlaweather.com, and it will soon be on IzzyOnDroid and F-Droid too.\n\nA version for Google Play is on the way. To be approved there, the app first has to be tested for a while in Google's own test, and we would be glad if you want to take part. More information will follow when it is time.\n\nYou don't need to do anything now. Your app keeps updating as usual.",
   "later": "Later",
   "download": "Download",
   "rainNoneTwoHours": "No rain in the next two hours",

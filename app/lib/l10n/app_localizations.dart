@@ -1988,6 +1988,18 @@ abstract class AppLocalizations {
   /// **'{app} {version} finns att hämta. Ladda ner filen och öppna den för att uppdatera. Platser och inställningar finns kvar.'**
   String updateText(String app, String version);
 
+  /// Dialog efter Nytt i 2.0.0, bara i testarnas bygge: tack för testet.
+  ///
+  /// In sv, this message translates to:
+  /// **'Tack för att du har testat!'**
+  String get testerThanksTitle;
+
+  /// Dialog, se testerThanksTitle.
+  ///
+  /// In sv, this message translates to:
+  /// **'Stort tack för att du har varit med och testat {app}! Nu är appen släppt för alla på GitHub och himlaweather.com, och snart finns den också i IzzyOnDroid och F-Droid.\n\nEn version för Google Play är på gång. För att bli godkänd där måste appen först testas en tid i Googles eget test, och vi blir glada om du vill vara med. Mer information kommer när det är dags.\n\nDu behöver inte göra något nu. Din app uppdateras som vanligt.'**
+  String testerThanksText(String app);
+
   /// Knapp.
   ///
   /// In sv, this message translates to:

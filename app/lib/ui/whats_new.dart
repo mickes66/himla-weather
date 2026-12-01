@@ -14,6 +14,7 @@ Future<void> announce(BuildContext context) async {
   if (!context.mounted) return;
   if (news.isNotEmpty) {
     await showWhatsNew(context, news);
+    if (context.mounted && thankTesters(news)) await showTesterThanks(context);
     if (context.mounted) await askDailyOnce(context);
     return;
   }
@@ -85,6 +86,30 @@ Future<void> showWhatsNew(
           ],
         ),
       ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('OK'),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Testarna får tack efter Nytt i 2.0.0 (det offentliga släppet), en gång:
+/// rutan Nytt visas bara en gång per version, och 2.0.0 finns med också för
+/// den som hoppar direkt till en senare version.
+bool thankTesters(List<ChangeEntry> news, {bool tester = testerBuild}) =>
+    tester && news.any((e) => e.version == '2.0.0');
+
+/// Tack till testarna: appen är släppt, Play är på gång.
+Future<void> showTesterThanks(BuildContext context) {
+  return showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) => AlertDialog(
+      title: Text(tr.testerThanksTitle),
+      content: SingleChildScrollView(child: Text(tr.testerThanksText(appName))),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),

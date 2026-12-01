@@ -1152,6 +1152,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get testerThanksTitle => 'Thank you for testing!';
+
+  @override
+  String testerThanksText(String app) {
+    return 'A big thank you for helping test $app! The app is now released for everyone on GitHub and himlaweather.com, and it will soon be on IzzyOnDroid and F-Droid too.\n\nA version for Google Play is on the way. To be approved there, the app first has to be tested for a while in Google\'s own test, and we would be glad if you want to take part. More information will follow when it is time.\n\nYou don\'t need to do anything now. Your app keeps updating as usual.';
+  }
+
+  @override
   String get later => 'Later';
 
   @override

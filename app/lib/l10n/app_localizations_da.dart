@@ -1152,6 +1152,14 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get testerThanksTitle => 'Tak, fordi du har testet!';
+
+  @override
+  String testerThanksText(String app) {
+    return 'Tusind tak, fordi du har været med til at teste $app! Nu er appen udgivet for alle på GitHub og himlaweather.com, og snart findes den også på IzzyOnDroid og F-Droid.\n\nEn version til Google Play er på vej. For at blive godkendt der skal appen først testes et stykke tid i Googles egen test, og vi bliver glade, hvis du vil være med. Mere information følger, når det bliver tid.\n\nDu behøver ikke gøre noget nu. Din app bliver opdateret som normalt.';
+  }
+
+  @override
   String get later => 'Senere';
 
   @override
