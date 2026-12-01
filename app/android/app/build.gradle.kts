@@ -48,6 +48,13 @@ android {
         }
     }
 
+    // Inget krypterat beroendeblock (bara Google kan läsa det) i
+    // signeringsblocket: IzzyOnDroid och F-Droid flaggar det.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (release) "release" else "debug")
