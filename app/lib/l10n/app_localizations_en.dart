@@ -1172,7 +1172,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String playTestText(String app) {
-    return '$app is coming to Google Play. Before Google approves the app, at least 12 people have to test it there for 14 days, and we would be really glad if you want to be one of them.\n\n1. Join the test group with the Google account that the Play Store on your phone uses.\n2. Open the test page and tap Become a tester.\n3. Uninstall this version, then install $app from the Play Store. Saved places and settings are lost, because the Play version cannot take over this one.\n\nKeep the app for at least 14 days. Updates then come through Play.\n\nWhen you join the group we see your email address, but no one else in the group does.';
+    return '$app is coming to Google Play. Before Google approves the app, at least 12 people have to test it there for 14 days, and we would be really glad if you want to be one of them.\n\n1. Join the test group with the Google account that the Play Store on your phone uses.\n2. Open the test page and tap Become a tester.\n3. Install $app from the Play Store. It replaces the app you have now, and your places and settings are kept.\n\nKeep the app for at least 14 days. Updates then come through Play.\n\nWhen you join the group we see your email address, but no one else in the group does.';
   }
 
   @override

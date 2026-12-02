@@ -37,7 +37,7 @@ void main() {
     await open(tester, testerBuild: true);
     expect(find.text('Var med i Google Play-testet'), findsOneWidget);
     expect(
-      find.textContaining('Avinstallera den här versionen'),
+      find.textContaining('dina platser och inställningar finns kvar'),
       findsOneWidget,
     );
     for (final b in ['1. Gå med i testgruppen', '2. Bli testare']) {

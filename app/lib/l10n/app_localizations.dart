@@ -2021,7 +2021,7 @@ abstract class AppLocalizations {
   /// Dialog, se playTestTitle. {app} = appens namn. 'Bli testare' är knappen på Googles testsida; Play Butik som i telefonen.
   ///
   /// In sv, this message translates to:
-  /// **'{app} ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. Avinstallera den här versionen och installera sedan {app} från Play Butik. Sparade platser och inställningar försvinner, eftersom Play-versionen inte kan ta över den här.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.'**
+  /// **'{app} ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. Installera {app} från Play Butik. Den ersätter appen du har nu, och dina platser och inställningar finns kvar.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.'**
   String playTestText(String app);
 
   /// Knapp i playTestTitle-rutan: öppnar Google-gruppen.

@@ -27,9 +27,10 @@ Future<void> invitePlayTestOnce(
   if (context.mounted) await showPlayTest(context);
 }
 
-/// Inbjudan till testet: vad det är, två knappar (gruppen, testsidan) och
-/// att Play-versionen inte kan uppdatera testarnas (annan signeringsnyckel),
-/// så att man avinstallerar först.
+/// Inbjudan till testet: vad det är och två knappar (gruppen, testsidan).
+/// Play signerar med vår egen nyckel (bytt 2026-12-02), samma som testarnas
+/// och GitHubs, så Play-versionen tar över den installerade med platser och
+/// inställningar kvar.
 Future<void> showPlayTest(BuildContext context) {
   return showDialog<void>(
     context: context,

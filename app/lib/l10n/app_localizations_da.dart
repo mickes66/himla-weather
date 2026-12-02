@@ -1172,7 +1172,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String playTestText(String app) {
-    return '$app kommer på Google Play. Før Google godkender appen, skal mindst 12 personer teste den der i 14 dage, og vi bliver rigtig glade, hvis du vil være en af dem.\n\n1. Meld dig ind i testgruppen med den Google-konto, som Play Butik på telefonen bruger.\n2. Åbn testsiden, og tryk på Bliv tester.\n3. Afinstaller denne version, og installer derefter $app fra Play Butik. Gemte steder og indstillinger forsvinder, fordi Play-versionen ikke kan overtage denne.\n\nBehold appen i mindst 14 dage. Opdateringerne kommer derefter via Play.\n\nNår du melder dig ind i gruppen, ser vi din e-mailadresse, men det gør ingen andre i gruppen.';
+    return '$app kommer på Google Play. Før Google godkender appen, skal mindst 12 personer teste den der i 14 dage, og vi bliver rigtig glade, hvis du vil være en af dem.\n\n1. Meld dig ind i testgruppen med den Google-konto, som Play Butik på telefonen bruger.\n2. Åbn testsiden, og tryk på Bliv tester.\n3. Installer $app fra Play Butik. Den erstatter den app, du har nu, og dine steder og indstillinger bevares.\n\nBehold appen i mindst 14 dage. Opdateringerne kommer derefter via Play.\n\nNår du melder dig ind i gruppen, ser vi din e-mailadresse, men det gør ingen andre i gruppen.';
   }
 
   @override
