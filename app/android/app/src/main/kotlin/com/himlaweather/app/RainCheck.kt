@@ -524,8 +524,6 @@ object RainCheck {
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setContentIntent(open)
                 .setAutoCancel(true)
-                // Däckpåminnelsen hela på låsskärmen, som regnnotisen nedan.
-                .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .build(),
         )
     }
@@ -852,8 +850,9 @@ object RainCheck {
             .setAutoCancel(true)
             // Hela notisen på låsskärmen, också när telefonen döljer känsligt
             // innehåll: vädret är inget hemligt (Breezy Weather gör likadant).
-            // Samma för varningarna, Dagens väder och däckpåminnelsen. Den som
-            // inte vill ha notiser på låsskärmen alls stänger av dem där.
+            // Samma för varningarna och Dagens väder, inte däckpåminnelsen (den
+            // är inte bråttom). Den som inte vill ha notiser på låsskärmen alls
+            // stänger av dem där.
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .build()
         manager.notify(1, notification)
