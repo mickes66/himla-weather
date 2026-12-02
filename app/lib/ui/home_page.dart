@@ -537,7 +537,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final saved = Places.now.current;
     if (saved != null) {
       _place = saved.name;
-    } else if (p.fallback) {
+    } else if (p.fallback && !p.saved) {
       _place = 'Eskilstuna';
     } else {
       placeName(p.lat, p.lon).then((name) async {
@@ -792,10 +792,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       for (final d in f.days.where((d) => !d.date.isBefore(today)).take(10))
         d.date == today ? d.rest(now).withHours(_radar(d.hours, now)) : d,
     ];
+    // Reservplatsen: Eskilstuna, eller appens sparade position (dess ort).
+    final shownPlace = _position?.saved ?? false
+        ? _place ?? tr.homeYourPlace
+        : 'Eskilstuna';
     final status = _fallback
         ? (_locationOff
-              ? tr.homeLocationOff('Eskilstuna')
-              : tr.homeNoPosition('Eskilstuna'))
+              ? tr.homeLocationOff(shownPlace)
+              : tr.homeNoPosition(shownPlace))
         : _loading
         ? tr.homeUpdating
         : _error != null

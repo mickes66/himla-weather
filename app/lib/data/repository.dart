@@ -42,11 +42,21 @@ class Forecast {
 }
 
 class Position {
-  const Position(this.lat, this.lon, {this.fallback = false});
+  const Position(
+    this.lat,
+    this.lon, {
+    this.fallback = false,
+    this.saved = false,
+  });
   final double lat, lon;
 
-  /// Ingen position (nekad behörighet eller ingen leverantör): Eskilstuna.
+  /// Inte där telefonen är nu: ingen position (nekad behörighet eller ingen
+  /// leverantör), Eskilstuna eller appens egen sparade ([saved]).
   final bool fallback;
+
+  /// Appens egen senast sparade position, när telefonen inte gav någon
+  /// nyare (HimlaActivity.lastOrSaved). Alltid med [fallback].
+  final bool saved;
 }
 
 const _channel = MethodChannel('vader/position');
@@ -56,7 +66,13 @@ Future<Position?> _ask(String method, [Map<String, Object?>? args]) async {
   try {
     final m = await _channel.invokeMapMethod<String, dynamic>(method, args);
     if (m == null) return null;
-    return Position((m['lat'] as num).toDouble(), (m['lon'] as num).toDouble());
+    final saved = m['saved'] == true;
+    return Position(
+      (m['lat'] as num).toDouble(),
+      (m['lon'] as num).toDouble(),
+      fallback: saved,
+      saved: saved,
+    );
   } on MissingPluginException {
     return null; // iPhone: inte byggt än
   } on PlatformException {

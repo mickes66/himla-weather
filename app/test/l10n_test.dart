@@ -11,7 +11,7 @@ import 'package:vader/data/language.dart';
 /// - antalet hårdkodade texter i koden får inte öka. Det ska bara gå neråt
 ///   när texterna flyttas in i lib/l10n/app_sv.arb (Dart) eller
 ///   res/values/strings.xml (Kotlin); sänk då siffran nedan.
-const hardcodedDart = 15;
+const hardcodedDart = 14;
 const hardcodedKotlin = 5;
 
 Map<String, dynamic> arb(String lang) =>

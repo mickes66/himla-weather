@@ -35,4 +35,15 @@ class LocateTest {
         assertEquals(false, gpsAfterNetwork(patient = true, provider = "gps", enabled = all))
         assertEquals(false, gpsAfterNetwork(patient = true, provider = "fused", enabled = listOf("fused", "network")))
     }
+
+    // Efter en omstart har Android ingen senast känd position: appens egen
+    // sparade i stället för Eskilstuna (2026-12-02).
+    @Test
+    fun sparad_position_nar_telefonen_saknar_nyare() {
+        assertEquals(true, useSaved(phoneTime = null, savedAt = 1_000L))
+        assertEquals(true, useSaved(phoneTime = null, savedAt = 0L))
+        assertEquals(true, useSaved(phoneTime = 500L, savedAt = 1_000L))
+        assertEquals(false, useSaved(phoneTime = 1_000L, savedAt = 1_000L))
+        assertEquals(false, useSaved(phoneTime = 2_000L, savedAt = 1_000L))
+    }
 }

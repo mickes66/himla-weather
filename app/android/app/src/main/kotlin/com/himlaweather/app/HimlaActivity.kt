@@ -257,7 +257,7 @@ class HimlaActivity : FlutterActivity() {
                     "last", "current" -> withPermission { granted ->
                         when {
                             !granted -> result.success(null)
-                            call.method == "last" -> result.success(last()?.let(::toMap))
+                            call.method == "last" -> result.success(lastOrSaved()?.let(::toMap))
                             else -> current(call.argument<Boolean>("patient") == true) {
                                 result.success(it?.let(::toMap))
                             }
@@ -365,6 +365,30 @@ class HimlaActivity : FlutterActivity() {
         providers().mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }
             .maxByOrNull { it.time }
 
+    /**
+     * Telefonens senast kända position, eller appens egen sparade
+     * (RainCheck.savePosition) när den är nyare. Efter en omstart har Android
+     * ingen senast känd position förrän någon app frågat, och med bara GPS
+     * inomhus kommer ingen ny: appen bytte då från Göteborg till Eskilstuna
+     * fast den visste var man var (Breezy Weather sparar sin egen likadant,
+     * 2026-12-02). Den sparade har leverantören [SAVED]: toMap sparar den inte
+     * igen och märker den, så att appen säger "Ingen position, visar …".
+     */
+    private fun lastOrSaved(): Location? {
+        val phone = last()
+        val prefs = getSharedPreferences("regn", MODE_PRIVATE)
+        val lat = prefs.getFloat("lat", Float.NaN)
+        val lon = prefs.getFloat("lon", Float.NaN)
+        if (lat.isNaN() || lon.isNaN()) return phone
+        val at = prefs.getLong(Follow.SAVED_AT, 0L)
+        if (!useSaved(phone?.time, at)) return phone
+        return Location(SAVED).apply {
+            latitude = lat.toDouble()
+            longitude = lon.toDouble()
+            time = at
+        }
+    }
+
     /** Om platstjänsten är på (snabbinställningen "Plats"). */
     @Suppress("DEPRECATION")
     private fun locationOn(): Boolean = runCatching {
@@ -384,14 +408,14 @@ class HimlaActivity : FlutterActivity() {
     private fun current(patient: Boolean = false, done: (Location?) -> Unit) {
         val network = networkLocation()
         val enabled = providers()
-        val provider = locateProvider(enabled, network) ?: return done(last())
+        val provider = locateProvider(enabled, network) ?: return done(lastOrSaved())
         val wait = locateTimeoutMs(patient, network)
         ask(provider, wait) { location ->
             if (location == null && gpsAfterNetwork(patient, provider, enabled)) {
                 // Nätverksplatsen sa ingenting: GPS:en resten av minuten.
-                ask(LocationManager.GPS_PROVIDER, PATIENT_MS - wait) { done(it ?: last()) }
+                ask(LocationManager.GPS_PROVIDER, PATIENT_MS - wait) { done(it ?: lastOrSaved()) }
             } else {
-                done(location ?: last())
+                done(location ?: lastOrSaved())
             }
         }
     }
@@ -469,11 +493,15 @@ class HimlaActivity : FlutterActivity() {
     private fun toMap(l: Location): Map<String, Any> {
         val lat = RainCheck.coarse(l.latitude)
         val lon = RainCheck.coarse(l.longitude)
-        RainCheck.savePosition(applicationContext, lat, lon, if (l.time > 0) l.time else System.currentTimeMillis())
+        val saved = l.provider == SAVED
+        if (!saved) {
+            RainCheck.savePosition(applicationContext, lat, lon, if (l.time > 0) l.time else System.currentTimeMillis())
+        }
         return mapOf(
             "lat" to lat,
             "lon" to lon,
             "time" to l.time,
+            "saved" to saved,
         )
     }
 
@@ -483,6 +511,9 @@ class HimlaActivity : FlutterActivity() {
         private const val FOLLOW_REQUEST = 3
         const val TIMEOUT_MS = 10_000L
         const val PATIENT_MS = 60_000L
+
+        /** Leverantören för appens egen sparade position (lastOrSaved). */
+        const val SAVED = "himla-sparad"
 
         // Appens id före 1.6.1-alpha.
     }
@@ -514,6 +545,14 @@ internal fun locateTimeoutMs(patient: Boolean, network: Boolean): Long =
  * aldrig något, så appen tog telefonens senast kända position, en
  * GPS-punkt i Strängnäs fyra timmar gammal, fast telefonen låg hemma.
  */
+/**
+ * Om appens sparade position (sparad [savedAt]) ska användas i stället för
+ * telefonens senast kända (tagen [phoneTime], null om den saknas): när
+ * telefonen inte har någon eller den sparade är nyare.
+ */
+internal fun useSaved(phoneTime: Long?, savedAt: Long): Boolean =
+    phoneTime == null || savedAt > phoneTime
+
 internal fun gpsAfterNetwork(patient: Boolean, provider: String, enabled: List<String>): Boolean =
     patient && provider != LocationManager.GPS_PROVIDER && LocationManager.GPS_PROVIDER in enabled
 
