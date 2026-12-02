@@ -911,8 +911,12 @@ void main() {
                 i < radar.length ? radar[i].toDouble() : 0.0,
               ),
           ], temperature: 10);
+    // Danska, norska och finska bilder: en ort i landet och varningar från
+    // dess vädertjänst på dess språk (rubrikerna som Workerns
+    // SECTION_TITLES), och inget vägväder (Trafikverket, bara Sverige).
+    final local = _localPictures[lang];
     // Vägvädret med påhittad halka i vinterbilden.
-    final roads = name.contains('vagar')
+    final roads = name.contains('vagar') && local == null
         ? RoadReport(
             [
               RoadStretch(
@@ -966,79 +970,81 @@ void main() {
     // språk utom svenska (smhiLanguage), så bilderna gör det också.
     final en = smhiLanguage(lang ?? 'sv') == 'en';
     final area = en ? 'Södermanland County' : 'Södermanlands län';
-    final warnings = switch (name) {
-      '13-vagar-vinter' => [
-        Warning(
-          id: '1',
-          level: WarningLevel.yellow,
-          event: en ? 'Snowfall' : 'Snöfall',
-          area: area,
-          start: at.subtract(const Duration(hours: 2)),
-          end: at.add(const Duration(hours: 20)),
-          sections: [
-            (
-              'HAPPENS',
-              en ? 'What happens?' : 'Vad händer?',
-              en
-                  ? 'Snow during the afternoon and evening, 10–15 cm. Roads '
-                        'will be slippery and traffic may come to a standstill.'
-                  : 'Under eftermiddagen och kvällen snöar det, 10–15 cm. Det '
-                        'blir halt på vägarna och kan bli stopp i trafiken.',
-            ),
-            (
-              'AFFECT',
-              en ? 'What should I think about?' : 'Vad ska jag tänka på?',
-              en
-                  ? 'Plan for longer travel times and take it easy on the '
-                        'roads. Public transport may be delayed.'
-                  : 'Planera för längre restid och ta det lugnt på vägarna. '
-                        'Kollektivtrafiken kan bli försenad.',
-            ),
-            ('WHERE', en ? 'Where?' : 'Var?', '$area.'),
-          ],
-        ),
-      ],
-      '11-sol-morkt' => [
-        Warning(
-          id: '2',
-          level: WarningLevel.orange,
-          event: en ? 'Very strong wind' : 'Mycket hård vind',
-          area: area,
-          start: at.add(const Duration(hours: 5)),
-          end: at.add(const Duration(hours: 12)),
-          sections: [
-            (
-              'HAPPENS',
-              en ? 'What happens?' : 'Vad händer?',
-              en
-                  ? 'This evening the wind rises to storm force in gusts, '
-                        '25–30 m/s. Trees may fall and power cuts are likely.'
-                  : 'I kväll ökar vinden till storm i byarna, 25–30 m/s. '
-                        'Träd kan blåsa omkull och det kan bli strömavbrott.',
-            ),
-            (
-              'AFFECT',
-              en ? 'What should I think about?' : 'Vad ska jag tänka på?',
-              en
-                  ? 'Secure loose objects such as garden furniture and '
-                        'trampolines. Stay out of the forest and expect '
-                        'delays to trains and ferries.'
-                  : 'Säkra lösa föremål som utemöbler och studsmattor. '
-                        'Undvik skogen och räkna med förseningar för tåg och '
-                        'färjor.',
-            ),
-            (
-              'WHERE',
-              en ? 'Where?' : 'Var?',
-              en
-                  ? 'Södermanland County, mainly along the coast.'
-                  : 'Södermanlands län, främst längs kusten.',
-            ),
-          ],
-        ),
-      ],
-      _ => null,
-    };
+    final warnings = local != null
+        ? _localWarnings(local, name, at)
+        : switch (name) {
+            '13-vagar-vinter' => [
+              Warning(
+                id: '1',
+                level: WarningLevel.yellow,
+                event: en ? 'Snowfall' : 'Snöfall',
+                area: area,
+                start: at.subtract(const Duration(hours: 2)),
+                end: at.add(const Duration(hours: 20)),
+                sections: [
+                  (
+                    'HAPPENS',
+                    en ? 'What happens?' : 'Vad händer?',
+                    en
+                        ? 'Snow during the afternoon and evening, 10–15 cm. Roads '
+                              'will be slippery and traffic may come to a standstill.'
+                        : 'Under eftermiddagen och kvällen snöar det, 10–15 cm. Det '
+                              'blir halt på vägarna och kan bli stopp i trafiken.',
+                  ),
+                  (
+                    'AFFECT',
+                    en ? 'What should I think about?' : 'Vad ska jag tänka på?',
+                    en
+                        ? 'Plan for longer travel times and take it easy on the '
+                              'roads. Public transport may be delayed.'
+                        : 'Planera för längre restid och ta det lugnt på vägarna. '
+                              'Kollektivtrafiken kan bli försenad.',
+                  ),
+                  ('WHERE', en ? 'Where?' : 'Var?', '$area.'),
+                ],
+              ),
+            ],
+            '11-sol-morkt' => [
+              Warning(
+                id: '2',
+                level: WarningLevel.orange,
+                event: en ? 'Very strong wind' : 'Mycket hård vind',
+                area: area,
+                start: at.add(const Duration(hours: 5)),
+                end: at.add(const Duration(hours: 12)),
+                sections: [
+                  (
+                    'HAPPENS',
+                    en ? 'What happens?' : 'Vad händer?',
+                    en
+                        ? 'This evening the wind rises to storm force in gusts, '
+                              '25–30 m/s. Trees may fall and power cuts are likely.'
+                        : 'I kväll ökar vinden till storm i byarna, 25–30 m/s. '
+                              'Träd kan blåsa omkull och det kan bli strömavbrott.',
+                  ),
+                  (
+                    'AFFECT',
+                    en ? 'What should I think about?' : 'Vad ska jag tänka på?',
+                    en
+                        ? 'Secure loose objects such as garden furniture and '
+                              'trampolines. Stay out of the forest and expect '
+                              'delays to trains and ferries.'
+                        : 'Säkra lösa föremål som utemöbler och studsmattor. '
+                              'Undvik skogen och räkna med förseningar för tåg och '
+                              'färjor.',
+                  ),
+                  (
+                    'WHERE',
+                    en ? 'Where?' : 'Var?',
+                    en
+                        ? 'Södermanland County, mainly along the coast.'
+                        : 'Södermanlands län, främst längs kusten.',
+                  ),
+                ],
+              ),
+            ],
+            _ => null,
+          };
     testWidgets('bild glas $name', skip: dir == null, (tester) async {
       // Inställningen Ljust/mörkt för rutorna i två av bilderna.
       AppSettings.notifier.value = AppSettings(
@@ -1084,7 +1090,7 @@ void main() {
             home: HomePage(
               layout: Layout.bentoGlass,
               preview: forecast,
-              previewPlace: 'Eskilstuna',
+              previewPlace: local?.place ?? 'Eskilstuna',
               previewNow: at,
               previewLook: Look(
                 look.cover,
@@ -2045,3 +2051,121 @@ Map<DateTime, double> uvFor(Look look, Season season) {
       ).toDouble(),
   };
 }
+
+/// Ort och varningar för skärmbilderna på danska, norska och finska.
+typedef _Local = ({
+  String place,
+  String source,
+  String area,
+  String happens,
+  String advice,
+  String snow,
+  String snowText,
+  String snowAdvice,
+  String wind,
+  String windText,
+  String windAdvice,
+});
+
+const _localPictures = <String, _Local>{
+  'da': (
+    place: 'København',
+    source: 'DMI',
+    area: 'København og Nordsjælland',
+    happens: 'Hvad sker der?',
+    advice: 'Hvad skal jeg være opmærksom på?',
+    snow: 'Kraftigt snefald',
+    snowText:
+        'Sne i eftermiddag og i aften, 10–15 cm. Vejene bliver glatte, og '
+        'trafikken kan gå i stå.',
+    snowAdvice:
+        'Regn med længere rejsetid, og kør forsigtigt. Den kollektive '
+        'trafik kan blive forsinket.',
+    wind: 'Kraftig vind',
+    windText:
+        'I aften tiltager vinden til storm i stødene, 25–30 m/s. Træer kan '
+        'vælte, og der kan komme strømafbrydelser.',
+    windAdvice:
+        'Fastgør løse genstande som havemøbler og trampoliner. Hold dig ude '
+        'af skoven, og regn med forsinkelser på tog og færger.',
+  ),
+  'nb': (
+    place: 'Oslo',
+    source: 'MET Norway',
+    area: 'Oslo',
+    happens: 'Hva skjer?',
+    advice: 'Hva bør jeg tenke på?',
+    snow: 'Snø',
+    snowText:
+        'Snø i ettermiddag og i kveld, 10–15 cm. Veiene blir glatte, og '
+        'trafikken kan stoppe opp.',
+    snowAdvice:
+        'Beregn lengre reisetid og kjør forsiktig. Kollektivtrafikken kan '
+        'bli forsinket.',
+    wind: 'Kraftige vindkast',
+    windText:
+        'I kveld øker vinden til storm i kastene, 25–30 m/s. Trær kan blåse '
+        'ned, og det kan bli strømbrudd.',
+    windAdvice:
+        'Sikre løse gjenstander som hagemøbler og trampoliner. Hold deg unna '
+        'skogen og regn med forsinkelser for tog og ferger.',
+  ),
+  'fi': (
+    place: 'Helsinki',
+    source: 'FMI',
+    area: 'Helsinki',
+    happens: 'Mitä tapahtuu?',
+    advice: 'Mihin kannattaa varautua?',
+    snow: 'Runsas lumisade',
+    snowText:
+        'Iltapäivällä ja illalla sataa lunta 10–15 cm. Tiet ovat liukkaita, '
+        'ja liikenne voi pysähtyä.',
+    snowAdvice:
+        'Varaa matkoihin lisää aikaa ja aja varovasti. Joukkoliikenne voi '
+        'myöhästyä.',
+    wind: 'Kova tuuli',
+    windText:
+        'Illalla tuuli voimistuu puuskissa myrskylukemiin, 25–30 m/s. Puita '
+        'voi kaatua ja sähkökatkot ovat todennäköisiä.',
+    windAdvice:
+        'Kiinnitä irtotavarat, kuten puutarhakalusteet ja trampoliinit. '
+        'Vältä metsää ja varaudu junien ja lauttojen myöhästymisiin.',
+  ),
+};
+
+/// Samma två varningar som i de svenska bilderna (gul snö, orange vind),
+/// från landets vädertjänst.
+List<Warning>? _localWarnings(_Local l, String name, DateTime at) =>
+    switch (name) {
+      '13-vagar-vinter' => [
+        Warning(
+          id: '1',
+          source: l.source,
+          level: WarningLevel.yellow,
+          event: l.snow,
+          area: l.area,
+          start: at.subtract(const Duration(hours: 2)),
+          end: at.add(const Duration(hours: 20)),
+          sections: [
+            ('HAPPENS', l.happens, l.snowText),
+            ('ADVICE', l.advice, l.snowAdvice),
+          ],
+        ),
+      ],
+      '11-sol-morkt' => [
+        Warning(
+          id: '2',
+          source: l.source,
+          level: WarningLevel.orange,
+          event: l.wind,
+          area: l.area,
+          start: at.add(const Duration(hours: 5)),
+          end: at.add(const Duration(hours: 12)),
+          sections: [
+            ('HAPPENS', l.happens, l.windText),
+            ('ADVICE', l.advice, l.windAdvice),
+          ],
+        ),
+      ],
+      _ => null,
+    };
