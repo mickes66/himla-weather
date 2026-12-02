@@ -962,7 +962,9 @@ void main() {
     // SMHI-varningar med påhittad text: gul för snö i vinterbilden, orange
     // för vind i den mörka. På engelska med SMHI:s engelska rubriker och
     // länsnamn (som i test/fixtures/smhi_varningar.json).
-    final en = lang == 'en';
+    // SMHI har bara svenska och engelska: appen visar engelskan på alla
+    // språk utom svenska (smhiLanguage), så bilderna gör det också.
+    final en = smhiLanguage(lang ?? 'sv') == 'en';
     final area = en ? 'Södermanland County' : 'Södermanlands län';
     final warnings = switch (name) {
       '13-vagar-vinter' => [
