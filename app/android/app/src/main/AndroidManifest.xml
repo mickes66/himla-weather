@@ -14,6 +14,9 @@
     <!-- Dagens väder på minuten (DailyNotice.kt); utan den inom en timme.
          Användaren ger den själv i telefonens inställningar (Alarm och påminnelser). -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <!-- Väckarklockorna igen efter en omstart (BootReceiver.kt). Fanns redan
+         i appen via WorkManager, som behöver den för jobbkön. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
@@ -77,6 +80,15 @@
         <receiver
             android:name=".ObsReceiver"
             android:exported="false" />
+        <!-- Efter en omstart (BootReceiver.kt). Inte exporterad: bara Android
+             skickar BOOT_COMPLETED, som WorkManagers egen mottagare. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
         <!-- Widgetarna ritas om vid soluppgång och solnedgång (HomeWidgets.kt). -->
         <receiver
             android:name=".SunReceiver"

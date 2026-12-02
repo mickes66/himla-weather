@@ -72,6 +72,15 @@ object DailyNotice {
         EVENING("dayEvening", 18 * 60, 23),
     }
 
+    /** Notiserna (id) som notisen för [p] tar bort: de andra periodernas. */
+    internal fun replaces(p: Period): List<Int> = Period.values().filter { it != p }.map { it.id }
+
+    /**
+     * Så länge en notis ligger kvar om ingen ny kommer: kvällens till
+     * morgonen, morgonens till kvällen när middagens är avstängd.
+     */
+    internal const val SHOWN_MS = 12 * 60 * 60_000L
+
     /** Inställningarnas nycklar och standardvärden (läggs till RainCheck.defaults). */
     val defaults: Map<String, Any> = buildMap {
         // På från början (testarna ska prova dem); appen frågar en gång om
@@ -725,10 +734,13 @@ object DailyNotice {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Notification.Builder(context, channel)
+            Notification.Builder(context, channel).setTimeoutAfter(SHOWN_MS)
         } else {
             @Suppress("DEPRECATION") Notification.Builder(context)
         }
+        // Den nya ersätter de andra periodernas: morgonens prognos låg annars
+        // kvar bredvid kvällens tills man tog bort den själv.
+        for (id in replaces(p)) manager.cancel(id)
         manager.notify(
             p.id,
             builder

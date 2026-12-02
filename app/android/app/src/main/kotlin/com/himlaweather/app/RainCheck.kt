@@ -848,6 +848,9 @@ object RainCheck {
             .setStyle(Notification.BigPictureStyle().bigPicture(chart))
             .setContentIntent(open)
             .setAutoCancel(true)
+            // Hela notisen på låsskärmen, också när telefonen döljer känsligt
+            // innehåll: regnet är inget hemligt (Breezy Weather gör likadant).
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
             .build()
         manager.notify(1, notification)
     }

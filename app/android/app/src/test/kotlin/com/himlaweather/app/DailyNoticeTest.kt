@@ -176,4 +176,15 @@ class DailyNoticeTest {
         assertEquals(95, at(17).code) // åskan: timmen före 18
         assertEquals(0, at(18).code)
     }
+
+    // Morgonens prognos låg kvar bredvid kvällens (Breezy Weather rättade
+    // samma sak, 2026-12-02): en ny period tar bort de andras notiser, och
+    // ingen ligger kvar mer än tolv timmar.
+    @Test
+    fun ny_period_ersatter_de_andras_notiser() {
+        assertEquals(listOf(evening.id, midday.id).sorted(), DailyNotice.replaces(morning).sorted())
+        assertEquals(listOf(morning.id, evening.id).sorted(), DailyNotice.replaces(midday).sorted())
+        assertTrue(evening.id !in DailyNotice.replaces(evening))
+        assertEquals(12 * 60 * 60_000L, DailyNotice.SHOWN_MS)
+    }
 }
