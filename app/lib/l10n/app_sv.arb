@@ -1605,6 +1605,10 @@
       }
     }
   },
+  "homeLocationTurnOn": "Tryck här för att slå på platsen",
+  "@homeLocationTurnOn": {
+    "description": "Raden under statusraden när platsen är avstängd i telefonen; ett tryck öppnar telefonens platsinställningar."
+  },
   "homeLocationSettings": "Öppna platsinställningarna",
   "@homeLocationSettings": {
     "description": "Skärmläsarens etikett på raden homeLocationOff."

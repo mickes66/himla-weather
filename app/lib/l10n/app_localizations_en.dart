@@ -1219,6 +1219,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeLocationTurnOn => 'Tap here to turn location on';
+
+  @override
   String get homeLocationSettings => 'Open location settings';
 
   @override

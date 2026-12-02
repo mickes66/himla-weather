@@ -331,6 +331,7 @@
   "homeError": "Säätä ei saatu haettua. Vedä alas yrittääksesi uudelleen.\n\n{error}",
   "homeNoPosition": "Ei sijaintia, näytetään {place}",
   "homeLocationOff": "Sijainti on pois päältä puhelimessa, näytetään {place}",
+  "homeLocationTurnOn": "Napauta tästä ottaaksesi sijainnin käyttöön",
   "homeLocationSettings": "Avaa sijaintiasetukset",
   "homeUpdating": "Päivitetään…",
   "homeFindingPlace": "Haetaan sijaintiasi…",

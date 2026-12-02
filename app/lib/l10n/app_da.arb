@@ -331,6 +331,7 @@
   "homeError": "Kunne ikke hente vejret. Træk ned for at prøve igen.\n\n{error}",
   "homeNoPosition": "Ingen position, viser {place}",
   "homeLocationOff": "Placering er slået fra på telefonen, viser {place}",
+  "homeLocationTurnOn": "Tryk her for at slå placering til",
   "homeLocationSettings": "Åbn placeringsindstillingerne",
   "homeUpdating": "Opdaterer…",
   "homeFindingPlace": "Finder din position…",

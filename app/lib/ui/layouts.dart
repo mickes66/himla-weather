@@ -291,19 +291,49 @@ Widget _placeAndStatus(
               if (v.clock case final clock?)
                 Text(clock, style: textStyle(p, 14, FontWeight.w700)),
               if (v.onStatus case final tap?)
+                // Platsen avstängd: statusraden och under den en rad som
+                // säger att man kan trycka (användaren 2026-12-02: bara en
+                // understruken rad syntes inte som något att trycka på).
                 Semantics(
                   button: true,
                   label: tr.homeLocationSettings,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: tap,
-                    child: Text(
-                      v.status,
-                      style: textStyle(
-                        p,
-                        13,
-                        FontWeight.w600,
-                      ).copyWith(decoration: TextDecoration.underline),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: center
+                          ? CrossAxisAlignment.center
+                          : CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          v.status,
+                          style: textStyle(p, 13, FontWeight.w600, soft: true),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.location_on_outlined,
+                                size: 16,
+                                color: textStyle(p, 13, FontWeight.w700).color,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  tr.homeLocationTurnOn,
+                                  style: textStyle(p, 13, FontWeight.w700)
+                                      .copyWith(
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 )

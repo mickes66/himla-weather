@@ -1218,6 +1218,10 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get homeLocationTurnOn =>
+      'Napauta tästä ottaaksesi sijainnin käyttöön';
+
+  @override
   String get homeLocationSettings => 'Avaa sijaintiasetukset';
 
   @override

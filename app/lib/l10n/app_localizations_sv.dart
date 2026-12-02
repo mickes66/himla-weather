@@ -1216,6 +1216,9 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get homeLocationTurnOn => 'Tryck här för att slå på platsen';
+
+  @override
   String get homeLocationSettings => 'Öppna platsinställningarna';
 
   @override

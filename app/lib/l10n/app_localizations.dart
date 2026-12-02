@@ -2090,6 +2090,12 @@ abstract class AppLocalizations {
   /// **'Platsen är avstängd i telefonen, visar {place}'**
   String homeLocationOff(String place);
 
+  /// Raden under statusraden när platsen är avstängd i telefonen; ett tryck öppnar telefonens platsinställningar.
+  ///
+  /// In sv, this message translates to:
+  /// **'Tryck här för att slå på platsen'**
+  String get homeLocationTurnOn;
+
   /// Skärmläsarens etikett på raden homeLocationOff.
   ///
   /// In sv, this message translates to:

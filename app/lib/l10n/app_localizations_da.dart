@@ -1219,6 +1219,9 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get homeLocationTurnOn => 'Tryk her for at slå placering til';
+
+  @override
   String get homeLocationSettings => 'Åbn placeringsindstillingerne';
 
   @override

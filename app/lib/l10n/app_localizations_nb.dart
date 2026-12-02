@@ -1217,6 +1217,9 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get homeLocationTurnOn => 'Trykk her for å slå på posisjon';
+
+  @override
   String get homeLocationSettings => 'Åpne posisjonsinnstillingene';
 
   @override
