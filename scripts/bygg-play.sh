@@ -5,5 +5,10 @@
 #   scripts/bygg-play.sh   → app/build/app/outputs/bundle/release/app-release.aab
 set -euo pipefail
 cd "$(dirname "$0")/../app"
-flutter build appbundle --release --dart-define=PLAY=true
+# versionCode som arm64-APK:n (2000 + byggnumret i pubspec.yaml): en
+# App Bundle får annars bara byggnumret (47), och då kan Play aldrig
+# uppdatera den som installerat från GitHub eller testarnas mapp (2047), och
+# den som byter från Play till en APK kan inte heller uppdatera.
+n=$(sed -n 's/^version: *[^+]*+\([0-9]*\).*/\1/p' pubspec.yaml)
+flutter build appbundle --release --dart-define=PLAY=true --build-number=$((2000 + n))
 echo "Play-versionen: $PWD/build/app/outputs/bundle/release/app-release.aab"
