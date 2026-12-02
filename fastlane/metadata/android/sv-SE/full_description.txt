@@ -15,6 +15,6 @@ Gratis och öppen källkod. Ingen reklam, inget konto, ingen spårning.
 • Där du är, sparade platser och sök, var och en i sin egen tidszon
 • Svenska, engelska, norska, danska och finska
 
-Integritet: bara ungefärlig plats, avrundad till ungefär 1 km innan den lämnar telefonen. Inga Google Play-tjänster behövs.
+Integritet: din plats avrundas till ungefär 1 km innan den lämnar telefonen. Inga Google Play-tjänster behövs.
 
 Koden är LGPL-3.0. Appikonen, väderikonerna och de tecknade himlarna är grafik med alla rättigheter förbehållna.

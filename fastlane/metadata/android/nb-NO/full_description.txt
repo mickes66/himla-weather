@@ -15,6 +15,6 @@ Gratis og åpen kildekode. Ingen reklame, ingen konto, ingen sporing.
 • Din posisjon, lagrede steder og søk, hvert i sin egen tidssone
 • Svensk, engelsk, norsk, dansk og finsk
 
-Personvern: bare omtrentlig posisjon, avrundet til omtrent én kilometer før den forlater telefonen. Krever ikke Google Play-tjenester.
+Personvern: posisjonen din avrundes til omtrent én kilometer før den forlater telefonen. Krever ikke Google Play-tjenester.
 
 Koden er LGPL-3.0. Appikonet, værikonene og de tegnede himlene er grafikk med alle rettigheter forbeholdt.
