@@ -1520,6 +1520,35 @@
       }
     }
   },
+  "playTestTitle": "Var med i Google Play-testet",
+  "@playTestTitle": {
+    "description": "Ruta i testarnas bygge (en gång, och från menyn): bjuder in till Googles slutna test inför Play."
+  },
+  "playTestText": "{app} ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. Avinstallera den här versionen och installera sedan {app} från Play Butik. Sparade platser och inställningar försvinner, eftersom Play-versionen inte kan ta över den här.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.",
+  "@playTestText": {
+    "description": "Dialog, se playTestTitle. {app} = appens namn. 'Bli testare' är knappen på Googles testsida; Play Butik som i telefonen.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "playTestGroup": "1. Gå med i testgruppen",
+  "@playTestGroup": {
+    "description": "Knapp i playTestTitle-rutan: öppnar Google-gruppen."
+  },
+  "playTestJoin": "2. Bli testare",
+  "@playTestJoin": {
+    "description": "Knapp i playTestTitle-rutan: öppnar Googles testsida."
+  },
+  "menuPlayTest": "Google Play-testet",
+  "@menuPlayTest": {
+    "description": "Menyrad i testarnas bygge, öppnar playTestTitle-rutan."
+  },
+  "menuPlayTestHint": "Hjälp appen att bli godkänd på Play",
+  "@menuPlayTestHint": {
+    "description": "Undertext till menuPlayTest."
+  },
   "later": "Senare",
   "@later": {
     "description": "Knapp."

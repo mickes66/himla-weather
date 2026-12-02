@@ -19,6 +19,7 @@ import '../data/sun.dart';
 import 'days.dart';
 import 'details.dart';
 import 'feedback_page.dart';
+import 'play_test.dart';
 import 'horizon.dart';
 import 'icons.dart';
 import 'about.dart';
@@ -455,6 +456,14 @@ class MenuButton extends StatelessWidget {
                     ),
                   ),
                 ),
+                // Testarnas bygge: Googles test inför Play (play_test.dart).
+                if (testerBuild)
+                  (
+                    Icons.shop_outlined,
+                    tr.menuPlayTest,
+                    tr.menuPlayTestHint,
+                    (BuildContext context) => showPlayTest(context),
+                  ),
                 // Testarnas bygge: Feedback; annars hemsidans supportsida.
                 if (testerBuild)
                   (

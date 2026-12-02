@@ -39,3 +39,4 @@ EUMETNETs
 # Butikerna i tacket till testarna (2.0.0)
 Droid
 IzzyOnDroid
+Avinstaller

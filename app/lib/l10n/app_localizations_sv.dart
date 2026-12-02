@@ -1165,6 +1165,26 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get playTestTitle => 'Var med i Google Play-testet';
+
+  @override
+  String playTestText(String app) {
+    return '$app ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. Avinstallera den här versionen och installera sedan $app från Play Butik. Sparade platser och inställningar försvinner, eftersom Play-versionen inte kan ta över den här.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.';
+  }
+
+  @override
+  String get playTestGroup => '1. Gå med i testgruppen';
+
+  @override
+  String get playTestJoin => '2. Bli testare';
+
+  @override
+  String get menuPlayTest => 'Google Play-testet';
+
+  @override
+  String get menuPlayTestHint => 'Hjälp appen att bli godkänd på Play';
+
+  @override
   String get later => 'Senare';
 
   @override

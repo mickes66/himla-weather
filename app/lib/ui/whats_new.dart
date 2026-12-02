@@ -5,6 +5,7 @@ import '../data/app_info.dart';
 import '../data/app_update.dart';
 import '../data/changelog.dart';
 import 'daily_ask.dart';
+import 'play_test.dart';
 import '../data/language.dart';
 
 /// Vid start: rutan med det som är nytt efter en uppdatering, annars
@@ -16,9 +17,12 @@ Future<void> announce(BuildContext context) async {
     await showWhatsNew(context, news);
     if (context.mounted && thankTesters(news)) await showTesterThanks(context);
     if (context.mounted) await askDailyOnce(context);
+    if (context.mounted) await invitePlayTestOnce(context);
     return;
   }
   await askDailyOnce(context);
+  if (!context.mounted) return;
+  await invitePlayTestOnce(context);
   if (!context.mounted) return;
   await announceUpdate(context);
 }

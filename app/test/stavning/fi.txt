@@ -63,3 +63,6 @@ in
 F-Droidista
 IzzyOnDroidista
 Play
+Play-versio
+Playhin
+Playn

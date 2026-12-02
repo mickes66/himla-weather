@@ -1167,6 +1167,26 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get playTestTitle => 'Osallistu Google Play -testiin';
+
+  @override
+  String playTestText(String app) {
+    return '$app on tulossa Google Playhin. Ennen kuin Google hyväksyy sovelluksen, vähintään 12 ihmisen täytyy testata sitä siellä 14 päivän ajan, ja olisimme todella iloisia, jos haluat olla yksi heistä.\n\n1. Liity testiryhmään sillä Google-tilillä, jota puhelimesi Play Kauppa käyttää.\n2. Avaa testisivu ja napauta Ryhdy testaajaksi.\n3. Poista tämä versio ja asenna sitten $app Play Kaupasta. Tallennetut paikat ja asetukset katoavat, koska Play-versio ei voi korvata tätä versiota.\n\nPidä sovellus vähintään 14 päivää. Päivitykset tulevat sen jälkeen Playn kautta.\n\nKun liityt ryhmään, näemme sähköpostiosoitteesi, mutta muut ryhmän jäsenet eivät näe sitä.';
+  }
+
+  @override
+  String get playTestGroup => '1. Liity testiryhmään';
+
+  @override
+  String get playTestJoin => '2. Ryhdy testaajaksi';
+
+  @override
+  String get menuPlayTest => 'Google Play -testi';
+
+  @override
+  String get menuPlayTestHint => 'Auta sovellusta pääsemään Google Playhin';
+
+  @override
   String get later => 'Myöhemmin';
 
   @override

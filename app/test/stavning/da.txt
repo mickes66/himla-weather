@@ -34,3 +34,5 @@ EUMETNETs
 F-Droid
 IzzyOnDroid
 Play
+Play-testen
+Play-versionen

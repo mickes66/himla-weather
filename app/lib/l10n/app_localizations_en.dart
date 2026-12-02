@@ -1168,6 +1168,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get playTestTitle => 'Join the Google Play test';
+
+  @override
+  String playTestText(String app) {
+    return '$app is coming to Google Play. Before Google approves the app, at least 12 people have to test it there for 14 days, and we would be really glad if you want to be one of them.\n\n1. Join the test group with the Google account that the Play Store on your phone uses.\n2. Open the test page and tap Become a tester.\n3. Uninstall this version, then install $app from the Play Store. Saved places and settings are lost, because the Play version cannot take over this one.\n\nKeep the app for at least 14 days. Updates then come through Play.\n\nWhen you join the group we see your email address, but no one else in the group does.';
+  }
+
+  @override
+  String get playTestGroup => '1. Join the test group';
+
+  @override
+  String get playTestJoin => '2. Become a tester';
+
+  @override
+  String get menuPlayTest => 'The Google Play test';
+
+  @override
+  String get menuPlayTestHint => 'Help get the app approved on Play';
+
+  @override
   String get later => 'Later';
 
   @override

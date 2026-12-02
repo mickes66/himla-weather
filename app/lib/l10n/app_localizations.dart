@@ -2012,6 +2012,42 @@ abstract class AppLocalizations {
   /// **'Stort tack för att du har varit med och testat {app}! Nu är appen släppt för alla på GitHub och himlaweather.com, och snart finns den också i IzzyOnDroid och F-Droid.\n\nEn version för Google Play är på gång. För att bli godkänd där måste appen först testas en tid i Googles eget test, och vi blir glada om du vill vara med. Mer information kommer när det är dags.\n\nDu behöver inte göra något nu. Din app uppdateras som vanligt.'**
   String testerThanksText(String app);
 
+  /// Ruta i testarnas bygge (en gång, och från menyn): bjuder in till Googles slutna test inför Play.
+  ///
+  /// In sv, this message translates to:
+  /// **'Var med i Google Play-testet'**
+  String get playTestTitle;
+
+  /// Dialog, se playTestTitle. {app} = appens namn. 'Bli testare' är knappen på Googles testsida; Play Butik som i telefonen.
+  ///
+  /// In sv, this message translates to:
+  /// **'{app} ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. Avinstallera den här versionen och installera sedan {app} från Play Butik. Sparade platser och inställningar försvinner, eftersom Play-versionen inte kan ta över den här.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.'**
+  String playTestText(String app);
+
+  /// Knapp i playTestTitle-rutan: öppnar Google-gruppen.
+  ///
+  /// In sv, this message translates to:
+  /// **'1. Gå med i testgruppen'**
+  String get playTestGroup;
+
+  /// Knapp i playTestTitle-rutan: öppnar Googles testsida.
+  ///
+  /// In sv, this message translates to:
+  /// **'2. Bli testare'**
+  String get playTestJoin;
+
+  /// Menyrad i testarnas bygge, öppnar playTestTitle-rutan.
+  ///
+  /// In sv, this message translates to:
+  /// **'Google Play-testet'**
+  String get menuPlayTest;
+
+  /// Undertext till menuPlayTest.
+  ///
+  /// In sv, this message translates to:
+  /// **'Hjälp appen att bli godkänd på Play'**
+  String get menuPlayTestHint;
+
   /// Knapp.
   ///
   /// In sv, this message translates to:
