@@ -1487,6 +1487,17 @@ void main() {
         );
       }
     }
+    // Play-butikens ikon, 512 × 512: hel kvadrat utan egen kant eller rundade
+    // hörn (Play rundar själv), som ikonen på telefonen.
+    await capture(
+      tester,
+      SizedBox.square(
+        dimension: 256,
+        child: CustomPaint(painter: appIconPainter()),
+      ),
+      const Size(256, 256),
+      '${out.path}/play-512.png',
+    );
     // Rundad ruta med kant och genomskinliga hörn: sidan Om appen och
     // README-rubriken.
     Widget framed(double size) => ClipRRect(
