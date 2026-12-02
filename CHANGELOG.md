@@ -1,5 +1,41 @@
 # Ändringar
 
+## 2.0.1 (2026-12-02)
+
+- **Säger när platsen är avstängd:** är Plats avstängd i telefonen står
+  det nu "Platsen är avstängd i telefonen" i stället för "Ingen position",
+  och ett tryck på raden öppnar telefonens platsinställningar.
+
+- **Din senaste plats i stället för Eskilstuna:** efter en omstart, eller
+  när telefonen inte hittar någon position (till exempel med bara GPS
+  inomhus), bytte appen till Eskilstuna. Nu visar den platsen där den
+  senast hittade dig, med "Ingen position, visar …", och byter så fort
+  telefonen ger en ny. Det är samma avrundade plats (ungefär en kilometer)
+  som appen redan sparar på telefonen för notiserna; inget nytt lämnar
+  telefonen.
+
+- **Fastnar inte när platsen krånglar:** gav telefonens platstjänst
+  ett fel kunde appen stå kvar på "Hittar din plats…" eller stängas
+  direkt efter frågan om plats. Nu blir det som när ingen position finns.
+
+- **Dagens väder städar efter sig:** förmiddagens notis låg kvar bredvid
+  eftermiddagens och kvällens tills man tog bort den. Nu ersätter den nya
+  de tidigare, och ingen ligger kvar mer än tolv timmar.
+
+- **Vädret på låsskärmen:** regnvarningen, vädervarningarna och Dagens
+  väder syns hela på låsskärmen, också när telefonen döljer känsligt
+  innehåll. Vill du inte ha notiser på låsskärmen alls stänger du av dem
+  i telefonens inställningar.
+
+- **Notiserna direkt efter en omstart:** regnvarningen och Dagens väder
+  kom igång först en stund efter att telefonen startats om, på en del
+  telefoner inte förrän appen öppnades. Nu ställs de så fort telefonen
+  låsts upp.
+
+- **Kortare ruta med nyheter:** efter en uppdatering visar rutan bara
+  rubrikerna. Läs mer visar hela texten, och allt finns kvar under Om
+  Himla Väder → Nytt i appen.
+
 ## 2.0.0 (2026-12-01)
 
 Första offentliga versionen. Det här är nytt sedan 1.9.5-alpha:

@@ -1,0 +1,6 @@
+• Säger när platsen är avstängd, och ett tryck öppnar inställningarna
+• Din senaste plats i stället för Eskilstuna när telefonen inte hittar dig
+• Fastnar inte när telefonens platstjänst ger fel
+• Dagens väder ersätter sina gamla notiser
+• Vädret syns helt på låsskärmen
+• Notiserna kommer igång direkt efter en omstart

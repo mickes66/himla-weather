@@ -1,0 +1,6 @@
+• Siger til, når placering er slået fra, og et tryk åbner indstillingerne
+• Dit seneste sted i stedet for Eskilstuna, når telefonen ikke finder dig
+• Hænger ikke, når telefonens placeringstjeneste giver en fejl
+• Dagens vejr erstatter sine gamle notifikationer
+• Vejret vises helt på låseskærmen
+• Notifikationerne kommer i gang lige efter en genstart

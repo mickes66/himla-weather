@@ -1,0 +1,6 @@
+• Says when location is off, and a tap opens the settings
+• Your last place instead of Eskilstuna when the phone can't find you
+• No longer stuck when the phone's location service gives an error
+• Today's weather replaces its old notifications
+• The weather shown in full on the lock screen
+• Notifications start right after a restart

@@ -1,0 +1,6 @@
+• Kertoo, kun sijainti on pois päältä, ja napautus avaa asetukset
+• Viimeisin paikkasi Eskilstunan sijaan, kun puhelin ei löydä sinua
+• Ei jää jumiin, kun puhelimen sijaintipalvelu antaa virheen
+• Päivän sää korvaa vanhat ilmoituksensa
+• Sää näkyy kokonaan lukitusnäytöllä
+• Ilmoitukset käynnistyvät heti uudelleenkäynnistyksen jälkeen

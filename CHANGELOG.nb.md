@@ -4,6 +4,45 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## 2.0.1 (2026-12-02)
+
+- **Sier fra når posisjon er slått av:** er Posisjon slått av på
+  telefonen, står det nå "Posisjon er slått av på telefonen" i stedet for
+  "Ingen posisjon", og et trykk på linjen åpner posisjonsinnstillingene
+  på telefonen.
+
+- **Det siste stedet ditt i stedet for Eskilstuna:** etter en omstart,
+  eller når telefonen ikke finner noen posisjon (for eksempel med bare
+  GPS innendørs), byttet appen til Eskilstuna. Nå viser den stedet der den
+  sist fant deg, med "Ingen posisjon, viser …", og bytter så snart
+  telefonen gir en ny. Det er det samme avrundede stedet (omtrent en
+  kilometer) som appen allerede lagrer på telefonen for varslene; ikke
+  noe nytt forlater telefonen.
+
+- **Henger ikke når posisjonen svikter:** ga telefonens
+  posisjonstjeneste en feil, kunne appen bli stående på "Finner
+  posisjonen din…" eller lukkes rett etter spørsmålet om posisjon. Nå blir
+  det som når ingen posisjon finnes.
+
+- **Dagens vær rydder etter seg:** formiddagsvarselet ble liggende ved
+  siden av ettermiddags- og kveldsvarselet til man fjernet det. Nå
+  erstatter det nye de tidligere, og ingen blir liggende mer enn tolv
+  timer.
+
+- **Været på låseskjermen:** regnvarselet, farevarslene og Dagens vær
+  vises i sin helhet på låseskjermen, også når telefonen skjuler
+  sensitivt innhold. Vil du ikke ha varsler på låseskjermen i det hele
+  tatt, slår du dem av i innstillingene på telefonen.
+
+- **Varslene rett etter en omstart:** regnvarselet og Dagens vær kom i
+  gang først en stund etter at telefonen ble startet på nytt, på noen
+  telefoner ikke før appen ble åpnet. Nå settes de så snart telefonen er
+  låst opp.
+
+- **Kortere boks med nyheter:** etter en oppdatering viser boksen bare
+  overskriftene. Les mer viser hele teksten, og alt finnes fortsatt under
+  Om Himla Vær → Nytt i appen.
+
 ## 2.0.0 (2026-12-01)
 
 Den første offentlige versjonen. Nytt siden 1.9.5-alpha:

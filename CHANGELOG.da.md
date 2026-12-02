@@ -4,6 +4,45 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## 2.0.1 (2026-12-02)
+
+- **Siger til, når placering er slået fra:** er Placering slået fra på
+  telefonen, står der nu "Placering er slået fra på telefonen" i stedet
+  for "Ingen position", og et tryk på linjen åbner telefonens
+  placeringsindstillinger.
+
+- **Dit seneste sted i stedet for Eskilstuna:** efter en genstart, eller
+  når telefonen ikke finder nogen position (for eksempel med kun GPS
+  indendørs), skiftede appen til Eskilstuna. Nu viser den stedet, hvor den
+  sidst fandt dig, med "Ingen position, viser …", og skifter, så snart
+  telefonen giver en ny. Det er det samme afrundede sted (omkring en
+  kilometer), som appen allerede gemmer på telefonen til
+  notifikationerne; intet nyt forlader telefonen.
+
+- **Hænger ikke, når placeringen svigter:** gav telefonens
+  placeringstjeneste en fejl, kunne appen blive stående på "Finder din
+  position…" eller lukke lige efter spørgsmålet om placering. Nu bliver
+  det som når der ingen position er.
+
+- **Dagens vejr rydder op efter sig:** formiddagens notifikation blev
+  liggende ved siden af eftermiddagens og aftenens, indtil man fjernede
+  den. Nu erstatter den nye de tidligere, og ingen bliver liggende i mere
+  end tolv timer.
+
+- **Vejret på låseskærmen:** regnvarslet, vejrvarslerne og Dagens vejr
+  vises helt på låseskærmen, også når telefonen skjuler følsomt indhold.
+  Vil du slet ikke have notifikationer på låseskærmen, slår du dem fra i
+  telefonens indstillinger.
+
+- **Notifikationerne lige efter en genstart:** regnvarslet og Dagens
+  vejr kom først i gang et stykke tid efter, at telefonen blev
+  genstartet, på nogle telefoner ikke før appen blev åbnet. Nu sættes de,
+  så snart telefonen er låst op.
+
+- **Kortere boks med nyheder:** efter en opdatering viser boksen kun
+  overskrifterne. Læs mere viser hele teksten, og alt findes stadig under
+  Om Himla Vejr → Nyt i appen.
+
 ## 2.0.0 (2026-12-01)
 
 Den første offentlige version. Nyt siden 1.9.5-alpha:

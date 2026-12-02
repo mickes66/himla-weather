@@ -6,6 +6,44 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## 2.0.1 (2026-12-02)
+
+- **Kertoo, kun sijainti on pois päältä:** kun Sijainti on pois päältä
+  puhelimessa, sovellus sanoo nyt "Sijainti on pois päältä puhelimessa"
+  eikä "Ei sijaintia", ja rivin napauttaminen avaa puhelimen
+  sijaintiasetukset.
+
+- **Viimeisin paikkasi Eskilstunan sijaan:** uudelleenkäynnistyksen
+  jälkeen tai kun puhelin ei löydä sijaintia (esimerkiksi pelkällä GPS:llä
+  sisätiloissa), sovellus vaihtoi Eskilstunaan. Nyt se näyttää paikan,
+  josta se viimeksi löysi sinut, tekstillä "Ei sijaintia, näytetään …", ja
+  vaihtaa heti, kun puhelin antaa uuden. Se on sama pyöristetty paikka
+  (noin kilometrin tarkkuudella), jonka sovellus jo tallentaa puhelimeen
+  ilmoituksia varten; mitään uutta ei lähde puhelimesta.
+
+- **Ei jää jumiin, kun sijainti temppuilee:** jos puhelimen
+  sijaintipalvelu antoi virheen, sovellus saattoi jäädä tilaan "Haetaan
+  sijaintiasi…" tai sulkeutua heti sijaintikysymyksen jälkeen. Nyt käy
+  kuten silloin, kun sijaintia ei ole.
+
+- **Päivän sää siivoaa jälkensä:** aamupäivän ilmoitus jäi iltapäivän ja
+  illan ilmoitusten viereen, kunnes sen poisti itse. Nyt uusi korvaa
+  aiemmat, eikä mikään jää näkyviin kahtatoista tuntia pidempään.
+
+- **Sää lukitusnäytöllä:** sadeilmoitus, säävaroitukset ja Päivän sää
+  näkyvät kokonaan lukitusnäytöllä, myös kun puhelin piilottaa
+  arkaluonteisen sisällön. Jos et halua ilmoituksia lukitusnäytölle
+  lainkaan, poista ne käytöstä puhelimen asetuksista.
+
+- **Ilmoitukset heti uudelleenkäynnistyksen jälkeen:** sadeilmoitus ja
+  Päivän sää käynnistyivät vasta jonkin ajan kuluttua puhelimen
+  uudelleenkäynnistyksestä, joissakin puhelimissa vasta kun sovellus
+  avattiin. Nyt ne asetetaan heti, kun puhelimen lukitus avataan.
+
+- **Lyhyempi uutisikkuna:** päivityksen jälkeen ikkuna näyttää vain
+  otsikot. Lue lisää näyttää koko tekstin, ja kaikki löytyy edelleen
+  kohdasta Tietoja sovelluksesta Himla Sää → Uutta sovelluksessa.
+
 ## 2.0.0 (2026-12-01)
 
 Ensimmäinen julkinen versio. Uutta version 1.9.5-alpha jälkeen:

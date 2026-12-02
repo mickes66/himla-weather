@@ -1,0 +1,6 @@
+• Sier fra når posisjon er slått av, og et trykk åpner innstillingene
+• Det siste stedet ditt i stedet for Eskilstuna når telefonen ikke finner deg
+• Henger ikke når telefonens posisjonstjeneste gir en feil
+• Dagens vær erstatter sine gamle varsler
+• Været vises i sin helhet på låseskjermen
+• Varslene kommer i gang rett etter en omstart

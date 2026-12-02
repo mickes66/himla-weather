@@ -5,6 +5,43 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## 2.0.1 (2026-12-02)
+
+- **Says when location is off:** when Location is switched off on the
+  phone, the app now says "Location is off on your phone" instead of "No
+  position", and tapping the line opens the phone's location settings.
+
+- **Your last place instead of Eskilstuna:** after a restart, or when the
+  phone can't find a position (for example with only GPS indoors), the
+  app switched to Eskilstuna. Now it shows the place where it last found
+  you, with "No position, showing …", and switches as soon as the phone
+  gives a new one. It is the same rounded place (about a kilometre) that
+  the app already keeps on the phone for the notifications; nothing new
+  leaves the phone.
+
+- **No longer stuck when location acts up:** if the phone's location
+  service gave an error, the app could stay on "Finding your location…"
+  or close right after asking for location. Now it behaves as when there
+  is no position.
+
+- **Today's weather tidies up:** the morning notification stayed next to
+  the afternoon and evening ones until you removed it. Now the new one
+  replaces the earlier ones, and none stays longer than twelve hours.
+
+- **The weather on the lock screen:** the rain alert, weather warnings
+  and Today's weather are shown in full on the lock screen, also when the
+  phone hides sensitive content. If you don't want notifications on the
+  lock screen at all, turn them off in the phone's settings.
+
+- **Notifications right after a restart:** the rain alert and Today's
+  weather started only a while after the phone was restarted, on some
+  phones not until the app was opened. Now they are set as soon as the
+  phone is unlocked.
+
+- **A shorter what's new box:** after an update the box shows only the
+  headings. Read more shows the whole text, and everything is still under
+  About Himla Weather → What's new.
+
 ## 2.0.0 (2026-12-01)
 
 The first public version. New since 1.9.5-alpha:
