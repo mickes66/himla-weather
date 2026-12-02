@@ -464,6 +464,8 @@ object WarningCheck {
             .setStyle(Notification.BigTextStyle().bigText(listOfNotNull(line, w.summary).joinToString("\n")))
             .setContentIntent(open)
             .setAutoCancel(true)
+            // Hela varningen på låsskärmen, som regnnotisen (RainCheck.notify).
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
         val end = w.end
         if (end != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             builder.setTimeoutAfter(maxOf(end - now, 60_000L))

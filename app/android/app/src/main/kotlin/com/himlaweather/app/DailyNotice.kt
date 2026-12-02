@@ -753,6 +753,8 @@ object DailyNotice {
                 .apply { if (icon != null) setLargeIcon(icon) }
                 .setContentIntent(open)
                 .setAutoCancel(true)
+                // Hela notisen på låsskärmen, som regnnotisen (RainCheck.notify).
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .build(),
         )
     }
