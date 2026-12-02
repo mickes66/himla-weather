@@ -59,6 +59,10 @@ Future<Position?> _ask(String method, [Map<String, Object?>? args]) async {
     return Position((m['lat'] as num).toDouble(), (m['lon'] as num).toDouble());
   } on MissingPluginException {
     return null; // iPhone: inte byggt än
+  } on PlatformException {
+    // Fel i telefonens platstjänst: ingen position (reservplatsen), inte
+    // en start som fastnar på "Hittar din plats…".
+    return null;
   }
 }
 

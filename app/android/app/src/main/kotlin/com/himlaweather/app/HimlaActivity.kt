@@ -362,7 +362,8 @@ class HimlaActivity : FlutterActivity() {
 
     @Suppress("MissingPermission")
     private fun last(): Location? =
-        providers().mapNotNull { manager.getLastKnownLocation(it) }.maxByOrNull { it.time }
+        providers().mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }
+            .maxByOrNull { it.time }
 
     /** Om platstjänsten är på (snabbinställningen "Plats"). */
     @Suppress("DEPRECATION")
@@ -408,17 +409,26 @@ class HimlaActivity : FlutterActivity() {
             }
         }
         handler.postDelayed({ cancel.cancel(); finish(null) }, wait)
-        if (wait > 30_000L && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // getCurrentLocation slutar efter högst 30 s (Androids tak), så
-            // den långa väntan på GPS:en som en prenumeration på en position.
-            val listener = LocationListener { finish(it) }
-            cancel.setOnCancelListener { manager.removeUpdates(listener) }
-            val request = LocationRequest.Builder(1_000L).setMaxUpdates(1).setDurationMillis(wait).build()
-            manager.requestLocationUpdates(provider, request, mainExecutor, listener)
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            manager.getCurrentLocation(provider, cancel, mainExecutor) { finish(it) }
-        } else {
-            manager.requestSingleUpdate(provider, { finish(it) }, Looper.getMainLooper())
+        // Kastar telefonens platstjänst (leverantören försvann mellan
+        // providers() och frågan, en tillverkare som säger SecurityException
+        // fast behörigheten finns) blir svaret ingen position i stället för
+        // en krasch efter behörighetsrutan eller en app som fastnar på
+        // "Hittar din plats…".
+        try {
+            if (wait > 30_000L && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                // getCurrentLocation slutar efter högst 30 s (Androids tak), så
+                // den långa väntan på GPS:en som en prenumeration på en position.
+                val listener = LocationListener { finish(it) }
+                cancel.setOnCancelListener { runCatching { manager.removeUpdates(listener) } }
+                val request = LocationRequest.Builder(1_000L).setMaxUpdates(1).setDurationMillis(wait).build()
+                manager.requestLocationUpdates(provider, request, mainExecutor, listener)
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                manager.getCurrentLocation(provider, cancel, mainExecutor) { finish(it) }
+            } else {
+                manager.requestSingleUpdate(provider, { finish(it) }, Looper.getMainLooper())
+            }
+        } catch (e: RuntimeException) {
+            finish(null)
         }
     }
 
