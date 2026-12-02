@@ -311,6 +311,8 @@
   "readMore": "Lue lisää",
   "warningSource": "Lähde: {source}",
   "newsTitle": "Uutta sovelluksessa {app}",
+  "newsMore": "Lue lisää",
+  "newsInAbout": "Lisää jokaisesta muutoksesta: Tietoja sovelluksesta {app} → Uutta sovelluksessa.",
   "newsTitleVersion": "Uutta: {app} {version}",
   "updateTitle": "Uusi versio saatavilla",
   "updateText": "{app} {version} on ladattavissa. Lataa tiedosto ja avaa se päivittääksesi. Paikat ja asetukset säilyvät.",

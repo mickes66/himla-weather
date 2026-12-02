@@ -117,4 +117,44 @@ på två rader.
       expect(versions(file), versions('assets/CHANGELOG.md'));
     });
   }
+
+  // Efter en uppdatering bara rubrikerna, inte hela texten
+  // (användaren 2026-12-02: de flesta vill bara se kort vad som hänt).
+  test('den korta versionen: rubrikerna, styckena, inga underpunkter', () {
+    final e = parseChangelog('''
+## 2.0.1 (2026-12-02)
+
+Första raden.
+
+- **Vädret på låsskärmen:** regnvarningen syns
+  hela på låsskärmen.
+  - en underpunkt
+- En punkt utan rubrik.
+''').single;
+    final lines = shortLines(e);
+    expect(lines.map((l) => l.text), [
+      'Första raden.',
+      'Vädret på låsskärmen',
+      'En punkt utan rubrik.',
+    ]);
+    expect(lines.map((l) => l.level), [null, 0, 0]);
+    expect(e.lines[1].headline, 'Vädret på låsskärmen');
+    expect(e.lines.last.headline, isNull);
+  });
+
+  test('alla punkter i 2.0.1 har en rubrik, på alla språk', () {
+    for (final f in [
+      'assets/CHANGELOG.md',
+      'assets/CHANGELOG.en.md',
+      'assets/CHANGELOG.nb.md',
+      'assets/CHANGELOG.da.md',
+      'assets/CHANGELOG.fi.md',
+    ]) {
+      final e = parseChangelog(File(f).readAsStringSync())
+          .firstWhere((e) => e.version == '2.0.1');
+      for (final l in e.lines.where((l) => l.level == 0)) {
+        expect(l.headline, isNotNull, reason: '$f: ${l.text}');
+      }
+    }
+  });
 }

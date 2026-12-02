@@ -10,7 +10,25 @@ class ChangeLine {
   const ChangeLine(this.text, this.level);
   final String text;
   final int? level;
+
+  /// Punktens rubrik: den fetstilta början utan kolon ("**Vädret på
+  /// låsskärmen:** regnvarningen …" → "Vädret på låsskärmen"); null utan.
+  String? get headline {
+    final m = RegExp(r'^\*\*(.+?)\*\*').firstMatch(text);
+    return m?[1]!.replaceFirst(RegExp(r':$'), '').trim();
+  }
 }
+
+/// Den korta versionen för rutan efter en uppdatering: punkternas rubriker,
+/// vanlig text som den är (till exempel "Första offentliga versionen."),
+/// utan underpunkter. Resten under Läs mer och Om → Nytt i appen.
+List<ChangeLine> shortLines(ChangeEntry e) => [
+  for (final line in e.lines)
+    if (line.level == null)
+      line
+    else if (line.level == 0)
+      ChangeLine(line.headline ?? line.text, 0),
+];
 
 /// En version i CHANGELOG.md ("## 1.2.1-alpha (2026-10-26)").
 class ChangeEntry {

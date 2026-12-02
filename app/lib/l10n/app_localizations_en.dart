@@ -1139,6 +1139,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get newsMore => 'Read more';
+
+  @override
+  String newsInAbout(String app) {
+    return 'More about each change under About $app → What\'s new.';
+  }
+
+  @override
   String newsTitleVersion(String app, String version) {
     return 'New in $app $version';
   }

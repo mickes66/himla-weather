@@ -311,6 +311,8 @@
   "readMore": "Read more",
   "warningSource": "Source: {source}",
   "newsTitle": "New in {app}",
+  "newsMore": "Read more",
+  "newsInAbout": "More about each change under About {app} → What's new.",
   "newsTitleVersion": "New in {app} {version}",
   "updateTitle": "New version available",
   "updateText": "{app} {version} is available. Download the file and open it to update. Places and settings are kept.",

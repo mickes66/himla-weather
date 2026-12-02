@@ -1137,6 +1137,14 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get newsMore => 'Les mer';
+
+  @override
+  String newsInAbout(String app) {
+    return 'Mer om hver endring under Om $app → Nytt i appen.';
+  }
+
+  @override
   String newsTitleVersion(String app, String version) {
     return 'Nytt i $app $version';
   }

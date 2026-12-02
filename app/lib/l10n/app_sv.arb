@@ -1466,6 +1466,19 @@
       }
     }
   },
+  "newsMore": "Läs mer",
+  "@newsMore": {
+    "description": "Knappen i rutan Nytt efter en uppdatering: visar hela texten om varje ändring."
+  },
+  "newsInAbout": "Mer om varje ändring under Om {app} → Nytt i appen.",
+  "@newsInAbout": {
+    "description": "Sista raden i den korta rutan Nytt: var hela ändringsloggen finns (Om-sidan och raden Nytt i appen).",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "newsTitleVersion": "Nytt i {app} {version}",
   "@newsTitleVersion": {
     "description": "Efter en uppdatering.",

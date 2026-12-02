@@ -311,6 +311,8 @@
   "readMore": "Læs mere",
   "warningSource": "Kilde: {source}",
   "newsTitle": "Nyt i {app}",
+  "newsMore": "Læs mere",
+  "newsInAbout": "Mere om hver ændring under Om {app} → Nyt i appen.",
   "newsTitleVersion": "Nyt i {app} {version}",
   "updateTitle": "Ny version tilgængelig",
   "updateText": "{app} {version} kan hentes. Hent filen, og åbn den for at opdatere. Steder og indstillinger bliver bevaret.",

@@ -43,19 +43,35 @@ Future<void> announceUpdate(BuildContext context) async {
   }
 }
 
-/// "Nytt i Himla Väder 1.3.0" med punkterna ur ändringsloggen och OK. Efter
-/// en uppdatering stängs den bara med OK, så att ett tryck bredvid inte tar
-/// bort den av misstag; från sidan Om ([all]) hela loggen, som stängs som
-/// vanligt.
+/// "Nytt i Himla Väder 1.3.0" efter en uppdatering: bara punkternas
+/// rubriker, Läs mer för hela texten och en rad om att allt finns under Om
+/// (användaren 2026-12-02: rutan var lång för den offentliga versionen).
+/// Stängs bara med OK eller Läs mer, så att ett tryck bredvid inte tar bort
+/// den av misstag. Från sidan Om ([all]) hela loggen, som stängs som vanligt.
 Future<void> showWhatsNew(
   BuildContext context,
   List<ChangeEntry> news, {
   bool all = false,
+}) async {
+  if (all) {
+    await _news(context, news, all: true);
+    return;
+  }
+  final more = await _news(context, news, short: true);
+  if (more == true && context.mounted) await _news(context, news);
+}
+
+/// Rutan själv; [short]: rubrikerna, och svaret är sant för Läs mer.
+Future<bool?> _news(
+  BuildContext context,
+  List<ChangeEntry> news, {
+  bool all = false,
+  bool short = false,
 }) {
   final theme = Theme.of(context);
-  return showDialog(
+  return showDialog<bool>(
     context: context,
-    barrierDismissible: all,
+    barrierDismissible: !short,
     builder: (context) => AlertDialog(
       title: Text(
         all
@@ -81,14 +97,28 @@ Future<void> showWhatsNew(
                     style: theme.textTheme.titleSmall,
                   ),
                 ),
-              for (final line in e.lines) _line(line, theme),
+              for (final line in short ? shortLines(e) : e.lines)
+                _line(line, theme),
             ],
+            if (short)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  tr.newsInAbout(appName),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
           ],
         ),
       ),
       actions: [
+        if (short)
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(tr.newsMore),
+          ),
         TextButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => Navigator.pop(context, false),
           child: const Text('OK'),
         ),
       ],

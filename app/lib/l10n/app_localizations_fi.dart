@@ -1138,6 +1138,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get newsMore => 'Lue lisää';
+
+  @override
+  String newsInAbout(String app) {
+    return 'Lisää jokaisesta muutoksesta: Tietoja sovelluksesta $app → Uutta sovelluksessa.';
+  }
+
+  @override
   String newsTitleVersion(String app, String version) {
     return 'Uutta: $app $version';
   }

@@ -1970,6 +1970,18 @@ abstract class AppLocalizations {
   /// **'Nytt i {app}'**
   String newsTitle(String app);
 
+  /// Knappen i rutan Nytt efter en uppdatering: visar hela texten om varje ändring.
+  ///
+  /// In sv, this message translates to:
+  /// **'Läs mer'**
+  String get newsMore;
+
+  /// Sista raden i den korta rutan Nytt: var hela ändringsloggen finns (Om-sidan och raden Nytt i appen).
+  ///
+  /// In sv, this message translates to:
+  /// **'Mer om varje ändring under Om {app} → Nytt i appen.'**
+  String newsInAbout(String app);
+
   /// Efter en uppdatering.
   ///
   /// In sv, this message translates to:
