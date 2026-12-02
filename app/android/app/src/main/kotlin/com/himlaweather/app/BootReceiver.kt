@@ -17,5 +17,8 @@ class BootReceiver : BroadcastReceiver() {
         val app = context.applicationContext
         runCatching { RainCheck.schedule(app) }
         runCatching { HomeWidgets.scheduleSunTurn(app) }
+        // Väderkontrollen kl 10 (bara i bygget med OBS_CHECK; annars av och
+        // gör schedule ingenting). Saknades efter omstarten 2026-12-02.
+        runCatching { ObsCheck.schedule(app) }
     }
 }
