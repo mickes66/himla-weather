@@ -1,0 +1,1 @@
+• Clearer when location is off: "Tap here to turn location on"

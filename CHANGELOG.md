@@ -1,5 +1,11 @@
 # Ändringar
 
+## 2.0.2 (2026-12-03)
+
+- **Tydligare när platsen är avstängd:** under "Platsen är avstängd i
+  telefonen" står det nu "Tryck här för att slå på platsen", så att det
+  syns att raden går att trycka på.
+
 ## 2.0.1 (2026-12-02)
 
 - **Säger när platsen är avstängd:** är Plats avstängd i telefonen står

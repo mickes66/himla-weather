@@ -5,6 +5,12 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## 2.0.2 (2026-12-03)
+
+- **Clearer when location is off:** below "Location is off on your
+  phone" it now says "Tap here to turn location on", so you can see that
+  the line can be tapped.
+
 ## 2.0.1 (2026-12-02)
 
 - **Says when location is off:** when Location is switched off on the

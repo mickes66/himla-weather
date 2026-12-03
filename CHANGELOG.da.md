@@ -4,6 +4,12 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## 2.0.2 (2026-12-03)
+
+- **Tydeligere, når placering er slået fra:** under "Placering er slået
+  fra på telefonen" står der nu "Tryk her for at slå placering til", så
+  man kan se, at linjen kan trykkes på.
+
 ## 2.0.1 (2026-12-02)
 
 - **Siger til, når placering er slået fra:** er Placering slået fra på

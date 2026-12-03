@@ -6,6 +6,12 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## 2.0.2 (2026-12-03)
+
+- **Selkeämpi, kun sijainti on pois päältä:** tekstin "Sijainti on pois
+  päältä puhelimessa" alla lukee nyt "Napauta tästä ottaaksesi sijainnin
+  käyttöön", joten näkee, että riviä voi napauttaa.
+
 ## 2.0.1 (2026-12-02)
 
 - **Kertoo, kun sijainti on pois päältä:** kun Sijainti on pois päältä

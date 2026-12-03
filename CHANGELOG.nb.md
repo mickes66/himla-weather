@@ -4,6 +4,12 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## 2.0.2 (2026-12-03)
+
+- **Tydeligere når posisjon er slått av:** under "Posisjon er slått av
+  på telefonen" står det nå "Trykk her for å slå på posisjon", så det
+  synes at linjen kan trykkes på.
+
 ## 2.0.1 (2026-12-02)
 
 - **Sier fra når posisjon er slått av:** er Posisjon slått av på
