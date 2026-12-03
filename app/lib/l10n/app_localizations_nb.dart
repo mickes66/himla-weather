@@ -1170,7 +1170,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String playTestText(String app) {
-    return '$app skal ut på Google Play. Før Google godkjenner appen, må minst 12 personer teste den der i 14 dager, og vi blir veldig glade om du vil være en av dem.\n\n1. Bli med i testgruppen med den Google-kontoen som Play Butikk på telefonen bruker.\n2. Åpne testsiden og trykk Bli tester.\n3. Installer $app fra Play Butikk. Den erstatter appen du har nå, og stedene og innstillingene dine beholdes.\n\nBehold appen i minst 14 dager. Oppdateringene kommer deretter via Play.\n\nNår du blir med i gruppen, ser vi e-postadressen din, men ingen andre i gruppen gjør det.';
+    return '$app skal ut på Google Play. Før Google godkjenner appen, må minst 12 personer teste den der i 14 dager, og vi blir veldig glade om du vil være en av dem.\n\n1. Bli med i testgruppen med den Google-kontoen som Play Butikk på telefonen bruker.\n2. Åpne testsiden og trykk Bli tester.\n3. I Play Butikk står det Åpne, fordi du allerede har appen. Da er du ferdig. Står det Installer, trykker du på det: den erstatter appen du har nå, og stedene og innstillingene dine beholdes.\n\nBehold appen i minst 14 dager. Oppdateringene kommer deretter via Play.\n\nNår du blir med i gruppen, ser vi e-postadressen din, men ingen andre i gruppen gjør det.';
   }
 
   @override

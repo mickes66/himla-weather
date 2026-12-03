@@ -2018,10 +2018,10 @@ abstract class AppLocalizations {
   /// **'Var med i Google Play-testet'**
   String get playTestTitle;
 
-  /// Dialog, se playTestTitle. {app} = appens namn. 'Bli testare' är knappen på Googles testsida; Play Butik som i telefonen.
+  /// Dialog, se playTestTitle. {app} = appens namn. 'Bli testare' är knappen på Googles testsida, 'Öppna' och 'Installera' knapparna i Play Butik (testarna har redan samma version, så där står Öppna); Play Butik som i telefonen.
   ///
   /// In sv, this message translates to:
-  /// **'{app} ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. Installera {app} från Play Butik. Den ersätter appen du har nu, och dina platser och inställningar finns kvar.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.'**
+  /// **'{app} ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. I Play Butik står det Öppna, eftersom du redan har appen. Då är du klar. Står det Installera, tryck på det: den ersätter appen du har nu, och dina platser och inställningar finns kvar.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.'**
   String playTestText(String app);
 
   /// Knapp i playTestTitle-rutan: öppnar Google-gruppen.
