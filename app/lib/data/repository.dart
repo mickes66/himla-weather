@@ -110,8 +110,11 @@ Future<Position?> lastKnownPosition() => _ask('last');
 Future<Position> lastPosition() async =>
     await _ask('last') ?? await currentPosition();
 
-Future<Position> currentPosition() async =>
-    await _ask('current') ?? _eskilstuna;
+/// [ask]: användaren bad själv om sin position (Spara min position), så
+/// platsrutan får visas fast appen redan frågat sedan den startade
+/// (HimlaActivity.locationAsk).
+Future<Position> currentPosition({bool ask = false}) async =>
+    await _ask('current', ask ? {'ask': true} : null) ?? _eskilstuna;
 
 /// En ny position, eller null om telefonen inte ger någon (ingen Eskilstuna
 /// här: används för att se om telefonen flyttat sig). Väntar upp till en

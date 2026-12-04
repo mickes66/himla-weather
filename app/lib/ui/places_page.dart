@@ -104,7 +104,7 @@ class _PlacesPageState extends State<PlacesPage> {
   /// Sparar platsen där telefonen är, med ett namn användaren väljer.
   Future<void> _saveHere() async {
     setState(() => _locating = true);
-    final p = await currentPosition();
+    final p = await currentPosition(ask: true);
     final name = p.fallback ? null : await placeName(p.lat, p.lon);
     if (!mounted) return;
     setState(() => _locating = false);

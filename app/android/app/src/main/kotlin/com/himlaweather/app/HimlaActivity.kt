@@ -36,7 +36,8 @@ import io.flutter.plugin.common.MethodChannel
  *               och appens inställningar öppnades i stället
  * last och current ber om behörighet först om den saknas (exakt plats, en
  * gång till för den som bara gett ungefärlig före 2.0); nekas den blir
- * svaret null.
+ * svaret null. Bara en gång per start (locationAsk), utom med
+ * {"ask": true}: när användaren själv vill ha sin position.
  * Positionen sparas också för regnnotisen (RainCheck). Kanalen "vader/rain":
  *   demo               → visar en regnnotis direkt (exempel om radarn inte ser regn)
  *   settings           → notisinställningarna och om appen får visa notiser
@@ -65,7 +66,12 @@ import io.flutter.plugin.common.MethodChannel
  */
 class HimlaActivity : FlutterActivity() {
     private val handler = Handler(Looper.getMainLooper())
-    private var waiting: (() -> Unit)? = null
+
+    /** Svaren som väntar på platsrutan: fler frågor kan komma medan den visas. */
+    private val waiting = mutableListOf<() -> Unit>()
+
+    /** Om appen redan frågat om platsen sedan den startade (locationAsk). */
+    private var askedLocation = false
     private var waitingFollow: (() -> Unit)? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -254,7 +260,7 @@ class HimlaActivity : FlutterActivity() {
                     }
                     "follow" -> result.success(Follow.on(applicationContext))
                     "setFollow" -> setFollow(call.argument<Boolean>("on") == true) { result.success(it) }
-                    "last", "current" -> withPermission { granted ->
+                    "last", "current" -> withPermission(explicit = call.argument<Boolean>("ask") == true) { granted ->
                         when {
                             !granted -> result.success(null)
                             call.method == "last" -> result.success(lastOrSaved()?.let(::toMap))
@@ -283,22 +289,30 @@ class HimlaActivity : FlutterActivity() {
      * ända till Kungälv i bilen trots att man drog för att uppdatera
      * (Sony-testaren 2026-11-22).
      */
-    private fun withPermission(then: (Boolean) -> Unit) {
+    private fun withPermission(explicit: Boolean = false, then: (Boolean) -> Unit) {
         val prefs = getSharedPreferences("regn", MODE_PRIVATE)
-        if (granted() && (fine() || prefs.getBoolean("platsExakt", false))) return then(true)
-        prefs.edit().putBoolean("platsExakt", true).apply()
-        waiting = { then(granted()) }
-        requestPermissions(
-            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
-            REQUEST,
-        )
+        val ready = granted() && (fine() || prefs.getBoolean("platsExakt", false))
+        when (locationAsk(ready, showing = waiting.isNotEmpty(), askedBefore = askedLocation, explicit = explicit)) {
+            LocationAsk.ANSWER -> then(granted())
+            LocationAsk.WAIT -> waiting += { then(granted()) }
+            LocationAsk.REQUEST -> {
+                askedLocation = true
+                prefs.edit().putBoolean("platsExakt", true).apply()
+                waiting += { then(granted()) }
+                requestPermissions(
+                    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION),
+                    REQUEST,
+                )
+            }
+        }
     }
 
     override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
         super.onRequestPermissionsResult(code, permissions, results)
         if (code == REQUEST) {
-            waiting?.invoke()
-            waiting = null
+            val answers = waiting.toList()
+            waiting.clear()
+            answers.forEach { it() }
             askNotifications()
         }
         if (code == FOLLOW_REQUEST) {
@@ -320,7 +334,7 @@ class HimlaActivity : FlutterActivity() {
         // Larmet följer läget (RainCheck.arm: Följ med med widgetar räcker).
         runCatching { RainCheck.arm(applicationContext) }
         if (!on) return done(followReply(false))
-        withPermission { granted ->
+        withPermission(explicit = true) { granted ->
             when {
                 !granted -> done(followReply(false))
                 Follow.allowed(this) -> done(followReply(true))
@@ -552,6 +566,38 @@ internal fun locateTimeoutMs(patient: Boolean, network: Boolean): Long =
  */
 internal fun useSaved(phoneTime: Long?, savedAt: Long): Boolean =
     phoneTime == null || savedAt > phoneTime
+
+/** Vad withPermission gör när appen behöver platsen. */
+internal enum class LocationAsk {
+    /** Svara direkt med behörigheten som den är. */
+    ANSWER,
+
+    /** Rutan visas redan: svara när den stängs. */
+    WAIT,
+
+    /** Visa Androids platsruta. */
+    REQUEST,
+}
+
+/**
+ * Om appen ska fråga om platsen ([ready]: behörigheten finns och är
+ * exakt, eller appen har redan bett om exakt; [showing]: rutan visas;
+ * [askedBefore]: appen har frågat sedan den startade; [explicit]:
+ * användaren bad själv om sin position). Bara en gång per start av sig
+ * själv: har man nekat för gott visar Android ingen ruta men startar ändå
+ * sin osynliga behörighetsaktivitet, appen kommer "tillbaka", frågar
+ * igen och så vidare. Runt fjorton frågor i sekunden, och en Samsung med
+ * Android 17 kraschade efter några sekunder (Gotland 2026-12-04, sedan
+ * 2.0.1 som frågar direkt när appen kommer tillbaka till reservplatsen).
+ * Två frågor efter varandra (last, sedan current) fick också två rutor.
+ */
+internal fun locationAsk(ready: Boolean, showing: Boolean, askedBefore: Boolean, explicit: Boolean): LocationAsk =
+    when {
+        ready -> LocationAsk.ANSWER
+        showing -> LocationAsk.WAIT
+        askedBefore && !explicit -> LocationAsk.ANSWER
+        else -> LocationAsk.REQUEST
+    }
 
 internal fun gpsAfterNetwork(patient: Boolean, provider: String, enabled: List<String>): Boolean =
     patient && provider != LocationManager.GPS_PROVIDER && LocationManager.GPS_PROVIDER in enabled

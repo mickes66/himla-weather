@@ -46,4 +46,18 @@ class LocateTest {
         assertEquals(false, useSaved(phoneTime = 1_000L, savedAt = 1_000L))
         assertEquals(false, useSaved(phoneTime = 2_000L, savedAt = 1_000L))
     }
+
+    // Samsung med Android 17 på Gotland 2026-12-04: nekad plats gav en ny
+    // platsfråga varje gång appen kom tillbaka från den förra, i en loop.
+    @Test
+    fun appen_fragar_om_platsen_en_gang_per_start() {
+        assertEquals(LocationAsk.REQUEST, locationAsk(ready = false, showing = false, askedBefore = false, explicit = false))
+        assertEquals(LocationAsk.ANSWER, locationAsk(ready = false, showing = false, askedBefore = true, explicit = false))
+        // Spara min position och Följ med: användaren vill själv, då rutan igen.
+        assertEquals(LocationAsk.REQUEST, locationAsk(ready = false, showing = false, askedBefore = true, explicit = true))
+        // Rutan visas redan: vänta på den i stället för en till.
+        assertEquals(LocationAsk.WAIT, locationAsk(ready = false, showing = true, askedBefore = true, explicit = true))
+        // Behörigheten finns: aldrig någon ruta.
+        assertEquals(LocationAsk.ANSWER, locationAsk(ready = true, showing = false, askedBefore = false, explicit = true))
+    }
 }
