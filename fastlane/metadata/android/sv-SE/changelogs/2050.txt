@@ -1,0 +1,1 @@
+• Stängs inte längre när platsen är nekad: appen frågar om platsen högst en gång per start

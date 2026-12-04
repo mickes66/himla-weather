@@ -1,0 +1,1 @@
+• Lukker ikke længere, når placering er afvist: appen spørger om placering højst én gang pr. start

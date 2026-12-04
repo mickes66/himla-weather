@@ -1,5 +1,14 @@
 # Ändringar
 
+## 2.0.3 (2026-12-04)
+
+- **Stängs inte längre när platsen är nekad:** hade man sagt nej till
+  platsen frågade appen efter den gång på gång, och på en del telefoner,
+  till exempel Samsung, stängdes appen efter några sekunder. Nu frågar den
+  högst en gång varje gång den startar, och första starten visar inte
+  längre frågan två gånger. Vill du ge appen platsen senare gör du det i
+  telefonens inställningar för appen.
+
 ## 2.0.2 (2026-12-03)
 
 - **Tydligare när platsen är avstängd:** under "Platsen är avstängd i

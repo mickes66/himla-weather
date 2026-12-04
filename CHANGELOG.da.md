@@ -4,6 +4,15 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## 2.0.3 (2026-12-04)
+
+- **Lukker ikke længere, når placering er afvist:** havde du sagt nej til
+  placering, spurgte appen efter den igen og igen, og på nogle telefoner,
+  for eksempel Samsung, lukkede appen efter få sekunder. Nu spørger den
+  højst én gang, hver gang den starter, og første start viser ikke længere
+  spørgsmålet to gange. Vil du give appen din placering senere, gør du det
+  i telefonens indstillinger for appen.
+
 ## 2.0.2 (2026-12-03)
 
 - **Tydeligere, når placering er slået fra:** under "Placering er slået

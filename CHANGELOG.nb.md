@@ -4,6 +4,15 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## 2.0.3 (2026-12-04)
+
+- **Lukkes ikke lenger når posisjon er avslått:** hadde du sagt nei til
+  posisjon, spurte appen etter den igjen og igjen, og på noen telefoner,
+  for eksempel Samsung, ble appen lukket etter noen sekunder. Nå spør den
+  høyst én gang hver gang den starter, og den første starten viser ikke
+  lenger spørsmålet to ganger. Vil du gi appen posisjonen din senere, gjør
+  du det i telefonens innstillinger for appen.
+
 ## 2.0.2 (2026-12-03)
 
 - **Tydeligere når posisjon er slått av:** under "Posisjon er slått av

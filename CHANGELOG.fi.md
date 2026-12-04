@@ -6,6 +6,16 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## 2.0.3 (2026-12-04)
+
+- **Ei enää sulkeudu, kun sijainti on estetty:** jos olit kieltänyt
+  sijainnin, sovellus kysyi sitä yhä uudelleen, ja joissakin puhelimissa,
+  kuten Samsungissa, se sulkeutui muutaman sekunnin kuluttua. Nyt se
+  kysyy enintään kerran aina käynnistyessään, eikä ensimmäinen
+  käynnistys enää näytä kysymystä kahdesti. Jos haluat antaa
+  sovellukselle sijaintisi myöhemmin, voit tehdä sen puhelimen
+  sovellusasetuksista.
+
 ## 2.0.2 (2026-12-03)
 
 - **Selkeämpi, kun sijainti on pois päältä:** tekstin "Sijainti on pois

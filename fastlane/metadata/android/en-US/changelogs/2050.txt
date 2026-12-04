@@ -1,0 +1,1 @@
+• No longer closes when location is denied: the app asks for location at most once per start

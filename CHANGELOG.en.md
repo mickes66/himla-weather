@@ -5,6 +5,15 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## 2.0.3 (2026-12-04)
+
+- **No longer closes when location is denied:** if you had said no to
+  location, the app asked for it again and again, and on some phones,
+  such as Samsung, it closed after a few seconds. Now it asks at most
+  once each time it starts, and the first start no longer shows the
+  question twice. If you want to give the app your location later, you
+  can do it in the phone's settings for the app.
+
 ## 2.0.2 (2026-12-03)
 
 - **Clearer when location is off:** below "Location is off on your

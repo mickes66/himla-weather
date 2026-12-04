@@ -1,0 +1,1 @@
+• Lukkes ikke lenger når posisjon er avslått: appen spør om posisjon høyst én gang per start

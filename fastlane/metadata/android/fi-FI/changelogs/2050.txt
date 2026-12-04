@@ -1,0 +1,1 @@
+• Ei enää sulkeudu, kun sijainti on estetty: sovellus kysyy sijaintia enintään kerran käynnistystä kohden
