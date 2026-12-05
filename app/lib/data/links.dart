@@ -13,8 +13,14 @@ export 'app_update.dart' show testerBuild;
 ///   uppdateringskoll och ingen Feedback; i stället Hjälp och support
 ///   (hemsidans supportsida) och länkarna på Om appen.
 /// - **Play** (`--dart-define=PLAY=true`): som den offentliga, men utan
-///   kaffelänken (Googles regler för betalningar).
+///   kaffelänken (Googles regler för betalningar) och med Feedback i menyn.
 const playBuild = bool.fromEnvironment('PLAY');
+
+/// Feedback i menyn: hos testarna, och i Play-bygget, som under Googles
+/// stängda test har testare som inte når oss på annat sätt (2026-12-05:
+/// inlägget och testtjänsten hänvisade dem till Feedback, som bara fanns i
+/// testarnas bygge). Det offentliga bygget har Hjälp och support i stället.
+const showFeedback = testerBuild || playBuild;
 
 /// Kaffelänken: inte i Play-bygget.
 const showCoffee = !playBuild;
@@ -51,3 +57,11 @@ const coffeeUrl = 'https://buymeacoffee.com/himlaweather';
 /// vilket bygge som är installerat: "1.8.3-alpha (test)", "(Play)"; det
 /// offentliga har inget tillägg.
 const variantSuffix = testerBuild ? ' (test)' : (playBuild ? ' (Play)' : '');
+
+/// Bygget i feedbackens versionsrad ("2.0.4-play"), så att det syns i
+/// mejlet vem som skrev: en testare eller någon i Googles test.
+String feedbackVersion(
+  String version, {
+  bool tester = testerBuild,
+  bool play = playBuild,
+}) => tester ? '$version-test' : (play ? '$version-play' : version);

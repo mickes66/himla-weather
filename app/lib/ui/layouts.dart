@@ -464,8 +464,9 @@ class MenuButton extends StatelessWidget {
                     tr.menuPlayTestHint,
                     (BuildContext context) => showPlayTest(context),
                   ),
-                // Testarnas bygge: Feedback; annars hemsidans supportsida.
-                if (testerBuild)
+                // Feedback hos testarna och i Play (links.dart showFeedback);
+                // hemsidans supportsida överallt utom hos testarna.
+                if (showFeedback)
                   (
                     Icons.chat_bubble_outline_rounded,
                     tr.menuFeedback,
@@ -476,8 +477,8 @@ class MenuButton extends StatelessWidget {
                         builder: (_) => FeedbackPage(sky: sky),
                       ),
                     ),
-                  )
-                else
+                  ),
+                if (!testerBuild)
                   (
                     Icons.help_outline_rounded,
                     tr.menuHelp,

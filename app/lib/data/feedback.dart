@@ -2,11 +2,14 @@ import 'package:http/http.dart' as http;
 
 import 'api.dart';
 import 'app_info.dart';
+import 'links.dart' show feedbackVersion;
 
-/// Skickar [text] med appens version till appens server (api.dart), som
-/// mejlar den till den som gör appen; sant om det gick fram.
+/// Skickar [text] med appens version och bygge (feedbackVersion) till
+/// appens server (api.dart), som mejlar den till den som gör appen; sant om
+/// det gick fram.
 Future<bool> sendFeedback(String text) async {
-  final version = await appVersion();
+  final installed = await appVersion();
+  final version = installed == null ? null : feedbackVersion(installed);
   try {
     final response = await http
         .post(

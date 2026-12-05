@@ -169,7 +169,7 @@ class _AboutPageState extends State<AboutPage> {
           ),
           feature(Icons.widgets_outlined, tr.aboutWidgets, tr.aboutWidgetsText),
           feature(Icons.place_rounded, tr.aboutPlaces, tr.aboutPlacesText),
-          if (testerBuild)
+          if (showFeedback)
             feature(
               Icons.chat_bubble_outline_rounded,
               tr.aboutFeedback,
@@ -240,7 +240,7 @@ class _AboutPageState extends State<AboutPage> {
           // Integritet och källor efter länkarna, så att kaffet syns tidigt.
           section(
             tr.aboutPrivacyHeading.toUpperCase(),
-            testerBuild ? tr.aboutPrivacy : tr.aboutPrivacyPublic,
+            showFeedback ? tr.aboutPrivacy : tr.aboutPrivacyPublic,
           ),
           section(tr.aboutSourcesHeading.toUpperCase(), tr.aboutSources),
           const SizedBox(height: 12),

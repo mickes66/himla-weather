@@ -6,6 +6,14 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## Tulossa
+
+- **Palaute sovelluksessa Google Playsta:** Google Playn versiossa on nyt
+  Palaute valikossa, joten voit kertoa mielipiteesi, löytämäsi virheet tai
+  ideat suoraan sovelluksessa. Teksti ja sovelluksen versionumero
+  lähetetään sähköpostina sovelluksen palvelimen kautta sovelluksen
+  tekijälle. Mitään muuta ei lähetetä, ei sijaintia eikä nimeä.
+
 ## 2.0.3 (2026-12-04)
 
 - **Ei enää sulkeudu, kun sijainti on estetty:** jos olit kieltänyt

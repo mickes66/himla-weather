@@ -1,5 +1,13 @@
 # Ändringar
 
+## Kommande
+
+- **Feedback i appen från Google Play:** i versionen från Google Play
+  finns nu Feedback i menyn, så att du kan skriva vad du tycker, fel du
+  hittat eller idéer direkt i appen. Texten och appens versionsnummer
+  mejlas via appens server till den som gör appen. Inget annat skickas
+  med, varken plats eller namn.
+
 ## 2.0.3 (2026-12-04)
 
 - **Stängs inte längre när platsen är nekad:** hade man sagt nej till

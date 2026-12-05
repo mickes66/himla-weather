@@ -4,6 +4,14 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## Kommende
+
+- **Tilbakemelding i appen fra Google Play:** versjonen fra Google Play har
+  nå Tilbakemelding i menyen, så du kan si hva du synes, feil du har funnet
+  eller ideer rett i appen. Teksten og appens versjonsnummer sendes som
+  e-post via appens server til den som lager appen. Ingenting annet sendes
+  med, verken posisjon eller navn.
+
 ## 2.0.3 (2026-12-04)
 
 - **Lukkes ikke lenger når posisjon er avslått:** hadde du sagt nei til

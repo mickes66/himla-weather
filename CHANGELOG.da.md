@@ -4,6 +4,14 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## Kommende
+
+- **Feedback i appen fra Google Play:** versionen fra Google Play har nu
+  Feedback i menuen, så du kan sige din mening, fejl du har fundet eller
+  idéer direkte i appen. Teksten og appens versionsnummer sendes som mail
+  via appens server til den, der laver appen. Intet andet sendes med,
+  hverken placering eller navn.
+
 ## 2.0.3 (2026-12-04)
 
 - **Lukker ikke længere, når placering er afvist:** havde du sagt nej til

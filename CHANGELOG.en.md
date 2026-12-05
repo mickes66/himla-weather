@@ -5,6 +5,14 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **Feedback in the app from Google Play:** the version from Google Play
+  now has Feedback in the menu, so you can tell us what you think, bugs
+  you found or ideas straight from the app. The text and the app's version
+  number are emailed through the app's server to the app's maker. Nothing
+  else is sent, neither location nor name.
+
 ## 2.0.3 (2026-12-04)
 
 - **No longer closes when location is denied:** if you had said no to
