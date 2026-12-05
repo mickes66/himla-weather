@@ -2,9 +2,9 @@
 
 ## Kommande
 
-- **Feedback i appen från Google Play:** i versionen från Google Play
-  finns nu Feedback i menyn, så att du kan skriva vad du tycker, fel du
-  hittat eller idéer direkt i appen. Texten och appens versionsnummer
+- **Feedback för testarna i Google Play:** under Googles test finns
+  Feedback i menyn också i versionen från Google Play, så att du kan skriva
+  vad du tycker, fel du hittat eller idéer direkt i appen. Texten och appens versionsnummer
   mejlas via appens server till den som gör appen. Inget annat skickas
   med, varken plats eller namn.
 

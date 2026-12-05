@@ -7,9 +7,9 @@
 
 ## Upcoming
 
-- **Feedback in the app from Google Play:** the version from Google Play
-  now has Feedback in the menu, so you can tell us what you think, bugs
-  you found or ideas straight from the app. The text and the app's version
+- **Feedback for testers on Google Play:** during Google's test the
+  version from Google Play also has Feedback in the menu, so you can tell
+  us what you think, bugs you found or ideas straight from the app. The text and the app's version
   number are emailed through the app's server to the app's maker. Nothing
   else is sent, neither location nor name.
 

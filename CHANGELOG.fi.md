@@ -8,9 +8,9 @@
 
 ## Tulossa
 
-- **Palaute sovelluksessa Google Playsta:** Google Playn versiossa on nyt
-  Palaute valikossa, joten voit kertoa mielipiteesi, löytämäsi virheet tai
-  ideat suoraan sovelluksessa. Teksti ja sovelluksen versionumero
+- **Palaute Google Playn testaajille:** Googlen testin aikana myös Google
+  Playn versiossa on Palaute valikossa, joten voit kertoa mielipiteesi,
+  löytämäsi virheet tai ideat suoraan sovelluksessa. Teksti ja sovelluksen versionumero
   lähetetään sähköpostina sovelluksen palvelimen kautta sovelluksen
   tekijälle. Mitään muuta ei lähetetä, ei sijaintia eikä nimeä.
 

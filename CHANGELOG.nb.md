@@ -6,9 +6,9 @@
 
 ## Kommende
 
-- **Tilbakemelding i appen fra Google Play:** versjonen fra Google Play har
-  nå Tilbakemelding i menyen, så du kan si hva du synes, feil du har funnet
-  eller ideer rett i appen. Teksten og appens versjonsnummer sendes som
+- **Tilbakemelding for testerne i Google Play:** under Googles test har
+  også versjonen fra Google Play Tilbakemelding i menyen, så du kan si hva
+  du synes, feil du har funnet eller ideer rett i appen. Teksten og appens versjonsnummer sendes som
   e-post via appens server til den som lager appen. Ingenting annet sendes
   med, verken posisjon eller navn.
 

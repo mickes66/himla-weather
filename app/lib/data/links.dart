@@ -19,7 +19,9 @@ const playBuild = bool.fromEnvironment('PLAY');
 /// Feedback i menyn: hos testarna, och i Play-bygget, som under Googles
 /// stängda test har testare som inte når oss på annat sätt (2026-12-05:
 /// inlägget och testtjänsten hänvisade dem till Feedback, som bara fanns i
-/// testarnas bygge). Det offentliga bygget har Hjälp och support i stället.
+/// testarnas bygge). Bara under det stängda testet: stäng av det i
+/// Play-bygget innan det går till produktion (TODO i vader). Det offentliga
+/// bygget har Hjälp och support i stället.
 const showFeedback = testerBuild || playBuild;
 
 /// Kaffelänken: inte i Play-bygget.

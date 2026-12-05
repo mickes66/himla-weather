@@ -6,9 +6,9 @@
 
 ## Kommende
 
-- **Feedback i appen fra Google Play:** versionen fra Google Play har nu
-  Feedback i menuen, så du kan sige din mening, fejl du har fundet eller
-  idéer direkte i appen. Teksten og appens versionsnummer sendes som mail
+- **Feedback for testerne i Google Play:** under Googles test har også
+  versionen fra Google Play Feedback i menuen, så du kan sige din mening,
+  fejl du har fundet eller idéer direkte i appen. Teksten og appens versionsnummer sendes som mail
   via appens server til den, der laver appen. Intet andet sendes med,
   hverken placering eller navn.
 
