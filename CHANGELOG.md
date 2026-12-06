@@ -1,6 +1,6 @@
 # Ändringar
 
-## Kommande
+## 2.0.4 (2026-12-06)
 
 - **Feedback för testarna i Google Play:** under Googles test finns
   Feedback i menyn också i versionen från Google Play, så att du kan skriva

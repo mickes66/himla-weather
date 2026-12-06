@@ -4,7 +4,7 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
-## Kommende
+## 2.0.4 (2026-12-06)
 
 - **Feedback for testerne i Google Play:** under Googles test har også
   versionen fra Google Play Feedback i menuen, så du kan sige din mening,

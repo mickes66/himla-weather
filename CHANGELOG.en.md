@@ -5,7 +5,7 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
-## Upcoming
+## 2.0.4 (2026-12-06)
 
 - **Feedback for testers on Google Play:** during Google's test the
   version from Google Play also has Feedback in the menu, so you can tell

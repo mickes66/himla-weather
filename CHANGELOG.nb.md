@@ -4,7 +4,7 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
-## Kommende
+## 2.0.4 (2026-12-06)
 
 - **Tilbakemelding for testerne i Google Play:** under Googles test har
   også versjonen fra Google Play Tilbakemelding i menyen, så du kan si hva

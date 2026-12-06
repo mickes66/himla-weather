@@ -6,7 +6,7 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 2.0.4 (2026-12-06)
 
 - **Palaute Google Playn testaajille:** Googlen testin aikana myös Google
   Playn versiossa on Palaute valikossa, joten voit kertoa mielipiteesi,
