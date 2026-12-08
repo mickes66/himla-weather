@@ -475,6 +475,7 @@
   "clockHour": "{hour}:00",
   "dayToday": "today",
   "dayTomorrow": "tomorrow",
+  "weekdayInSentence": "{day}",
   "warnUntilFurther": "In effect until further notice",
   "warnNowUntil": "In effect now until {time}",
   "warnFrom": "From {from}",

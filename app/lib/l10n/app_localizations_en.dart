@@ -1940,6 +1940,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dayTomorrow => 'tomorrow';
 
   @override
+  String weekdayInSentence(String day) {
+    return '$day';
+  }
+
+  @override
   String get warnUntilFurther => 'In effect until further notice';
 
   @override

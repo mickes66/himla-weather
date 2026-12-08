@@ -1928,6 +1928,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get dayTomorrow => 'imorgon';
 
   @override
+  String weekdayInSentence(String day) {
+    return '$day';
+  }
+
+  @override
   String get warnUntilFurther => 'Gäller tills vidare';
 
   @override

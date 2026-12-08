@@ -103,8 +103,10 @@
     <string name="nc_fc_at_stop">%1$s omkring %2$s, tørvejr omkring %3$s (prognose)</string>
 
     <string name="clock_hour">%1$d</string>
+    <string name="clock_hour_one">%1$d</string>
     <string name="day_today">i dag</string>
     <string name="day_tomorrow">i morgen</string>
+    <string name="weekday_in">%1$s</string>
     <string name="warn_until_further">Gælder indtil videre</string>
     <string name="warn_now_until">Gælder nu til %1$s</string>
     <string name="warn_from">Fra %1$s</string>

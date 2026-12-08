@@ -113,10 +113,14 @@
     <string name="nc_fc_at_stop">%1$s around %2$s, stops around %3$s (forecast)</string>
     <!-- Varningarnas tider (WarningCheck.timeText, som warningTime i appen),
          widgetens regnrad (wl_*) och Dagens väder (dn_*). clock_hour är
-         timmen i "kl. 15"; ändras för 12/24 h (TODO.md, Språk). -->
+         timmen i "kl. 15"; ändras för 12/24 h (TODO.md, Språk).
+         clock_hour_one är klockan ett, för språk där den böjs annorlunda
+         (spanskans "la 1:00" mot "las 15:00"). -->
     <string name="clock_hour">%1$d:00</string>
+    <string name="clock_hour_one">%1$d:00</string>
     <string name="day_today">today</string>
     <string name="day_tomorrow">tomorrow</string>
+    <string name="weekday_in">%1$s</string>
     <string name="warn_until_further">In effect until further notice</string>
     <string name="warn_now_until">In effect now until %1$s</string>
     <string name="warn_from">From %1$s</string>

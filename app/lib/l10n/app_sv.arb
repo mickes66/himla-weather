@@ -2605,6 +2605,15 @@
   "@dayTomorrow": {
     "description": "Inne i en mening (varningens tid)."
   },
+  "weekdayInSentence": "{day}",
+  "@weekdayInSentence": {
+    "description": "Veckodagen inne i en mening (varningens tid, däcktipset, väglaget): day = veckodagen, \"måndag\". Spanskan lägger till artikeln: \"el lunes\".",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "warnUntilFurther": "Gäller tills vidare",
   "@warnUntilFurther": {
     "description": "Varningens tid; samma som warn_until_further i Android."

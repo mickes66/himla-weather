@@ -109,9 +109,12 @@ interface Words {
             Locale.ENGLISH,
         ).apply { timeZone = zone }.format(t).replace(' ', '\u00A0')
 
-    /** Timmen i "kl. 15" / "15:00" (clock_hour i strings.xml) eller "3 PM". */
+    /**
+     * Timmen i "kl. 15" / "15:00" (clock_hour i strings.xml) eller "3 PM".
+     * Klockan ett har en egen text: spanskan säger "la 1:00" men "las 15:00".
+     */
     fun hour(h: Int): String =
-        if (use24) get(R.string.clock_hour, h) else "${if (h % 12 == 0) 12 else h % 12}\u00A0${if (h < 12) "AM" else "PM"}"
+        if (use24) get(if (h == 1) R.string.clock_hour_one else R.string.clock_hour, h) else "${if (h % 12 == 0) 12 else h % 12}\u00A0${if (h < 12) "AM" else "PM"}"
 
     /** Timraden i widgetarna: "15" eller "3 PM". */
     fun hourLabel(t: Long, zone: TimeZone = TimeZone.getDefault()): String =

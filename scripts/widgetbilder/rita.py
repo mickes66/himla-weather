@@ -33,7 +33,7 @@ SIZES = {
     "large": (340, 330),
     "days": (340, 236),
 }
-LANGS = ["sv", "en", "nb", "da", "fi"]
+LANGS = ["sv", "en", "nb", "da", "fi", "es"]
 # Exemplet är en onsdag: imorgon, torsdag, fredag. Grundformen, som widgeten.
 DAYS = {
     "sv": ("Torsdag", "Fredag"),
@@ -41,6 +41,7 @@ DAYS = {
     "nb": ("Torsdag", "Fredag"),
     "da": ("Torsdag", "Fredag"),
     "fi": ("Torstai", "Perjantai"),
+    "es": ("Jueves", "Viernes"),
 }
 QUALITY = 90
 

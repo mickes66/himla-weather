@@ -103,8 +103,10 @@
     <string name="nc_fc_at_stop">%1$s noin klo %2$s, poutaa noin klo %3$s (ennuste)</string>
 
     <string name="clock_hour">%1$d</string>
+    <string name="clock_hour_one">%1$d</string>
     <string name="day_today">tänään</string>
     <string name="day_tomorrow">huomenna</string>
+    <string name="weekday_in">%1$s</string>
     <string name="warn_until_further">Voimassa toistaiseksi</string>
     <string name="warn_now_until">Voimassa nyt %1$s asti</string>
     <string name="warn_from">%1$s alkaen</string>

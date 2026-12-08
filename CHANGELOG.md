@@ -1,5 +1,11 @@
 # Ändringar
 
+## Kommande
+
+- **Spanska (på prov):** appen finns nu på spanska, med väderorden som
+  Spaniens vädertjänst AEMET skriver dem. Ingen med spanska som modersmål
+  har granskat den än, så säg gärna till om något låter fel.
+
 ## 2.0.4 (2026-12-06)
 
 - **Feedback för testarna i Google Play:** under Googles test finns

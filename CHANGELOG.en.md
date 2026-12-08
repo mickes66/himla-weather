@@ -5,6 +5,13 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **Spanish (on trial):** the app is now available in Spanish, with the
+  weather words as Spain's weather service AEMET writes them. No native
+  speaker has reviewed it yet, so please tell us if something sounds
+  wrong.
+
 ## 2.0.4 (2026-12-06)
 
 - **Feedback for testers on Google Play:** during Google's test the

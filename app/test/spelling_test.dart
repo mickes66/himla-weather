@@ -4,7 +4,7 @@
 // förkortningar) står i test/stavning/<språk>.txt, ett per rad.
 //
 // Ordlistorna kommer från LibreOffice (github.com/LibreOffice/dictionaries:
-// no/nb_NO, da_DK) och läggs i ~/.local/share/hunspell/ eller
+// no/nb_NO, da_DK, es/es_ES) och läggs i ~/.local/share/hunspell/ eller
 // /usr/share/hunspell/. Saknas hunspell eller ordlistan hoppas testet över.
 //
 // Finskan kontrolleras med Voikko (Archs libvoikko, via Python), som
@@ -15,7 +15,8 @@
 //
 // Den norska ordlistan saknar många sammansättningar och genitiv-s
 // ("farevarsel", "telefonens"): ett ord godkänns också om det utan s, eller
-// delat i två kända ord (med eller utan fog-s/-e), är känt.
+// delat i två kända ord (med eller utan fog-s/-e), är känt. Spanskan bygger
+// inte ord så, där räknas bara hela ord.
 
 import 'dart:convert';
 import 'dart:io';
@@ -23,7 +24,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Språk och Hunspells namn på ordlistan.
-const _dictionaries = {'nb': 'nb_NO', 'da': 'da_DK'};
+const _dictionaries = {'nb': 'nb_NO', 'da': 'da_DK', 'es': 'es_ES'};
+
+/// Språk där ett okänt ord får läsas som sammansättning (_readings).
+const _compounds = {'nb', 'da'};
 
 /// Texter som inte visas (upprepningsspärrens ordstammar) och källistan
 /// (bara namn och licenser).
@@ -99,7 +103,9 @@ Set<String> _words(String lang) {
     ).allMatches(xml))
       m[1]!,
   ]);
-  final word = RegExp(r'[A-Za-zÆØÅæøåÄÖäöÉéÜü]+(?:-[A-Za-zÆØÅæøåÄÖäö]+)*');
+  final word = RegExp(
+    r'[A-Za-zÆØÅæøåÄÖäöÉéÜüÁáÍíÓóÚúÑñ]+(?:-[A-Za-zÆØÅæøåÄÖäöÁáÉéÍíÓóÚúÑñ]+)*',
+  );
   return {
     for (var t in texts)
       for (final w in word.allMatches(
@@ -190,7 +196,10 @@ void main() {
           .where((l) => l.isNotEmpty && !l.startsWith('#'))
           .toSet();
       final bad = await _unknown(dictionary, _words(lang));
-      final readings = {for (final w in bad) w: _readings(w)};
+      final readings = {
+        for (final w in bad)
+          w: _compounds.contains(lang) ? _readings(w) : const <List<String>>[],
+      };
       final parts = {
         for (final r in readings.values)
           for (final alt in r) ...alt,

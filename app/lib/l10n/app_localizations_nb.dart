@@ -1933,6 +1933,11 @@ class AppLocalizationsNb extends AppLocalizations {
   String get dayTomorrow => 'i morgen';
 
   @override
+  String weekdayInSentence(String day) {
+    return '$day';
+  }
+
+  @override
   String get warnUntilFurther => 'Gjelder inntil videre';
 
   @override

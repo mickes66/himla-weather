@@ -15,17 +15,17 @@ enum ClockFormat { system, h24, h12 }
 /// notiserna, testerna).
 abstract final class Language {
   /// Språken med en översättningsfil (`lib/l10n/app_<kod>.arb`).
-  static const all = ['sv', 'en', 'nb', 'da', 'fi'];
+  static const all = ['sv', 'en', 'nb', 'da', 'fi', 'es'];
 
   /// Språken som är färdiga nog att väljas eller följa telefonen. Ett
   /// språk läggs till här först när alla texter är översatta (testet
   /// l10n_test.dart kräver det).
-  static const ready = ['sv', 'en', 'nb', 'da', 'fi'];
+  static const ready = ['sv', 'en', 'nb', 'da', 'fi', 'es'];
 
   /// Färdiga språk som ännu är på prov: ingen med språket som modersmål har
   /// granskat översättningen, så appen säger det och ber om feedback
-  /// (finskan, användarens beslut 2026-11-07).
-  static const trial = ['fi'];
+  /// (finskan, användarens beslut 2026-11-07; spanskan 2026-12-08).
+  static const trial = ['fi', 'es'];
 
   /// När telefonens språk inte är färdigt (sedan 2026-11-01 engelska;
   /// grannspråken nedan får svenska).
@@ -42,6 +42,7 @@ abstract final class Language {
     'nb': 'Norsk',
     'da': 'Dansk',
     'fi': 'Suomi',
+    'es': 'Español',
   };
 
   // Svenska tills inställningarna lästs in (use()); testerna utgår från det.
@@ -153,10 +154,13 @@ String shortWeekday(DateTime t) =>
 
 /// Veckodagen inne i en mening, "på måndag": "måndag", "Monday", på finska
 /// "maanantaina" (intl ger grundformen "maanantai"; Androids "EEEE" ger
-/// redan "maanantaina", som varningarnas tider i notisen).
+/// redan "maanantaina", som varningarnas tider i notisen), på spanska med
+/// artikeln, "el lunes" (weekdayInSentence, weekday_in i Android).
 String weekdayIn(DateTime t) {
   final day = DateFormat('EEEE', Language.current).format(t);
-  return Language.current == 'fi' && !day.endsWith('na') ? '${day}na' : day;
+  return tr.weekdayInSentence(
+    Language.current == 'fi' && !day.endsWith('na') ? '${day}na' : day,
+  );
 }
 
 /// Dag och månad i dygnslistan: "11/11" (svenska, engelska, danska), på
@@ -169,11 +173,13 @@ String shortDate(DateTime t) => DateFormat(
 ).format(t);
 
 /// Dag och månad utskrivna: "8 november", på norska, danska och finska med
-/// punkt efter dagen ("8. november", "8. marraskuuta").
-String longDate(DateTime t) => DateFormat(
-  const {'nb', 'da', 'fi'}.contains(Language.current) ? 'd. MMMM' : 'd MMMM',
-  Language.current,
-).format(t);
+/// punkt efter dagen ("8. november", "8. marraskuuta"), på spanska "8 de
+/// noviembre".
+String longDate(DateTime t) => DateFormat(switch (Language.current) {
+  'nb' || 'da' || 'fi' => 'd. MMMM',
+  'es' => "d 'de' MMMM",
+  _ => 'd MMMM',
+}, Language.current).format(t);
 
 /// Hårt mellanslag före AM/PM, så att "4 PM" aldrig delas på två rader.
 String _nbsp(String s) => s.replaceAll(' ', '\u00A0');

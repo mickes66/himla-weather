@@ -84,6 +84,7 @@ på två rader.
           'Upcoming',
           'Kommende',
           'Tulossa',
+          'Próximamente',
         }.contains(e.version))
           'next'
         else if (isNewer(e.version, '1.5.1-alpha'))
@@ -117,6 +118,23 @@ på två rader.
       expect(versions(file), versions('assets/CHANGELOG.md'));
     });
   }
+
+  // Spanskan börjar med versionen efter 2.0.4 (där den kom).
+  test('ändringsloggen på es har samma versioner', () {
+    List<String> versions(String file) => [
+      for (final e in parseChangelog(File(file).readAsStringSync()))
+        if (const {'Kommande', 'Próximamente'}.contains(e.version))
+          'next'
+        else if (isNewer(e.version, '2.0.4'))
+          e.version,
+    ];
+    final file = changelogAsset('es');
+    expect(file, 'assets/CHANGELOG.es.md');
+    for (final e in parseChangelog(File(file).readAsStringSync())) {
+      expect(e.lines, isNotEmpty, reason: e.version);
+    }
+    expect(versions(file), versions('assets/CHANGELOG.md'));
+  });
 
   // Efter en uppdatering bara rubrikerna, inte hela texten
   // (användaren 2026-12-02: de flesta vill bara se kort vad som hänt).

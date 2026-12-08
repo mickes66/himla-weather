@@ -1,0 +1,66 @@
+# Ord som den spanska ordlistan (es_ES) inte känner: namn, förkortningar,
+# lånord och former den saknar. Se test/spelling_test.dart.
+# Namn och förkortningar
+Android
+Buy
+CAMS
+Coffee
+DMI
+DWD
+Eskilstuna
+EUMETNET
+GitHub
+Google
+Himla
+IzzyOnDroid
+F-Droid
+F
+Droid
+Kp
+LGPL
+MET
+Meteo
+MeteoAlarm
+Norway
+Open
+Play
+SMHI
+Store
+Trafikverket
+UV
+api
+com
+himlaweather
+min
+mm
+h
+N
+# Orter, högtider och meteorregn som ordlistan saknar
+Estocolmo
+Gotemburgo
+Midsommar
+Runeberg
+Vappu
+Walpurgis
+Adviento
+Cuadrántidas
+Gemínidas
+Leónidas
+Líridas
+Oriónidas
+Perseidas
+semla
+# Lånord och ord som RAE/Fundéu godtar men ordlistan saknar
+app
+apps
+widget
+widgets
+Widgets
+tester
+Superluna
+auroral
+engelante
+Reintentar
+# Imperativ med pronomen (mantén + lo)
+mantenlo
+Brrr

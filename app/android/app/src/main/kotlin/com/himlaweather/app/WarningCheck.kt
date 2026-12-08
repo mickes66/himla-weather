@@ -388,11 +388,11 @@ object WarningCheck {
         return Math.round((date(t) - date(now)) / 86_400_000.0)
     }
 
-    /** "idag", "imorgon" eller veckodagen. */
+    /** "idag", "imorgon" eller veckodagen (på spanska "el lunes", weekday_in). */
     private fun day(t: Long, now: Long, w: Words) = when (days(t, now)) {
         0L -> w.get(R.string.day_today)
         1L -> w.get(R.string.day_tomorrow)
-        else -> SimpleDateFormat("EEEE", w.locale).format(t)
+        else -> w.get(R.string.weekday_in, SimpleDateFormat("EEEE", w.locale).format(t))
     }
 
     /** Som warningTime() i warning_now.dart. */

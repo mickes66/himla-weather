@@ -475,6 +475,7 @@
   "clockHour": "{hour}",
   "dayToday": "tänään",
   "dayTomorrow": "huomenna",
+  "weekdayInSentence": "{day}",
   "warnUntilFurther": "Voimassa toistaiseksi",
   "warnNowUntil": "Voimassa nyt {time} asti",
   "warnFrom": "{from} alkaen",

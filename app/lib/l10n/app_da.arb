@@ -475,6 +475,7 @@
   "clockHour": "{hour}",
   "dayToday": "i dag",
   "dayTomorrow": "i morgen",
+  "weekdayInSentence": "{day}",
   "warnUntilFurther": "Gælder indtil videre",
   "warnNowUntil": "Gælder nu til {time}",
   "warnFrom": "Fra {from}",

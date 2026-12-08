@@ -69,6 +69,7 @@ flutter:
     - assets/CHANGELOG.nb.md
     - assets/CHANGELOG.da.md
     - assets/CHANGELOG.fi.md
+    - assets/CHANGELOG.es.md
     - assets/fonts/OFL-nunito.txt
     - assets/om-appen.png
     - assets/widgets/sv/
@@ -76,6 +77,7 @@ flutter:
     - assets/widgets/nb/
     - assets/widgets/da/
     - assets/widgets/fi/
+    - assets/widgets/es/
   # Nunito (SIL OFL 1.1, assets/fonts/OFL-nunito.txt): rund och vänlig;
   # statiska vikter ur den variabla fonten, så att inget hämtas från nätet.
   fonts:

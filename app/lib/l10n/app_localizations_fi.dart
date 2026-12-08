@@ -1942,6 +1942,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get dayTomorrow => 'huomenna';
 
   @override
+  String weekdayInSentence(String day) {
+    return '$day';
+  }
+
+  @override
   String get warnUntilFurther => 'Voimassa toistaiseksi';
 
   @override

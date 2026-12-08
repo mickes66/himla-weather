@@ -167,6 +167,10 @@ void main() {
       Language.resolve(null, const Locale('fi')),
       Language.ready.contains('fi') ? 'fi' : 'en',
     );
+    expect(
+      Language.resolve(null, const Locale('es')),
+      Language.ready.contains('es') ? 'es' : 'en',
+    );
   });
 
   test('texterna följer språket', () {
@@ -234,6 +238,7 @@ void main() {
       'warn_range': () => tr.warnRange(mark, mark),
       'day_today': () => tr.dayToday,
       'day_tomorrow': () => tr.dayTomorrow,
+      'weekday_in': () => tr.weekdayInSentence(mark),
       'clock_hour': () => tr.clockHour(777),
     };
     addTearDown(() => Language.force('sv'));

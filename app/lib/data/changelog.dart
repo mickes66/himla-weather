@@ -96,8 +96,9 @@ List<ChangeEntry> unseen(
 const _seenKey = 'nytt.sett';
 
 /// Hela ändringsloggen som följer med appen, nyast först: på svenska
-/// CHANGELOG.md, på norska, danska och finska CHANGELOG.nb.md / .da.md /
-/// .fi.md (från versionen där språken kom; finskan från 1.7.0), annars den engelska (CHANGELOG.en.md, från
+/// CHANGELOG.md, på norska, danska, finska och spanska CHANGELOG.nb.md /
+/// .da.md / .fi.md / .es.md (från versionen där språken kom; finskan från
+/// 1.7.0, spanskan från 2.0.0), annars den engelska (CHANGELOG.en.md, från
 /// versionen efter 1.5.1-alpha; appen fanns bara på svenska innan).
 Future<List<ChangeEntry>> loadChangelog() async => parseChangelog(
   await rootBundle.loadString(changelogAsset(Language.current)),
@@ -106,7 +107,7 @@ Future<List<ChangeEntry>> loadChangelog() async => parseChangelog(
 /// Ändringsloggens fil för språket [lang].
 String changelogAsset(String lang) => switch (lang) {
   'sv' => 'assets/CHANGELOG.md',
-  'nb' || 'da' || 'fi' => 'assets/CHANGELOG.$lang.md',
+  'nb' || 'da' || 'fi' || 'es' => 'assets/CHANGELOG.$lang.md',
   _ => 'assets/CHANGELOG.en.md',
 };
 

@@ -12,6 +12,7 @@ void main() {
       ('nb', '1 grad', '-1 grad', '2 grader'),
       ('da', '1 grad', '-1 grad', '2 grader'),
       ('fi', '1 aste', '-1 aste', '2 astetta'),
+      ('es', '1 grado', '-1 grado', '2 grados'),
     ]) {
       Language.force(lang);
       expect(spokenDegrees(1), one, reason: lang);

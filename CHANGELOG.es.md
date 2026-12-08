@@ -1,0 +1,13 @@
+# Cambios
+
+<!-- Versión en español de CHANGELOG.md, que se muestra en "Novedades" de
+     la app cuando está en español. Empieza con la versión en la que llegó
+     el español (después de 2.0.4). Cada versión nueva va en todos los
+     archivos de idioma; app/test/changelog_test.dart lo comprueba. -->
+
+## Próximamente
+
+- **Español (en pruebas):** la app ya está disponible en español, con las
+  palabras del tiempo tal como las escribe AEMET. Nadie con el español
+  como lengua materna la ha revisado todavía, así que si algo suena raro,
+  dínoslo.

@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_da.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fi.dart';
 import 'app_localizations_nb.dart';
 import 'app_localizations_sv.dart';
@@ -99,6 +100,7 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('da'),
     Locale('en'),
+    Locale('es'),
     Locale('fi'),
     Locale('nb'),
     Locale('sv'),
@@ -2966,6 +2968,12 @@ abstract class AppLocalizations {
   /// **'imorgon'**
   String get dayTomorrow;
 
+  /// Veckodagen inne i en mening (varningens tid, däcktipset, väglaget): day = veckodagen, "måndag". Spanskan lägger till artikeln: "el lunes".
+  ///
+  /// In sv, this message translates to:
+  /// **'{day}'**
+  String weekdayInSentence(String day);
+
   /// Varningens tid; samma som warn_until_further i Android.
   ///
   /// In sv, this message translates to:
@@ -3799,8 +3807,14 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['da', 'en', 'fi', 'nb', 'sv'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'da',
+    'en',
+    'es',
+    'fi',
+    'nb',
+    'sv',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3813,6 +3827,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsDa();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
     case 'fi':
       return AppLocalizationsFi();
     case 'nb':

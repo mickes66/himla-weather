@@ -110,6 +110,25 @@ class DailyNoticeTest {
         assertTrue(evening, evening.endsWith("Tomorrow 5° and partly cloudy."))
     }
 
+    /**
+     * Spanska: "con" före vädret (inget "y" som blir "e" före "intervalos"),
+     * timmen med artikel och klockan ett i singular.
+     */
+    @Test
+    fun spanska() {
+        val es = TestWords("values-es")
+        assertEquals("Mañana fría", DailyNotice.opening(morning, 7.0, 6.0, es))
+        assertEquals("Más calor que ayer", DailyNotice.opening(morning, 9.0, 7.0, es))
+        val frost = days(temp = { d, hour -> if (d == 0 && hour < 6) -2.0 else 7.0 })
+        assertEquals("Mañana fría, 7° con sol. Esta noche ha helado.", text(morning, frost, es))
+        val rain = days(cloud = { _, _ -> 80 }, mm = { d, hour -> if (d == 0 && hour >= 15) 1.0 else 0.0 })
+        assertEquals("Tarde fresca, 8° con lluvia desde las 15:00.", text(midday, rain, es))
+        assertEquals("la 1:00", es.hour(1))
+        assertEquals("las 0:00", es.hour(0))
+        assertEquals("las 15:00", es.hour(15))
+        assertEquals("1", sv.hour(1))
+    }
+
     /** Byarna i appens enhet, inte alltid m/s. */
     @Test
     fun vindenhet() {

@@ -25,7 +25,7 @@ Run `dart format` on Dart files you change.
 
 - **Code comments are in Swedish.** Everything else (docs, commit messages, issues) is in English. Keep the existing comment style: say why, not what.
 - **No hard-coded user-visible text.** Dart texts go in `app/lib/l10n/app_<language>.arb` (Swedish `app_sv.arb` is the template, with a description for each key) and are used as `tr.key`; Android texts in `res/values*/strings.xml`. `test/l10n_test.dart` fails if the count of hard-coded strings grows.
-- All five languages (sv, en, nb, da, fi) get every new text. Norwegian, Danish and Finnish follow the glossaries in `docs/ordlista-*.md`.
+- All six languages (sv, en, nb, da, fi, es) get every new text. Norwegian, Danish, Finnish and Spanish follow the glossaries in `docs/ordlista-*.md`. Spanish puts the article in the hour ("las 15:00", "la 1:00") and the weekday ("el lunes"), so the templates don't.
 - Times and dates through the helpers (`hhmm`, `clockHour`, `shortDate`, `longDate`, `Words.time`), never `DateFormat('HH:mm')` directly.
 - New behaviour gets a test next to the existing ones in `app/test/` or `app/android/app/src/test/`.
 

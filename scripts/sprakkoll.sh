@@ -11,7 +11,7 @@
 set -u
 cd "$(dirname "$0")/../app" || exit 1
 out=${1:-$(mktemp -d -t sprakkoll.XXXX)}
-sprak=${SPRAK:-"sv en nb da fi"}
+sprak=${SPRAK:-"sv en nb da fi es"}
 storlek=${STORLEK:-"1.0 1.15 1.3"}
 # Bilderna av appen, inte ikonerna, himlarna och filmerna.
 urval='bild (?!appikon|dagikoner|ikoner$|himlar|rörelse|månfaser|årstid|vår lång|film)'

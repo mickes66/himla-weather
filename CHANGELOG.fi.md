@@ -6,6 +6,13 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## Tulossa
+
+- **Espanja (kokeiluvaiheessa):** sovellus on nyt saatavilla espanjaksi,
+  ja sääsanat ovat samat kuin Espanjan ilmatieteen laitoksella AEMETilla.
+  Kukaan espanjaa äidinkielenään puhuva ei ole vielä tarkistanut
+  käännöstä, joten kerro meille, jos jokin kuulostaa oudolta.
+
 ## 2.0.4 (2026-12-06)
 
 - **Palaute Google Playn testaajille:** Googlen testin aikana myös Google

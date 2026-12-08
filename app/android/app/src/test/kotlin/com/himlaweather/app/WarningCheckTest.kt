@@ -12,6 +12,7 @@ class WarningCheckTest {
     private val sv = TestWords("values-sv")
     private val en = TestWords("values")
     private val fi = TestWords("values-fi")
+    private val es = TestWords("values-es")
 
     // SMHI:s svar 2026-10-27 (vind i södra Jämtlandsfjällen, kuling till
     // sjöss, risk för vattenbrist i Södermanland).
@@ -38,6 +39,7 @@ class WarningCheckTest {
         assertEquals("Gäller nu till 18:00", WarningCheck.timeText(w[0], now, sv))
         assertEquals("In effect now until 18:00", WarningCheck.timeText(w[0], now, en))
         assertEquals("Voimassa nyt 18.00 asti", WarningCheck.timeText(w[0], now, TestWords("values-fi")))
+        assertEquals("Vigente hasta 18:00", WarningCheck.timeText(w[0], now, es))
     }
 
     @Test
@@ -64,6 +66,9 @@ class WarningCheckTest {
         // Finska: "tiistaina" (på tisdag) och klockslag med punkt, som appen.
         assertEquals("Huomenna klo 9.00–18.00", WarningCheck.timeText(w, now, fi))
         assertEquals("Tiistaina klo 9.00–18.00", WarningCheck.timeText(v, before, fi))
+        // Spanska: "Mañana, 09:00–18:00", veckodagen med artikel, "El martes".
+        assertEquals("Mañana, 09:00–18:00", WarningCheck.timeText(w, now, es))
+        assertEquals("El martes, 09:00–18:00", WarningCheck.timeText(v, before, es))
     }
 
     // Workerns svar (/v1/warnings): tiderna i UTC, redan på appens språk.
