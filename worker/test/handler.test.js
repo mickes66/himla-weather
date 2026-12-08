@@ -139,6 +139,10 @@ test("place: Nominatim med appens namn, cachad länge", async () => {
   assert.ok(calls[1].url.endsWith("&accept-language=en"));
   await call("/v1/place?lat=59.37&lon=16.51&lang=xx", { net, cache });
   assert.equal(calls.length, 2);
+  // Spanska (2.0.5): "Gotemburgo", inte "Göteborg".
+  await call("/v1/place?lat=59.37&lon=16.51&lang=es", { net, cache });
+  assert.equal(calls.length, 3);
+  assert.ok(calls[2].url.endsWith("&accept-language=es"));
 });
 
 test("feedback: mejl till mottagaren med versionen, tom/lång text och för många stoppas", async () => {

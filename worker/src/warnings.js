@@ -60,7 +60,7 @@ export const WARNING_COUNTRIES = {
   dk: [54.4, 57.9, 7.8, 15.3],
 };
 
-export const LANGS = ["sv", "en", "nb", "da", "fi"];
+export const LANGS = ["sv", "en", "nb", "da", "fi", "es"];
 
 /** Källans språk för appens: eget om det finns, annars engelska. */
 export function sourceLang(country, lang) {
@@ -77,18 +77,47 @@ const sameLang = (src, lang) => src.slice(0, 2) === (lang === "nb" ? "no" : lang
 
 /** Typerna vi översätter själva; okända får källans namn. */
 export const TYPE_NAMES = {
-  wind: { sv: "Kraftig vind", en: "Strong wind", nb: "Kraftig vind", da: "Kraftig vind", fi: "Kova tuuli" },
-  rain: { sv: "Mycket regn", en: "Heavy rain", nb: "Mye regn", da: "Kraftig regn", fi: "Rankkasade" },
-  flood: { sv: "Översvämning", en: "Flooding", nb: "Flom", da: "Oversvømmelse", fi: "Tulva" },
-  snow: { sv: "Mycket snö", en: "Heavy snow", nb: "Mye snø", da: "Kraftigt snefald", fi: "Runsas lumisade" },
-  blowingSnow: { sv: "Snöfok", en: "Blowing snow", nb: "Snøfokk", da: "Snefygning", fi: "Lumipyry" },
-  ice: { sv: "Halka", en: "Icy roads", nb: "Glatte veier", da: "Glatte veje", fi: "Liukkaus" },
+  wind: {
+    sv: "Kraftig vind",
+    en: "Strong wind",
+    nb: "Kraftig vind",
+    da: "Kraftig vind",
+    fi: "Kova tuuli",
+    es: "Viento fuerte",
+  },
+  rain: {
+    sv: "Mycket regn",
+    en: "Heavy rain",
+    nb: "Mye regn",
+    da: "Kraftig regn",
+    fi: "Rankkasade",
+    es: "Lluvias intensas",
+  },
+  flood: { sv: "Översvämning", en: "Flooding", nb: "Flom", da: "Oversvømmelse", fi: "Tulva", es: "Inundaciones" },
+  snow: {
+    sv: "Mycket snö",
+    en: "Heavy snow",
+    nb: "Mye snø",
+    da: "Kraftigt snefald",
+    fi: "Runsas lumisade",
+    es: "Nevadas intensas",
+  },
+  blowingSnow: { sv: "Snöfok", en: "Blowing snow", nb: "Snøfokk", da: "Snefygning", fi: "Lumipyry", es: "Ventisca" },
+  ice: {
+    sv: "Halka",
+    en: "Icy roads",
+    nb: "Glatte veier",
+    da: "Glatte veje",
+    fi: "Liukkaus",
+    es: "Hielo en la calzada",
+  },
   pedestrian: {
     sv: "Halt för fotgängare",
     en: "Slippery for pedestrians",
     nb: "Glatt for fotgjengere",
     da: "Glat for fodgængere",
     fi: "Huono jalankulkusää",
+    es: "Aceras resbaladizas",
   },
   traffic: {
     sv: "Dåligt körväder",
@@ -96,22 +125,72 @@ export const TYPE_NAMES = {
     nb: "Vanskelige kjøreforhold",
     da: "Vanskelige køreforhold",
     fi: "Huono ajokeli",
+    es: "Malas condiciones para conducir",
   },
-  thunder: { sv: "Åska", en: "Thunderstorms", nb: "Tordenvær", da: "Tordenvejr", fi: "Ukkonen" },
-  fire: { sv: "Brandrisk", en: "Fire risk", nb: "Brannfare", da: "Brandfare", fi: "Maastopalovaara" },
-  heat: { sv: "Höga temperaturer", en: "High temperatures", nb: "Høye temperaturer", da: "Høje temperaturer", fi: "Helle" },
-  cold: { sv: "Sträng kyla", en: "Severe cold", nb: "Sterk kulde", da: "Streng kulde", fi: "Kova pakkanen" },
-  stormSurge: { sv: "Högt vattenstånd", en: "High water levels", nb: "Stormflo", da: "Forhøjet vandstand", fi: "Korkea vedenpinta" },
-  avalanche: { sv: "Lavinfara", en: "Avalanche danger", nb: "Snøskredfare", da: "Lavinefare", fi: "Lumivyöryvaara" },
+  thunder: { sv: "Åska", en: "Thunderstorms", nb: "Tordenvær", da: "Tordenvejr", fi: "Ukkonen", es: "Tormentas" },
+  fire: {
+    sv: "Brandrisk",
+    en: "Fire risk",
+    nb: "Brannfare",
+    da: "Brandfare",
+    fi: "Maastopalovaara",
+    es: "Riesgo de incendios",
+  },
+  heat: {
+    sv: "Höga temperaturer",
+    en: "High temperatures",
+    nb: "Høye temperaturer",
+    da: "Høje temperaturer",
+    fi: "Helle",
+    es: "Altas temperaturas",
+  },
+  cold: {
+    sv: "Sträng kyla",
+    en: "Severe cold",
+    nb: "Sterk kulde",
+    da: "Streng kulde",
+    fi: "Kova pakkanen",
+    es: "Frío intenso",
+  },
+  stormSurge: {
+    sv: "Högt vattenstånd",
+    en: "High water levels",
+    nb: "Stormflo",
+    da: "Forhøjet vandstand",
+    fi: "Korkea vedenpinta",
+    es: "Nivel del mar elevado",
+  },
+  avalanche: {
+    sv: "Lavinfara",
+    en: "Avalanche danger",
+    nb: "Snøskredfare",
+    da: "Lavinefare",
+    fi: "Lumivyöryvaara",
+    es: "Peligro de aludes",
+  },
   // MeteoAlarms snow-ice: snöfall eller halka, källan säger inte vilket.
-  snowIce: { sv: "Snö och halka", en: "Snow and ice", nb: "Snø og glatte veier", da: "Sne og glatte veje", fi: "Lumi ja liukkaus" },
-  fog: { sv: "Dimma", en: "Fog", nb: "Tåke", da: "Tåge", fi: "Sumu" },
+  snowIce: {
+    sv: "Snö och halka",
+    en: "Snow and ice",
+    nb: "Snø og glatte veier",
+    da: "Sne og glatte veje",
+    fi: "Lumi ja liukkaus",
+    es: "Nieve y hielo",
+  },
+  fog: { sv: "Dimma", en: "Fog", nb: "Tåke", da: "Tåge", fi: "Sumu", es: "Niebla" },
   // MeteoAlarms low-temperature: också −4° i Spanien, så inte "Sträng kyla".
-  lowTemp: { sv: "Låga temperaturer", en: "Low temperatures", nb: "Lave temperaturer", da: "Lave temperaturer", fi: "Alhaiset lämpötilat" },
+  lowTemp: {
+    sv: "Låga temperaturer",
+    en: "Low temperatures",
+    nb: "Lave temperaturer",
+    da: "Lave temperaturer",
+    fi: "Alhaiset lämpötilat",
+    es: "Bajas temperaturas",
+  },
   // DWD: frost och snöfall från de lindrigaste ("leichter Frost bis −1 °C",
   // "leichter Schneefall 1–5 cm"), så inte "Sträng kyla" och "Mycket snö".
-  frost: { sv: "Frost", en: "Frost", nb: "Frost", da: "Frost", fi: "Pakkanen" },
-  snowfall: { sv: "Snöfall", en: "Snowfall", nb: "Snøfall", da: "Snefald", fi: "Lumisade" },
+  frost: { sv: "Frost", en: "Frost", nb: "Frost", da: "Frost", fi: "Pakkanen", es: "Heladas" },
+  snowfall: { sv: "Snöfall", en: "Snowfall", nb: "Snøfall", da: "Snefald", fi: "Lumisade", es: "Nevadas" },
   // MeteoAlarms coastal event: höga vågor eller högt vattenstånd vid kusten.
   coastal: {
     sv: "Oväder vid kusten",
@@ -119,18 +198,27 @@ export const TYPE_NAMES = {
     nb: "Uvær ved kysten",
     da: "Uvejr ved kysten",
     fi: "Vaarallinen sää rannikolla",
+    es: "Fenómenos costeros",
   },
 };
 
 /** Rubrikerna i texten (koderna som SMHI:s där de finns). */
 export const SECTION_TITLES = {
-  HAPPENS: { sv: "Vad händer?", en: "What is happening?", nb: "Hva skjer?", da: "Hvad sker der?", fi: "Mitä tapahtuu?" },
+  HAPPENS: {
+    sv: "Vad händer?",
+    en: "What is happening?",
+    nb: "Hva skjer?",
+    da: "Hvad sker der?",
+    fi: "Mitä tapahtuu?",
+    es: "¿Qué está pasando?",
+  },
   AFFECT: {
     sv: "Vad kan det leda till?",
     en: "What could it lead to?",
     nb: "Hva kan det føre til?",
     da: "Hvad kan det føre til?",
     fi: "Mitä siitä voi seurata?",
+    es: "¿Qué consecuencias puede tener?",
   },
   ADVICE: {
     sv: "Vad ska jag tänka på?",
@@ -138,6 +226,7 @@ export const SECTION_TITLES = {
     nb: "Hva bør jeg tenke på?",
     da: "Hvad skal jeg være opmærksom på?",
     fi: "Mihin kannattaa varautua?",
+    es: "¿Qué debo tener en cuenta?",
   },
   // MeteoAlarms krav: originalrubriken, utfärdad, länken och friskrivningen.
   SOURCE: {
@@ -146,12 +235,13 @@ export const SECTION_TITLES = {
     nb: "Om farevarselet",
     da: "Om varslet",
     fi: "Tietoa varoituksesta",
+    es: "Sobre el aviso",
   },
 };
 
 /** "Utfärdad 13 nov. 14:05" (dansk tid), före tiden. */
-const ISSUED = { sv: "Utfärdad", en: "Issued", nb: "Utstedt", da: "Udsendt", fi: "Annettu" };
-const LOCALES = { sv: "sv-SE", en: "en-GB", nb: "nb-NO", da: "da-DK", fi: "fi-FI" };
+const ISSUED = { sv: "Utfärdad", en: "Issued", nb: "Utstedt", da: "Udsendt", fi: "Annettu", es: "Emitido" };
+const LOCALES = { sv: "sv-SE", en: "en-GB", nb: "nb-NO", da: "da-DK", fi: "fi-FI", es: "es-ES" };
 
 /** MeteoAlarms friskrivning, ordagrant ur villkoren (punkt 5). */
 export const METEOALARM_DISCLAIMER =

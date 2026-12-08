@@ -255,7 +255,7 @@ async function roads(url, env, ctx, net, cache) {
 async function place(url, ctx, net, cache) {
   const [lat, lon] = position(url);
   // Appens språk (äldre appar skickar inget: svenska).
-  const lang = ["sv", "en", "nb", "da", "fi"].includes(url.searchParams.get("lang"))
+  const lang = LANGS.includes(url.searchParams.get("lang"))
     ? url.searchParams.get("lang")
     : "sv";
   const key = cacheKey(url, lang === "sv" ? "place14" : `place14-${lang}`, lat, lon);

@@ -263,6 +263,10 @@ test("källans språk: eget när det finns, annars engelska", () => {
   assert.equal(sourceLang("fi", "fi"), "fi-FI");
   assert.equal(sourceLang("fi", "sv"), "sv-FI");
   assert.equal(sourceLang("fi", "nb"), "en-GB");
+  // Spanska (2.0.5): ingen nordisk källa har spanska, så engelska.
+  assert.equal(sourceLang("no", "es"), "en");
+  assert.equal(sourceLang("fi", "es"), "en-GB");
+  assert.equal(sourceLang("dk", "es"), "en-GB");
 });
 
 test("localize: punkten, utgångna och rubriken på appens språk", () => {
@@ -275,6 +279,11 @@ test("localize: punkten, utgångna och rubriken på appens språk", () => {
   assert.equal(fi.end, "2026-11-09T23:00:00.000Z");
   assert.equal(fi.sections[0].title, "Mitä tapahtuu?");
   assert.equal(fi.sections[0].text, "Locally strong wind gusts.");
+  // Spansk användare: spansk rubrik, MET:s engelska text.
+  const [es] = localize(met, 70.2, 23.5, NOW, "es", "en");
+  assert.equal(es.event, "Viento fuerte");
+  assert.equal(es.sections[0].title, "¿Qué está pasando?");
+  assert.equal(es.sections[0].text, "Locally strong wind gusts.");
   // Norsk användare: MET:s egna norska namn.
   const [nb] = localize(parseMet(metFeed({ lang: "no" }), "no"), 70.2, 23.5, NOW, "nb", "no");
   assert.equal(nb.event, "Kraftige vindkast");
