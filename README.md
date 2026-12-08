@@ -12,6 +12,7 @@
 [![License: LGPL-3.0](https://img.shields.io/badge/license-LGPL--3.0-blue)](LICENSE)
 [![Android 7+](https://img.shields.io/badge/Android-7%2B-3DDC84?logo=android&logoColor=white)](#technical-details)
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![website: himlaweather.com](https://img.shields.io/badge/website-himlaweather.com-4A90D9)](https://himlaweather.com/)
 
 <img src="docs/assets/screenshots/01-home-light.png" alt="Home screen on a sunny day" width="300">
 <img src="docs/assets/screenshots/02-home-dark.png" alt="A rainy night, dark" width="300">

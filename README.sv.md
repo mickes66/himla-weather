@@ -12,6 +12,7 @@
 [![Licens: LGPL-3.0](https://img.shields.io/badge/licens-LGPL--3.0-blue)](LICENSE)
 [![Android 7+](https://img.shields.io/badge/Android-7%2B-3DDC84?logo=android&logoColor=white)](#tekniskt)
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![webbplats: himlaweather.com](https://img.shields.io/badge/webbplats-himlaweather.com-4A90D9)](https://himlaweather.com/sv/)
 
 <img src="docs/assets/screenshots/01-home-light.png" alt="Startskärmen en solig dag" width="300">
 <img src="docs/assets/screenshots/02-home-dark.png" alt="En regnig natt, mörkt" width="300">
