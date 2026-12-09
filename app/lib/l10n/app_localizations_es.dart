@@ -2660,7 +2660,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sunCalAbout =>
-      'Salida y puesta del sol día a día, con la duración del día y las fases de la luna';
+      'Salida y puesta del sol día a día, con la duración del día y las fases de la luna. Toca dos veces para volver a hoy.';
 
   @override
   String sunCalLength(int hours, int minutes) {

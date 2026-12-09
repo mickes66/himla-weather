@@ -2634,7 +2634,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sunCalAbout =>
-      'Soluppgång och solnedgång dag för dag, med dagens längd och månens faser';
+      'Soluppgång och solnedgång dag för dag, med dagens längd och månens faser. Dubbeltryck för att komma tillbaka till idag.';
 
   @override
   String sunCalLength(int hours, int minutes) {

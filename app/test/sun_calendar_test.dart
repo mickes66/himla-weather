@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show kDoubleTapMinTime;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -121,5 +122,24 @@ void main() {
     // Solståndet om tolv dagar syns, förra månaden ligger uppåt.
     expect(find.text(tr.skyWinterSolstice), findsOneWidget);
     expect(find.text('November 2026'), findsNothing);
+
+    // Rulla tillbaka till förra månaden; ett dubbeltryck tar en till idag.
+    tester
+        .state<ScrollableState>(
+          find.descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          ),
+        )
+        .position
+        .jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(find.text('November 2026'), findsOneWidget);
+    await tester.tap(find.text(tr.detSunMoon));
+    await tester.pump(kDoubleTapMinTime);
+    await tester.tap(find.text(tr.detSunMoon));
+    await tester.pumpAndSettle();
+    expect(find.text('November 2026'), findsNothing);
+    expect(find.text(tr.skyWinterSolstice), findsOneWidget);
   });
 }

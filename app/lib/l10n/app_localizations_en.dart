@@ -2650,7 +2650,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sunCalAbout =>
-      'Sunrise and sunset day by day, with the length of the day and the phases of the moon';
+      'Sunrise and sunset day by day, with the length of the day and the phases of the moon. Double-tap to get back to today.';
 
   @override
   String sunCalLength(int hours, int minutes) {

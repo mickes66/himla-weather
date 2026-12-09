@@ -3500,7 +3500,7 @@
   "@sunCalHint": {
     "description": "Skärmläsarens tips på Sol och måne-rutan: trycket öppnar kalendern (som hourlyHint)."
   },
-  "sunCalAbout": "Soluppgång och solnedgång dag för dag, med dagens längd och månens faser",
+  "sunCalAbout": "Soluppgång och solnedgång dag för dag, med dagens längd och månens faser. Dubbeltryck för att komma tillbaka till idag.",
   "@sunCalAbout": {
     "description": "Raden under rubriken i kalenderbladet för solen och månen."
   },

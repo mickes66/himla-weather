@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../data/language.dart';
@@ -78,7 +79,7 @@ void showSunCalendar(
       // höga, så att idag går att räkna fram utan att bygga hela listan.
       final dayHeight = max(
         48.0,
-        (scale.scale(12) + scale.scale(16)) * 1.4 + 8,
+        (scale.scale(15) + scale.scale(13)) * 1.4 + 8,
       );
       final markHeight = max(26.0, scale.scale(13) * 1.4 + 8);
       final monthHeight = scale.scale(17) * 1.4 + 26;
@@ -108,61 +109,75 @@ void showSunCalendar(
               }
             });
           }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const GlyphIcon(Glyph.sunrise),
-                        const SizedBox(width: 10),
-                        Flexible(
-                          child: Text(
-                            tr.detSunMoon,
-                            style: style(22, FontWeight.w800),
+          // Dubbeltryck var som helst i bladet: tillbaka till idag (förslag
+          // från användaren, det är lätt att tappa bort sig när man rullat).
+          return GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onDoubleTap: () {
+              if (!scroll.hasClients) return;
+              HapticFeedback.selectionClick();
+              scroll.animateTo(
+                min(offset, scroll.position.maxScrollExtent),
+                duration: const Duration(milliseconds: 450),
+                curve: Curves.easeOutCubic,
+              );
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const GlyphIcon(Glyph.sunrise),
+                          const SizedBox(width: 10),
+                          Flexible(
+                            child: Text(
+                              tr.detSunMoon,
+                              style: style(22, FontWeight.w800),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      tr.sunCalAbout,
-                      style: style(14, FontWeight.w600, soft: true),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: ListView.builder(
-                  controller: scroll,
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
-                  itemCount: rows.length,
-                  itemBuilder: (context, i) => SizedBox(
-                    height: height(rows[i]),
-                    child: switch (rows[i]) {
-                      CalMonth(:final first) => _MonthTitle(
-                        first,
-                        style(17, FontWeight.w800),
+                        ],
                       ),
-                      final CalDay day => _DayRow(
-                        day,
-                        p,
-                        today: day.date == today,
-                        dayHeight: dayHeight,
-                        markHeight: markHeight,
-                        times: times,
-                        grow: grow,
-                        style: style,
+                      const SizedBox(height: 4),
+                      Text(
+                        tr.sunCalAbout,
+                        style: style(14, FontWeight.w600, soft: true),
                       ),
-                    },
+                    ],
                   ),
                 ),
-              ),
-            ],
+                Expanded(
+                  child: ListView.builder(
+                    controller: scroll,
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                    itemCount: rows.length,
+                    itemBuilder: (context, i) => SizedBox(
+                      height: height(rows[i]),
+                      child: switch (rows[i]) {
+                        CalMonth(:final first) => _MonthTitle(
+                          first,
+                          style(17, FontWeight.w800),
+                        ),
+                        final CalDay day => _DayRow(
+                          day,
+                          p,
+                          today: day.date == today,
+                          dayHeight: dayHeight,
+                          markHeight: markHeight,
+                          times: times,
+                          grow: grow,
+                          style: style,
+                        ),
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
           );
         },
       );
@@ -264,52 +279,57 @@ class _DayRow extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(
-            width: times,
-            child: fit(
-              sun.rise == null ? '–' : _clock.format(sun.rise!),
-              value,
-              Alignment.centerRight,
-            ),
-          ),
+          // Uppgången, bandet och nedgången; under bandet dagens längd och
+          // ändringen, så att höger sida inte blir trång (Pixel med större
+          // text, 2026-12-09).
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: CustomPaint(
-                size: const Size.fromHeight(10),
-                painter: _DayBand(day.date, sun, p, today: today),
-              ),
-            ),
-          ),
-          SizedBox(
-            width: times,
-            child: fit(
-              sun.set == null ? '–' : _clock.format(sun.set!),
-              value,
-              Alignment.centerLeft,
-            ),
-          ),
-          SizedBox(
-            width: 76 * grow,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                fit(
-                  light == null
-                      ? (sun.polarNight ? tr.detPolarNight : tr.detMidnightSun)
-                      : light.inHours == 0
-                      ? tr.sunCalMinutes(light.inMinutes)
-                      : tr.sunCalLength(light.inHours, light.inMinutes % 60),
-                  soft,
-                  Alignment.centerRight,
+                Row(
+                  children: [
+                    SizedBox(
+                      width: times,
+                      child: fit(
+                        sun.rise == null ? '–' : _clock.format(sun.rise!),
+                        value,
+                        Alignment.centerRight,
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: CustomPaint(
+                          size: const Size.fromHeight(10),
+                          painter: _DayBand(day.date, sun, p, today: today),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: times,
+                      child: fit(
+                        sun.set == null ? '–' : _clock.format(sun.set!),
+                        value,
+                        Alignment.centerLeft,
+                      ),
+                    ),
+                  ],
                 ),
-                if (day.change != null)
-                  fit(
-                    tr.sunCalChange(_change(day.change!)),
-                    style(12, FontWeight.w600, soft: true),
-                    Alignment.centerRight,
-                  ),
+                fit(
+                  [
+                    light == null
+                        ? (sun.polarNight
+                              ? tr.detPolarNight
+                              : tr.detMidnightSun)
+                        : light.inHours == 0
+                        ? tr.sunCalMinutes(light.inMinutes)
+                        : tr.sunCalLength(light.inHours, light.inMinutes % 60),
+                    if (day.change != null)
+                      tr.sunCalChange(_change(day.change!)),
+                  ].join(' · '),
+                  soft,
+                  Alignment.center,
+                ),
               ],
             ),
           ),

@@ -622,7 +622,7 @@
   "homeTilesHidden": "Oculto",
   "homeTilesPollenNote": "Se muestra donde hay mediciones de polen",
   "sunCalHint": "muestra la salida y la puesta del sol día a día",
-  "sunCalAbout": "Salida y puesta del sol día a día, con la duración del día y las fases de la luna",
+  "sunCalAbout": "Salida y puesta del sol día a día, con la duración del día y las fases de la luna. Toca dos veces para volver a hoy.",
   "sunCalLength": "{hours} h {minutes} min",
   "sunCalChange": "{change} min",
   "sunCalEvent": "{event} {time}",

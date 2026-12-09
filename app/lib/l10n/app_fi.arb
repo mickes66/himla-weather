@@ -622,7 +622,7 @@
   "homeTilesHidden": "Piilotettu",
   "homeTilesPollenNote": "Näkyy siellä, missä siitepölyä mitataan",
   "sunCalHint": "näyttää auringonnousun ja -laskun päivä päivältä",
-  "sunCalAbout": "Auringonnousu ja -lasku päivä päivältä, päivän pituus ja kuun vaiheet",
+  "sunCalAbout": "Auringonnousu ja -lasku päivä päivältä, päivän pituus ja kuun vaiheet. Palaa tähän päivään kaksoisnapauttamalla.",
   "sunCalLength": "{hours} h {minutes} min",
   "sunCalChange": "{change} min",
   "sunCalEvent": "{event} {time}",

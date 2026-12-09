@@ -622,7 +622,7 @@
   "homeTilesHidden": "Hidden",
   "homeTilesPollenNote": "Shown where there are pollen measurements",
   "sunCalHint": "shows sunrise and sunset day by day",
-  "sunCalAbout": "Sunrise and sunset day by day, with the length of the day and the phases of the moon",
+  "sunCalAbout": "Sunrise and sunset day by day, with the length of the day and the phases of the moon. Double-tap to get back to today.",
   "sunCalLength": "{hours} h {minutes} min",
   "sunCalChange": "{change} min",
   "sunCalEvent": "{event} {time}",

@@ -2652,7 +2652,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sunCalAbout =>
-      'Auringonnousu ja -lasku päivä päivältä, päivän pituus ja kuun vaiheet';
+      'Auringonnousu ja -lasku päivä päivältä, päivän pituus ja kuun vaiheet. Palaa tähän päivään kaksoisnapauttamalla.';
 
   @override
   String sunCalLength(int hours, int minutes) {

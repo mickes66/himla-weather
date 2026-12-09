@@ -3853,7 +3853,7 @@ abstract class AppLocalizations {
   /// Raden under rubriken i kalenderbladet för solen och månen.
   ///
   /// In sv, this message translates to:
-  /// **'Soluppgång och solnedgång dag för dag, med dagens längd och månens faser'**
+  /// **'Soluppgång och solnedgång dag för dag, med dagens längd och månens faser. Dubbeltryck för att komma tillbaka till idag.'**
   String get sunCalAbout;
 
   /// Dagens längd i kalenderbladet, kort: "6 h 12 min".

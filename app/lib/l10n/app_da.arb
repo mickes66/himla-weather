@@ -622,7 +622,7 @@
   "homeTilesHidden": "Skjult",
   "homeTilesPollenNote": "Vises, hvor der er pollenmålinger",
   "sunCalHint": "viser solopgang og solnedgang dag for dag",
-  "sunCalAbout": "Solopgang og solnedgang dag for dag, med dagens længde og månens faser",
+  "sunCalAbout": "Solopgang og solnedgang dag for dag, med dagens længde og månens faser. Dobbelttryk for at komme tilbage til i dag.",
   "sunCalLength": "{hours} t {minutes} min",
   "sunCalChange": "{change} min",
   "sunCalEvent": "{event} {time}",
