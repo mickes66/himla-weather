@@ -394,7 +394,8 @@ class AppLocalizationsNb extends AppLocalizations {
   String get setFigures => 'Årstidsfigurer';
 
   @override
-  String get setFiguresHint => 'Høstløv, vårfugler, sommereng og snøfonner';
+  String get setFiguresHint =>
+      'Høstløv, vårfugler, sommereng og snømann i snøfonnene';
 
   @override
   String get setIcon => 'Appikon';

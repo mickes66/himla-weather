@@ -398,7 +398,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setFiguresHint =>
-      'Hojas de otoño, pájaros de primavera, prado de verano y montones de nieve';
+      'Hojas de otoño, pájaros de primavera, prado de verano y un muñeco en la nieve';
 
   @override
   String get setIcon => 'Icono de la app';

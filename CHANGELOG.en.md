@@ -5,6 +5,13 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **A snowman in winter:** in winter a snowman with a black hat and a
+  scarf stands on the snowdrift at the bottom. Now and then it blinks,
+  and its scarf flutters in the wind. It shows when Seasonal figures is
+  on in the settings.
+
 ## 2.0.5 (2026-12-09)
 
 - **Spanish (on trial):** the app is now available in Spanish, with the

@@ -395,7 +395,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get setFiguresHint =>
-      'Efterårsblade, forårsfugle, sommereng og snedriver';
+      'Efterårsblade, forårsfugle, sommereng og snemand på snedriverne';
 
   @override
   String get setIcon => 'Appikon';

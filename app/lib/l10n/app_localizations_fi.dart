@@ -395,7 +395,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get setFiguresHint =>
-      'Syksyn lehdet, kevään linnut, kesäniitty ja lumikinokset';
+      'Syksyn lehdet, kevään linnut, kesäniitty ja lumiukko kinoksilla';
 
   @override
   String get setIcon => 'Sovelluksen kuvake';

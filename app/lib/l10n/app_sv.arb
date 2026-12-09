@@ -452,7 +452,7 @@
   "@setFigures": {
     "description": "Figurerna på himlen."
   },
-  "setFiguresHint": "Höstlöv, vårfåglar, sommaräng och snödrivor",
+  "setFiguresHint": "Höstlöv, vårfåglar, sommaräng och snögubbe på drivan",
   "@setFiguresHint": {
     "description": "Förklaring."
   },

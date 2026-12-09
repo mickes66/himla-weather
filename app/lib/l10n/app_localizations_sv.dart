@@ -393,7 +393,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get setFigures => 'Årstidsfigurer';
 
   @override
-  String get setFiguresHint => 'Höstlöv, vårfåglar, sommaräng och snödrivor';
+  String get setFiguresHint =>
+      'Höstlöv, vårfåglar, sommaräng och snögubbe på drivan';
 
   @override
   String get setIcon => 'Appikon';

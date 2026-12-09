@@ -6,6 +6,13 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## Tulossa
+
+- **Lumiukko talvella:** talvella alareunan kinoksella seisoo lumiukko,
+  jolla on musta hattu ja kaulaliina. Se räpäyttää silmiään silloin
+  tällöin, ja kaulaliina lepattaa tuulessa. Se näkyy, kun Vuodenaikojen
+  kuvat on päällä asetuksissa.
+
 ## 2.0.5 (2026-12-09)
 
 - **Espanja (kokeiluvaiheessa):** sovellus on nyt saatavilla espanjaksi,

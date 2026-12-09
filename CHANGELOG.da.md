@@ -4,6 +4,13 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## Kommende
+
+- **Snemand om vinteren:** om vinteren står en snemand med sort hat og
+  halstørklæde på snedriven nederst. Den blinker indimellem, og
+  halstørklædet blafrer i vinden. Den vises, når Årstidsfigurer er slået
+  til i indstillingerne.
+
 ## 2.0.5 (2026-12-09)
 
 - **Spansk (på prøve):** appen findes nu på spansk, med vejrordene, som

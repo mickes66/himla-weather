@@ -395,7 +395,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setFiguresHint =>
-      'Autumn leaves, spring birds, summer meadow and snowdrifts';
+      'Autumn leaves, spring birds, summer meadow and a snowman in the snowdrifts';
 
   @override
   String get setIcon => 'App icon';

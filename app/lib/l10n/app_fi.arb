@@ -106,7 +106,7 @@
   "setMotionOn": "Pilvet, sade ja tähdet liikkuvat",
   "setMotionOff": "Taivas pysyy paikallaan (säästää vähän akkua)",
   "setFigures": "Vuodenaikojen kuvat",
-  "setFiguresHint": "Syksyn lehdet, kevään linnut, kesäniitty ja lumikinokset",
+  "setFiguresHint": "Syksyn lehdet, kevään linnut, kesäniitty ja lumiukko kinoksilla",
   "setIcon": "Sovelluksen kuvake",
   "setIconDarkHint": "Tumma taivas, sopii tummiin teemoihin",
   "setIconLightHint": "Vaalea taivas",

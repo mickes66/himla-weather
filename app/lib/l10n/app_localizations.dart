@@ -745,7 +745,7 @@ abstract class AppLocalizations {
   /// Förklaring.
   ///
   /// In sv, this message translates to:
-  /// **'Höstlöv, vårfåglar, sommaräng och snödrivor'**
+  /// **'Höstlöv, vårfåglar, sommaräng och snögubbe på drivan'**
   String get setFiguresHint;
 
   /// Val: ljus eller mörk ikon.

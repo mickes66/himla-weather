@@ -4,6 +4,12 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## Kommende
+
+- **Snømann om vinteren:** om vinteren står en snømann med svart hatt og
+  skjerf på snøfonna nederst. Den blunker av og til, og skjerfet blafrer
+  i vinden. Den vises når Årstidsfigurer er slått på i innstillingene.
+
 ## 2.0.5 (2026-12-09)
 
 - **Spansk (på prøve):** appen finnes nå på spansk, med værordene slik

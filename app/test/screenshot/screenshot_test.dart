@@ -671,6 +671,12 @@ void main() {
       const Look(Cover.overcast, Fall.snow),
       12,
     ),
+    (
+      'Vinter, natt',
+      Season.winter,
+      const Look(Cover.clear, Fall.none, night: true),
+      22,
+    ),
   ];
 
   testWidgets('bild årstider', skip: dir == null, (tester) async {

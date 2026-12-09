@@ -232,13 +232,13 @@ class _Scene extends CustomPainter {
   void _snowGround(Canvas canvas, Size size, double t) {
     final h = size.height, w = size.width;
     final base = h - 62;
+    double crest(double x) =>
+        base -
+        14 * sin(x / w * 2 * pi * 1.5 + 0.6) -
+        7 * sin(x / w * 2 * pi * 3.3 + 1.7);
     final drift = Path()..moveTo(0, h);
     for (var x = 0.0; x <= w; x += 6) {
-      final y =
-          base -
-          14 * sin(x / w * 2 * pi * 1.5 + 0.6) -
-          7 * sin(x / w * 2 * pi * 3.3 + 1.7);
-      drift.lineTo(x, y);
+      drift.lineTo(x, crest(x));
     }
     drift
       ..lineTo(w, h)
@@ -287,6 +287,181 @@ class _Scene extends CustomPainter {
       canvas.drawLine(pos - Offset(arm, 0), pos + Offset(arm, 0), paint);
       canvas.drawLine(pos - Offset(0, arm), pos + Offset(0, arm), paint);
     }
+    final x = w - max(58.0, w * 0.15);
+    // Ritad i 1,2 gånger sin grundstorlek, skalad kring fötterna.
+    final foot = Offset(x, crest(x) + 4);
+    canvas.save();
+    canvas.translate(foot.dx, foot.dy);
+    canvas.scale(1.2);
+    canvas.translate(-foot.dx, -foot.dy);
+    _snowman(canvas, foot, t);
+    canvas.restore();
+  }
+
+  /// En snögubbe till höger på drivan: tre snöbollar, kolögon, morotsnäsa,
+  /// halsduk och svart hatt. Blinkar ibland och halsduken vickar i vinden.
+  /// I mörkt läge blåtonad som drivorna. [foot] är där den står.
+  void _snowman(Canvas canvas, Offset foot, double t) {
+    final dark = p.dark;
+    // Mörkt läge: färgerna dras mot drivornas skuggblå så att den inte lyser.
+    Color tone(Color c) =>
+        dark ? Color.lerp(c, const Color(0xFF5E6890), 0.4)! : c;
+    final snowTop = dark ? const Color(0xFFD3DCF3) : Colors.white;
+    final snowLow = dark ? const Color(0xFF9AA6CC) : const Color(0xFFD6E3F4);
+    final rim = (dark ? Colors.white : const Color(0xFF9DB8DC)).withValues(
+      alpha: dark ? 0.45 : 0.9,
+    );
+    final coal = tone(const Color(0xFF26262E));
+
+    // Skugga i snön där den står.
+    canvas.drawOval(
+      Rect.fromCenter(center: foot + const Offset(3, 1), width: 46, height: 9),
+      Paint()
+        ..color = const Color(0xFF7FA3D6).withValues(alpha: dark ? 0.2 : 0.3),
+    );
+
+    // Bollarna nerifrån; var och en sjunker in lite i den under.
+    const radii = [17.0, 12.5, 9.5];
+    final centers = <Offset>[];
+    var y = foot.dy;
+    for (final r in radii) {
+      final c = Offset(foot.dx, y - r);
+      centers.add(c);
+      y = c.dy - r * 0.55;
+    }
+    for (var i = 0; i < radii.length; i++) {
+      final c = centers[i], r = radii[i];
+      final ball = Rect.fromCircle(center: c, radius: r);
+      canvas.drawOval(
+        ball,
+        Paint()
+          ..shader = RadialGradient(
+            center: const Alignment(-0.45, -0.5),
+            radius: 1.1,
+            colors: [snowTop, snowLow],
+          ).createShader(ball),
+      );
+      canvas.drawOval(
+        ball,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4
+          ..color = rim,
+      );
+    }
+
+    final body = centers[1], head = centers[2];
+    final hr = radii[2];
+    final dot = Paint()..color = coal;
+
+    // Knappar av kol på mittenbollen.
+    for (final dy in [-4.5, 1.0, 6.5]) {
+      canvas.drawCircle(body + Offset(0, dy), 1.5, dot);
+    }
+
+    // Ögon: blinkar en kort stund ungefär var femte sekund (inte vid t = 0,
+    // så att en stillastående himmel har öppna ögon).
+    final blink = (t + 2) % 5.3 < 0.16;
+    for (final dx in [-3.4, 3.0]) {
+      final eye = head + Offset(dx, -2.2);
+      if (blink) {
+        canvas.drawLine(
+          eye - const Offset(1.6, 0),
+          eye + const Offset(1.6, 0),
+          Paint()
+            ..strokeWidth = 1.2
+            ..strokeCap = StrokeCap.round
+            ..color = coal,
+        );
+      } else {
+        canvas.drawCircle(eye, 1.4, dot);
+      }
+    }
+    // Leende av små kolbitar.
+    for (var k = 0; k < 5; k++) {
+      final a = pi * (0.25 + 0.125 * k);
+      canvas.drawCircle(
+        head + Offset(cos(a) * 4.2 - 0.4, 1.2 + sin(a) * 2.6),
+        0.75,
+        dot,
+      );
+    }
+    // Morotsnäsan pekar in mot skärmen.
+    final nose = head + const Offset(-0.6, 0.6);
+    canvas.drawPath(
+      Path()
+        ..moveTo(nose.dx, nose.dy - 1.6)
+        ..lineTo(nose.dx - 8, nose.dy + 0.8)
+        ..lineTo(nose.dx, nose.dy + 1.6)
+        ..close(),
+      Paint()..color = tone(const Color(0xFFF08A2C)),
+    );
+
+    // Halsduken: ett band runt halsen och en flik som vickar i vinden.
+    final scarf = tone(const Color(0xFFE5532D));
+    final scarfDark = tone(const Color(0xFFB83E22));
+    final neck = Offset(head.dx, head.dy + hr * 0.82);
+    final sway = sin(t * 1.6) * 0.16 + sin(t * 2.9 + 1) * 0.05;
+    canvas.save();
+    canvas.translate(neck.dx + 5.5, neck.dy + 1);
+    canvas.rotate(-0.12 + sway);
+    final tail = RRect.fromRectAndRadius(
+      const Rect.fromLTWH(-2.4, 0, 4.8, 13),
+      const Radius.circular(1.6),
+    );
+    canvas.drawRRect(tail, Paint()..color = scarfDark);
+    // Fransar längst ner.
+    for (final fx in [-1.6, 0.0, 1.6]) {
+      canvas.drawLine(
+        Offset(fx, 13),
+        Offset(fx, 15.2),
+        Paint()
+          ..strokeWidth = 0.9
+          ..strokeCap = StrokeCap.round
+          ..color = scarfDark,
+      );
+    }
+    canvas.restore();
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: neck, width: hr * 2.15, height: 5.2),
+        const Radius.circular(2.6),
+      ),
+      Paint()..color = scarf,
+    );
+    canvas.drawLine(
+      neck + Offset(-hr * 0.9, 0.4),
+      neck + Offset(hr * 0.9, 0.4),
+      Paint()
+        ..strokeWidth = 0.9
+        ..color = scarfDark.withValues(alpha: 0.7),
+    );
+
+    // Svart hatt, lite på sned.
+    final hat = tone(const Color(0xFF1C1C24));
+    canvas.save();
+    canvas.translate(head.dx + 0.8, head.dy - hr * 0.72);
+    canvas.rotate(0.1);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(-11, -1.6, 22, 3.4),
+        const Radius.circular(1.7),
+      ),
+      Paint()..color = hat,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(-7, -14, 14, 13),
+        const Radius.circular(1.6),
+      ),
+      Paint()..color = hat,
+    );
+    // Hattbandet.
+    canvas.drawRect(
+      const Rect.fromLTWH(-7, -4.6, 14, 2.6),
+      Paint()..color = scarfDark,
+    );
+    canvas.restore();
   }
 
   /// Små, gulliga fåglar sedda från sidan som flyger förbi då och då: en i

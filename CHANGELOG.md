@@ -1,5 +1,12 @@
 # Ändringar
 
+## Kommande
+
+- **Snögubbe på vintern:** på vintern står en snögubbe med svart hatt
+  och halsduk på snödrivan längst ner. Den blinkar ibland, och halsduken
+  fladdrar i vinden. Den syns när Årstidsfigurer är påslaget i
+  inställningarna.
+
 ## 2.0.5 (2026-12-09)
 
 - **Spanska (på prov):** appen finns nu på spanska, med väderorden som
