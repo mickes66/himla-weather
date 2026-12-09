@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'country.dart';
+import 'home_tiles.dart';
 import 'language.dart';
 import 'notify_settings.dart';
 import 'tips.dart';
@@ -29,6 +30,8 @@ class AppSettings {
     this.holidaysHere = true,
     this.holidayCountries = const {},
     this.themeDays = true,
+    this.tiles = HomeTile.values,
+    this.hiddenTiles = const {},
   });
 
   /// Himlen rör sig (moln, regn, stjärnor …); annars står den still.
@@ -61,6 +64,17 @@ class AppSettings {
   /// Temadagarna: alla hjärtans dag, våffeldagen, kanelbullens dag.
   final bool themeDays;
 
+  /// Startsidans rutor under Kommande dagar i vald ordning (alla, även de
+  /// dolda), och de som är dolda (Inställningar → Startsidan).
+  final List<HomeTile> tiles;
+  final Set<HomeTile> hiddenTiles;
+
+  /// Rutorna som visas, i vald ordning.
+  List<HomeTile> get shownTiles => [
+    for (final t in tiles)
+      if (!hiddenTiles.contains(t)) t,
+  ];
+
   /// Länderna vars högtider visas, där man är ([home]) först.
   Set<Country> calendarCountries(HomeCountry home) => {
     if (holidaysHere && home.country != null) home.country!,
@@ -82,6 +96,8 @@ class AppSettings {
     bool? holidaysHere,
     Set<Country>? holidayCountries,
     bool? themeDays,
+    List<HomeTile>? tiles,
+    Set<HomeTile>? hiddenTiles,
   }) => AppSettings(
     motion: motion ?? this.motion,
     figures: figures ?? this.figures,
@@ -94,6 +110,8 @@ class AppSettings {
     holidaysHere: holidaysHere ?? this.holidaysHere,
     holidayCountries: holidayCountries ?? this.holidayCountries,
     themeDays: themeDays ?? this.themeDays,
+    tiles: tiles ?? this.tiles,
+    hiddenTiles: hiddenTiles ?? this.hiddenTiles,
   );
 
   static Future<void> load() async {
@@ -125,6 +143,11 @@ class AppSettings {
             ?Country.values.asNameMap()[n],
         },
         themeDays: prefs.getBool('set.temadagar') ?? true,
+        tiles: tileOrder(prefs.getStringList('set.rutor')),
+        hiddenTiles: {
+          for (final n in prefs.getStringList('set.rutorDolda') ?? const [])
+            ?HomeTile.values.asNameMap()[n],
+        },
       );
     } catch (_) {
       // Standardvärdena.
@@ -162,6 +185,11 @@ class AppSettings {
         if (holidayCountries.contains(c)) c.name,
     ]);
     await prefs.setBool('set.temadagar', themeDays);
+    await prefs.setStringList('set.rutor', [for (final t in tiles) t.name]);
+    await prefs.setStringList('set.rutorDolda', [
+      for (final t in tiles)
+        if (hiddenTiles.contains(t)) t.name,
+    ]);
     if (language == null) {
       await prefs.remove('set.language');
     } else {

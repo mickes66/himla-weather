@@ -6,6 +6,12 @@
 
 ## Kommende
 
+- **Indret forsiden, som du vil:** under Indstillinger → Forsiden kan du
+  flytte felterne under De kommende dage (vind, UV, sol og måne, nedbør …)
+  og skjule dem, du ikke vil se. Et langt tryk på et felt bringer dig
+  derhen. Felterne ordner sig selv to og to, og vejrvarsler, regnradaren
+  og føret dukker som før op øverst, når der er brug for dem.
+
 - **Snemand om vinteren:** om vinteren står en snemand med sort hat og
   halstørklæde på snedriven nederst. Den blinker indimellem, og
   halstørklædet blafrer i vinden. Den vises, når Årstidsfigurer er slået

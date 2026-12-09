@@ -2605,4 +2605,33 @@ class AppLocalizationsNb extends AppLocalizations {
   String placeCentre(String city) {
     return '$city sentrum';
   }
+
+  @override
+  String get setHomeTiles => 'Forsiden';
+
+  @override
+  String get setHomeTilesHint => 'Rekkefølgen på rutene og hvilke som vises';
+
+  @override
+  String get homeTilesIntro =>
+      'Dra i håndtaket for å flytte en rute, og trykk på øyet for å vise eller skjule den. Rutene ordner seg selv to og to. Farevarsler, regnradaren og føret vises øverst når det trengs. Et langt trykk på en rute på forsiden tar deg hit.';
+
+  @override
+  String get homeTilesReset => 'Tilbakestill';
+
+  @override
+  String homeTilesShow(String tile) {
+    return 'Vis $tile';
+  }
+
+  @override
+  String homeTilesHide(String tile) {
+    return 'Skjul $tile';
+  }
+
+  @override
+  String get homeTilesHidden => 'Skjult';
+
+  @override
+  String get homeTilesPollenNote => 'Vises der det finnes pollenmålinger';
 }

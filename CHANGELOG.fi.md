@@ -8,6 +8,13 @@
 
 ## Tulossa
 
+- **Järjestä etusivu mieleiseksesi:** kohdassa Asetukset → Etusivu voit
+  siirtää Tulevat päivät -osion alla olevia ruutuja (tuuli, UV, aurinko ja
+  kuu, sade …) ja piilottaa ne, joita et halua nähdä. Pitkä painallus
+  ruudussa vie sinut sinne. Ruudut asettuvat itse kaksi rinnakkain, ja
+  säävaroitukset, sadetutka ja ajokeli näkyvät edelleen ylimpänä, kun
+  niitä tarvitaan.
+
 - **Lumiukko talvella:** talvella alareunan kinoksella seisoo lumiukko,
   jolla on musta hattu ja kaulaliina. Se räpäyttää silmiään silloin
   tällöin, ja kaulaliina lepattaa tuulessa. Se näkyy, kun Vuodenaikojen

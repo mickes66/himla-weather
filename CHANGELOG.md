@@ -2,6 +2,12 @@
 
 ## Kommande
 
+- **Ordna startsidan som du vill:** under Inställningar → Startsidan kan
+  du flytta rutorna under Kommande dagar (vind, UV, sol och måne,
+  nederbörd …) och dölja dem du inte vill se. Ett långt tryck på en ruta
+  tar dig dit. Rutorna ordnar sig själva två och två, och vädervarningar,
+  regnradarn och väglaget dyker som förut upp överst när de behövs.
+
 - **Snögubbe på vintern:** på vintern står en snögubbe med svart hatt
   och halsduk på snödrivan längst ner. Den blinkar ibland, och halsduken
   fladdrar i vinden. Den syns när Årstidsfigurer är påslaget i

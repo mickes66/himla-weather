@@ -3795,6 +3795,54 @@ abstract class AppLocalizations {
   /// In sv, this message translates to:
   /// **'{city} centrum'**
   String placeCentre(String city);
+
+  /// Inställningar: raden och sidan där startsidans rutor ordnas och döljs (appens egen startsida, inte telefonens hemskärm).
+  ///
+  /// In sv, this message translates to:
+  /// **'Startsidan'**
+  String get setHomeTiles;
+
+  /// Under raden Startsidan i Inställningar.
+  ///
+  /// In sv, this message translates to:
+  /// **'Ordningen på rutorna och vilka som visas'**
+  String get setHomeTilesHint;
+
+  /// Överst på sidan Startsidan: hur man flyttar och döljer rutorna.
+  ///
+  /// In sv, this message translates to:
+  /// **'Dra i greppet för att flytta en ruta och tryck på ögat för att visa eller dölja den. Rutorna ordnar sig själva två och två. Vädervarningar, regnradarn och väglaget visas överst när de behövs. Ett långt tryck på en ruta på startsidan tar dig hit.'**
+  String get homeTilesIntro;
+
+  /// Knappen som ger tillbaka standardordningen och visar alla rutor.
+  ///
+  /// In sv, this message translates to:
+  /// **'Återställ'**
+  String get homeTilesReset;
+
+  /// Skärmläsaren: ögat på en dold ruta.
+  ///
+  /// In sv, this message translates to:
+  /// **'Visa {tile}'**
+  String homeTilesShow(String tile);
+
+  /// Skärmläsaren: ögat på en ruta som visas.
+  ///
+  /// In sv, this message translates to:
+  /// **'Dölj {tile}'**
+  String homeTilesHide(String tile);
+
+  /// Under namnet på en dold ruta.
+  ///
+  /// In sv, this message translates to:
+  /// **'Dold'**
+  String get homeTilesHidden;
+
+  /// Under Pollen i listan: rutan finns bara där det mäts pollen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Visas där det finns pollenmätningar'**
+  String get homeTilesPollenNote;
 }
 
 class _AppLocalizationsDelegate

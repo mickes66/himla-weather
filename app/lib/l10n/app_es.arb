@@ -612,5 +612,13 @@
   "placeNorthWest": "{city} Noroeste",
   "placeSouthEast": "{city} Sureste",
   "placeSouthWest": "{city} Suroeste",
-  "placeCentre": "{city} Centro"
+  "placeCentre": "{city} Centro",
+  "setHomeTiles": "Pantalla principal",
+  "setHomeTilesHint": "El orden de los recuadros y cuáles se muestran",
+  "homeTilesIntro": "Arrastra el asa para mover un recuadro y toca el ojo para mostrarlo u ocultarlo. Los recuadros se colocan solos de dos en dos. Los avisos meteorológicos, el radar de lluvia y el estado de la carretera aparecen arriba cuando hacen falta. Una pulsación larga en un recuadro de la pantalla principal te trae aquí.",
+  "homeTilesReset": "Restablecer",
+  "homeTilesShow": "Mostrar {tile}",
+  "homeTilesHide": "Ocultar {tile}",
+  "homeTilesHidden": "Oculto",
+  "homeTilesPollenNote": "Se muestra donde hay mediciones de polen"
 }

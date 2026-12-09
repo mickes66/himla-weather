@@ -3,11 +3,13 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../data/blend.dart';
 import '../app_name.dart';
 import '../data/app_settings.dart';
 import '../data/highlights.dart';
+import '../data/home_tiles.dart';
 import '../data/moon.dart';
 import '../data/nowcast.dart';
 import '../data/pollen.dart';
@@ -19,6 +21,7 @@ import '../data/sun.dart';
 import 'days.dart';
 import 'details.dart';
 import 'feedback_page.dart';
+import 'home_tiles_page.dart';
 import 'play_test.dart';
 import 'horizon.dart';
 import 'icons.dart';
@@ -926,6 +929,7 @@ Widget _bentoLayout(
           ),
         );
   Widget fill(Widget w) => stacked ? w : Expanded(child: w);
+  Widget tile(HomeTile t) => _homeTile(v, p, t);
   // Vädret nu, timmarna, kommande dagar, sedan resten.
   return ListView(
     // Alla rutor byggs och ritas direkt (de är få): annars ritades varje
@@ -1030,93 +1034,106 @@ Widget _bentoLayout(
       ],
       gap,
       _tile(p, const Color(0xFFE2DBFF), _daysList(v, p)),
-      gap,
-      // Vinden (mindre ratt) och UV-index under varandra bredvid den höga
-      // rutan Sol och måne.
-      pair(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Vinden fyller ut höjden bredvid Sol och måne; under varandra
-            // finns ingen höjd att fylla.
-            fill(
-              HourlyTap(
-                Hourly.wind,
-                v.next24,
-                p,
-                child: _tile(
-                  p,
-                  const Color(0xFFCDE8FF),
-                  WindDial(v.h0, p, compact: true),
-                ),
-              ),
-            ),
-            gap,
-            HourlyTap(
-              Hourly.uv,
-              v.next24,
-              p,
-              uv: v.pollen?.uv ?? const {},
-              child: _tile(
-                p,
-                const Color(0xFFFFE7A8),
-                UvBlock(v.pollen, v.now, p),
-              ),
-            ),
-          ],
-        ),
-        _tile(
-          p,
-          const Color(0xFFFFD9B0),
-          SunArc(v.sunNow, v.now, p, lat: v.forecast.lat, lon: v.forecast.lon),
-        ),
-      ),
-      gap,
-      pair(
-        HourlyTap(
-          Hourly.rain,
-          v.next24,
-          p,
-          child: _tile(p, const Color(0xFFD6CCFF), InfoBlock.rain(v.next24, p)),
-        ),
-        _tile(p, const Color(0xFFC9F0DD), InfoBlock.models(v.h0, p)),
-      ),
-      gap,
-      pair(
-        HourlyTap(
-          Hourly.humidity,
-          v.next24,
-          p,
-          child: _tile(p, const Color(0xFFCFEFFA), InfoBlock.humidity(v.h0, p)),
-        ),
-        HourlyTap(
-          Hourly.feelsLike,
-          v.next24,
-          p,
-          child: _tile(
-            p,
-            const Color(0xFFFFD6D6),
-            InfoBlock.feelsLike(v.h0, p),
-          ),
-        ),
-      ),
-      if (pollenCovers(v.forecast.lat, v.forecast.lon)) ...[
+      // Rutorna som går att flytta och dölja (Inställningar → Startsidan),
+      // i vald ordning; pollen bara där det finns mätningar.
+      for (final row in tileRows([
+        for (final t in AppSettings.current.shownTiles)
+          if (t != HomeTile.pollen ||
+              pollenCovers(v.forecast.lat, v.forecast.lon))
+            t,
+      ])) ...[
         gap,
-        PollenTap(
-          v.pollen,
-          v.now,
-          p,
-          child: _tile(
-            p,
-            const Color(0xFFFFF0A8),
-            PollenBlock(v.pollen, v.now, p),
-          ),
-        ),
+        switch (row) {
+          PairRow(:final a, :final b) => pair(tile(a), tile(b)),
+          WideRow(:final tile) => _homeTile(v, p, tile, wide: true),
+          SunRow(:final sun, :final beside, :final sunFirst) => () {
+            // Den första lilla fyller ut höjden bredvid Sol och måne; under
+            // varandra finns ingen höjd att fylla.
+            final column = Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                fill(tile(beside.first)),
+                for (final t in beside.skip(1)) ...[gap, tile(t)],
+              ],
+            );
+            return sunFirst ? pair(tile(sun), column) : pair(column, tile(sun));
+          }(),
+        },
       ],
       // Om appen sist, som en egen ruta.
       gap,
       _tile(p, const Color(0xFFE4E8F0), AboutFooter(p)),
     ],
+  );
+}
+
+/// En av rutorna som går att flytta och dölja. Ett långt tryck öppnar
+/// Inställningar → Startsidan. [wide]: ensam över hela bredden.
+Widget _homeTile(ScreenData v, Palette p, HomeTile t, {bool wide = false}) {
+  final child = switch (t) {
+    HomeTile.wind => HourlyTap(
+      Hourly.wind,
+      v.next24,
+      p,
+      child: _tile(
+        p,
+        const Color(0xFFCDE8FF),
+        WindDial(v.h0, p, compact: !wide),
+      ),
+    ),
+    HomeTile.uv => HourlyTap(
+      Hourly.uv,
+      v.next24,
+      p,
+      uv: v.pollen?.uv ?? const {},
+      child: _tile(p, const Color(0xFFFFE7A8), UvBlock(v.pollen, v.now, p)),
+    ),
+    HomeTile.sun => _tile(
+      p,
+      const Color(0xFFFFD9B0),
+      SunArc(v.sunNow, v.now, p, lat: v.forecast.lat, lon: v.forecast.lon),
+    ),
+    HomeTile.rain => HourlyTap(
+      Hourly.rain,
+      v.next24,
+      p,
+      child: _tile(p, const Color(0xFFD6CCFF), InfoBlock.rain(v.next24, p)),
+    ),
+    HomeTile.models => _tile(
+      p,
+      const Color(0xFFC9F0DD),
+      InfoBlock.models(v.h0, p),
+    ),
+    HomeTile.humidity => HourlyTap(
+      Hourly.humidity,
+      v.next24,
+      p,
+      child: _tile(p, const Color(0xFFCFEFFA), InfoBlock.humidity(v.h0, p)),
+    ),
+    HomeTile.feelsLike => HourlyTap(
+      Hourly.feelsLike,
+      v.next24,
+      p,
+      child: _tile(p, const Color(0xFFFFD6D6), InfoBlock.feelsLike(v.h0, p)),
+    ),
+    HomeTile.pollen => PollenTap(
+      v.pollen,
+      v.now,
+      p,
+      child: _tile(p, const Color(0xFFFFF0A8), PollenBlock(v.pollen, v.now, p)),
+    ),
+  };
+  return Builder(
+    builder: (context) => GestureDetector(
+      onLongPress: () {
+        HapticFeedback.mediumImpact();
+        Navigator.push(
+          context,
+          MaterialPageRoute<void>(builder: (_) => HomeTilesPage(sky: v.sky)),
+        );
+      },
+      child: child,
+    ),
   );
 }
 

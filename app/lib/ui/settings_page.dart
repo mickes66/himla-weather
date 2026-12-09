@@ -5,6 +5,7 @@ import '../data/app_settings.dart';
 import '../data/country.dart';
 import '../data/follow.dart';
 import '../data/tips.dart';
+import 'home_tiles_page.dart';
 import 'look.dart';
 import 'settings_kit.dart';
 import '../data/language.dart';
@@ -280,6 +281,21 @@ class _SettingsPageState extends State<SettingsPage>
               (v) => app.copyWith(themeDays: v).save(),
             ),
           heading(tr.setLookHeading),
+          ListTile(
+            contentPadding: const EdgeInsets.only(left: 16, right: 24),
+            title: Text(tr.setHomeTiles, style: style(17, FontWeight.w800)),
+            subtitle: Text(
+              tr.setHomeTilesHint,
+              style: style(14, FontWeight.w600, soft: true),
+            ),
+            trailing: Icon(Icons.chevron_right_rounded, color: p.inkSoft),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => HomeTilesPage(sky: widget.sky),
+              ),
+            ),
+          ),
           k.choice(
             tr.setTheme,
             switch (app.appearance) {

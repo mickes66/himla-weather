@@ -2606,4 +2606,33 @@ class AppLocalizationsDa extends AppLocalizations {
   String placeCentre(String city) {
     return '$city centrum';
   }
+
+  @override
+  String get setHomeTiles => 'Forsiden';
+
+  @override
+  String get setHomeTilesHint => 'Rækkefølgen på felterne, og hvilke der vises';
+
+  @override
+  String get homeTilesIntro =>
+      'Træk i håndtaget for at flytte et felt, og tryk på øjet for at vise eller skjule det. Felterne ordner sig selv to og to. Vejrvarsler, regnradaren og føret vises øverst, når der er brug for dem. Et langt tryk på et felt på forsiden bringer dig hertil.';
+
+  @override
+  String get homeTilesReset => 'Nulstil';
+
+  @override
+  String homeTilesShow(String tile) {
+    return 'Vis $tile';
+  }
+
+  @override
+  String homeTilesHide(String tile) {
+    return 'Skjul $tile';
+  }
+
+  @override
+  String get homeTilesHidden => 'Skjult';
+
+  @override
+  String get homeTilesPollenNote => 'Vises, hvor der er pollenmålinger';
 }

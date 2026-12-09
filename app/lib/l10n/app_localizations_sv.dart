@@ -2599,4 +2599,33 @@ class AppLocalizationsSv extends AppLocalizations {
   String placeCentre(String city) {
     return '$city centrum';
   }
+
+  @override
+  String get setHomeTiles => 'Startsidan';
+
+  @override
+  String get setHomeTilesHint => 'Ordningen på rutorna och vilka som visas';
+
+  @override
+  String get homeTilesIntro =>
+      'Dra i greppet för att flytta en ruta och tryck på ögat för att visa eller dölja den. Rutorna ordnar sig själva två och två. Vädervarningar, regnradarn och väglaget visas överst när de behövs. Ett långt tryck på en ruta på startsidan tar dig hit.';
+
+  @override
+  String get homeTilesReset => 'Återställ';
+
+  @override
+  String homeTilesShow(String tile) {
+    return 'Visa $tile';
+  }
+
+  @override
+  String homeTilesHide(String tile) {
+    return 'Dölj $tile';
+  }
+
+  @override
+  String get homeTilesHidden => 'Dold';
+
+  @override
+  String get homeTilesPollenNote => 'Visas där det finns pollenmätningar';
 }

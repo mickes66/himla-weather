@@ -612,5 +612,13 @@
   "placeNorthWest": "Northwest {city}",
   "placeSouthEast": "Southeast {city}",
   "placeSouthWest": "Southwest {city}",
-  "placeCentre": "Central {city}"
+  "placeCentre": "Central {city}",
+  "setHomeTiles": "Main screen",
+  "setHomeTilesHint": "The order of the tiles and which ones are shown",
+  "homeTilesIntro": "Drag the handle to move a tile, and tap the eye to show or hide it. The tiles arrange themselves two by two. Weather warnings, rain radar and road conditions appear at the top when needed. A long press on a tile on the main screen brings you here.",
+  "homeTilesReset": "Reset",
+  "homeTilesShow": "Show {tile}",
+  "homeTilesHide": "Hide {tile}",
+  "homeTilesHidden": "Hidden",
+  "homeTilesPollenNote": "Shown where there are pollen measurements"
 }

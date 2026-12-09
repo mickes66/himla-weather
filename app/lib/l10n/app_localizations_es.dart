@@ -2624,4 +2624,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String placeCentre(String city) {
     return '$city Centro';
   }
+
+  @override
+  String get setHomeTiles => 'Pantalla principal';
+
+  @override
+  String get setHomeTilesHint =>
+      'El orden de los recuadros y cuáles se muestran';
+
+  @override
+  String get homeTilesIntro =>
+      'Arrastra el asa para mover un recuadro y toca el ojo para mostrarlo u ocultarlo. Los recuadros se colocan solos de dos en dos. Los avisos meteorológicos, el radar de lluvia y el estado de la carretera aparecen arriba cuando hacen falta. Una pulsación larga en un recuadro de la pantalla principal te trae aquí.';
+
+  @override
+  String get homeTilesReset => 'Restablecer';
+
+  @override
+  String homeTilesShow(String tile) {
+    return 'Mostrar $tile';
+  }
+
+  @override
+  String homeTilesHide(String tile) {
+    return 'Ocultar $tile';
+  }
+
+  @override
+  String get homeTilesHidden => 'Oculto';
+
+  @override
+  String get homeTilesPollenNote => 'Se muestra donde hay mediciones de polen';
 }

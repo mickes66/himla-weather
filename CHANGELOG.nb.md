@@ -6,6 +6,12 @@
 
 ## Kommende
 
+- **Ordne forsiden slik du vil:** under Innstillinger → Forsiden kan du
+  flytte rutene under Kommende dager (vind, UV, sol og måne, nedbør …) og
+  skjule dem du ikke vil se. Et langt trykk på en rute tar deg dit. Rutene
+  ordner seg selv to og to, og farevarsler, regnradaren og føret dukker
+  som før opp øverst når det trengs.
+
 - **Snømann om vinteren:** om vinteren står en snømann med svart hatt og
   skjerf på snøfonna nederst. Den blunker av og til, og skjerfet blafrer
   i vinden. Den vises når Årstidsfigurer er slått på i innstillingene.

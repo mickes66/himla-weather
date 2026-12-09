@@ -39,6 +39,8 @@ import 'package:vader/ui/tips_tile.dart';
 import 'package:vader/ui/places_page.dart';
 import 'package:vader/ui/notifications_page.dart';
 import 'package:vader/ui/settings_page.dart';
+import 'package:vader/ui/home_tiles_page.dart';
+import 'package:vader/data/home_tiles.dart';
 
 import 'package:vader/ui/sky_scene.dart';
 
@@ -1196,7 +1198,7 @@ void main() {
   // Android. Skalas till varje täthet med magick efteråt.
   // Inställningarna med låtsade värden från Android-sidan.
   for (final (page, name, dark) in [
-    for (final page in ['installningar', 'notiser'])
+    for (final page in ['installningar', 'notiser', 'startsidan'])
       for (final (name, dark) in [('ljus', false), ('mork', true)])
         (page, name, dark),
   ]) {
@@ -1226,6 +1228,14 @@ void main() {
       tester.view.physicalSize = const Size(412 * 3, 1640 * 3);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
+      // Startsidans rutor: en dold, så att det syns hur en dold ruta ser ut.
+      if (page == 'startsidan') {
+        final before = AppSettings.current;
+        AppSettings.notifier.value = before.copyWith(
+          hiddenTiles: {HomeTile.models},
+        );
+        addTearDown(() => AppSettings.notifier.value = before);
+      }
       final key = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(
@@ -1233,21 +1243,29 @@ void main() {
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: ThemeData(fontFamily: 'Nunito'),
-            home: page == 'notiser'
-                ? NotificationsPage(
-                    sky: Palette(
-                      skyTop: Colors.black,
-                      skyBottom: Colors.black,
-                      dark: dark,
-                    ),
-                  )
-                : SettingsPage(
-                    sky: Palette(
-                      skyTop: Colors.black,
-                      skyBottom: Colors.black,
-                      dark: dark,
-                    ),
-                  ),
+            home: switch (page) {
+              'notiser' => NotificationsPage(
+                sky: Palette(
+                  skyTop: Colors.black,
+                  skyBottom: Colors.black,
+                  dark: dark,
+                ),
+              ),
+              'startsidan' => HomeTilesPage(
+                sky: Palette(
+                  skyTop: Colors.black,
+                  skyBottom: Colors.black,
+                  dark: dark,
+                ),
+              ),
+              _ => SettingsPage(
+                sky: Palette(
+                  skyTop: Colors.black,
+                  skyBottom: Colors.black,
+                  dark: dark,
+                ),
+              ),
+            },
           ),
         ),
       );

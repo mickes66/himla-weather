@@ -8,6 +8,7 @@ import 'package:vader/data/pollen.dart';
 import 'package:vader/data/repository.dart';
 import 'package:vader/l10n/app_localizations.dart';
 import 'package:vader/ui/home_page.dart';
+import 'package:vader/ui/home_tiles_page.dart';
 import 'package:vader/ui/layouts.dart';
 import 'package:vader/ui/look.dart';
 import 'package:vader/ui/notifications_page.dart';
@@ -58,6 +59,7 @@ void main() {
     ('inställningar', const SettingsPage(sky: sky)),
     ('notiser', const NotificationsPage(sky: sky)),
     ('platser', const PlacesPage(sky: sky)),
+    ('startsidans rutor', const HomeTilesPage(sky: sky)),
   ]) {
     testWidgets('$name: stora nog att trycka på', (tester) async {
       final handle = tester.ensureSemantics();

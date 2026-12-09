@@ -612,5 +612,13 @@
   "placeNorthWest": "Luoteis-{city}",
   "placeSouthEast": "Kaakkois-{city}",
   "placeSouthWest": "Lounais-{city}",
-  "placeCentre": "{city}, keskusta"
+  "placeCentre": "{city}, keskusta",
+  "setHomeTiles": "Etusivu",
+  "setHomeTilesHint": "Ruutujen järjestys ja mitkä niistä näytetään",
+  "homeTilesIntro": "Siirrä ruutua vetämällä kahvasta, ja näytä tai piilota se napauttamalla silmää. Ruudut asettuvat itse kaksi rinnakkain. Säävaroitukset, sadetutka ja ajokeli näkyvät ylimpänä, kun niitä tarvitaan. Pitkä painallus etusivun ruudussa tuo sinut tänne.",
+  "homeTilesReset": "Palauta",
+  "homeTilesShow": "Näytä: {tile}",
+  "homeTilesHide": "Piilota: {tile}",
+  "homeTilesHidden": "Piilotettu",
+  "homeTilesPollenNote": "Näkyy siellä, missä siitepölyä mitataan"
 }

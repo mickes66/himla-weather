@@ -612,5 +612,13 @@
   "placeNorthWest": "{city} nordvest",
   "placeSouthEast": "{city} sørøst",
   "placeSouthWest": "{city} sørvest",
-  "placeCentre": "{city} sentrum"
+  "placeCentre": "{city} sentrum",
+  "setHomeTiles": "Forsiden",
+  "setHomeTilesHint": "Rekkefølgen på rutene og hvilke som vises",
+  "homeTilesIntro": "Dra i håndtaket for å flytte en rute, og trykk på øyet for å vise eller skjule den. Rutene ordner seg selv to og to. Farevarsler, regnradaren og føret vises øverst når det trengs. Et langt trykk på en rute på forsiden tar deg hit.",
+  "homeTilesReset": "Tilbakestill",
+  "homeTilesShow": "Vis {tile}",
+  "homeTilesHide": "Skjul {tile}",
+  "homeTilesHidden": "Skjult",
+  "homeTilesPollenNote": "Vises der det finnes pollenmålinger"
 }

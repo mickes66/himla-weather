@@ -2617,4 +2617,33 @@ class AppLocalizationsFi extends AppLocalizations {
   String placeCentre(String city) {
     return '$city, keskusta';
   }
+
+  @override
+  String get setHomeTiles => 'Etusivu';
+
+  @override
+  String get setHomeTilesHint => 'Ruutujen järjestys ja mitkä niistä näytetään';
+
+  @override
+  String get homeTilesIntro =>
+      'Siirrä ruutua vetämällä kahvasta, ja näytä tai piilota se napauttamalla silmää. Ruudut asettuvat itse kaksi rinnakkain. Säävaroitukset, sadetutka ja ajokeli näkyvät ylimpänä, kun niitä tarvitaan. Pitkä painallus etusivun ruudussa tuo sinut tänne.';
+
+  @override
+  String get homeTilesReset => 'Palauta';
+
+  @override
+  String homeTilesShow(String tile) {
+    return 'Näytä: $tile';
+  }
+
+  @override
+  String homeTilesHide(String tile) {
+    return 'Piilota: $tile';
+  }
+
+  @override
+  String get homeTilesHidden => 'Piilotettu';
+
+  @override
+  String get homeTilesPollenNote => 'Näkyy siellä, missä siitepölyä mitataan';
 }

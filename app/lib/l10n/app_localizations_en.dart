@@ -2614,4 +2614,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String placeCentre(String city) {
     return 'Central $city';
   }
+
+  @override
+  String get setHomeTiles => 'Main screen';
+
+  @override
+  String get setHomeTilesHint =>
+      'The order of the tiles and which ones are shown';
+
+  @override
+  String get homeTilesIntro =>
+      'Drag the handle to move a tile, and tap the eye to show or hide it. The tiles arrange themselves two by two. Weather warnings, rain radar and road conditions appear at the top when needed. A long press on a tile on the main screen brings you here.';
+
+  @override
+  String get homeTilesReset => 'Reset';
+
+  @override
+  String homeTilesShow(String tile) {
+    return 'Show $tile';
+  }
+
+  @override
+  String homeTilesHide(String tile) {
+    return 'Hide $tile';
+  }
+
+  @override
+  String get homeTilesHidden => 'Hidden';
+
+  @override
+  String get homeTilesPollenNote => 'Shown where there are pollen measurements';
 }

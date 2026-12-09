@@ -612,5 +612,13 @@
   "placeNorthWest": "{city} nordvest",
   "placeSouthEast": "{city} sydøst",
   "placeSouthWest": "{city} sydvest",
-  "placeCentre": "{city} centrum"
+  "placeCentre": "{city} centrum",
+  "setHomeTiles": "Forsiden",
+  "setHomeTilesHint": "Rækkefølgen på felterne, og hvilke der vises",
+  "homeTilesIntro": "Træk i håndtaget for at flytte et felt, og tryk på øjet for at vise eller skjule det. Felterne ordner sig selv to og to. Vejrvarsler, regnradaren og føret vises øverst, når der er brug for dem. Et langt tryk på et felt på forsiden bringer dig hertil.",
+  "homeTilesReset": "Nulstil",
+  "homeTilesShow": "Vis {tile}",
+  "homeTilesHide": "Skjul {tile}",
+  "homeTilesHidden": "Skjult",
+  "homeTilesPollenNote": "Vises, hvor der er pollenmålinger"
 }

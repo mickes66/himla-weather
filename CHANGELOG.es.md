@@ -7,6 +7,14 @@
 
 ## Próximamente
 
+- **Ordena la pantalla principal a tu gusto:** en Ajustes → Pantalla
+  principal puedes mover los recuadros que hay debajo de Próximos días
+  (viento, UV, sol y luna, precipitación …) y ocultar los que no quieras
+  ver. Una pulsación larga en un recuadro te lleva allí. Los recuadros se
+  colocan solos de dos en dos, y los avisos meteorológicos, el radar de
+  lluvia y el estado de la carretera siguen apareciendo arriba cuando
+  hacen falta.
+
 - **Un muñeco de nieve en invierno:** en invierno, un muñeco de nieve
   con sombrero negro y bufanda está sobre la nieve, abajo del todo. De
   vez en cuando parpadea, y la bufanda ondea al viento. Aparece cuando

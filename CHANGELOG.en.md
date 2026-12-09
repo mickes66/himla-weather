@@ -7,6 +7,13 @@
 
 ## Upcoming
 
+- **Arrange the main screen your way:** under Settings → Main screen
+  you can move the tiles below Coming days (wind, UV, sun and moon,
+  precipitation …) and hide the ones you don't want to see. A long press
+  on a tile takes you there. The tiles arrange themselves two by two, and
+  weather warnings, rain radar and road conditions still appear at the
+  top when needed.
+
 - **A snowman in winter:** in winter a snowman with a black hat and a
   scarf stands on the snowdrift at the bottom. Now and then it blinks,
   and its scarf flutters in the wind. It shows when Seasonal figures is
