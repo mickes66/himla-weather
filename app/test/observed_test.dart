@@ -216,5 +216,20 @@ void main() {
     );
     expect(parseSatellite('{"time":"2026-11-25T14:00:00Z"}'), isNull);
     expect(parseSatellite('inte json'), isNull);
+    // Workerns svar utanför satellitens bild.
+    expect(
+      parseSatellite('{"time":null,"temp":null,"tempNorth":null}'),
+      isNull,
+    );
+  });
+
+  test('satelliten: frågas bara där den ser marken', () {
+    expect(satelliteCovers(59.37, 16.51), isTrue); // Eskilstuna
+    expect(satelliteCovers(71.17, 25.78), isTrue); // Nordkap
+    expect(satelliteCovers(78.22, 15.65), isTrue); // Longyearbyen
+    expect(satelliteCovers(40.42, -3.7), isTrue); // Madrid
+    expect(satelliteCovers(37.42, -122.08), isFalse); // Kalifornien
+    expect(satelliteCovers(41.88, -87.63), isFalse); // Chicago
+    expect(satelliteCovers(-6.21, 106.85), isFalse); // Jakarta
   });
 }

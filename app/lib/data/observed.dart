@@ -328,9 +328,16 @@ SatTop? parseSatellite(String raw) {
   }
 }
 
+/// Ser satelliten platsen? MTG står över 0° N, 0° O och ser jorden ut till
+/// ~81°; bortom 80° (Amerika, Ostasien) finns ingen bild att fråga om.
+/// Samma gräns som Workern (satCovers i worker/src/satellite.js).
+bool satelliteCovers(double lat, double lon) =>
+    cos(lat * pi / 180) * cos(lon * pi / 180) >= cos(80 * pi / 180);
+
 /// Satellitens värmebild för platsen via Workern (som avrundar vidare till
 /// en ruta på ~1 mil innan EUMETSAT frågas), eller null.
 Future<SatTop?> fetchSatellite(double lat, double lon) async {
+  if (!satelliteCovers(lat, lon)) return null;
   try {
     final response = await http
         .get(

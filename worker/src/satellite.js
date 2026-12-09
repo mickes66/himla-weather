@@ -29,6 +29,18 @@ export const SAT_GRID = 0.1;
  * om rutan, och appen tar den kallaste. */
 export const SAT_NORTH = 0.13;
 
+/** Hur långt bort satelliten ser (grader från punkten under den). MTG står
+ * över 0° N, 0° O och ser jorden ut till ~81°; där bortom (Amerika,
+ * Ostasien, Australien) finns ingen bild. Norden ligger innanför, Svalbard
+ * på ~79°. Samma gräns i appen: satelliteCovers i observed.dart. */
+export const SAT_REACH = 80;
+
+/** Ser satelliten platsen? (cos av vinkeln från punkten under den) */
+export function satCovers(lat, lon) {
+  const rad = Math.PI / 180;
+  return Math.cos(lat * rad) * Math.cos(lon * rad) >= Math.cos(SAT_REACH * rad);
+}
+
 /** Timbilden finns i kartjänsten ungefär en halvtimme efter. */
 export const SAT_DELAY_MS = 40 * 60 * 1000;
 

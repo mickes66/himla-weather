@@ -33,7 +33,7 @@
  * Workers delar IP med många andra, så det blev 429.)
  */
 
-import { grayToC, parseGray, SAT_DELAY_MS, SAT_NORTH, satCell, satHour, satUrl } from "./satellite.js";
+import { grayToC, parseGray, SAT_DELAY_MS, SAT_NORTH, satCell, satCovers, satHour, satUrl } from "./satellite.js";
 import {
   addDwdEnglish,
   DWD_EN_URL,
@@ -302,12 +302,20 @@ async function clouds(url, env, ctx, net, cache) {
  * timbilden (finns den inte än: timmen före). Svaret:
  * {"time" (UTC, ISO), "temp", "tempNorth" (°C, null om punkten saknas)},
  * sparat tills nästa timbild bör finnas. 502 om ingen bild svarar (appen
- * räknar då molnen som förut).
+ * räknar då molnen som förut). Utanför satellitens bild (satCovers) direkt
+ * {"time": null, ...} utan fråga till EUMETSAT.
  */
 async function satellite(url, ctx, net, cache) {
   const [lat0, lon0] = position(url);
   const lat = satCell(lat0);
   const lon = satCell(lon0);
+  // Utanför satellitens bild: svara direkt utan att fråga EUMETSAT. Äldre
+  // appar frågar överallt; time null läser de som "ingen bild".
+  if (!satCovers(lat, lon)) {
+    return new Response(JSON.stringify({ time: null, temp: null, tempNorth: null }), {
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+    });
+  }
   const key = new Request(`${url.origin}/cache/satellite/${lat}/${lon}`);
   const hit = await cache.match(key);
   if (hit) return hit;

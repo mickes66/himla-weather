@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { coarse, handle, USER_AGENT } from "../src/handler.js";
+import { satCovers } from "../src/satellite.js";
 
 /** Cache i minnet som Cloudflares (match/put på URL, max-age räknas). */
 function memoryCache() {
@@ -330,6 +331,28 @@ test("satellite: timbilden inte ute än → timmen före; ingen bild → 502", a
   } finally {
     Date.now = real;
   }
+});
+
+test("satellite: utanför satellitens bild svarar direkt utan EUMETSAT", async () => {
+  const { calls, net } = upstream(() => json({ features: [{ properties: { GRAY_INDEX: 70 } }] }));
+  // Kalifornien (Googles testtelefoner i Play) och Jakarta: ingen bild där.
+  for (const q of ["lat=37.42&lon=-122.08", "lat=-6.21&lon=106.85"]) {
+    const r = await call(`/v1/satellite?${q}`, { net, cache: memoryCache() });
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), { time: null, temp: null, tempNorth: null });
+  }
+  assert.equal(calls.length, 0);
+});
+
+test("satCovers: Norden och Svalbard med, Amerika och Ostasien utanför", () => {
+  assert.ok(satCovers(59.37, 16.51)); // Eskilstuna
+  assert.ok(satCovers(71.17, 25.78)); // Nordkap
+  assert.ok(satCovers(78.22, 15.65)); // Longyearbyen
+  assert.ok(satCovers(64.15, -21.94)); // Reykjavik
+  assert.ok(satCovers(40.42, -3.7)); // Madrid
+  assert.ok(!satCovers(37.42, -122.08)); // Kalifornien
+  assert.ok(!satCovers(41.88, -87.63)); // Chicago (New York syns på sned, ~78°)
+  assert.ok(!satCovers(-6.21, 106.85)); // Jakarta
 });
 
 function text200(body) {
