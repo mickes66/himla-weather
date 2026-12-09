@@ -13,7 +13,7 @@ Gratis og open source. Ingen reklamer, ingen konto, ingen sporing.
 • Hverdagstips, når de passer: vinterdæk og sommerdæk, frost, nordlys, svampevejr
 • Dagens ekstra: højtider, fuldmåne, meteorsværme, formørkelser og årets første frost
 • Din position, gemte steder og søgning, hver i sin egen tidszone
-• Svensk, engelsk, norsk, dansk og finsk
+• Svensk, engelsk, norsk, dansk, finsk og spansk
 
 Privatliv: din position afrundes til omkring en kilometer, før den forlader telefonen. Kræver ikke Google Play-tjenester.
 

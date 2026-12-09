@@ -13,7 +13,7 @@ Free and open source. No ads, no account, no tracking.
 • Everyday tips when they fit: winter and summer tyres, frost, northern lights, mushroom weather
 • Today's extras: holidays, full moon, meteor showers, eclipses and the year's first frost
 • Your location, saved places and search, each in its own time zone
-• Swedish, English, Norwegian, Danish and Finnish
+• Swedish, English, Norwegian, Danish, Finnish and Spanish
 
 Privacy: your location is rounded to about 1 km before it leaves the phone. No Google Play services needed.
 

@@ -13,7 +13,7 @@ Ilmainen ja avoimen lähdekoodin sovellus. Ei mainoksia, ei tiliä, ei seurantaa
 • Arjen vinkit silloin, kun niistä on hyötyä: talvi- ja kesärenkaat, halla, revontulet, sienisää
 • Päivän erikoiset: juhlapäivät, täysikuu, tähdenlennot, pimennykset ja vuoden ensimmäinen halla
 • Sijaintisi, tallennetut paikat ja haku, kukin omalla aikavyöhykkeellään
-• Ruotsi, englanti, norja, tanska ja suomi
+• Ruotsi, englanti, norja, tanska, suomi ja espanja
 
 Yksityisyys: sijaintisi pyöristetään noin kilometrin tarkkuuteen ennen kuin se lähtee puhelimesta. Google Play -palveluja ei tarvita.
 

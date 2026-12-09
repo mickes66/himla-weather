@@ -13,7 +13,7 @@ Gratis och öppen källkod. Ingen reklam, inget konto, ingen spårning.
 • Vardagstips när de passar: vinter- och sommardäck, frost, norrsken, svampväder
 • Dagens extra: högtider, fullmåne, meteorskurar, förmörkelser och årets första frost
 • Där du är, sparade platser och sök, var och en i sin egen tidszon
-• Svenska, engelska, norska, danska och finska
+• Svenska, engelska, norska, danska, finska och spanska
 
 Integritet: din plats avrundas till ungefär 1 km innan den lämnar telefonen. Inga Google Play-tjänster behövs.
 
