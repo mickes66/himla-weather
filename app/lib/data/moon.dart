@@ -291,3 +291,42 @@ DateTime sunEventTime(int year, SunEvent e) {
   }
   return PlaceTime.of(lo);
 }
+
+/// Månens fyra huvudfaser mellan [from] och [to] (platsens tid): nymåne,
+/// första kvarteret, fullmåne och sista kvarteret som åttondelar (0, 2, 4,
+/// 6 som moonPhaseIndex) med ögonblicket, på någon minut när. Månen står då
+/// 0°, 90°, 180° eller 270° från solen; var sjätte timme räcker för att se
+/// vilken fjärdedel den är i (den går ~3° på sex timmar).
+List<({int index, DateTime at})> moonQuarters(DateTime from, DateTime to) {
+  final out = <({int index, DateTime at})>[];
+  // Riktiga ögonblick (UTC) inuti; platsens klocka bara i svaret.
+  final start = PlaceTime.instant(from).toUtc();
+  final end = PlaceTime.instant(to).toUtc();
+  int quarter(DateTime t) => (_elongation(t) / 90).floor() % 4;
+  var t0 = start;
+  var q0 = quarter(t0);
+  while (t0.isBefore(end)) {
+    final t1 = t0.add(const Duration(hours: 6));
+    final q1 = quarter(t1);
+    if (q1 != q0) {
+      final target = q1 * 90.0;
+      double off(DateTime t) => ((_elongation(t) - target + 540) % 360) - 180;
+      var lo = t0, hi = t1;
+      while (hi.difference(lo).inMinutes > 1) {
+        final mid = lo.add(hi.difference(lo) ~/ 2);
+        if (off(mid) < 0) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      final at = lo.add(hi.difference(lo) ~/ 2);
+      if (!at.isBefore(start) && at.isBefore(end)) {
+        out.add((index: q1 * 2, at: PlaceTime.of(at)));
+      }
+    }
+    t0 = t1;
+    q0 = q1;
+  }
+  return out;
+}

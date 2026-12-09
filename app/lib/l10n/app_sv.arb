@@ -3495,5 +3495,55 @@
   "homeTilesPollenNote": "Visas där det finns pollenmätningar",
   "@homeTilesPollenNote": {
     "description": "Under Pollen i listan: rutan finns bara där det mäts pollen."
+  },
+  "sunCalHint": "visar soluppgång och solnedgång dag för dag",
+  "@sunCalHint": {
+    "description": "Skärmläsarens tips på Sol och måne-rutan: trycket öppnar kalendern (som hourlyHint)."
+  },
+  "sunCalAbout": "Soluppgång och solnedgång dag för dag, med dagens längd och månens faser",
+  "@sunCalAbout": {
+    "description": "Raden under rubriken i kalenderbladet för solen och månen."
+  },
+  "sunCalLength": "{hours} h {minutes} min",
+  "@sunCalLength": {
+    "description": "Dagens längd i kalenderbladet, kort: \"6 h 12 min\".",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sunCalChange": "{change} min",
+  "@sunCalChange": {
+    "description": "Hur mycket längre eller kortare dagen är än dagen innan: change är \"+2\", \"−3\" eller \"±0\".",
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "sunCalEvent": "{event} {time}",
+  "@sunCalEvent": {
+    "description": "En månfas med klockslaget i kalenderbladet: \"Fullmåne 23:41\".",
+    "placeholders": {
+      "event": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sunCalMinutes": "{minutes} min",
+  "@sunCalMinutes": {
+    "description": "Dagens längd i kalenderbladet när den är under en timme: \"58 min\".",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   }
 }

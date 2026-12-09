@@ -3843,6 +3843,42 @@ abstract class AppLocalizations {
   /// In sv, this message translates to:
   /// **'Visas där det finns pollenmätningar'**
   String get homeTilesPollenNote;
+
+  /// Skärmläsarens tips på Sol och måne-rutan: trycket öppnar kalendern (som hourlyHint).
+  ///
+  /// In sv, this message translates to:
+  /// **'visar soluppgång och solnedgång dag för dag'**
+  String get sunCalHint;
+
+  /// Raden under rubriken i kalenderbladet för solen och månen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Soluppgång och solnedgång dag för dag, med dagens längd och månens faser'**
+  String get sunCalAbout;
+
+  /// Dagens längd i kalenderbladet, kort: "6 h 12 min".
+  ///
+  /// In sv, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String sunCalLength(int hours, int minutes);
+
+  /// Hur mycket längre eller kortare dagen är än dagen innan: change är "+2", "−3" eller "±0".
+  ///
+  /// In sv, this message translates to:
+  /// **'{change} min'**
+  String sunCalChange(String change);
+
+  /// En månfas med klockslaget i kalenderbladet: "Fullmåne 23:41".
+  ///
+  /// In sv, this message translates to:
+  /// **'{event} {time}'**
+  String sunCalEvent(String event, String time);
+
+  /// Dagens längd i kalenderbladet när den är under en timme: "58 min".
+  ///
+  /// In sv, this message translates to:
+  /// **'{minutes} min'**
+  String sunCalMinutes(int minutes);
 }
 
 class _AppLocalizationsDelegate

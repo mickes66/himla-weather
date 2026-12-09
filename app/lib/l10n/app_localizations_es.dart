@@ -2654,4 +2654,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeTilesPollenNote => 'Se muestra donde hay mediciones de polen';
+
+  @override
+  String get sunCalHint => 'muestra la salida y la puesta del sol día a día';
+
+  @override
+  String get sunCalAbout =>
+      'Salida y puesta del sol día a día, con la duración del día y las fases de la luna';
+
+  @override
+  String sunCalLength(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String sunCalChange(String change) {
+    return '$change min';
+  }
+
+  @override
+  String sunCalEvent(String event, String time) {
+    return '$event $time';
+  }
+
+  @override
+  String sunCalMinutes(int minutes) {
+    return '$minutes min';
+  }
 }

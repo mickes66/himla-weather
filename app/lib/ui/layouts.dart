@@ -22,6 +22,7 @@ import 'days.dart';
 import 'details.dart';
 import 'feedback_page.dart';
 import 'home_tiles_page.dart';
+import 'sun_sheet.dart';
 import 'play_test.dart';
 import 'horizon.dart';
 import 'icons.dart';
@@ -1088,10 +1089,16 @@ Widget _homeTile(ScreenData v, Palette p, HomeTile t, {bool wide = false}) {
       uv: v.pollen?.uv ?? const {},
       child: _tile(p, const Color(0xFFFFE7A8), UvBlock(v.pollen, v.now, p)),
     ),
-    HomeTile.sun => _tile(
+    HomeTile.sun => SunCalendarTap(
+      v.now,
       p,
-      const Color(0xFFFFD9B0),
-      SunArc(v.sunNow, v.now, p, lat: v.forecast.lat, lon: v.forecast.lon),
+      lat: v.forecast.lat,
+      lon: v.forecast.lon,
+      child: _tile(
+        p,
+        const Color(0xFFFFD9B0),
+        SunArc(v.sunNow, v.now, p, lat: v.forecast.lat, lon: v.forecast.lon),
+      ),
     ),
     HomeTile.rain => HourlyTap(
       Hourly.rain,

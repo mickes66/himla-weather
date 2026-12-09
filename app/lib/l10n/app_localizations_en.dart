@@ -2644,4 +2644,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTilesPollenNote => 'Shown where there are pollen measurements';
+
+  @override
+  String get sunCalHint => 'shows sunrise and sunset day by day';
+
+  @override
+  String get sunCalAbout =>
+      'Sunrise and sunset day by day, with the length of the day and the phases of the moon';
+
+  @override
+  String sunCalLength(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String sunCalChange(String change) {
+    return '$change min';
+  }
+
+  @override
+  String sunCalEvent(String event, String time) {
+    return '$event $time';
+  }
+
+  @override
+  String sunCalMinutes(int minutes) {
+    return '$minutes min';
+  }
 }
