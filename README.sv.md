@@ -21,7 +21,7 @@
 
 </div>
 
-Himla Väder väger ihop upp till 13 vädermodeller i stället för att lita på en enda, och stämmer av vädret just nu mot väderstationer i närheten. Hur modellerna vägs ihop bygger på vårt eget test mot ett år av mätningar. Appen talar svenska, engelska, norska, danska och finska, och den tecknade himlen följer vädret, tiden på dygnet och årstiderna. På engelska heter den **Himla Weather**.
+Himla Väder väger ihop upp till 13 vädermodeller i stället för att lita på en enda, och stämmer av vädret just nu mot väderstationer i närheten. Hur modellerna vägs ihop bygger på vårt eget test mot ett år av mätningar. Appen talar svenska, engelska, norska, danska, finska och spanska, och den tecknade himlen följer vädret, tiden på dygnet och årstiderna. På engelska heter den **Himla Weather**.
 
 ## Innehåll
 
@@ -62,7 +62,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 - 📍 **Platser:** där du är, sparade platser och sök, var och en i sin egen tidszon
 - ⚙️ **Inställningar:** språk, tema, rörlig himmel, vind i m/s, km/h eller mph, 12- eller 24-timmarsklocka
 - 🎨 **En tecknad himmel** som rör sig med vädret, tiden på dygnet och årstiderna
-- 🌍 **Fem språk:** svenska, engelska, norska, danska och finska
+- 🌍 **Sex språk:** svenska, engelska, norska, danska, finska och spanska
 
 <div align="center">
 <img src="docs/assets/screenshots/04-details.png" alt="Vind, UV-index, sol och måne, nederbörd, luftfuktighet, känns som och pollen" width="300">
@@ -84,9 +84,9 @@ Hela integritetspolicyn finns på [himlaweather.com/sv/integritet](https://himla
 
 ## Språk och översättningar
 
-Svenska, engelska, norska, danska och finska. Första gången följer appen telefonens språk; sedan väljer du under **Inställningar → Språk**.
+Svenska, engelska, norska, danska, finska och spanska. Första gången följer appen telefonens språk; sedan väljer du under **Inställningar → Språk**.
 
-Talar du något av dem och ser något konstigt? [Skapa ett ärende](https://github.com/mickes66/himla-weather/issues) och berätta. Finskan är fortfarande på prov och tar gärna emot en genomläsning av någon som har det som modersmål.
+Talar du något av dem och ser något konstigt? [Skapa ett ärende](https://github.com/mickes66/himla-weather/issues) och berätta. Finskan och spanskan är fortfarande på prov och tar gärna emot en genomläsning av någon som har dem som modersmål.
 
 ## Stöd appen
 

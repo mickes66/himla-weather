@@ -6,7 +6,7 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 2.0.5 (2026-12-09)
 
 - **Espanja (kokeiluvaiheessa):** sovellus on nyt saatavilla espanjaksi,
   ja sääsanat ovat samat kuin Espanjan ilmatieteen laitoksella AEMETilla.

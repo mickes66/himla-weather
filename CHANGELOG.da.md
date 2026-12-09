@@ -4,7 +4,7 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
-## Kommende
+## 2.0.5 (2026-12-09)
 
 - **Spansk (på prøve):** appen findes nu på spansk, med vejrordene, som
   Spaniens vejrtjeneste AEMET skriver dem. Ingen med spansk som modersmål

@@ -21,7 +21,7 @@
 
 </div>
 
-Himla Weather blends up to 13 weather models instead of trusting a single one, and checks the weather right now against nearby weather stations. How the models are weighted comes from our own test against a year of observations. It speaks Swedish, English, Norwegian, Danish and Finnish, and its illustrated sky follows the weather, the time of day and the seasons. In Swedish it's called **Himla Väder**.
+Himla Weather blends up to 13 weather models instead of trusting a single one, and checks the weather right now against nearby weather stations. How the models are weighted comes from our own test against a year of observations. It speaks Swedish, English, Norwegian, Danish, Finnish and Spanish, and its illustrated sky follows the weather, the time of day and the seasons. In Swedish it's called **Himla Väder**.
 
 ## Contents
 
@@ -62,7 +62,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 - 📍 **Places:** your location, saved places and search, each in its own time zone
 - ⚙️ **Settings:** language, theme, moving sky, wind in m/s, km/h or mph, 12 or 24-hour clock
 - 🎨 **An illustrated sky** that moves with the weather, the time of day and the seasons
-- 🌍 **Five languages:** Swedish, English, Norwegian, Danish and Finnish
+- 🌍 **Six languages:** Swedish, English, Norwegian, Danish, Finnish and Spanish
 
 <div align="center">
 <img src="docs/assets/screenshots/04-details.png" alt="Wind, UV index, sun and moon, precipitation, humidity, feels like and pollen" width="300">
@@ -84,9 +84,9 @@ The full policy is on [himlaweather.com/privacy](https://himlaweather.com/privac
 
 ## Languages and translations
 
-Swedish, English, Norwegian, Danish and Finnish. The first time, the app follows the phone's language; after that you choose under **Settings → Language**.
+Swedish, English, Norwegian, Danish, Finnish and Spanish. The first time, the app follows the phone's language; after that you choose under **Settings → Language**.
 
-Speak one of them and see something odd? [Open an issue](https://github.com/mickes66/himla-weather/issues) and tell us. Finnish is still on trial and welcomes a native read-through.
+Speak one of them and see something odd? [Open an issue](https://github.com/mickes66/himla-weather/issues) and tell us. Finnish and Spanish are still on trial and welcome a native read-through.
 
 ## Support the app
 

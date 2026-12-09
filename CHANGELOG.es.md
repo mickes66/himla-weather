@@ -5,7 +5,7 @@
      el español (después de 2.0.4). Cada versión nueva va en todos los
      archivos de idioma; app/test/changelog_test.dart lo comprueba. -->
 
-## Próximamente
+## 2.0.5 (2026-12-09)
 
 - **Español (en pruebas):** la app ya está disponible en español, con las
   palabras del tiempo tal como las escribe AEMET. Nadie con el español
