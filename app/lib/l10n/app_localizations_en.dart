@@ -2671,4 +2671,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String sunCalMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get sunCalSpringEquinox => 'Spring equinox';
+
+  @override
+  String get sunCalSummerSolstice => 'Summer solstice';
+
+  @override
+  String get sunCalAutumnEquinox => 'Autumn equinox';
+
+  @override
+  String get sunCalWinterSolstice => 'Winter solstice';
 }

@@ -2662,4 +2662,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String sunCalMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get sunCalSpringEquinox => 'Forårsjævndøgn';
+
+  @override
+  String get sunCalSummerSolstice => 'Sommersolhverv';
+
+  @override
+  String get sunCalAutumnEquinox => 'Efterårsjævndøgn';
+
+  @override
+  String get sunCalWinterSolstice => 'Vintersolhverv';
 }

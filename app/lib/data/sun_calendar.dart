@@ -1,5 +1,4 @@
 import 'moon.dart';
-import 'sky_events.dart' show sunEventText;
 import 'sun.dart';
 
 /// Kalendern bakom Sol och måne: soluppgång och solnedgång dag för dag
@@ -31,8 +30,9 @@ class CalDay extends CalRow {
   /// Månens huvudfaser den här dagen (index 0, 2, 4, 6 som moonPhaseIndex).
   final List<({int index, DateTime at})> moons;
 
-  /// Solstånd eller dagjämning den här dagen, i ord (sunEventText).
-  final String? sunEvent;
+  /// Solstånd eller dagjämning den här dagen, med ögonblicket. Namnet är
+  /// platsens: på södra halvklotet är decembers solstånd sommarsolståndet.
+  final ({SunEvent kind, DateTime at})? sunEvent;
 }
 
 /// Raderna från första dagen förra månaden till sista dagen om ett år,
@@ -45,6 +45,22 @@ List<CalRow> sunCalendar(DateTime now, double lat, double lon) {
     moons
         .putIfAbsent(DateTime(m.at.year, m.at.month, m.at.day), () => [])
         .add(m);
+  }
+  final south = lat < 0;
+  final sunEvents = <DateTime, ({SunEvent kind, DateTime at})>{};
+  for (var y = first.year; y <= end.year; y++) {
+    for (final e in SunEvent.values) {
+      final at = sunEventTime(y, e);
+      final kind = !south
+          ? e
+          : switch (e) {
+              SunEvent.springEquinox => SunEvent.autumnEquinox,
+              SunEvent.autumnEquinox => SunEvent.springEquinox,
+              SunEvent.summerSolstice => SunEvent.winterSolstice,
+              SunEvent.winterSolstice => SunEvent.summerSolstice,
+            };
+      sunEvents[DateTime(at.year, at.month, at.day)] = (kind: kind, at: at);
+    }
   }
   final rows = <CalRow>[];
   var before = sunTimes(
@@ -66,7 +82,7 @@ List<CalRow> sunCalendar(DateTime now, double lat, double lon) {
         sun,
         light != null && before != null ? (light - before).inSeconds : null,
         moons[d] ?? const [],
-        sunEventText(d, lat),
+        sunEvents[d],
       ),
     );
     before = light;

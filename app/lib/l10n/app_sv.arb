@@ -3545,5 +3545,21 @@
         "type": "int"
       }
     }
+  },
+  "sunCalSpringEquinox": "Vårdagjämning",
+  "@sunCalSpringEquinox": {
+    "description": "Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där."
+  },
+  "sunCalSummerSolstice": "Sommarsolstånd",
+  "@sunCalSummerSolstice": {
+    "description": "Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där."
+  },
+  "sunCalAutumnEquinox": "Höstdagjämning",
+  "@sunCalAutumnEquinox": {
+    "description": "Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där."
+  },
+  "sunCalWinterSolstice": "Vintersolstånd",
+  "@sunCalWinterSolstice": {
+    "description": "Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där."
   }
 }

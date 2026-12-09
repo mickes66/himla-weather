@@ -626,5 +626,9 @@
   "sunCalLength": "{hours} t {minutes} min",
   "sunCalChange": "{change} min",
   "sunCalEvent": "{event} {time}",
-  "sunCalMinutes": "{minutes} min"
+  "sunCalMinutes": "{minutes} min",
+  "sunCalSpringEquinox": "Forårsjævndøgn",
+  "sunCalSummerSolstice": "Sommersolhverv",
+  "sunCalAutumnEquinox": "Efterårsjævndøgn",
+  "sunCalWinterSolstice": "Vintersolhverv"
 }

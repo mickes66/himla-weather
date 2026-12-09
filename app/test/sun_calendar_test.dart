@@ -62,9 +62,9 @@ void main() {
 
     test('dagarna kortas till solståndet, sedan blir de längre', () {
       expect(on(2026, 12, 9).change, lessThan(0));
-      expect(on(2026, 12, 21).sunEvent, tr.skyWinterSolstice);
+      expect(on(2026, 12, 21).sunEvent?.kind, SunEvent.winterSolstice);
       expect(on(2027, 1, 5).change, greaterThan(0));
-      expect(on(2027, 6, 21).sunEvent, tr.skySummerSolstice);
+      expect(on(2027, 6, 21).sunEvent?.kind, SunEvent.summerSolstice);
       final light = on(2026, 12, 21).sun.daylight!;
       expect(light.inMinutes, inInclusiveRange(6 * 60, 6 * 60 + 30));
     });
@@ -80,6 +80,14 @@ void main() {
         expect(m.$2, (marks[i - 1].$2 + 2) % 8);
       }
     });
+  });
+
+  test('södra halvklotet: decembers solstånd är sommarens', () {
+    final rows = sunCalendar(DateTime(2026, 12, 9), -33.87, 151.21);
+    final day = rows.whereType<CalDay>().firstWhere(
+      (r) => r.date.month == 12 && r.sunEvent != null,
+    );
+    expect(day.sunEvent!.kind, SunEvent.summerSolstice);
   });
 
   test('polarnatt i Kiruna: ingen ändring att visa', () {
@@ -120,7 +128,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(tr.sunCalAbout), findsOneWidget);
     // Solståndet om tolv dagar syns, förra månaden ligger uppåt.
-    expect(find.text(tr.skyWinterSolstice), findsOneWidget);
+    expect(find.textContaining(tr.sunCalWinterSolstice), findsOneWidget);
     expect(find.text('November 2026'), findsNothing);
 
     // Rulla tillbaka till förra månaden; ett dubbeltryck tar en till idag.
@@ -140,6 +148,6 @@ void main() {
     await tester.tap(find.text(tr.detSunMoon));
     await tester.pumpAndSettle();
     expect(find.text('November 2026'), findsNothing);
-    expect(find.text(tr.skyWinterSolstice), findsOneWidget);
+    expect(find.textContaining(tr.sunCalWinterSolstice), findsOneWidget);
   });
 }

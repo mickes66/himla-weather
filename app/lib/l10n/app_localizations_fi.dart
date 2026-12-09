@@ -2673,4 +2673,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String sunCalMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get sunCalSpringEquinox => 'Kevätpäiväntasaus';
+
+  @override
+  String get sunCalSummerSolstice => 'Kesäpäivänseisaus';
+
+  @override
+  String get sunCalAutumnEquinox => 'Syyspäiväntasaus';
+
+  @override
+  String get sunCalWinterSolstice => 'Talvipäivänseisaus';
 }

@@ -95,7 +95,7 @@ void showSunCalendar(
       }
       // Kolumnerna växer med textstorleken, som i timbladen.
       final grow = scale.scale(74) / 74;
-      final times = (Language.use24 ? 44.0 : 66.0) * grow;
+      final times = (Language.use24 ? 44.0 : 70.0) * grow;
       return DraggableScrollableSheet(
         expand: false,
         initialChildSize: 0.92,
@@ -286,34 +286,41 @@ class _DayRow extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Row(
-                  children: [
-                    SizedBox(
-                      width: times,
-                      child: fit(
-                        sun.rise == null ? '–' : _clock.format(sun.rise!),
-                        value,
-                        Alignment.centerRight,
-                      ),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: CustomPaint(
-                          size: const Size.fromHeight(10),
-                          painter: _DayBand(day.date, sun, p, today: today),
+                // Bandet behåller minst 40 dp: tiderna krymper hellre
+                // (12-timmarsklocka och dubbel text på en smal telefon).
+                LayoutBuilder(
+                  builder: (context, box) {
+                    final t = min(times, max(0.0, (box.maxWidth - 60) / 2));
+                    return Row(
+                      children: [
+                        SizedBox(
+                          width: t,
+                          child: fit(
+                            sun.rise == null ? '–' : _clock.format(sun.rise!),
+                            value,
+                            Alignment.centerRight,
+                          ),
                         ),
-                      ),
-                    ),
-                    SizedBox(
-                      width: times,
-                      child: fit(
-                        sun.set == null ? '–' : _clock.format(sun.set!),
-                        value,
-                        Alignment.centerLeft,
-                      ),
-                    ),
-                  ],
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: CustomPaint(
+                              size: const Size.fromHeight(10),
+                              painter: _DayBand(day.date, sun, p, today: today),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          width: t,
+                          child: fit(
+                            sun.set == null ? '–' : _clock.format(sun.set!),
+                            value,
+                            Alignment.centerLeft,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
                 fit(
                   [
@@ -343,14 +350,8 @@ class _DayRow extends StatelessWidget {
           SizedBox(width: 8 + 40 * grow),
           SizedBox.square(dimension: 16, child: icon),
           const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              text,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: soft,
-            ),
-          ),
+          // Krymper hellre än kapas (stor text på en smal telefon).
+          Expanded(child: fit(text, soft, Alignment.centerLeft)),
         ],
       ),
     );
@@ -362,7 +363,7 @@ class _DayRow extends StatelessWidget {
             CustomPaint(painter: MoonPainter(m.index / 8)),
             tr.sunCalEvent(moonPhaseName(m.index / 8), _clock.format(m.at)),
           ),
-        if (day.sunEvent case final text?)
+        if (day.sunEvent case (:final kind, :final at)?)
           mark(
             Center(
               child: Container(
@@ -374,7 +375,12 @@ class _DayRow extends StatelessWidget {
                 ),
               ),
             ),
-            text,
+            tr.sunCalEvent(switch (kind) {
+              SunEvent.springEquinox => tr.sunCalSpringEquinox,
+              SunEvent.summerSolstice => tr.sunCalSummerSolstice,
+              SunEvent.autumnEquinox => tr.sunCalAutumnEquinox,
+              SunEvent.winterSolstice => tr.sunCalWinterSolstice,
+            }, _clock.format(at)),
           ),
       ],
     );

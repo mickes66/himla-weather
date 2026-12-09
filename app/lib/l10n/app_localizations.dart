@@ -3879,6 +3879,30 @@ abstract class AppLocalizations {
   /// In sv, this message translates to:
   /// **'{minutes} min'**
   String sunCalMinutes(int minutes);
+
+  /// Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där.
+  ///
+  /// In sv, this message translates to:
+  /// **'Vårdagjämning'**
+  String get sunCalSpringEquinox;
+
+  /// Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där.
+  ///
+  /// In sv, this message translates to:
+  /// **'Sommarsolstånd'**
+  String get sunCalSummerSolstice;
+
+  /// Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där.
+  ///
+  /// In sv, this message translates to:
+  /// **'Höstdagjämning'**
+  String get sunCalAutumnEquinox;
+
+  /// Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där.
+  ///
+  /// In sv, this message translates to:
+  /// **'Vintersolstånd'**
+  String get sunCalWinterSolstice;
 }
 
 class _AppLocalizationsDelegate
