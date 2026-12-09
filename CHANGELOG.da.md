@@ -17,6 +17,12 @@
   halstørklædet blafrer i vinden. Den vises, når Årstidsfigurer er slået
   til i indstillingerne.
 
+- **Rettet for steder langt mod nord:** den dag, hvor mørketiden eller
+  midnatssolen begynder, kunne appen ikke regne solens tider ud nogle
+  steder, for eksempel i Kiruna den 11. december. Så blev forsiden en grå
+  flade i stedet for vejret. Nu regnes den dag som første dag med mørketid
+  eller midnatssol.
+
 ## 2.0.5 (2026-12-09)
 
 - **Spansk (på prøve):** appen findes nu på spansk, med vejrordene, som

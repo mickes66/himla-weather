@@ -13,6 +13,12 @@
   fladdrar i vinden. Den syns när Årstidsfigurer är påslaget i
   inställningarna.
 
+- **Rättat för orter i norr:** den dag då mörkertiden eller midnattssolen
+  börjar kunde appen inte räkna ut solens tider på en del orter, till
+  exempel i Kiruna den 11 december. Då blev startsidan en grå yta i stället
+  för vädret. Nu räknas den dagen som första dagen med mörkertid eller
+  midnattssol.
+
 ## 2.0.5 (2026-12-09)
 
 - **Spanska (på prov):** appen finns nu på spanska, med väderorden som

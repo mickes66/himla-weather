@@ -19,6 +19,12 @@
   and its scarf flutters in the wind. It shows when Seasonal figures is
   on in the settings.
 
+- **Fixed for places in the far north:** on the day the polar night or the
+  midnight sun begins, the app could not work out the sun's times in some
+  places, for example in Kiruna on 11 December. The main screen then
+  turned into a grey area instead of the weather. Now that day counts as
+  the first day of polar night or midnight sun.
+
 ## 2.0.5 (2026-12-09)
 
 - **Spanish (on trial):** the app is now available in Spanish, with the

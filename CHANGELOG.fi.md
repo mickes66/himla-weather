@@ -20,6 +20,12 @@
   tällöin, ja kaulaliina lepattaa tuulessa. Se näkyy, kun Vuodenaikojen
   kuvat on päällä asetuksissa.
 
+- **Korjattu pohjoisen paikkakunnille:** päivänä, jona kaamos tai
+  keskiyön aurinko alkaa, sovellus ei osannut laskea auringon aikoja
+  joillakin paikkakunnilla, esimerkiksi Kiirunassa 11. joulukuuta.
+  Etusivu muuttui silloin harmaaksi alueeksi sään sijaan. Nyt se päivä
+  lasketaan kaamoksen tai keskiyön auringon ensimmäiseksi päiväksi.
+
 ## 2.0.5 (2026-12-09)
 
 - **Espanja (kokeiluvaiheessa):** sovellus on nyt saatavilla espanjaksi,

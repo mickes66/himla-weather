@@ -16,6 +16,12 @@
   skjerf på snøfonna nederst. Den blunker av og til, og skjerfet blafrer
   i vinden. Den vises når Årstidsfigurer er slått på i innstillingene.
 
+- **Rettet for steder langt nord:** den dagen mørketiden eller
+  midnattssolen begynner, klarte ikke appen å regne ut solens tider noen
+  steder, for eksempel i Kiruna 11. desember. Da ble forsiden en grå flate
+  i stedet for været. Nå regnes den dagen som første dag med mørketid
+  eller midnattssol.
+
 ## 2.0.5 (2026-12-09)
 
 - **Spansk (på prøve):** appen finnes nå på spansk, med værordene slik

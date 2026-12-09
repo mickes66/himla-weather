@@ -20,6 +20,13 @@
   vez en cuando parpadea, y la bufanda ondea al viento. Aparece cuando
   Figuras de temporada está activado en los ajustes.
 
+- **Corregido para lugares del extremo norte:** el día en que empieza la
+  noche polar o el sol de medianoche, la app no podía calcular las horas
+  del sol en algunos lugares, por ejemplo en Kiruna el 11 de diciembre. La
+  pantalla principal se quedaba entonces en un área gris en lugar del
+  tiempo. Ahora ese día cuenta como el primer día de noche polar o de sol
+  de medianoche.
+
 ## 2.0.5 (2026-12-09)
 
 - **Español (en pruebas):** la app ya está disponible en español, con las

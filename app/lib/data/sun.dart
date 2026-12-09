@@ -69,10 +69,14 @@ SunTimes sunTimes(DateTime date, double lat, double lon) {
   }
 
   final rise = event(true), set = event(false);
-  if (rise == double.infinity) {
+  // Uppgången och nedgången räknas med solens läge kl. 6 och 18, så dagen
+  // då polarnatten eller midnattssolen börjar kan den ena finnas och den
+  // andra inte (Kiruna i december kraschade, 2026-12-09). Solen tittar då
+  // upp några minuter eller inte alls: räkna dagen som den som börjar.
+  if (rise == double.infinity || set == double.infinity) {
     return const SunTimes(null, null, polarNight: true);
   }
-  if (rise == double.negativeInfinity) return const SunTimes(null, null);
+  if (rise.isInfinite || set.isInfinite) return const SunTimes(null, null);
   DateTime at(double ut) =>
       PlaceTime.of(day.add(Duration(seconds: (ut * 3600).round())));
   var r = at(rise), s = at(set);
