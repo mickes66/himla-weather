@@ -45,6 +45,7 @@ object Lang {
             DailyNotice.CHANNEL to (R.string.channel_daily to R.string.channel_daily_desc),
             DailyNotice.CHANNEL_QUIET to (R.string.channel_daily_quiet to R.string.channel_daily_quiet_desc),
             WarningCheck.CHANNEL to (R.string.channel_warnings to R.string.channel_warnings_desc),
+            StatusTemp.CHANNEL to (R.string.channel_status to R.string.channel_status_desc),
         )
         for (channel in manager.notificationChannels) {
             val (name, desc) = names[channel.id] ?: continue

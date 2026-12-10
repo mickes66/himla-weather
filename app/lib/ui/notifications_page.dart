@@ -314,6 +314,12 @@ class _NotificationsPageState extends State<NotificationsPage>
               (v) => _set(s.copyWith(tyres: v)),
             ),
             toggle(
+              tr.setStatusTemp,
+              tr.setStatusTempHint,
+              s.statusTemp,
+              (v) => _set(s.copyWith(statusTemp: v)),
+            ),
+            toggle(
               tr.setQuiet,
               s.quiet
                   ? tr.setQuietOn(_clock(s.quietFrom), _clock(s.quietTo))

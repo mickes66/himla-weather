@@ -89,6 +89,10 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+        <!-- Temperaturen i statusfältet: knappen Stäng av och larmet varje hel timme (StatusTemp.kt). -->
+        <receiver
+            android:name=".StatusTempReceiver"
+            android:exported="false" />
         <!-- Widgetarna ritas om vid soluppgång och solnedgång (HomeWidgets.kt). -->
         <receiver
             android:name=".SunReceiver"

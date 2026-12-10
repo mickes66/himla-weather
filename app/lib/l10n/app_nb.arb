@@ -56,6 +56,8 @@
   "setBatteryHint": "Telefonen sparer batteri på appen. Trykk og sett appens batteribruk til Ubegrenset",
   "setTyres": "Dekkskift",
   "setTyresHint": "{region, select, se{En uke før: 9. april (piggdekkene av) og 24. november (krav om vinterdekk)} no{En uke før: 25. oktober (piggdekk tillatt) og 2. påskedag (piggdekkene av en uke senere)} noNorth{En uke før: 9. oktober (piggdekk tillatt) og 24. april (piggdekkene av)} dk{En uke før: 25. oktober (piggdekk tillatt) og 9. april (piggdekkene av)} fi{En uke før: 25. oktober (krav om vinterdekk) og 25. mars (piggdekkene av)} other{Bare i Sverige, Norge, Danmark og Finland}}",
+  "setStatusTemp": "Temperaturen i statusfeltet",
+  "setStatusTempHint": "Temperaturen ved siden av klokken, som et lydløst varsel som blir liggende",
   "setHolidaysHeading": "Høytider",
   "setHolidaysHere": "Landet du er i",
   "setHolidaysHereHint": "Høytidene bytter til landet du er i. Akkurat nå: {country, select, se{Sverige} no{Norge} dk{Danmark} fi{Finland} newYear{{name} (nyttår)} other{{name} (jul, påske og nyttår)}}{abroad, select, yes{ (telefonens region, du er i utlandet)} other{}}",

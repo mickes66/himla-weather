@@ -202,6 +202,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get setStatusTemp => 'Lämpötila tilarivillä';
+
+  @override
+  String get setStatusTempHint =>
+      'Lämpötila kellon vieressä hiljaisena ilmoituksena, joka pysyy näkyvissä';
+
+  @override
   String get setHolidaysHeading => 'Juhlapäivät';
 
   @override

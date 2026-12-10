@@ -275,6 +275,28 @@ object HomeWidgets {
         return ahead.none { it.mm >= 0.1 && it.chance >= 0.06 }
     }
 
+    /** Vädret just nu ur widgetarnas data: platsen, timmen som pågår och dagens dygn. */
+    class Now(val place: String, val hour: Hour, val temp: Double, val today: Day?)
+
+    /**
+     * Timmen som pågår och dess temperatur, rättad med stationen den timme
+     * rättningen gäller (som widgetarna). null om prognosen inte har timmen:
+     * hellre ingen siffra än en gammal. Till temperaturen i statusfältet
+     * (StatusTemp.kt).
+     */
+    fun now(context: Context, now: Long = System.currentTimeMillis()): Now? =
+        load(context)?.let { nowOf(it, now) }
+
+    internal fun nowOf(data: Data, now: Long): Now? {
+        val h = data.hours.firstOrNull { it.time <= now && it.time + 3_600_000L > now } ?: return null
+        val today = startOfDay(now)
+        return Now(data.place, h, tempOf(data, h), data.days.firstOrNull { it.date == today })
+    }
+
+    /** Timmens temperatur, med stationens rättning om den gäller timmen. */
+    private fun tempOf(data: Data, h: Hour) =
+        h.temp + (if (h.time == data.correctionHour) data.correction ?: 0.0 else 0.0)
+
     /** Finns någon widget på hemskärmen? */
     fun any(context: Context): Boolean {
         val manager = AppWidgetManager.getInstance(context)
@@ -288,6 +310,8 @@ object HomeWidgets {
             if (ids.isNotEmpty()) render(context, manager, ids, days = cls == WidgetDays::class.java)
         }
         scheduleSunTurn(context)
+        // Temperaturen i statusfältet följer samma data och samma tillfällen.
+        runCatching { StatusTemp.update(context) }
     }
 
     /**
@@ -556,7 +580,7 @@ object HomeWidgets {
             return v
         }
         val tiny = layout == R.layout.widget_tiny
-        val temp = h0.temp + (if (h0.time == data.correctionHour) data.correction ?: 0.0 else 0.0)
+        val temp = tempOf(data, h0)
         v.setTextViewText(R.id.temp, deg(temp))
         v.setTextColor(R.id.temp, t.ink)
         if (layout == R.layout.widget_small && width > 0) {
@@ -831,7 +855,7 @@ object HomeWidgets {
     }
 
     /** "8°", "−3°". */
-    private fun deg(c: Double): String {
+    internal fun deg(c: Double): String {
         val r = c.roundToInt()
         return if (r < 0) "−${-r}°" else "$r°"
     }
@@ -1012,7 +1036,8 @@ object HomeWidgets {
      * igen vid nästa kontroll om det inte gick.
      */
     fun refresh(context: Context, force: Boolean = false) {
-        if (!any(context)) return
+        // Temperaturen i statusfältet behöver timmarna lika mycket som en widget.
+        if (!any(context) && !StatusTemp.on(context)) return
         val file = File(context.filesDir, DATA)
         // Saknas filen eller går den inte att läsa: platsen som sparats för
         // sig, och då hämtas det direkt (ingen "fetched").

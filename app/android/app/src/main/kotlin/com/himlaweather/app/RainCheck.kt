@@ -226,6 +226,8 @@ object RainCheck {
         "sprak" to "sv",
         // Klockan på engelska: system (telefonens), 24 eller 12 (Lang.use24).
         "klocka" to "system",
+        // Temperaturen i statusfältet (StatusTemp), av från början.
+        StatusTemp.KEY to false,
     ) + DailyNotice.defaults
 
     fun settings(context: Context): Map<String, Any> {
@@ -262,6 +264,8 @@ object RainCheck {
         if (values["sprak"] is String && values["sprak"] != lang) Lang.renameChannels(context)
         DailyNotice.schedule(context)
         arm(context)
+        // På, av eller nytt språk: statusfältet direkt.
+        runCatching { StatusTemp.update(context) }
     }
 
     /** Tyst just nu? Tiderna i minuter efter midnatt; kan gå över midnatt. */

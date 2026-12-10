@@ -56,6 +56,8 @@
   "setBatteryHint": "The phone saves battery on the app. Tap and set the app's battery usage to Unrestricted",
   "setTyres": "Tyre change",
   "setTyresHint": "{region, select, se{A week before: 9 April (studded tyres off) and 24 November (winter tyres required)} no{A week before: 25 October (studded tyres allowed) and Easter Monday (studded tyres off a week later)} noNorth{A week before: 9 October (studded tyres allowed) and 24 April (studded tyres off)} dk{A week before: 25 October (studded tyres allowed) and 9 April (studded tyres off)} fi{A week before: 25 October (winter tyres required) and 25 March (studded tyres off)} other{Only in Sweden, Norway, Denmark and Finland}}",
+  "setStatusTemp": "Temperature in the status bar",
+  "setStatusTempHint": "The temperature next to the clock, as a silent notification that stays",
   "setHolidaysHeading": "Holidays",
   "setHolidaysHere": "The country you're in",
   "setHolidaysHereHint": "The holidays switch to the country you're in. Right now: {country, select, se{Sweden} no{Norway} dk{Denmark} fi{Finland} newYear{{name} (New Year)} other{{name} (Christmas, Easter and New Year)}}{abroad, select, yes{ (your phone's region, you're abroad)} other{}}",

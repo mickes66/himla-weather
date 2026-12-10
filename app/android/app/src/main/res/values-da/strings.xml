@@ -181,4 +181,8 @@
     <string name="place_south_west">%1$s sydvest</string>
     <string name="place_centre">%1$s centrum</string>
     <string name="your_place">Dit sted</string>
+    <!-- Temperaturen i statusfältet (StatusTemp.kt): notiskategorin och knappen i notisen. -->
+    <string name="channel_status">Temperaturen i statuslinjen</string>
+    <string name="channel_status_desc">En lydløs notifikation, der viser temperaturen ved siden af uret</string>
+    <string name="status_off">Slå fra</string>
 </resources>

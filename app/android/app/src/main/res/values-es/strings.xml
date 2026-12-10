@@ -183,4 +183,8 @@
     <string name="place_south_west">%1$s Suroeste</string>
     <string name="place_centre">%1$s Centro</string>
     <string name="your_place">Tu ubicación</string>
+    <!-- Temperaturen i statusfältet (StatusTemp.kt): notiskategorin och knappen i notisen. -->
+    <string name="channel_status">Temperatura en la barra de estado</string>
+    <string name="channel_status_desc">Una notificación silenciosa que muestra la temperatura junto al reloj</string>
+    <string name="status_off">Desactivar</string>
 </resources>

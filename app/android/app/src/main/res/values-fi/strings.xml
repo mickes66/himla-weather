@@ -181,4 +181,8 @@
     <string name="place_south_west">Lounais-%1$s</string>
     <string name="place_centre">%1$s, keskusta</string>
     <string name="your_place">Sijaintisi</string>
+    <!-- Temperaturen i statusfältet (StatusTemp.kt): notiskategorin och knappen i notisen. -->
+    <string name="channel_status">Lämpötila tilarivillä</string>
+    <string name="channel_status_desc">Hiljainen ilmoitus, joka näyttää lämpötilan kellon vieressä</string>
+    <string name="status_off">Poista käytöstä</string>
 </resources>

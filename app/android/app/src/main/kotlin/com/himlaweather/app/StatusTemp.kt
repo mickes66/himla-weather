@@ -1,0 +1,224 @@
+package com.himlaweather.app
+
+import android.app.AlarmManager
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.Typeface
+import android.graphics.drawable.Icon
+import android.os.Build
+import kotlin.math.roundToInt
+
+/**
+ * Temperaturen i statusfältet, bredvid klockan (önskemål från Errek på
+ * Sweclockers 2026-12-09). En app kan inte skriva text i statusfältet, men
+ * en notis har en liten ikon där, och den ikonen kan appen rita själv:
+ * temperaturen som vit text på genomskinligt, som Android sedan färgar
+ * efter statusfältet. Notisen ligger kvar och låter inte.
+ *
+ * Av från början; slås på under Notiser ("statusTemp" bland
+ * notisinställningarna, RainCheck.defaults). Ritas om när widgetarna gör det
+ * (HomeWidgets.updateAll): när appen lämnar nytt väder, när bakgrundskollen
+ * går (var 15:e minut, glesare i djupsömnen) och vid soluppgång och
+ * solnedgång, och dessutom vid varje hel timme (tick), då timmen och
+ * därmed temperaturen byter. Siffran är widgetarnas: timmen som pågår,
+ * rättad med stationen (HomeWidgets.now).
+ */
+object StatusTemp {
+    const val CHANNEL = "statusfalt"
+    const val KEY = "statusTemp"
+    private const val ID = 40
+    private const val PREFS = "regn"
+    internal const val ACTION_OFF = "com.himlaweather.app.STATUS_TEMP_OFF"
+    internal const val ACTION_TICK = "com.himlaweather.app.STATUS_TEMP_TICK"
+
+    fun on(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
+
+    /** Visar, ritar om eller tar bort notisen efter inställningen och vädret. */
+    fun update(context: Context, now: Long = System.currentTimeMillis()) {
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        if (!on(context)) {
+            manager.cancel(ID)
+            tick(context, now, off = true)
+            return
+        }
+        tick(context, now)
+        val current = HomeWidgets.now(context, now)
+        if (current == null) {
+            // Prognosen har inte timmen (appen har inte öppnats på länge och
+            // ingen egen hämtning har gått): hellre ingen siffra än en gammal.
+            manager.cancel(ID)
+            forget(context)
+            return
+        }
+        val lang = Lang.context(context)
+        val label = label(current.temp)
+        val head = title(current.temp, current.hour.text)
+        val line = text(current.place, current.today?.let { it.hi to it.lo })
+        // Samma innehåll och notisen syns redan: inget nytt anrop. Bortsvept
+        // (Android 14 tillåter det även för notiser som ligger kvar) kommer
+        // den tillbaka vid nästa uppdatering, så länge inställningen är på;
+        // knappen Stäng av slår av den på riktigt.
+        val key = "$label|$head|$line|${current.hour.icon}|${Lang.code(context)}"
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val showing = runCatching { manager.activeNotifications.any { it.id == ID } }.getOrDefault(false)
+        if (showing && prefs.getString(SHOWN, null) == key) return
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // Standardnivå utan ljud och vibration, inte "låg": tysta notiser
+            // (låg nivå) visar ingen ikon i statusfältet sedan Android 12,
+            // och ikonen är hela poängen.
+            manager.createNotificationChannel(
+                NotificationChannel(CHANNEL, lang.getString(R.string.channel_status), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    description = lang.getString(R.string.channel_status_desc)
+                    setSound(null, null)
+                    enableVibration(false)
+                    setShowBadge(false)
+                }
+            )
+        }
+        val open = PendingIntent.getActivity(
+            context, 0,
+            Intent(context, HimlaActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val off = PendingIntent.getBroadcast(
+            context, ID,
+            Intent(context, StatusTempReceiver::class.java).setAction(ACTION_OFF),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(context, CHANNEL)
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(context).setPriority(Notification.PRIORITY_DEFAULT)
+        }
+        val density = context.resources.displayMetrics.density
+        manager.notify(
+            ID,
+            builder
+                .setSmallIcon(Icon.createWithBitmap(icon(label, (24 * density).roundToInt().coerceAtLeast(48))))
+                .setColor(0xFF3B79D6.toInt())
+                .setContentTitle(head)
+                .setContentText(line)
+                .apply { HomeWidgets.icon(context, current.hour.icon)?.let { setLargeIcon(it) } }
+                .setContentIntent(open)
+                .addAction(Notification.Action.Builder(null as Icon?, lang.getString(R.string.status_off), off).build())
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setShowWhen(false)
+                .setCategory(Notification.CATEGORY_STATUS)
+                // Bara telefonen: en klocka ska inte få en ny notis varje timme.
+                .setLocalOnly(true)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .build(),
+        )
+        prefs.edit().putString(SHOWN, key).apply()
+    }
+
+    /** Inställningen av (knappen i notisen) och notisen bort. */
+    fun turnOff(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, false).apply()
+        update(context)
+    }
+
+    private const val SHOWN = "statusTemp_visad"
+
+    private fun forget(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(SHOWN).apply()
+    }
+
+    /**
+     * Ett larm strax efter nästa hela timme, då temperaturen byter timme.
+     * RTC, inte RTC_WAKEUP: telefonen väcks inte, och sover den går larmet
+     * när skärmen tänds, alltså innan någon hinner se statusfältet.
+     */
+    private fun tick(context: Context, now: Long, off: Boolean = false) {
+        val alarms = context.getSystemService(AlarmManager::class.java) ?: return
+        val intent = PendingIntent.getBroadcast(
+            context, ID + 1,
+            Intent(context, StatusTempReceiver::class.java).setAction(ACTION_TICK),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        if (off) return alarms.cancel(intent)
+        // Fönstret är minst 10 min (Androids gräns); börjar en halv minut
+        // efter timmen, så att den nya timmen säkert har börjat.
+        runCatching { alarms.setWindow(AlarmManager.RTC, nextHour(now) + 30_000L, 10 * 60_000L, intent) }
+    }
+
+    /** Nästa hela timme efter [now] (telefonens tid; hela timmar är hela i alla zoner vi har). */
+    internal fun nextHour(now: Long): Long {
+        val cal = java.util.Calendar.getInstance().apply {
+            timeInMillis = now
+            set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+            add(java.util.Calendar.HOUR_OF_DAY, 1)
+        }
+        return cal.timeInMillis
+    }
+
+    // ----------------------------------------------------------- rena delar
+
+    /**
+     * Texten i ikonen: "8°", "−3°". Med minus och två siffror ("−13") får
+     * gradtecknet inte plats i den fyrkantiga ikonen utan att siffrorna blir
+     * för små, så då står det utan.
+     */
+    internal fun label(c: Double): String {
+        val r = c.roundToInt()
+        val digits = if (r < 0) "−${-r}" else "$r"
+        return if (digits.length >= 3) digits else "$digits°"
+    }
+
+    /** Rubriken: "−3°, Mest moln". */
+    internal fun title(c: Double, look: String): String =
+        if (look.isEmpty()) HomeWidgets.deg(c) else "${HomeWidgets.deg(c)}, $look"
+
+    /** Raden under: "Eskilstuna · 0° / −3°" (dagens högsta och lägsta, som widgetarna). */
+    internal fun text(place: String, hiLo: Pair<Double, Double>?): String =
+        if (hiLo == null) place else "$place · ${HomeWidgets.deg(hiLo.first)} / ${HomeWidgets.deg(hiLo.second)}"
+
+    /**
+     * Ikonen: [label] vit på genomskinligt, [size] px i fyrkant. Siffrorna
+     * ungefär lika höga som klockans; bara bredare texter krymps så att de
+     * får plats. Centrerad på siffrornas egen höjd, inte radens, så att den
+     * står mitt i statusfältet.
+     */
+    private fun icon(label: String, size: Int): Bitmap {
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
+            textAlign = Paint.Align.CENTER
+            textSize = size * 0.9f
+        }
+        val width = paint.measureText(label)
+        if (width > size) paint.textSize *= size / width
+        val bounds = Rect()
+        paint.getTextBounds(label, 0, label.length, bounds)
+        Canvas(bmp).drawText(label, size / 2f, size / 2f - bounds.exactCenterY(), paint)
+        return bmp
+    }
+}
+
+/** Knappen Stäng av i notisen och larmet vid varje hel timme (StatusTemp). */
+class StatusTempReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val app = context.applicationContext
+        when (intent.action) {
+            StatusTemp.ACTION_OFF -> StatusTemp.turnOff(app)
+            StatusTemp.ACTION_TICK -> StatusTemp.update(app)
+        }
+    }
+}
