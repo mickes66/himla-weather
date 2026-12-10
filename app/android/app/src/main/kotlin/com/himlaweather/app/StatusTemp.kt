@@ -69,7 +69,7 @@ object StatusTemp {
         // (Android 14 tillåter det även för notiser som ligger kvar) kommer
         // den tillbaka vid nästa uppdatering, så länge inställningen är på;
         // knappen Stäng av slår av den på riktigt.
-        val key = "$label|$head|$line|${current.hour.icon}|${Lang.code(context)}"
+        val key = "$DRAWING|$label|$head|$line|${current.hour.icon}|${Lang.code(context)}"
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val showing = runCatching { manager.activeNotifications.any { it.id == ID } }.getOrDefault(false)
         if (showing && prefs.getString(SHOWN, null) == key) return
@@ -134,6 +134,13 @@ object StatusTemp {
 
     private const val SHOWN = "statusTemp_visad"
 
+    /**
+     * Ritsättets version: ändras ikonens ritning ritas notisen om efter
+     * uppdateringen, fast innehållet är detsamma (notisen ligger kvar över
+     * en uppdatering av appen).
+     */
+    private const val DRAWING = 3
+
     private fun forget(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(SHOWN).apply()
     }
@@ -191,23 +198,51 @@ object StatusTemp {
 
     /**
      * Ikonen: [label] vit på genomskinligt, [size] px i fyrkant. Siffrorna
-     * ungefär lika höga som klockans; bara bredare texter krymps så att de
-     * får plats. Centrerad på siffrornas egen höjd, inte radens, så att den
-     * står mitt i statusfältet.
+     * ungefär lika höga som klockans (80 % av ikonen, som Pixeln ritar
+     * den); bara bredare texter krymps så att de får plats. Mätt på
+     * tecknens egna konturer, inte teckenrutorna med sin luft runt om, och
+     * gradtecknet mindre och upphöjt: med hela teckenrutor och ett gradtecken
+     * i full storlek blev siffrorna bara 60 % av klockans (Pixel 2026-12-10).
      */
     private fun icon(label: String, size: Int): Bitmap {
         val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        // Bindestreck i stället för minustecknet: lika tydligt i den lilla
+        // ikonen men smalare, så att siffrorna kan bli större.
+        val number = label.removeSuffix("°").replace('−', '-')
+        val degree = label.endsWith("°")
+        val big = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
-            textAlign = Paint.Align.CENTER
-            textSize = size * 0.9f
         }
-        val width = paint.measureText(label)
-        if (width > size) paint.textSize *= size / width
-        val bounds = Rect()
-        paint.getTextBounds(label, 0, label.length, bounds)
-        Canvas(bmp).drawText(label, size / 2f, size / 2f - bounds.exactCenterY(), paint)
+        val small = Paint(big)
+        val digits = Rect()
+        val nb = Rect()
+        val db = Rect()
+        fun measure(ts: Float): Float {
+            big.textSize = ts
+            small.textSize = ts * 0.6f
+            big.getTextBounds("0", 0, 1, digits)
+            big.getTextBounds(number, 0, number.length, nb)
+            small.getTextBounds("°", 0, 1, db)
+            return nb.width() + if (degree) ts * 0.05f + db.width() else 0f
+        }
+        // Textstorleken för siffror 80 % av ikonens höjd, som klockans.
+        measure(100f)
+        var ts = 100f * size * 0.8f / digits.height()
+        var total = measure(ts)
+        if (total > size * 0.98f) {
+            ts *= size * 0.98f / total
+            total = measure(ts)
+        }
+        val h = digits.height()
+        val x = (size - total) / 2f - nb.left
+        val y = (size + h) / 2f
+        val canvas = Canvas(bmp)
+        canvas.drawText(number, x, y, big)
+        if (degree) {
+            // Gradtecknets överkant i jämnhöjd med siffrornas.
+            canvas.drawText("°", x + nb.right + ts * 0.05f - db.left, y - h - db.top, small)
+        }
         return bmp
     }
 }
