@@ -32,7 +32,8 @@ Where Himla Weather's data comes from, under which license, and the limits the a
 
 ## Road weather
 
-- **Trafikverket** (Swedish Transport Administration), open data. No quota; the key is on the server, not in the app.
+- **Trafikverket** (Swedish Transport Administration), open data. No quota; the key is on the server, not in the app. Asked only near Sweden.
+- **Fintraffic / digitraffic.fi** (CC BY 4.0), in Finland: the road condition right now on Fintraffic's 277 forecast sections of the main roads (normal, poor or extremely poor, and the surface: snow, ice, patches of ice, slush, frost) and the road weather stations (air, dew point, road surface, precipitation). The server fetches the sections (daily), their conditions (every 10 minutes, with ETag) and the station list (daily) for the whole of Finland, and the measurements of the nearest three stations by their id, shared for 5 minutes; Fintraffic never gets the position. Asked with the header `Digitraffic-User: HimlaVader`, as Fintraffic asks. The source is named under the road weather, as the licence requires.
 
 ## Place names
 

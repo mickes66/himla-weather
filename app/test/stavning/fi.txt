@@ -66,3 +66,10 @@ Play
 Play-versio
 Playhin
 Playn
+
+# Väglaget i Finland (Fintraffic, 2026-12-10)
+Fintraffic
+Fintrafficin
+digitraffic
+CC
+BY

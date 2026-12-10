@@ -112,7 +112,15 @@ const mildSurface = 3.0;
 
 /// Vägvädret runt en plats.
 class RoadReport {
-  const RoadReport(this.stretches, this.stations);
+  const RoadReport(
+    this.stretches,
+    this.stations, {
+    this.sources = const ['Trafikverket'],
+  });
+
+  /// Varifrån väglaget kommer: "Trafikverket" och/eller "Fintraffic"
+  /// (Workerns RESPONSE.SOURCES). Fintraffics licens kräver källan.
+  final List<String> sources;
 
   /// Sträckor med besvärligt väglag eller sämre, värst först.
   final List<RoadStretch> stretches;
@@ -169,12 +177,15 @@ class RoadReport {
         : '0°';
   }
 
-  /// Läser Trafikverkets svar med två frågor: väglag, sedan stationer.
+  /// Läser Trafikverkets svar med två frågor: väglag, sedan stationer. I
+  /// Finland lägger Workern Fintraffics till i samma form (roads_fi.js),
+  /// och källorna i SOURCES.
   static RoadReport parse(String raw, double lat, double lon) {
-    final results =
-        ((jsonDecode(raw) as Map<String, dynamic>)['RESPONSE']
-                as Map<String, dynamic>)['RESULT']
-            as List;
+    final response =
+        (jsonDecode(raw) as Map<String, dynamic>)['RESPONSE']
+            as Map<String, dynamic>;
+    final results = response['RESULT'] as List;
+    final sources = (response['SOURCES'] as List?)?.cast<String>();
     final stretches = <RoadStretch>[];
     final stations = <RoadStation>[];
     for (final result in results.cast<Map<String, dynamic>>()) {
@@ -256,8 +267,21 @@ class RoadReport {
         measured.every((s) => s.surface! >= mildSurface && !s.wet)) {
       stretches.removeWhere((s) => s.code <= 2);
     }
-    return RoadReport(stretches, stations);
+    return RoadReport(
+      stretches,
+      stations,
+      sources: sources ?? const ['Trafikverket'],
+    );
   }
+
+  /// Källraderna under väglaget, en per källa.
+  List<String> get sourceLines => [
+    for (final s in sources)
+      switch (s) {
+        'Fintraffic' => tr.roadsSourceFintraffic,
+        _ => tr.roadsSource,
+      },
+  ];
 
   /// Warning och Cause kan vara text eller listor av text.
   static String? _text(Object? v) => switch (v) {
@@ -280,8 +304,8 @@ class RoadReport {
 }
 
 /// Väglag inom 30 km och väderstationer inom 25 km från platsen (avrundad
-/// till ~1 km), från Trafikverket via appens server (api.dart), som har
-/// nyckeln; null om det inte går.
+/// till ~1 km), från Trafikverket och i Finland Fintraffic (fi=1) via
+/// appens server (api.dart), som har nyckeln; null om det inte går.
 Future<RoadReport?> fetchRoads(double lat, double lon) async {
   try {
     final response = await http
@@ -289,6 +313,8 @@ Future<RoadReport?> fetchRoads(double lat, double lon) async {
           Uri.https(apiHost, '/v1/roads', {
             'lat': '${coarse(lat)}',
             'lon': '${coarse(lon)}',
+            // Fintraffics väglag i Finland, med källorna i svaret.
+            'fi': '1',
           }),
         )
         .timeout(const Duration(seconds: 20));
@@ -328,6 +354,8 @@ String roadPhrase(String sv) {
     s.roadMeltwater: tr.roadMeltwater,
     s.roadStrongWinds: tr.roadStrongWinds,
     s.roadSnowSmoke: tr.roadSnowSmoke,
+    // Fintraffics PARTLY_ICY (Workern skickar den svenska texten).
+    s.roadPartlyIcy: tr.roadPartlyIcy,
   };
   return known[sv.trim()] ?? sv;
 }

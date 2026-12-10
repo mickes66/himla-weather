@@ -12,6 +12,8 @@
  *   GET  /v1/nowcast?lat=&lon=   MET:s nowcast 2.0 complete, oförändrad JSON
  *   GET  /v1/roads?lat=&lon=     Trafikverkets väglag (30 km) och väderstationer
  *                                (25 km), oförändrad JSON
+ *   GET  /v1/roads?lat=&lon=&fi=1  dessutom Fintraffics i Finland, i samma form,
+ *                                med källorna i RESPONSE.SOURCES (roads_fi.js)
  *   GET  /v1/place?lat=&lon=[&lang=] Nominatims reverse (zoom 14, svenska eller lang), oförändrad JSON
  *   GET  /v1/clouds?country=dk|fi|no  senaste molnmängden vid alla stationer
  *                                i landet (DMI, FMI, MET:s Frost), egen JSON
@@ -33,6 +35,22 @@
  * Workers delar IP med många andra, så det blev 429.)
  */
 
+import {
+  DIGITRAFFIC_HEADERS,
+  FI_BOX,
+  FORECASTS_URL,
+  inBox,
+  measurepoint,
+  nearSections,
+  nearStations,
+  parseForecasts,
+  parseSections,
+  parseStations,
+  SE_BOX,
+  SECTIONS_URL,
+  STATIONS_URL,
+  stationUrl,
+} from "./roads_fi.js";
 import { grayToC, parseGray, SAT_DELAY_MS, SAT_NORTH, satCell, satCovers, satHour, satUrl } from "./satellite.js";
 import {
   addDwdEnglish,
@@ -213,15 +231,47 @@ const STATION_FIELDS = [
 
 const include = (fields) => fields.map((f) => `<INCLUDE>${f}</INCLUDE>`).join("");
 
-/** Trafikverket: samma fråga som appen ställde själv, med nyckeln härifrån. */
+/**
+ * Väglaget. Nyare appar frågar med fi=1: då Trafikverket bara i
+ * Sverige och Fintraffic i Finland (båda nära gränsen), ihop i ett svar med
+ * källorna i RESPONSE.SOURCES, så att appen anger rätt källa (Fintraffics
+ * licens kräver det). Äldre appar får Trafikverkets svar som förut: de
+ * skriver "Källa: Trafikverket" under allt.
+ */
 async function roads(url, env, ctx, net, cache) {
   const [lat, lon] = position(url);
-  if (!env.TRAFIKVERKET_KEY) return text(503, "Ingen nyckel");
-  const key = cacheKey(url, "roads", lat, lon);
+  if (url.searchParams.get("fi") !== "1") return trafikverketOnly(url, env, ctx, net, cache, lat, lon);
+  const key = cacheKey(url, "roads2", lat, lon);
   const hit = await cache.match(key);
   if (hit) return hit;
+  const se = Boolean(env.TRAFIKVERKET_KEY) && inBox(SE_BOX, lat, lon);
+  const fi = inBox(FI_BOX, lat, lon);
+  const [tv, fin] = await Promise.all([
+    se ? trafikverket(env, net, lat, lon).catch(() => null) : [],
+    fi ? finland(url, ctx, net, cache, lat, lon).catch(() => null) : null,
+  ]);
+  // Ingen av källorna som frågades svarade: appen visar då ingen ruta
+  // (hellre än ett tomt svar som ser ut som normalt väglag).
+  const asked = [se && tv, fi && fin].filter((x) => x !== false);
+  if (asked.length && asked.every((x) => x === null)) return text(502, "Källan svarade inte");
+  const result = [...(tv ?? [])];
+  const sources = [];
+  if (result.some((r) => r.RoadCondition?.length || r.WeatherMeasurepoint?.length)) sources.push("Trafikverket");
+  if (fin) {
+    result.push({ RoadCondition: fin.sections }, { WeatherMeasurepoint: fin.stations });
+    if (fin.sections.length || fin.stations.length) sources.push("Fintraffic");
+  }
+  const response = new Response(JSON.stringify({ RESPONSE: { RESULT: result, SOURCES: sources } }), {
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+  });
+  store(ctx, cache, key, response, ROADS_SECONDS);
+  return response;
+}
+
+/** Trafikverkets fråga: väglaget inom 30 km och stationerna inom 25 km. */
+function trafikverketXml(env, lat, lon) {
   const at = `${lon} ${lat}`;
-  const xml =
+  return (
     `<REQUEST><LOGIN authenticationkey="${env.TRAFIKVERKET_KEY}"/>` +
     '<QUERY objecttype="RoadCondition" schemaversion="1.2">' +
     `<FILTER><AND><WITHIN name="Geometry.WGS84" shape="center" value="${at}" radius="30000m"/>` +
@@ -231,18 +281,122 @@ async function roads(url, env, ctx, net, cache) {
     '<QUERY objecttype="WeatherMeasurepoint" schemaversion="2.1">' +
     `<FILTER><WITHIN name="Geometry.WGS84" shape="center" value="${at}" radius="25000m"/></FILTER>` +
     include(STATION_FIELDS) +
-    "</QUERY></REQUEST>";
-  const upstream = await net("https://api.trafikinfo.trafikverket.se/v2/data.json", {
+    "</QUERY></REQUEST>"
+  );
+}
+
+function trafikverketFetch(env, net, lat, lon) {
+  return net("https://api.trafikinfo.trafikverket.se/v2/data.json", {
     method: "POST",
     headers: { "Content-Type": "text/xml" },
-    body: xml,
+    body: trafikverketXml(env, lat, lon),
   });
+}
+
+/** Trafikverkets RESULT-lista, eller null om Trafikverket inte svarade. */
+async function trafikverket(env, net, lat, lon) {
+  const upstream = await trafikverketFetch(env, net, lat, lon);
+  if (upstream.status !== 200) return null;
+  return (await upstream.json())?.RESPONSE?.RESULT ?? [];
+}
+
+/** Äldre appar: Trafikverkets svar oförändrat, som före Finland. */
+async function trafikverketOnly(url, env, ctx, net, cache, lat, lon) {
+  if (!env.TRAFIKVERKET_KEY) return text(503, "Ingen nyckel");
+  const key = cacheKey(url, "roads", lat, lon);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const upstream = await trafikverketFetch(env, net, lat, lon);
   if (upstream.status !== 200) return text(502, `Trafikverket svarade ${upstream.status}`);
   const response = new Response(upstream.body, {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });
   store(ctx, cache, key, response, ROADS_SECONDS);
   return response;
+}
+
+/**
+ * Finland: sträckorna med väglaget och de närmaste stationerna, i
+ * Trafikverkets form (roads_fi.js). null om Fintraffic inte svarade alls.
+ */
+async function finland(url, ctx, net, cache, lat, lon) {
+  const [sections, conditions, stations] = await Promise.all([
+    digitraffic(url, ctx, net, cache, "sections", SECTIONS_URL, DAY_MS, parseSections),
+    digitraffic(url, ctx, net, cache, "forecasts", FORECASTS_URL, FI_FORECAST_MS, parseForecasts),
+    digitraffic(url, ctx, net, cache, "stations", STATIONS_URL, DAY_MS, parseStations),
+  ]);
+  if (sections === null && stations === null) return null;
+  const closest = nearStations(stations ?? [], lat, lon);
+  const points = await Promise.all(closest.map((s) => fiStation(url, ctx, net, cache, s)));
+  return {
+    // Utan prognoserna går väglaget inte att säga: inga sträckor hellre än gamla.
+    sections: nearSections(sections ?? [], conditions ?? {}, lat, lon),
+    stations: points.filter(Boolean),
+  };
+}
+
+const DAY_MS = 24 * 3600_000;
+
+/** Prognoserna kollas så ofta (If-None-Match: oftast 304, inget att läsa). */
+const FI_FORECAST_MS = 10 * 60_000;
+
+/** Digitraffics listor, tolkade, i minnet och i cachen (som varningarna). */
+const fiMemo = new Map();
+
+/** Testerna: glöm listorna i minnet, så att varje test börjar från cachen. */
+export function forgetFinland() {
+  fiMemo.clear();
+}
+
+async function digitraffic(url, ctx, net, cache, name, source, freshMs, parse) {
+  const dataKey = new Request(`${url.origin}/cache/fi/${name}`);
+  const metaKey = new Request(`${url.origin}/cache/fi/${name}-meta`);
+  let memo = fiMemo.get(name);
+  if (!memo) {
+    const [meta, data] = await Promise.all([cache.match(metaKey), cache.match(dataKey)]);
+    if (meta && data) memo = { ...(await meta.json()), data: await data.json() };
+  }
+  const now = Date.now();
+  if (memo && now - memo.checked < freshMs) {
+    fiMemo.set(name, memo);
+    return memo.data;
+  }
+  let r;
+  try {
+    const headers = { ...DIGITRAFFIC_HEADERS, "User-Agent": USER_AGENT };
+    if (memo?.etag) headers["If-None-Match"] = memo.etag;
+    r = await net(source, { headers });
+  } catch {
+    return memo?.data ?? null;
+  }
+  if (r.status === 304 && memo) {
+    memo = { ...memo, checked: now };
+  } else if (r.status === 200) {
+    memo = { etag: r.headers.get("ETag"), checked: now, data: parse(await r.json()) };
+    store(ctx, cache, dataKey, new Response(JSON.stringify(memo.data)), KEEP_SECONDS);
+  } else {
+    return memo?.data ?? null;
+  }
+  const { data, ...meta } = memo;
+  store(ctx, cache, metaKey, new Response(JSON.stringify(meta)), KEEP_SECONDS);
+  fiMemo.set(name, memo);
+  return data;
+}
+
+/** En stations mätningar som WeatherMeasurepoint, delade ROADS_SECONDS; null om det inte gick. */
+async function fiStation(url, ctx, net, cache, station) {
+  const key = new Request(`${url.origin}/cache/fi/station/${station[0]}`);
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+  try {
+    const r = await net(stationUrl(station[0]), { headers: { ...DIGITRAFFIC_HEADERS, "User-Agent": USER_AGENT } });
+    if (r.status !== 200) return null;
+    const point = measurepoint(station, await r.json(), Date.now());
+    store(ctx, cache, key, new Response(JSON.stringify(point)), ROADS_SECONDS);
+    return point;
+  } catch {
+    return null;
+  }
 }
 
 /**

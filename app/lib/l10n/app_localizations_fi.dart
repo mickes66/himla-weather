@@ -480,7 +480,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutRoadsText =>
-      'Ruotsin liikenneviraston (Trafikverket) asemilta: liukkaus ja huono ajokeli lähistöllä.';
+      'Ruotsin liikenneviraston (Trafikverket) ja Suomessa Fintrafficin asemilta: liukkaus ja huono ajokeli lähistöllä.';
 
   @override
   String get aboutTips => 'Arjen vinkit';
@@ -541,7 +541,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutSources =>
-      'Ennusteet: Open-Meteo (CC BY 4.0), malleina ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA ja CMA. Mittaukset: SMHI (CC BY 4.0). Säävaroitukset: SMHI, MET Norway ja Ilmatieteen laitos (CC BY 4.0), DMI ja muu Eurooppa MeteoAlarmin kautta (EUMETNET, CC BY 4.0), Saksa DWD; varoitusalueet Eurostat GISCO, © EuroGeographics hallinnollisten rajojen osalta. Pilvisyys juuri nyt naapurimaissa: DMI, Ilmatieteen laitos ja MET Norway (CC BY 4.0). Pilvien satelliittikuva: sisältää muokattua EUMETSAT Meteosat -dataa 2026 (CC BY 4.0). Sadetutka: MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella EUMETNET OPERA (CC BY 4.0) sateelle juuri nyt ja Open-Meteon vartin välein tehty ennuste eteenpäin. Siitepöly: CAMS Open-Meteon kautta. Tiesää: Trafikverket (Ruotsin liikennevirasto). Revontulet: NOAA Space Weather Prediction Center. Pimennykset: USNO ja NASA. Paikannimet: puhelimen oma palvelu, muuten OpenStreetMap.';
+      'Ennusteet: Open-Meteo (CC BY 4.0), malleina ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA ja CMA. Mittaukset: SMHI (CC BY 4.0). Säävaroitukset: SMHI, MET Norway ja Ilmatieteen laitos (CC BY 4.0), DMI ja muu Eurooppa MeteoAlarmin kautta (EUMETNET, CC BY 4.0), Saksa DWD; varoitusalueet Eurostat GISCO, © EuroGeographics hallinnollisten rajojen osalta. Pilvisyys juuri nyt naapurimaissa: DMI, Ilmatieteen laitos ja MET Norway (CC BY 4.0). Pilvien satelliittikuva: sisältää muokattua EUMETSAT Meteosat -dataa 2026 (CC BY 4.0). Sadetutka: MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella EUMETNET OPERA (CC BY 4.0) sateelle juuri nyt ja Open-Meteon vartin välein tehty ennuste eteenpäin. Siitepöly: CAMS Open-Meteon kautta. Tiesää: Trafikverket (Ruotsin liikennevirasto), Suomessa Fintraffic / digitraffic.fi (CC BY 4.0). Revontulet: NOAA Space Weather Prediction Center. Pimennykset: USNO ja NASA. Paikannimet: puhelimen oma palvelu, muuten OpenStreetMap.';
 
   @override
   String get aboutNews => 'Uutta sovelluksessa';
@@ -1365,6 +1365,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get roadsSource => 'Lähde: Trafikverket (Ruotsin liikennevirasto)';
+
+  @override
+  String get roadsSourceFintraffic =>
+      'Lähde: Fintraffic / digitraffic.fi, lisenssi CC BY 4.0';
 
   @override
   String get roadsRiskLine => 'Ajokeli voi olla huono';
@@ -2481,6 +2485,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get roadSnowSmoke => 'Lumipölyä';
+
+  @override
+  String get roadPartlyIcy => 'Paikoin jäätä';
 
   @override
   String get pollenAbout =>

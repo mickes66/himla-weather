@@ -480,7 +480,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutRoadsText =>
-      'from the Swedish Transport Administration\'s stations: slippery and difficult roads nearby.';
+      'from the stations of the Swedish Transport Administration and, in Finland, Fintraffic: slippery and difficult roads nearby.';
 
   @override
   String get aboutTips => 'Everyday tips';
@@ -542,7 +542,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutSources =>
-      'Forecasts: Open-Meteo (CC BY 4.0), with models from ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA and CMA. Measurements: SMHI (CC BY 4.0). Weather warnings: SMHI, MET Norway and FMI (CC BY 4.0), DMI and the rest of Europe via MeteoAlarm (EUMETNET, CC BY 4.0), Germany DWD; warning areas Eurostat GISCO, © EuroGeographics for the administrative boundaries. Clouds right now in the neighbouring countries: DMI, FMI and MET Norway (CC BY 4.0). Satellite image for the clouds: contains modified EUMETSAT Meteosat data 2026 (CC BY 4.0). Rain radar: MET Norway (CC BY 4.0), outside the Nordics EUMETNET OPERA (CC BY 4.0) for the rain right now and Open-Meteo\'s 15-minute forecast ahead. Pollen: CAMS via Open-Meteo. Road weather: Trafikverket (Swedish Transport Administration). Northern lights: NOAA Space Weather Prediction Center. Eclipses: USNO and NASA. Place names: the phone\'s own service, otherwise OpenStreetMap.';
+      'Forecasts: Open-Meteo (CC BY 4.0), with models from ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA and CMA. Measurements: SMHI (CC BY 4.0). Weather warnings: SMHI, MET Norway and FMI (CC BY 4.0), DMI and the rest of Europe via MeteoAlarm (EUMETNET, CC BY 4.0), Germany DWD; warning areas Eurostat GISCO, © EuroGeographics for the administrative boundaries. Clouds right now in the neighbouring countries: DMI, FMI and MET Norway (CC BY 4.0). Satellite image for the clouds: contains modified EUMETSAT Meteosat data 2026 (CC BY 4.0). Rain radar: MET Norway (CC BY 4.0), outside the Nordics EUMETNET OPERA (CC BY 4.0) for the rain right now and Open-Meteo\'s 15-minute forecast ahead. Pollen: CAMS via Open-Meteo. Road weather: Trafikverket (Swedish Transport Administration), in Finland Fintraffic / digitraffic.fi (CC BY 4.0). Northern lights: NOAA Space Weather Prediction Center. Eclipses: USNO and NASA. Place names: the phone\'s own service, otherwise OpenStreetMap.';
 
   @override
   String get aboutNews => 'What\'s new';
@@ -1365,6 +1365,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get roadsSource =>
       'Source: Trafikverket (Swedish Transport Administration)';
+
+  @override
+  String get roadsSourceFintraffic =>
+      'Source: Fintraffic / digitraffic.fi, licence CC BY 4.0';
 
   @override
   String get roadsRiskLine => 'Risk of difficult road conditions';
@@ -2479,6 +2483,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roadSnowSmoke => 'Blowing snow';
+
+  @override
+  String get roadPartlyIcy => 'Patches of ice';
 
   @override
   String get pollenAbout =>

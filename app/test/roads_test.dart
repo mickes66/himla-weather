@@ -282,4 +282,98 @@ void main() {
     final wet = RoadReport.parse(raw(5, precipitation: 'rain'), 59.37, 16.51);
     expect(wet.stretches, hasLength(2));
   });
+
+  // Workern med fi=1 i Helsingfors: Fintraffics väglag i Trafikverkets form
+  // (worker/src/roads_fi.js), med källorna i SOURCES.
+  test('Finland: Fintraffics väglag och källan under', () {
+    final r = RoadReport.parse(
+      jsonEncode({
+        'RESPONSE': {
+          'RESULT': [
+            {
+              'RoadCondition': [
+                {
+                  'RoadNumber': 'Vt 1',
+                  'LocationText': 'Helsinki - Kehä III',
+                  'ConditionCode': 3,
+                  'ConditionText': 'Mycket besvärligt',
+                  'Cause': 'Snö',
+                },
+                {
+                  'RoadNumber': 'Kt 45',
+                  'LocationText': 'Helsinki - Kehä I',
+                  'ConditionCode': 2,
+                  'ConditionText': 'Besvärligt',
+                  'Cause': 'Fläckvis is',
+                },
+              ],
+            },
+            {
+              'WeatherMeasurepoint': [
+                station(
+                  'Helsinki Lapinlahti',
+                  24.898,
+                  60.167,
+                  -2.3,
+                  -1.2,
+                  -2.3,
+                  precipitation: 'snow',
+                ),
+              ],
+            },
+          ],
+          'SOURCES': ['Fintraffic'],
+        },
+      }),
+      60.17,
+      24.94,
+    );
+    expect(r.stretches.length, 2);
+    expect(r.stretches.first.cause, 'Snö');
+    expect(r.stretches.last.cause, 'Fläckvis is');
+    expect(r.warns, isTrue);
+    expect(r.sources, ['Fintraffic']);
+    expect(r.sourceLines, [
+      'Källa: Fintraffic / digitraffic.fi, licens CC BY 4.0',
+    ]);
+
+    Language.force('fi');
+    addTearDown(() => Language.force('sv'));
+    final fi = RoadReport.parse(
+      response([
+        {
+          'RoadNumber': 'Kt 45',
+          'LocationText': 'Helsinki - Kehä I',
+          'ConditionCode': 2,
+          'ConditionText': 'Besvärligt',
+          'Cause': 'Fläckvis is',
+        },
+      ], []),
+      60.17,
+      24.94,
+    );
+    expect(fi.stretches.single.cause, 'Paikoin jäätä');
+  });
+
+  test(
+    'vid gränsen båda källorna; utan SOURCES (äldre Worker) Trafikverket',
+    () {
+      final both = RoadReport.parse(
+        jsonEncode({
+          'RESPONSE': {
+            'RESULT': [],
+            'SOURCES': ['Trafikverket', 'Fintraffic'],
+          },
+        }),
+        65.84,
+        24.15,
+      );
+      expect(both.sourceLines, [
+        'Källa: Trafikverket',
+        'Källa: Fintraffic / digitraffic.fi, licens CC BY 4.0',
+      ]);
+      final old = RoadReport.parse(response([], []), 59.37, 16.51);
+      expect(old.sourceLines, ['Källa: Trafikverket']);
+    },
+  );
 }

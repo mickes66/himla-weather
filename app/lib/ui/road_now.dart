@@ -154,10 +154,8 @@ void showRoads(
             Text(measured, style: _style(p, 14, FontWeight.w700, soft: true)),
           ],
           const SizedBox(height: 24),
-          Text(
-            tr.roadsSource,
-            style: _style(p, 13, FontWeight.w600, soft: true),
-          ),
+          for (final line in report.sourceLines)
+            Text(line, style: _style(p, 13, FontWeight.w600, soft: true)),
         ],
       ),
     ),

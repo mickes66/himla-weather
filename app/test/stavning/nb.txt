@@ -40,3 +40,9 @@ EUMETNETs
 Droid
 IzzyOnDroid
 Avinstaller
+
+# Väglaget i Finland (Fintraffic, 2026-12-10)
+Fintraffic
+Fintraffics
+digitraffic
+fi
