@@ -33,6 +33,14 @@ export const SE_BOX = [55.0, 69.4, 10.5, 24.7];
 
 export const inBox = ([s, n, w, e], lat, lon) => lat >= s && lat <= n && lon >= w && lon <= e;
 
+/**
+ * Nära svenska vägar (30 km): rutan, men inte Själland och Jylland, som
+ * rutan annars täcker. Väster om 12° bara norr om 57,3° (Göteborg och
+ * Bohuslän); så kommer Köpenhamn med (Malmö) men inte Hundested eller Skagen.
+ */
+export const nearSweden = (lat, lon) =>
+  inBox(SE_BOX, lat, lon) && (lon >= 12.0 || (lat >= 57.3 && lon >= 10.8));
+
 /** Vägbanan (roadCondition) som Trafikverkets orsak, på svenska som appen översätter. */
 export const CAUSES = {
   SNOW: "Snö",

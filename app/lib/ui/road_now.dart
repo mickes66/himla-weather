@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/app_info.dart';
 import '../data/roads.dart';
 import 'icons.dart';
 import 'look.dart';
@@ -154,8 +155,25 @@ void showRoads(
             Text(measured, style: _style(p, 14, FontWeight.w700, soft: true)),
           ],
           const SizedBox(height: 24),
-          for (final line in report.sourceLines)
-            Text(line, style: _style(p, 13, FontWeight.w600, soft: true)),
+          for (final source in report.sourceLinks)
+            source.url == null
+                ? Text(
+                    source.text,
+                    style: _style(p, 13, FontWeight.w600, soft: true),
+                  )
+                // Vejdirektoratet vill att källan länkar till vd.dk.
+                : InkWell(
+                    onTap: () => openLink(source.url!),
+                    child: Text(
+                      source.text,
+                      style: _style(
+                        p,
+                        13,
+                        FontWeight.w600,
+                        soft: true,
+                      ).copyWith(decoration: TextDecoration.underline),
+                    ),
+                  ),
         ],
       ),
     ),

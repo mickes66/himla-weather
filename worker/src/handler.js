@@ -12,8 +12,10 @@
  *   GET  /v1/nowcast?lat=&lon=   MET:s nowcast 2.0 complete, oförändrad JSON
  *   GET  /v1/roads?lat=&lon=     Trafikverkets väglag (30 km) och väderstationer
  *                                (25 km), oförändrad JSON
- *   GET  /v1/roads?lat=&lon=&fi=1  dessutom Fintraffics i Finland, i samma form,
- *                                med källorna i RESPONSE.SOURCES (roads_fi.js)
+ *   GET  /v1/roads?lat=&lon=&fi=1  dessutom Fintraffics i Finland och
+ *                                Vejdirektoratets stationer i Danmark, i samma
+ *                                form, med källorna i RESPONSE.SOURCES
+ *                                (roads_fi.js, roads_dk.js)
  *   GET  /v1/place?lat=&lon=[&lang=] Nominatims reverse (zoom 14, svenska eller lang), oförändrad JSON
  *   GET  /v1/clouds?country=dk|fi|no  senaste molnmängden vid alla stationer
  *                                i landet (DMI, FMI, MET:s Frost), egen JSON
@@ -45,12 +47,21 @@ import {
   nearStations,
   parseForecasts,
   parseSections,
+  nearSweden,
   parseStations,
-  SE_BOX,
   SECTIONS_URL,
   STATIONS_URL,
   stationUrl,
 } from "./roads_fi.js";
+import {
+  DK_BOX,
+  measurepoint as dkMeasurepoint,
+  stationBlock,
+  tokenBody,
+  VD_MEASUREMENTS_URL,
+  VD_TOKEN_URL,
+} from "./roads_dk.js";
+import { VEJVEJR_STATIONS } from "../data/vejvejr-stations.js";
 import { grayToC, parseGray, SAT_DELAY_MS, SAT_NORTH, satCell, satCovers, satHour, satUrl } from "./satellite.js";
 import {
   addDwdEnglish,
@@ -244,15 +255,19 @@ async function roads(url, env, ctx, net, cache) {
   const key = cacheKey(url, "roads2", lat, lon);
   const hit = await cache.match(key);
   if (hit) return hit;
-  const se = Boolean(env.TRAFIKVERKET_KEY) && inBox(SE_BOX, lat, lon);
+  const se = Boolean(env.TRAFIKVERKET_KEY) && nearSweden(lat, lon);
   const fi = inBox(FI_BOX, lat, lon);
-  const [tv, fin] = await Promise.all([
+  // Danmark bara när någon station ligger inom 25 km (inte i Göteborg).
+  const dkNear = env.VD_PASSWORD && inBox(DK_BOX, lat, lon) ? nearStations(VEJVEJR_STATIONS, lat, lon) : [];
+  const dk = dkNear.length > 0;
+  const [tv, fin, den] = await Promise.all([
     se ? trafikverket(env, net, lat, lon).catch(() => null) : [],
     fi ? finland(url, ctx, net, cache, lat, lon).catch(() => null) : null,
+    dk ? denmark(url, env, ctx, net, cache, dkNear).catch(() => null) : null,
   ]);
   // Ingen av källorna som frågades svarade: appen visar då ingen ruta
   // (hellre än ett tomt svar som ser ut som normalt väglag).
-  const asked = [se && tv, fi && fin].filter((x) => x !== false);
+  const asked = [se && tv, fi && fin, dk && den].filter((x) => x !== false);
   if (asked.length && asked.every((x) => x === null)) return text(502, "Källan svarade inte");
   const result = [...(tv ?? [])];
   const sources = [];
@@ -260,6 +275,10 @@ async function roads(url, env, ctx, net, cache) {
   if (fin) {
     result.push({ RoadCondition: fin.sections }, { WeatherMeasurepoint: fin.stations });
     if (fin.sections.length || fin.stations.length) sources.push("Fintraffic");
+  }
+  if (den) {
+    result.push({ WeatherMeasurepoint: den });
+    if (den.length) sources.push("Vejdirektoratet");
   }
   const response = new Response(JSON.stringify({ RESPONSE: { RESULT: result, SOURCES: sources } }), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -381,6 +400,81 @@ async function digitraffic(url, ctx, net, cache, name, source, freshMs, parse) {
   store(ctx, cache, metaKey, new Response(JSON.stringify(meta)), KEEP_SECONDS);
   fiMemo.set(name, memo);
   return data;
+}
+
+/**
+ * Danmark: de närmaste stationernas mätningar som WeatherMeasurepoint
+ * (roads_dk.js), varje station delad ROADS_SECONDS. Saknas någon i cachen
+ * behövs mätningarnas XML (vdMeasurements). null om Vejdirektoratet inte
+ * svarade och inget fanns sparat.
+ */
+async function denmark(url, env, ctx, net, cache, near) {
+  const keys = near.map((s) => new Request(`${url.origin}/cache/dk/station/${s[0]}`));
+  const hits = await Promise.all(keys.map((k) => cache.match(k)));
+  const points = await Promise.all(hits.map((h) => (h ? h.json() : undefined)));
+  if (points.some((p) => p === undefined)) {
+    const xml = await vdMeasurements(url, env, ctx, net, cache);
+    if (xml === null && points.every((p) => p === undefined)) return null;
+    const now = Date.now();
+    for (let i = 0; i < near.length; i++) {
+      if (points[i] !== undefined || xml === null) continue;
+      points[i] = dkMeasurepoint(near[i], stationBlock(xml, near[i][0]), now);
+      // Också "ingen mätning" sparas, så att filen inte hämtas igen för den.
+      store(ctx, cache, keys[i], new Response(JSON.stringify(points[i])), ROADS_SECONDS);
+    }
+  }
+  return points.filter(Boolean);
+}
+
+/** Mätningarnas XML så här ofta högst (Vejdirektoratet ber om lokala kopior). */
+const VD_FRESH_MS = 5 * 60_000;
+
+/** Mätningarna och token i minnet (isolatet); XML:en också i cachen. */
+let vdMemo = null;
+let vdToken = null;
+
+/** Testerna: glöm Danmark i minnet. */
+export function forgetDenmark() {
+  vdMemo = null;
+  vdToken = null;
+}
+
+async function vdMeasurements(url, env, ctx, net, cache) {
+  const now = Date.now();
+  if (vdMemo && now - vdMemo.at < VD_FRESH_MS) return vdMemo.text;
+  const key = new Request(`${url.origin}/cache/dk/measurements`);
+  const hit = await cache.match(key);
+  const at = Number(hit?.headers.get("X-Fetched"));
+  if (hit && now - at < VD_FRESH_MS) {
+    vdMemo = { text: await hit.text(), at };
+    return vdMemo.text;
+  }
+  try {
+    const token = await vdBearer(env, net, now);
+    const r = await net(VD_MEASUREMENTS_URL, { headers: { Authorization: `Bearer ${token}`, "User-Agent": USER_AGENT } });
+    if (r.status === 401) vdToken = null;
+    if (r.status !== 200) throw new Error(`Vejdirektoratet ${r.status}`);
+    vdMemo = { text: await r.text(), at: now };
+  } catch {
+    // Hellre en äldre fil (mätningarna själva gallras efter två timmar) än ingen.
+    return vdMemo?.text ?? (hit ? hit.text() : null);
+  }
+  store(ctx, cache, key, new Response(vdMemo.text, { headers: { "X-Fetched": String(now) } }), KEEP_SECONDS);
+  return vdMemo.text;
+}
+
+/** En token för servicekontot (giltig en timme), ny efter 50 minuter. */
+async function vdBearer(env, net, now) {
+  if (vdToken && now < vdToken.until) return vdToken.token;
+  const r = await net(VD_TOKEN_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: tokenBody(env.VD_PASSWORD),
+  });
+  if (r.status !== 200) throw new Error(`token ${r.status}`);
+  const json = await r.json();
+  vdToken = { token: json.access_token, until: now + Math.min(50 * 60, (json.expires_in ?? 3600) - 300) * 1000 };
+  return vdToken.token;
 }
 
 /** En stations mätningar som WeatherMeasurepoint, delade ROADS_SECONDS; null om det inte gick. */

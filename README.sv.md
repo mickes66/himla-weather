@@ -54,7 +54,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 - 🌡️ **Just nu, rättat:** temperatur och molnighet avstämda mot väderstationer i närheten
 - 📱 **Fem widgetar för hemskärmen**, alla går att ändra storlek på. Om du vill följer de och notiserna med dig i bakgrunden
 - 🔔 **Notiser:** varningar, regn på väg, regnet slutar snart, dagens väder på morgonen, mitt på dagen och på kvällen, med tysta nätter
-- 🚗 **Väglag** i Sverige och Finland (Trafikverket, Fintraffic): halka i närheten
+- 🚗 **Väglag** i Sverige, Finland och Danmark (Trafikverket, Fintraffic, Vejdirektoratet): halka i närheten
 - 💡 **Vardagstips:** när det är dags att byta däck, frost, norrsken, svampväder
 - 🎄 **Dagens extra:** högtider, fullmåne, meteorskurar, förmörkelser, första frosten
 - 🌸 **Pollen, UV-index**, känns som, luftfuktighet, sol och måne
@@ -106,7 +106,7 @@ Kommentarerna i koden är på **svenska**; allt annat (README, ärenden, commit-
 
 - **Android 7.0 (API 24) eller nyare.** Skriven i Flutter, med Kotlin för widgetar och notiser.
 - **Inga stängda beroenden:** inga Google Play-tjänster, ingen Firebase, inga kraschrapporterare.
-- **Väderkällor:** Open-Meteo, MET Norway, SMHI, FMI, DMI, Trafikverket, Fintraffic och OpenStreetMap. Deras villkor står i [docs/SOURCES.md](docs/SOURCES.md).
+- **Väderkällor:** Open-Meteo, MET Norway, SMHI, FMI, DMI, Trafikverket, Fintraffic, Vejdirektoratet och OpenStreetMap. Deras villkor står i [docs/SOURCES.md](docs/SOURCES.md).
 - **Servern** ([`worker/`](worker/)) är en liten Cloudflare Worker som har API-nycklarna och sparar svaren per område.
 
 ## Licens

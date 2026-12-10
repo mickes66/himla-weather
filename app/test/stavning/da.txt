@@ -41,3 +41,7 @@ Play-versionen
 Fintraffic
 Fintraffics
 digitraffic
+
+# Vägvädret i Danmark (Vejdirektoratet, 2026-12-10)
+dk
+vd

@@ -71,3 +71,8 @@ digitraffic
 fi
 CC
 BY
+
+# Vägvädret i Danmark (Vejdirektoratet, 2026-12-10)
+Vejdirektoratet
+dk
+vd

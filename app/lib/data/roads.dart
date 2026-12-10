@@ -86,7 +86,13 @@ class RoadStation {
     this.dewpoint,
     this.wet = false,
     this.snow = false,
+    this.state,
   });
+
+  /// Vad stationen själv ser på vägbanan ("Is", "Snö", "Rimfrost" …, på
+  /// appens språk), när den säger det: Vejdirektoratets stationer i Danmark
+  /// (Workerns Surface.State). Trafikverkets och Fintraffics säger det inte.
+  final String? state;
 
   final String name;
 
@@ -100,6 +106,7 @@ class RoadStation {
   /// Halkrisk enligt mätningen: vägbanan kring noll och antingen nederbörd
   /// eller fukt (vägbanan kallare än daggpunkten, rimfrost).
   bool get slippery {
+    if (state != null) return true;
     final s = surface;
     if (s == null || s > 0.5) return false;
     final d = dewpoint;
@@ -118,8 +125,8 @@ class RoadReport {
     this.sources = const ['Trafikverket'],
   });
 
-  /// Varifrån väglaget kommer: "Trafikverket" och/eller "Fintraffic"
-  /// (Workerns RESPONSE.SOURCES). Fintraffics licens kräver källan.
+  /// Varifrån väglaget kommer: "Trafikverket", "Fintraffic" och/eller
+  /// "Vejdirektoratet" (Workerns RESPONSE.SOURCES). Licenserna kräver källan.
   final List<String> sources;
 
   /// Sträckor med besvärligt väglag eller sämre, värst först.
@@ -155,7 +162,11 @@ class RoadReport {
   String get headline {
     if (severe) return tr.roadsSevere;
     if (stretches.isNotEmpty) return tr.roadsSlippery;
-    final s = stations.take(3).firstWhere((s) => s.slippery);
+    // En station som själv ser is eller snö går före en uträknad risk.
+    final near = stations.take(3);
+    final seen = near.where((s) => s.state != null).firstOrNull;
+    if (seen != null) return tr.roadsObserved(seen.state!, seen.name);
+    final s = near.firstWhere((s) => s.slippery);
     return tr.roadsSlipperySurface(_deg(s.surface!));
   }
 
@@ -252,6 +263,10 @@ class RoadReport {
                 aggregated['Rain'] == true ||
                 aggregated['Snow'] == true,
             snow: precipitation.contains('snow') || aggregated['Snow'] == true,
+            state: switch ((obs['Surface'] as Map?)?['State']) {
+              String s when s.isNotEmpty => roadPhrase(s),
+              _ => null,
+            },
           ),
         );
       }
@@ -275,11 +290,18 @@ class RoadReport {
   }
 
   /// Källraderna under väglaget, en per källa.
-  List<String> get sourceLines => [
+  List<String> get sourceLines => [for (final s in sourceLinks) s.text];
+
+  /// Källraderna med länk, där licensen ber om en (Vejdirektoratet: vd.dk).
+  List<({String text, String? url})> get sourceLinks => [
     for (final s in sources)
       switch (s) {
-        'Fintraffic' => tr.roadsSourceFintraffic,
-        _ => tr.roadsSource,
+        'Fintraffic' => (text: tr.roadsSourceFintraffic, url: null),
+        'Vejdirektoratet' => (
+          text: tr.roadsSourceVejdirektoratet,
+          url: 'https://www.vd.dk',
+        ),
+        _ => (text: tr.roadsSource, url: null),
       },
   ];
 
@@ -304,8 +326,9 @@ class RoadReport {
 }
 
 /// Väglag inom 30 km och väderstationer inom 25 km från platsen (avrundad
-/// till ~1 km), från Trafikverket och i Finland Fintraffic (fi=1) via
-/// appens server (api.dart), som har nyckeln; null om det inte går.
+/// till ~1 km), från Trafikverket, i Finland Fintraffic och i Danmark
+/// Vejdirektoratets stationer (fi=1), via appens server (api.dart), som har
+/// nycklarna; null om det inte går.
 Future<RoadReport?> fetchRoads(double lat, double lon) async {
   try {
     final response = await http

@@ -12,6 +12,7 @@ import {
   measurepoint,
   nearSections,
   nearStations,
+  nearSweden,
   parseForecasts,
   parseSections,
   parseStations,
@@ -127,4 +128,8 @@ test("länderna: Haparanda och Torneå i båda, Helsingfors bara i Finland, Eski
   assert.ok(inBox(SE_BOX, 59.37, 16.51) && !inBox(FI_BOX, 59.37, 16.51));
   // Mariehamn (Åland) hör till Finland.
   assert.ok(inBox(FI_BOX, 60.1, 19.94));
+  // Trafikverket: Köpenhamn (Malmö inom 30 km), Göteborg och Strömstad,
+  // men inte Hundested eller Skagen.
+  assert.ok(nearSweden(55.68, 12.57) && nearSweden(57.71, 11.97) && nearSweden(58.94, 11.17));
+  assert.ok(!nearSweden(55.96, 11.92) && !nearSweden(57.72, 10.58));
 });

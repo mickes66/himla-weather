@@ -376,4 +376,54 @@ void main() {
       expect(old.sourceLines, ['Källa: Trafikverket']);
     },
   );
+
+  // Workern med fi=1 i Danmark: Vejdirektoratets stationer, där stationen
+  // själv säger hur vägbanan är (Surface.State, worker/src/roads_dk.js).
+  test('Danmark: stationen ser is, rubriken säger det, källan länkar', () {
+    Map dk(String name, double surface, {String? state}) => {
+      ...station(name, 10.82, 56.43, 0.4, surface, -1.0),
+      'Observation': {
+        'Air': {
+          'Temperature': {'Value': 0.4},
+          'Dewpoint': {'Value': -1.0},
+        },
+        'Surface': {
+          'Temperature': {'Value': surface},
+          'State': ?state,
+        },
+        'Weather': {'Precipitation': 'no'},
+      },
+    };
+    String answer(List<Map> stations) => jsonEncode({
+      'RESPONSE': {
+        'RESULT': [
+          {'WeatherMeasurepoint': stations},
+        ],
+        'SOURCES': ['Vejdirektoratet'],
+      },
+    });
+    // Vägbanan +1,3° och torrare än daggpunkten: ingen uträknad risk, men
+    // stationen ser is.
+    final r = RoadReport.parse(
+      answer([dk('Enslev', 1.3, state: 'Is'), dk('Auning', 1.8)]),
+      56.43,
+      10.82,
+    );
+    expect(r.warns, isTrue);
+    expect(r.headline, 'Is på vägbanan (Enslev)');
+    expect(r.sourceLinks.single.url, 'https://www.vd.dk');
+    expect(r.sourceLines, ['Källa: Vejdirektoratet (vd.dk), licens CC BY 4.0']);
+    // Utan tillstånd och utan risk: ingen ruta.
+    final dry = RoadReport.parse(answer([dk('Auning', 1.8)]), 56.43, 10.82);
+    expect(dry.warns, isFalse);
+
+    Language.force('da');
+    addTearDown(() => Language.force('sv'));
+    final da = RoadReport.parse(
+      answer([dk('Enslev', -0.5, state: 'Snömodd')]),
+      56.43,
+      10.82,
+    );
+    expect(da.headline, 'Sjap på vejen (Enslev)');
+  });
 }

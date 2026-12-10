@@ -46,3 +46,9 @@ Fintraffic
 Fintraffics
 digitraffic
 fi
+
+# Vägvädret i Danmark (Vejdirektoratet, 2026-12-10)
+Vejdirektoratet
+Vejdirektoratets
+dk
+vd

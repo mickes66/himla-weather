@@ -54,7 +54,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 - 🌡️ **Right now, corrected:** temperature and cloud cover checked against nearby weather stations
 - 📱 **Five home-screen widgets**, all resizable. If you want, they and the notifications follow you in the background
 - 🔔 **Notifications:** warnings, rain on its way, rain stopping soon, the day's weather in the morning, at midday and in the evening, with quiet nights
-- 🚗 **Road weather** in Sweden and Finland (Trafikverket, Fintraffic): slippery roads nearby
+- 🚗 **Road weather** in Sweden, Finland and Denmark (Trafikverket, Fintraffic, Vejdirektoratet): slippery roads nearby
 - 💡 **Everyday tips:** when to change tyres, frost, aurora, mushroom weather
 - 🎄 **Today's extras:** holidays, full moon, meteor showers, eclipses, the first frost
 - 🌸 **Pollen, UV index**, feels-like temperature, humidity, sun and moon
@@ -106,7 +106,7 @@ The code comments are in **Swedish**; everything else (this README, issues, comm
 
 - **Android 7.0 (API 24) or newer.** Written in Flutter, with Kotlin for widgets and notifications.
 - **No proprietary dependencies:** no Google Play services, no Firebase, no crash reporters.
-- **Weather sources:** Open-Meteo, MET Norway, SMHI, FMI, DMI, Trafikverket, Fintraffic and OpenStreetMap. Their terms are in [docs/SOURCES.md](docs/SOURCES.md).
+- **Weather sources:** Open-Meteo, MET Norway, SMHI, FMI, DMI, Trafikverket, Fintraffic, Vejdirektoratet and OpenStreetMap. Their terms are in [docs/SOURCES.md](docs/SOURCES.md).
 - **The server** ([`worker/`](worker/)) is a small Cloudflare Worker that holds the API keys and caches answers per area.
 
 ## License

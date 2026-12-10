@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<messageContainer xmlns:ns2="http://datex2.eu/schema/3/messageContainer" xmlns:ns3="http://datex2.eu/schema/3/exchangeInformation" xmlns:ns4="http://datex2.eu/schema/3/facilities" xmlns:ns5="http://datex2.eu/schema/3/roadTrafficData" xmlns:ns6="http://datex2.eu/schema/3/vms" xmlns:ns7="http://datex2.eu/schema/3/locationReferencing" xmlns:ns8="http://datex2.eu/schema/3/locationExtension" xmlns:ns9="http://datex2.eu/schema/3/commonExtension" xmlns:ns10="http://datex2.eu/schema/3/trafficRegulation" xmlns:ns11="http://datex2.eu/schema/3/energyInfrastructure" xmlns:ns12="http://datex2.eu/schema/3/situation" xmlns:ns13="http://datex2.eu/schema/3/common" modelBaseVersion="3">
+    <ns2:payload xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns5:MeasuredDataPublication" lang="dk" modelBaseVersion="3">
+        <ns13:publicationTime>2026-12-10T19:00:00Z</ns13:publicationTime>
+        <ns13:publicationCreator>
+            <ns13:country>DK</ns13:country>
+            <ns13:nationalIdentifier>Vejdirektoratet</ns13:nationalIdentifier>
+        </ns13:publicationCreator>
+        <ns5:measurementSiteTableReference id="VD_stationer"/>
+        <ns5:headerInformation>
+            <ns13:informationStatus>real</ns13:informationStatus>
+        </ns5:headerInformation>
+        <ns5:siteMeasurements>
+            <ns5:measurementSiteReference targetClass="roa:MeasurementSite" id="1001"/>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:HumidityInformation">
+                        <ns5:humidity>
+                            <ns13:relativeHumidity>
+<ns13:percentage>68.0</ns13:percentage>
+                            </ns13:relativeHumidity>
+                        </ns5:humidity>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="2">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>dry</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:temperatureBelowOrAboveRoadSurface>
+<ns13:heightBelowOrAboveRoadSurface>-5.0</ns13:heightBelowOrAboveRoadSurface>
+<ns13:temperatureBelowOrAboveRoadSurface>
+    <ns13:temperature>1.4</ns13:temperature>
+</ns13:temperatureBelowOrAboveRoadSurface>
+                            </ns13:temperatureBelowOrAboveRoadSurface>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>-0.1</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.1</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>0.0</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.0</ns13:distance>
+                            </ns13:waterFilmThickness>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:PrecipitationInformation">
+                        <ns5:precipitationDetail>
+                            <ns13:precipitationType>noPrecipitation</ns13:precipitationType>
+                            <ns13:precipitationIntensity>
+<ns13:millimetresPerHourIntensity>0.0</ns13:millimetresPerHourIntensity>
+                            </ns13:precipitationIntensity>
+                        </ns5:precipitationDetail>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:TemperatureInformation">
+                        <ns5:temperature>
+                            <ns13:airTemperature>
+<ns13:temperature>2.0</ns13:temperature>
+                            </ns13:airTemperature>
+                            <ns13:dewPointTemperature>
+<ns13:temperature>-3.3</ns13:temperature>
+                            </ns13:dewPointTemperature>
+                        </ns5:temperature>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="1">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>dry</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:temperatureBelowOrAboveRoadSurface>
+<ns13:heightBelowOrAboveRoadSurface>-5.0</ns13:heightBelowOrAboveRoadSurface>
+<ns13:temperatureBelowOrAboveRoadSurface>
+    <ns13:temperature>1.4</ns13:temperature>
+</ns13:temperatureBelowOrAboveRoadSurface>
+                            </ns13:temperatureBelowOrAboveRoadSurface>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>0.1</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.1</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>0.0</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.0</ns13:distance>
+                            </ns13:waterFilmThickness>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:measurementTimeDefault>
+                <ns5:timeValue>2026-12-10T18:50:00Z</ns5:timeValue>
+            </ns5:measurementTimeDefault>
+        </ns5:siteMeasurements>
+        
+        <ns5:siteMeasurements>
+            <ns5:measurementSiteReference targetClass="roa:MeasurementSite" id="1005"/>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:HumidityInformation">
+                        <ns5:humidity>
+                            <ns13:relativeHumidity>
+<ns13:percentage>99.0</ns13:percentage>
+                            </ns13:relativeHumidity>
+                        </ns5:humidity>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="4">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>moist</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>0.5</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.1</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>0.0</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.0</ns13:distance>
+                            </ns13:waterFilmThickness>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="2">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>moist</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:temperatureBelowOrAboveRoadSurface>
+<ns13:heightBelowOrAboveRoadSurface>-5.0</ns13:heightBelowOrAboveRoadSurface>
+<ns13:temperatureBelowOrAboveRoadSurface>
+    <ns13:temperature>1.7</ns13:temperature>
+</ns13:temperatureBelowOrAboveRoadSurface>
+                            </ns13:temperatureBelowOrAboveRoadSurface>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>0.5</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.2</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>0.0</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.0</ns13:distance>
+                            </ns13:waterFilmThickness>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="3">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>dry</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:temperatureBelowOrAboveRoadSurface>
+<ns13:heightBelowOrAboveRoadSurface>-5.0</ns13:heightBelowOrAboveRoadSurface>
+<ns13:temperatureBelowOrAboveRoadSurface>
+    <ns13:temperature>2.2</ns13:temperature>
+</ns13:temperatureBelowOrAboveRoadSurface>
+                            </ns13:temperatureBelowOrAboveRoadSurface>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>1.0</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.1</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>0.0</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.0</ns13:distance>
+                            </ns13:waterFilmThickness>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:PrecipitationInformation">
+                        <ns5:precipitationDetail>
+                            <ns13:precipitationType>noPrecipitation</ns13:precipitationType>
+                            <ns13:precipitationIntensity>
+<ns13:millimetresPerHourIntensity>0.0</ns13:millimetresPerHourIntensity>
+                            </ns13:precipitationIntensity>
+                        </ns5:precipitationDetail>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="1">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>dry</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:temperatureBelowOrAboveRoadSurface>
+<ns13:heightBelowOrAboveRoadSurface>-5.0</ns13:heightBelowOrAboveRoadSurface>
+<ns13:temperatureBelowOrAboveRoadSurface>
+    <ns13:temperature>2.0</ns13:temperature>
+</ns13:temperatureBelowOrAboveRoadSurface>
+                            </ns13:temperatureBelowOrAboveRoadSurface>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>0.7</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.1</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>0.0</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.0</ns13:distance>
+                            </ns13:waterFilmThickness>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:TemperatureInformation">
+                        <ns5:temperature>
+                            <ns13:airTemperature>
+<ns13:temperature>0.8</ns13:temperature>
+                            </ns13:airTemperature>
+                            <ns13:dewPointTemperature>
+<ns13:temperature>0.6</ns13:temperature>
+                            </ns13:dewPointTemperature>
+                        </ns5:temperature>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:measurementTimeDefault>
+                <ns5:timeValue>2026-12-10T18:50:00Z</ns5:timeValue>
+            </ns5:measurementTimeDefault>
+        </ns5:siteMeasurements>
+        
+        <ns5:siteMeasurements>
+            <ns5:measurementSiteReference targetClass="roa:MeasurementSite" id="2010"/>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:HumidityInformation">
+                        <ns5:humidity>
+                            <ns13:relativeHumidity>
+<ns13:percentage>97.6378</ns13:percentage>
+                            </ns13:relativeHumidity>
+                        </ns5:humidity>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:PrecipitationInformation">
+                        <ns5:precipitationDetail>
+                            <ns13:precipitationType>rain</ns13:precipitationType>
+                            <ns13:precipitationIntensity>
+<ns13:millimetresPerHourIntensity>0.0</ns13:millimetresPerHourIntensity>
+                            </ns13:precipitationIntensity>
+                        </ns5:precipitationDetail>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:TemperatureInformation">
+                        <ns5:temperature>
+                            <ns13:airTemperature>
+<ns13:temperature>1.23264</ns13:temperature>
+                            </ns13:airTemperature>
+                            <ns13:dewPointTemperature>
+<ns13:temperature>0.899876</ns13:temperature>
+                            </ns13:dewPointTemperature>
+                        </ns5:temperature>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="1">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>moist</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>1.94783</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.5</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>0.0</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:friction>
+<ns13:friction>0.785052</ns13:friction>
+                            </ns13:friction>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.151948</ns13:distance>
+                            </ns13:waterFilmThickness>
+                            <ns13:icePercentage>
+<ns13:percentage>0.0</ns13:percentage>
+                            </ns13:icePercentage>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:measurementTimeDefault>
+                <ns5:timeValue>2026-12-10T18:50:00Z</ns5:timeValue>
+            </ns5:measurementTimeDefault>
+        </ns5:siteMeasurements>
+        
+        <ns5:siteMeasurements>
+            <ns5:measurementSiteReference targetClass="roa:MeasurementSite" id="2304"/>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:HumidityInformation">
+                        <ns5:humidity>
+                            <ns13:relativeHumidity>
+<ns13:percentage>98.7576</ns13:percentage>
+                            </ns13:relativeHumidity>
+                        </ns5:humidity>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:PrecipitationInformation">
+                        <ns5:precipitationDetail>
+                            <ns13:precipitationType>snow</ns13:precipitationType>
+                            <ns13:precipitationIntensity>
+<ns13:millimetresPerHourIntensity>0.09</ns13:millimetresPerHourIntensity>
+                            </ns13:precipitationIntensity>
+                        </ns5:precipitationDetail>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="0">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:TemperatureInformation">
+                        <ns5:temperature>
+                            <ns13:airTemperature>
+<ns13:temperature>2.64588</ns13:temperature>
+                            </ns13:airTemperature>
+                            <ns13:dewPointTemperature>
+<ns13:temperature>2.46972</ns13:temperature>
+                            </ns13:dewPointTemperature>
+                        </ns5:temperature>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:physicalQuantity index="1">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>wet</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>3.75338</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.1</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>0.0</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:friction>
+<ns13:friction>0.780174</ns13:friction>
+                            </ns13:friction>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.173155</ns13:distance>
+                            </ns13:waterFilmThickness>
+                            <ns13:icePercentage>
+<ns13:percentage>0.0</ns13:percentage>
+                            </ns13:icePercentage>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:measurementTimeDefault>
+                <ns5:timeValue>2026-12-10T18:50:00Z</ns5:timeValue>
+            </ns5:measurementTimeDefault>
+        </ns5:siteMeasurements>
+        
+        <ns5:siteMeasurements>
+            <ns5:measurementSiteReference targetClass="roa:MeasurementSite" id="4005"/>
+            <ns5:physicalQuantity index="1">
+                <ns5:physicalQuantity xsi:type="ns5:SinglePhysicalQuantity">
+                    <ns5:basicData xsi:type="ns5:RoadSurfaceConditionInformation">
+                        <ns5:weatherRelatedRoadConditionType>ice</ns5:weatherRelatedRoadConditionType>
+                        <ns5:weatherRelatedRoadConditionType>rime</ns5:weatherRelatedRoadConditionType>
+                        <ns5:roadSurfaceConditionMeasurements>
+                            <ns13:roadSurfaceTemperature>
+<ns13:temperature>-1.35397</ns13:temperature>
+                            </ns13:roadSurfaceTemperature>
+                            <ns13:protectionTemperature>
+<ns13:temperature>-0.128301</ns13:temperature>
+                            </ns13:protectionTemperature>
+                            <ns13:deIcingConcentration>
+<ns13:kilogramsConcentration>5.1613E-5</ns13:kilogramsConcentration>
+                            </ns13:deIcingConcentration>
+                            <ns13:friction>
+<ns13:friction>0.14911</ns13:friction>
+                            </ns13:friction>
+                            <ns13:waterFilmThickness>
+<ns13:distance>0.0235086</ns13:distance>
+                            </ns13:waterFilmThickness>
+                            <ns13:icePercentage>
+<ns13:percentage>92.0495</ns13:percentage>
+                            </ns13:icePercentage>
+                        </ns5:roadSurfaceConditionMeasurements>
+                    </ns5:basicData>
+                </ns5:physicalQuantity>
+            </ns5:physicalQuantity>
+            <ns5:measurementTimeDefault>
+                <ns5:timeValue>2026-12-10T18:50:00Z</ns5:timeValue>
+            </ns5:measurementTimeDefault>
+        </ns5:siteMeasurements>
+        
+        </ns2:payload>
+    <ns2:exchangeInformation>
+        <ns3:messageType>payloadDelivery</ns3:messageType>
+        <ns3:exchangeContext>
+            <ns3:codedExchangeProtocol>snapshotPull</ns3:codedExchangeProtocol>
+            <ns3:exchangeSpecificationVersion>3</ns3:exchangeSpecificationVersion>
+            <ns3:supplierOrCisRequester>
+                <ns3:internationalIdentifier>
+                    <ns13:country>DK</ns13:country>
+                    <ns13:nationalIdentifier>Vejdirektoratet</ns13:nationalIdentifier>
+                </ns3:internationalIdentifier>
+            </ns3:supplierOrCisRequester>
+        </ns3:exchangeContext>
+    </ns2:exchangeInformation>
+</messageContainer>

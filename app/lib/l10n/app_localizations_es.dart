@@ -483,7 +483,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutRoadsText =>
-      'de las estaciones de la Administración de Transportes sueca (Trafikverket) y, en Finlandia, de Fintraffic: hielo en la calzada y carreteras difíciles cerca.';
+      'de las estaciones de la Administración de Transportes sueca (Trafikverket), en Finlandia de Fintraffic y en Dinamarca de la Dirección de Carreteras danesa (Vejdirektoratet): hielo en la calzada y carreteras difíciles cerca.';
 
   @override
   String get aboutTips => 'Consejos del día a día';
@@ -546,7 +546,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutSources =>
-      'Pronósticos: Open-Meteo (CC BY 4.0), con modelos de ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA y CMA. Mediciones: SMHI (CC BY 4.0). Avisos meteorológicos: SMHI, MET Norway y FMI (CC BY 4.0), DMI y el resto de Europa a través de MeteoAlarm (EUMETNET, CC BY 4.0), Alemania DWD; zonas de aviso Eurostat GISCO, © EuroGeographics para los límites administrativos. Nubes ahora mismo en los países vecinos: DMI, FMI y MET Norway (CC BY 4.0). Imagen de satélite de las nubes: contiene datos modificados de EUMETSAT Meteosat 2026 (CC BY 4.0). Radar de lluvia: MET Norway (CC BY 4.0), fuera de los países nórdicos EUMETNET OPERA (CC BY 4.0) para la lluvia actual y el pronóstico de Open-Meteo en pasos de 15 minutos. Polen: CAMS a través de Open-Meteo. Estado de las carreteras: Trafikverket (Administración de Transportes sueca), en Finlandia Fintraffic / digitraffic.fi (CC BY 4.0). Auroras boreales: NOAA Space Weather Prediction Center. Eclipses: USNO y NASA. Nombres de lugares: el servicio propio del teléfono o, si no, OpenStreetMap.';
+      'Pronósticos: Open-Meteo (CC BY 4.0), con modelos de ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA y CMA. Mediciones: SMHI (CC BY 4.0). Avisos meteorológicos: SMHI, MET Norway y FMI (CC BY 4.0), DMI y el resto de Europa a través de MeteoAlarm (EUMETNET, CC BY 4.0), Alemania DWD; zonas de aviso Eurostat GISCO, © EuroGeographics para los límites administrativos. Nubes ahora mismo en los países vecinos: DMI, FMI y MET Norway (CC BY 4.0). Imagen de satélite de las nubes: contiene datos modificados de EUMETSAT Meteosat 2026 (CC BY 4.0). Radar de lluvia: MET Norway (CC BY 4.0), fuera de los países nórdicos EUMETNET OPERA (CC BY 4.0) para la lluvia actual y el pronóstico de Open-Meteo en pasos de 15 minutos. Polen: CAMS a través de Open-Meteo. Estado de las carreteras: Trafikverket (Administración de Transportes sueca), en Finlandia Fintraffic / digitraffic.fi (CC BY 4.0), en Dinamarca Vejdirektoratet (vd.dk, CC BY 4.0). Auroras boreales: NOAA Space Weather Prediction Center. Eclipses: USNO y NASA. Nombres de lugares: el servicio propio del teléfono o, si no, OpenStreetMap.';
 
   @override
   String get aboutNews => 'Novedades';
@@ -1374,6 +1374,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get roadsSourceFintraffic =>
       'Fuente: Fintraffic / digitraffic.fi, licencia CC BY 4.0';
+
+  @override
+  String get roadsSourceVejdirektoratet =>
+      'Fuente: Vejdirektoratet (vd.dk), licencia CC BY 4.0';
+
+  @override
+  String roadsObserved(String state, String station) {
+    return '$state en la calzada ($station)';
+  }
 
   @override
   String get roadsRiskLine => 'Riesgo de carretera en mal estado';
