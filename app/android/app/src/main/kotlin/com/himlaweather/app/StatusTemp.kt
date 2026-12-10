@@ -32,11 +32,21 @@ import kotlin.math.roundToInt
  * solnedgång, och dessutom vid varje hel timme (tick), då timmen och
  * därmed temperaturen byter. Siffran är widgetarnas: timmen som pågår,
  * rättad med stationen (HomeWidgets.now).
+ *
+ * Egen grupp med egen sammanfattning (GROUP, SUMMARY_ID): Android 16 och
+ * senare slår ihop en apps notiser utan grupp så fort de är två (Androids
+ * GroupHelper, config_autoGroupAtCount = 2), och statusfältet visar då bara
+ * gruppens ikon, loggan. Så försvann graderna när kvällens väder kom kl. 18
+ * (Pixel, Android 17, 2026-12-10). En grupp utan sammanfattning räknas som
+ * ogrupperad; en grupp med ett enda barn visar Android som en vanlig notis
+ * (SystemUI:s ShadeListBuilder), med barnets ikon.
  */
 object StatusTemp {
     const val CHANNEL = "statusfalt"
     const val KEY = "statusTemp"
     private const val ID = 40
+    private const val SUMMARY_ID = 42
+    private const val GROUP = "himla.statusTemp"
     private const val PREFS = "regn"
     internal const val ACTION_OFF = "com.himlaweather.app.STATUS_TEMP_OFF"
     internal const val ACTION_TICK = "com.himlaweather.app.STATUS_TEMP_TICK"
@@ -48,7 +58,7 @@ object StatusTemp {
     fun update(context: Context, now: Long = System.currentTimeMillis()) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         if (!on(context)) {
-            manager.cancel(ID)
+            cancel(manager)
             tick(context, now, off = true)
             return
         }
@@ -57,7 +67,7 @@ object StatusTemp {
         if (current == null) {
             // Prognosen har inte timmen (appen har inte öppnats på länge och
             // ingen egen hämtning har gått): hellre ingen siffra än en gammal.
-            manager.cancel(ID)
+            cancel(manager)
             forget(context)
             return
         }
@@ -71,7 +81,10 @@ object StatusTemp {
         // knappen Stäng av slår av den på riktigt.
         val key = "$DRAWING|$label|$head|$line|${current.hour.icon}|${Lang.code(context)}"
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val showing = runCatching { manager.activeNotifications.any { it.id == ID } }.getOrDefault(false)
+        val showing = runCatching {
+            val active = manager.activeNotifications.map { it.id }
+            ID in active && SUMMARY_ID in active
+        }.getOrDefault(false)
         if (showing && prefs.getString(SHOWN, null) == key) return
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -97,17 +110,20 @@ object StatusTemp {
             Intent(context, StatusTempReceiver::class.java).setAction(ACTION_OFF),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            Notification.Builder(context, CHANNEL)
-        } else {
-            @Suppress("DEPRECATION")
-            Notification.Builder(context).setPriority(Notification.PRIORITY_DEFAULT)
-        }
         val density = context.resources.displayMetrics.density
-        manager.notify(
-            ID,
-            builder
-                .setSmallIcon(Icon.createWithBitmap(icon(label, (24 * density).roundToInt().coerceAtLeast(48))))
+        val small = Icon.createWithBitmap(icon(label, (24 * density).roundToInt().coerceAtLeast(48)))
+        // Notisen och gruppens sammanfattning ser likadana ut: syns
+        // sammanfattningen någon gång ensam (barnet bortsvept) är det samma
+        // siffra och samma knapp.
+        fun notice(summary: Boolean): Notification {
+            val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Notification.Builder(context, CHANNEL)
+            } else {
+                @Suppress("DEPRECATION")
+                Notification.Builder(context).setPriority(Notification.PRIORITY_DEFAULT)
+            }
+            return builder
+                .setSmallIcon(small)
                 .setColor(0xFF3B79D6.toInt())
                 .setContentTitle(head)
                 .setContentText(line)
@@ -121,8 +137,18 @@ object StatusTemp {
                 // Bara telefonen: en klocka ska inte få en ny notis varje timme.
                 .setLocalOnly(true)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
-                .build(),
-        )
+                .setGroup(GROUP)
+                .setGroupSummary(summary)
+                .apply {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        setGroupAlertBehavior(Notification.GROUP_ALERT_CHILDREN)
+                    }
+                }
+                .build()
+        }
+        // Barnet först: sammanfattningen utan barn räknas annars som ogrupperad.
+        manager.notify(ID, notice(summary = false))
+        manager.notify(SUMMARY_ID, notice(summary = true))
         prefs.edit().putString(SHOWN, key).apply()
     }
 
@@ -139,7 +165,12 @@ object StatusTemp {
      * uppdateringen, fast innehållet är detsamma (notisen ligger kvar över
      * en uppdatering av appen).
      */
-    private const val DRAWING = 3
+    private const val DRAWING = 4
+
+    private fun cancel(manager: NotificationManager) {
+        manager.cancel(ID)
+        manager.cancel(SUMMARY_ID)
+    }
 
     private fun forget(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(SHOWN).apply()
