@@ -288,11 +288,11 @@ class _Scene extends CustomPainter {
       canvas.drawLine(pos - Offset(0, arm), pos + Offset(0, arm), paint);
     }
     final x = w - max(58.0, w * 0.15);
-    // Ritad i 1,2 gånger sin grundstorlek, skalad kring fötterna.
+    // Ritad i 1,8 gånger sin grundstorlek, skalad kring fötterna.
     final foot = Offset(x, crest(x) + 4);
     canvas.save();
     canvas.translate(foot.dx, foot.dy);
-    canvas.scale(1.2);
+    canvas.scale(1.8);
     canvas.translate(-foot.dx, -foot.dy);
     _snowman(canvas, foot, t);
     canvas.restore();
