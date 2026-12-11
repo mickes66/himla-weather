@@ -254,7 +254,17 @@ Widget buildLayout(
             Positioned.fill(child: background ?? sky(SkyLayer.all)),
             SafeArea(
               bottom: false,
-              child: RefreshIndicator(onRefresh: onRefresh, child: body),
+              // Ingen stretch i kanterna: Android-stretchen ritar listan i
+              // ett eget lager, och där ser suddningen bakom menyknappen och
+              // glasrutorna inte himlen (molnet syntes skarpt en halv
+              // sekund när listan slog i toppen). Dra ner för att uppdatera
+              // fungerar som förut.
+              child: ScrollConfiguration(
+                behavior: ScrollConfiguration.of(
+                  context,
+                ).copyWith(overscroll: false),
+                child: RefreshIndicator(onRefresh: onRefresh, child: body),
+              ),
             ),
           ],
         );
