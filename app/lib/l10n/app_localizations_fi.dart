@@ -508,14 +508,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutTemperatureText =>
-      'korjattuna lähistön SMHI:n asemien mittauksilla, lisäksi siitepöly, ilmankosteus, tuntuu kuin, aurinko ja kuu.';
+      'korjattuna lähistön SMHI:n asemien mittauksilla, lisäksi siitepöly, ilmankosteus, tuntuu kuin sekä aurinko ja kuu, jossa on kalenteri päivä päivältä.';
 
   @override
   String get aboutWidgets => 'Widgetit';
 
   @override
   String get aboutWidgetsText =>
-      'aloitusnäytöllä viitenä versiona: sää nyt, seuraava sade, tunnit ja päivät.';
+      'aloitusnäytöllä viitenä versiona: sää nyt, seuraava sade, tunnit ja päivät. Halutessasi myös lämpötila kellon vieressä tilarivillä.';
 
   @override
   String get aboutPlaces => 'Paikat:';
@@ -534,7 +534,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutSettingsText =>
-      'kaiken yllä olevan voi kytkeä pois tai muuttaa, samoin teeman ja liikkuvan taivaan.';
+      'kaiken yllä olevan voi kytkeä pois tai muuttaa, samoin teeman, liikkuvan taivaan ja aloitusnäytön ruutujen järjestyksen.';
 
   @override
   String get aboutPrivacyHeading => 'Yksityisyys';

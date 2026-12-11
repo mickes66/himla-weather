@@ -508,14 +508,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutTemperatureText =>
-      'corrected with nearby SMHI stations, plus pollen, humidity, feels like, sun and moon.';
+      'corrected with nearby SMHI stations, plus pollen, humidity, feels like, and sun and moon with a calendar day by day.';
 
   @override
   String get aboutWidgets => 'Widgets';
 
   @override
   String get aboutWidgetsText =>
-      'on the home screen in five variants, with the weather now, the next rain, the hours and the days.';
+      'on the home screen in five variants, with the weather now, the next rain, the hours and the days. And if you like, the temperature next to the clock in the status bar.';
 
   @override
   String get aboutPlaces => 'Places:';
@@ -535,7 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutSettingsText =>
-      'everything above can be turned off or changed, as can the theme and the moving sky.';
+      'everything above can be turned off or changed, as can the theme, the moving sky and the order of the tiles on the main screen.';
 
   @override
   String get aboutPrivacyHeading => 'Privacy';

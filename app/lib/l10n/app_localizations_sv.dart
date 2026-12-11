@@ -507,14 +507,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aboutTemperatureText =>
-      'rättad med SMHI:s stationer i närheten, plus pollen, luftfuktighet, känns som, sol och måne.';
+      'rättad med SMHI:s stationer i närheten, plus pollen, luftfuktighet, känns som, och sol och måne med en kalender dag för dag.';
 
   @override
   String get aboutWidgets => 'Widgetar';
 
   @override
   String get aboutWidgetsText =>
-      'på hemskärmen i fem varianter, med vädret nu, nästa regn, timmarna och dygnen.';
+      'på hemskärmen i fem varianter, med vädret nu, nästa regn, timmarna och dygnen. Och om du vill, temperaturen bredvid klockan i statusfältet.';
 
   @override
   String get aboutPlaces => 'Platser:';
@@ -534,7 +534,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aboutSettingsText =>
-      'allt ovan går att slå av eller ändra, liksom tema och rörlig himmel.';
+      'allt ovan går att slå av eller ändra, liksom tema, rörlig himmel och rutornas ordning på startsidan.';
 
   @override
   String get aboutPrivacyHeading => 'Integritet';

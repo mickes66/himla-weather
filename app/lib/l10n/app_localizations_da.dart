@@ -508,14 +508,14 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aboutTemperatureText =>
-      'justeret med SMHI\'s stationer i nærheden, plus pollen, luftfugtighed, føles som, sol og måne.';
+      'justeret med SMHI\'s stationer i nærheden, plus pollen, luftfugtighed, føles som, og sol og måne med en kalender dag for dag.';
 
   @override
   String get aboutWidgets => 'Widgets';
 
   @override
   String get aboutWidgetsText =>
-      'på hjemmeskærmen i fem varianter, med vejret nu, næste regn, timerne og døgnene.';
+      'på hjemmeskærmen i fem varianter, med vejret nu, næste regn, timerne og døgnene. Og hvis du vil, temperaturen ved siden af uret i statuslinjen.';
 
   @override
   String get aboutPlaces => 'Steder:';
@@ -535,7 +535,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get aboutSettingsText =>
-      'alt ovenfor kan slås fra eller ændres, ligesom tema og levende himmel.';
+      'alt ovenfor kan slås fra eller ændres, ligesom tema, levende himmel og rækkefølgen af felterne på startsiden.';
 
   @override
   String get aboutPrivacyHeading => 'Privatliv';

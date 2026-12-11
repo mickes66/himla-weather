@@ -511,14 +511,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutTemperatureText =>
-      'corregida con estaciones cercanas de SMHI, además de polen, humedad, sensación térmica, sol y luna.';
+      'corregida con estaciones cercanas de SMHI, además de polen, humedad, sensación térmica, y sol y luna con un calendario día a día.';
 
   @override
   String get aboutWidgets => 'Widgets';
 
   @override
   String get aboutWidgetsText =>
-      'en la pantalla de inicio en cinco variantes, con el tiempo actual, la próxima lluvia, las horas y los días.';
+      'en la pantalla de inicio en cinco variantes, con el tiempo actual, la próxima lluvia, las horas y los días. Y si quieres, la temperatura junto al reloj en la barra de estado.';
 
   @override
   String get aboutPlaces => 'Lugares:';
@@ -539,7 +539,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutSettingsText =>
-      'todo lo anterior se puede desactivar o cambiar, igual que el tema y el cielo en movimiento.';
+      'todo lo anterior se puede desactivar o cambiar, igual que el tema, el cielo en movimiento y el orden de las casillas en la pantalla de inicio.';
 
   @override
   String get aboutPrivacyHeading => 'Privacidad';

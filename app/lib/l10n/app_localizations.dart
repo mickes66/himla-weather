@@ -937,7 +937,7 @@ abstract class AppLocalizations {
   /// Fortsättning.
   ///
   /// In sv, this message translates to:
-  /// **'rättad med SMHI:s stationer i närheten, plus pollen, luftfuktighet, känns som, sol och måne.'**
+  /// **'rättad med SMHI:s stationer i närheten, plus pollen, luftfuktighet, känns som, och sol och måne med en kalender dag för dag.'**
   String get aboutTemperatureText;
 
   /// Funktion: fet början av meningen.
@@ -949,7 +949,7 @@ abstract class AppLocalizations {
   /// Fortsättning.
   ///
   /// In sv, this message translates to:
-  /// **'på hemskärmen i fem varianter, med vädret nu, nästa regn, timmarna och dygnen.'**
+  /// **'på hemskärmen i fem varianter, med vädret nu, nästa regn, timmarna och dygnen. Och om du vill, temperaturen bredvid klockan i statusfältet.'**
   String get aboutWidgetsText;
 
   /// Funktion: fet början.
@@ -985,7 +985,7 @@ abstract class AppLocalizations {
   /// Fortsättning.
   ///
   /// In sv, this message translates to:
-  /// **'allt ovan går att slå av eller ändra, liksom tema och rörlig himmel.'**
+  /// **'allt ovan går att slå av eller ändra, liksom tema, rörlig himmel och rutornas ordning på startsidan.'**
   String get aboutSettingsText;
 
   /// Rubrik (versaler).
