@@ -1,20 +1,33 @@
-Himla Väder väger ihop upp till 13 vädermodeller i stället för att lita på en enda, och stämmer av vädret just nu mot väderstationer i närheten. Den tecknade himlen följer vädret, tiden på dygnet och årstiderna.
+Himla Väder är en väderapp med väderprognos för Sverige, Norge, Finland, Danmark och resten av Europa. I stället för att lita på en enda vädermodell väger den ihop upp till 13 och stämmer av vädret just nu mot väderstationer i närheten. Den tecknade himlen följer vädret, tiden på dygnet och årstiderna.
 
 Gratis och öppen källkod. Ingen reklam, inget konto, ingen spårning.
 
-• Prognos från upp till 13 vädermodeller, vägda efter vårt eget test mot mätningar
-• 48 timmar och 10 dygn, med risk för regn, vind och hur säker prognosen är
-• Regnradar två timmar framåt i Norden: "Lätt regn om 15 min". I resten av Europa en prognos per kvart, och i de flesta länder visar EUMETNET:s radarbild hur det är just nu
+PROGNOS
+• Väderprognos från upp till 13 vädermodeller, vägda efter vårt eget test mot mätningar
+• Timprognos för 48 timmar och prognos för 10 dygn, med risk för regn, vind och hur säker prognosen är
+• Temperaturen just nu, rättad med väderstationer i närheten
+• Känns som, luftfuktighet, pollen, UV-index, soluppgång, solnedgång och månen
+
+REGNRADAR
+• Regnradar två timmar framåt i Norden: "Lätt regn om 15 min"
+• I resten av Europa en prognos per kvart, och i de flesta länder visar EUMETNET:s radarbild regn och snö just nu
+
+VÄDERVARNINGAR OCH NOTISER
 • Vädervarningar från SMHI, MET Norway, FMI och DMI: gult, orange och rött, i appen och som notis
-• Temperaturen just nu, rättad med väderstationer i närheten, plus pollen, UV-index, luftfuktighet, känns som, sol och måne
-• Fem widgetar för hemskärmen, alla går att ändra storlek på
-• Notiser: varningar, regn på väg, regnet slutar snart, dagens väder på morgonen, mitt på dagen och på kvällen
+• Notis när regn är på väg och när regnet snart slutar
+• Dagens väder på morgonen, mitt på dagen och på kvällen
+
+WIDGETAR
+• Fem väderwidgetar för hemskärmen, alla går att ändra storlek på
+
+MER
 • Väglag i Sverige (Trafikverket): halka i närheten
 • Vardagstips när de passar: vinter- och sommardäck, frost, norrsken, svampväder
 • Dagens extra: högtider, fullmåne, meteorskurar, förmörkelser och årets första frost
 • Där du är, sparade platser och sök, var och en i sin egen tidszon
 • Svenska, engelska, norska, danska, finska och spanska
 
-Integritet: din plats avrundas till ungefär 1 km innan den lämnar telefonen. Inga Google Play-tjänster behövs.
+INTEGRITET
+Din plats avrundas till ungefär 1 km innan den lämnar telefonen. Inget konto och ingen spårning. Inga Google Play-tjänster behövs.
 
 Koden är LGPL-3.0. Appikonen, väderikonerna och de tecknade himlarna är grafik med alla rättigheter förbehållna.

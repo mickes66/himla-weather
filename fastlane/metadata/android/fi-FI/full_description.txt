@@ -1,20 +1,33 @@
-Himla Sää yhdistää jopa 13 säämallia sen sijaan, että luottaisi yhteen, ja vertaa tämänhetkistä säätä lähistön sääasemien mittauksiin. Piirretty taivas seuraa säätä, vuorokaudenaikaa ja vuodenaikoja.
+Himla Sää on sääsovellus, joka antaa sääennusteen Suomeen, Ruotsiin, Norjaan, Tanskaan ja muualle Eurooppaan. Se ei luota yhteen säämalliin, vaan yhdistää jopa 13 mallia ja vertaa tämänhetkistä säätä lähistön sääasemien mittauksiin. Piirretty taivas seuraa säätä, vuorokaudenaikaa ja vuodenaikoja.
 
 Ilmainen ja avoimen lähdekoodin sovellus. Ei mainoksia, ei tiliä, ei seurantaa.
 
-• Ennuste jopa 13 säämallista, painotettuna sen mukaan, miten hyvin mallit ovat osuneet mittauksiin omassa testissämme
-• 48 tuntia ja 10 päivää: sateen todennäköisyys, tuuli ja ennusteen varmuus
-• Sadetutka kaksi tuntia eteenpäin Pohjoismaissa: ”Heikkoa sadetta 15 min päästä”. Muualla Euroopassa ennuste vartin välein, ja useimmissa maissa EUMETNET:in tutkakuva kertoo, millainen sää on juuri nyt
+SÄÄENNUSTE
+• Sääennuste jopa 13 säämallista, painotettuna sen mukaan, miten hyvin mallit ovat osuneet mittauksiin omassa testissämme
+• Tuntiennuste 48 tunniksi ja 10 päivän ennuste: sateen todennäköisyys, tuuli ja ennusteen varmuus
+• Lämpötila juuri nyt, korjattuna lähistön sääasemien mittauksilla
+• Tuntuu kuin, ilmankosteus, siitepöly, UV-indeksi, auringonnousu, auringonlasku ja kuu
+
+SADETUTKA
+• Sadetutka kaksi tuntia eteenpäin Pohjoismaissa: ”Heikkoa sadetta 15 min päästä”
+• Muualla Euroopassa ennuste vartin välein, ja useimmissa maissa EUMETNET:in tutkakuva näyttää sateen ja lumen juuri nyt
+
+SÄÄVAROITUKSET JA ILMOITUKSET
 • Säävaroitukset SMHI:ltä, MET Norwaylta, Ilmatieteen laitokselta ja DMI:ltä: keltainen, oranssi ja punainen, sovelluksessa ja ilmoituksena
-• Lämpötila juuri nyt, korjattuna lähistön sääasemien mittauksilla, lisäksi siitepöly, UV-indeksi, ilmankosteus, tuntuu kuin, aurinko ja kuu
-• Viisi widgetiä aloitusnäytölle, kaikkien kokoa voi muuttaa
-• Ilmoitukset: varoitukset, sade tulossa, sade loppuu pian, päivän sää aamulla, keskipäivällä ja illalla
+• Ilmoitus, kun sade on tulossa ja kun sade loppuu pian
+• Päivän sää aamulla, keskipäivällä ja illalla
+
+WIDGETIT
+• Viisi sääwidgetiä aloitusnäytölle, kaikkien kokoa voi muuttaa
+
+LISÄKSI
 • Tiesää Ruotsissa (Trafikverket): liukkaus lähistöllä
 • Arjen vinkit silloin, kun niistä on hyötyä: talvi- ja kesärenkaat, halla, revontulet, sienisää
 • Päivän erikoiset: juhlapäivät, täysikuu, tähdenlennot, pimennykset ja vuoden ensimmäinen halla
 • Sijaintisi, tallennetut paikat ja haku, kukin omalla aikavyöhykkeellään
 • Ruotsi, englanti, norja, tanska, suomi ja espanja
 
-Yksityisyys: sijaintisi pyöristetään noin kilometrin tarkkuuteen ennen kuin se lähtee puhelimesta. Google Play -palveluja ei tarvita.
+YKSITYISYYS
+Sijaintisi pyöristetään noin kilometrin tarkkuuteen ennen kuin se lähtee puhelimesta. Ei tiliä eikä seurantaa. Google Play -palveluja ei tarvita.
 
 Koodi on LGPL-3.0. Sovelluksen kuvake, sääkuvakkeet ja piirretyt taivaat ovat grafiikkaa, jonka kaikki oikeudet pidätetään.

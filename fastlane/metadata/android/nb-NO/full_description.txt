@@ -1,20 +1,33 @@
-Himla Vær kombinerer opptil 13 værmodeller i stedet for å stole på én enkelt, og sjekker været akkurat nå mot værstasjoner i nærheten. Den tegnede himmelen følger været, tiden på døgnet og årstidene.
+Himla Vær er en værapp med værvarsel for Norge, Sverige, Finland, Danmark og resten av Europa. I stedet for å stole på én enkelt værmodell kombinerer den opptil 13 og sjekker været akkurat nå mot værstasjoner i nærheten. Den tegnede himmelen følger været, tiden på døgnet og årstidene.
 
 Gratis og åpen kildekode. Ingen reklame, ingen konto, ingen sporing.
 
-• Prognose fra opptil 13 værmodeller, vektet etter vår egen test mot målinger
-• 48 timer og 10 døgn, med sjanse for regn, vind og hvor sikker prognosen er
-• Regnradar to timer fram i Norden: «Lett regn om 15 min». I resten av Europa en prognose for hvert kvarter, og i de fleste land viser EUMETNETs radarbilde hvordan det er akkurat nå
+VÆRVARSEL
+• Værvarsel fra opptil 13 værmodeller, vektet etter vår egen test mot målinger
+• Time for time i 48 timer og langtidsvarsel for 10 døgn, med sjanse for regn, vind og hvor sikker prognosen er
+• Temperaturen akkurat nå, justert etter værstasjoner i nærheten
+• Føles som, luftfuktighet, pollen, UV-indeks, soloppgang, solnedgang og månen
+
+REGNRADAR
+• Regnradar to timer fram i Norden: «Lett regn om 15 min»
+• I resten av Europa en prognose for hvert kvarter, og i de fleste land viser EUMETNETs radarbilde regn og snø akkurat nå
+
+FAREVARSLER OG VARSLER
 • Farevarsler fra SMHI, MET Norway, FMI og DMI: gult, oransje og rødt, i appen og som varsel
-• Temperaturen akkurat nå, justert etter værstasjoner i nærheten, pluss pollen, UV-indeks, luftfuktighet, føles som, sol og måne
-• Fem moduler til startskjermen, alle i justerbar størrelse
-• Varsler: farevarsler, regn på vei, regnet slutter snart, dagens vær om morgenen, midt på dagen og om kvelden
+• Varsel når regn er på vei og når regnet snart slutter
+• Dagens vær om morgenen, midt på dagen og om kvelden
+
+VÆRMODULER
+• Fem værmoduler (widgets) til startskjermen, alle i justerbar størrelse
+
+MER
 • Veivær i Sverige (Trafikverket): glatte veier i nærheten
 • Hverdagstips når de passer: vinterdekk og sommerdekk, frost, nordlys, soppvær
 • Dagens ekstra: høytider, fullmåne, meteorsvermer, formørkelser og årets første frost
 • Din posisjon, lagrede steder og søk, hvert i sin egen tidssone
 • Svensk, engelsk, norsk, dansk, finsk og spansk
 
-Personvern: posisjonen din avrundes til omtrent én kilometer før den forlater telefonen. Krever ikke Google Play-tjenester.
+PERSONVERN
+Posisjonen din avrundes til omtrent én kilometer før den forlater telefonen. Ingen konto og ingen sporing. Krever ikke Google Play-tjenester.
 
 Koden er LGPL-3.0. Appikonet, værikonene og de tegnede himlene er grafikk med alle rettigheter forbeholdt.

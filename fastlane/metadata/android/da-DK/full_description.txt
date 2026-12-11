@@ -1,20 +1,33 @@
-Himla Vejr kombinerer op til 13 vejrmodeller i stedet for at stole på én enkelt, og tjekker vejret lige nu mod vejrstationer i nærheden. Den tegnede himmel følger vejret, tiden på døgnet og årstiderne.
+Himla Vejr er en vejrapp med vejrudsigt for Danmark, Sverige, Norge, Finland og resten af Europa. I stedet for at stole på én enkelt vejrmodel kombinerer den op til 13 og tjekker vejret lige nu mod vejrstationer i nærheden. Den tegnede himmel følger vejret, tiden på døgnet og årstiderne.
 
 Gratis og open source. Ingen reklamer, ingen konto, ingen sporing.
 
-• Prognose fra op til 13 vejrmodeller, vægtet efter vores egen test mod målinger
-• 48 timer og 10 døgn, med risiko for regn, vind og hvor sikker prognosen er
-• Regnradar to timer frem i Norden: »Let regn om 15 min«. I resten af Europa en prognose for hvert kvarter, og i de fleste lande viser EUMETNETs radarbillede, hvordan det er lige nu
+VEJRUDSIGT
+• Vejrudsigt fra op til 13 vejrmodeller, vægtet efter vores egen test mod målinger
+• Time for time i 48 timer og en 10 døgns prognose, med risiko for regn, vind og hvor sikker prognosen er
+• Temperaturen lige nu, justeret efter vejrstationer i nærheden
+• Føles som, luftfugtighed, pollen, UV-indeks, solopgang, solnedgang og månen
+
+REGNRADAR
+• Regnradar to timer frem i Norden: »Let regn om 15 min«
+• I resten af Europa en prognose for hvert kvarter, og i de fleste lande viser EUMETNETs radarbillede regn og sne lige nu
+
+VEJRVARSLER OG NOTIFIKATIONER
 • Vejrvarsler fra SMHI, MET Norway, FMI og DMI: gult, orange og rødt, i appen og som notifikation
-• Temperaturen lige nu, justeret efter vejrstationer i nærheden, plus pollen, UV-indeks, luftfugtighed, føles som, sol og måne
-• Fem widgets til hjemmeskærmen, alle i justerbar størrelse
-• Notifikationer: vejrvarsler, regn på vej, regnen holder snart op, dagens vejr om morgenen, midt på dagen og om aftenen
+• Notifikation, når regn er på vej, og når regnen snart holder op
+• Dagens vejr om morgenen, midt på dagen og om aftenen
+
+WIDGETS
+• Fem vejrwidgets til hjemmeskærmen, alle i justerbar størrelse
+
+MERE
 • Vejvejr i Sverige (Trafikverket): glatte veje i nærheden
 • Hverdagstips, når de passer: vinterdæk og sommerdæk, frost, nordlys, svampevejr
 • Dagens ekstra: højtider, fuldmåne, meteorsværme, formørkelser og årets første frost
 • Din position, gemte steder og søgning, hver i sin egen tidszone
 • Svensk, engelsk, norsk, dansk, finsk og spansk
 
-Privatliv: din position afrundes til omkring en kilometer, før den forlader telefonen. Kræver ikke Google Play-tjenester.
+PRIVATLIV
+Din position afrundes til omkring en kilometer, før den forlader telefonen. Ingen konto og ingen sporing. Kræver ikke Google Play-tjenester.
 
 Koden er LGPL-3.0. Appikonet, vejrikonerne og de tegnede himle er grafik med alle rettigheder forbeholdt.
