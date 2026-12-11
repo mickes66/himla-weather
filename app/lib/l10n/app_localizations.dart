@@ -3667,7 +3667,7 @@ abstract class AppLocalizations {
   /// Om-sidan: visa välkomsten igen.
   ///
   /// In sv, this message translates to:
-  /// **'Introduktionen'**
+  /// **'Introduktion'**
   String get aboutWelcome;
 
   /// Om-sidan.
