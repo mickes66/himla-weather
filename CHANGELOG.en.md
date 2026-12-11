@@ -14,6 +14,14 @@
   weather warnings, rain radar and road conditions still appear at the
   top when needed.
 
+- **A calendar for the sun and moon:** tap the Sun and moon tile to see
+  sunrise and sunset day by day, with the length of the day and the
+  phases of the moon. Double-tap to get back to today.
+
+- **The temperature in the status bar:** under Notifications you can
+  turn on the temperature next to the clock. It shows as a silent
+  notification that stays and updates every hour. It is off by default.
+
 - **A snowman in winter:** in winter a snowman with a black hat and a
   scarf stands on the snowdrift at the bottom. Now and then it blinks,
   and its scarf flutters in the wind. It shows when Seasonal figures is

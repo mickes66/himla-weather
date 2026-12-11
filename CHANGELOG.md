@@ -8,6 +8,14 @@
   tar dig dit. Rutorna ordnar sig själva två och två, och vädervarningar,
   regnradarn och väglaget dyker som förut upp överst när de behövs.
 
+- **Kalender för sol och måne:** tryck på rutan Sol och måne för att se
+  soluppgång och solnedgång dag för dag, med dagens längd och månens
+  faser. Dubbeltryck för att komma tillbaka till idag.
+
+- **Temperaturen i statusfältet:** under Notiser kan du slå på
+  temperaturen bredvid klockan. Den visas som en tyst notis som ligger
+  kvar och uppdateras varje timme. Den är avstängd från början.
+
 - **Snögubbe på vintern:** på vintern står en snögubbe med svart hatt
   och halsduk på snödrivan längst ner. Den blinkar ibland, och halsduken
   fladdrar i vinden. Den syns när Årstidsfigurer är påslaget i

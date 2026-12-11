@@ -15,6 +15,14 @@
   lluvia y el estado de la carretera siguen apareciendo arriba cuando
   hacen falta.
 
+- **Calendario del sol y la luna:** toca la casilla Sol y luna para ver
+  la salida y la puesta del sol día a día, con la duración del día y las
+  fases de la luna. Toca dos veces para volver a hoy.
+
+- **La temperatura en la barra de estado:** en Notificaciones puedes
+  activar la temperatura junto al reloj. Aparece como una notificación
+  silenciosa que se queda y se actualiza cada hora. Viene desactivada.
+
 - **Un muñeco de nieve en invierno:** en invierno, un muñeco de nieve
   con sombrero negro y bufanda está sobre la nieve, abajo del todo. De
   vez en cuando parpadea, y la bufanda ondea al viento. Aparece cuando

@@ -12,6 +12,15 @@
   derhen. Felterne ordner sig selv to og to, og vejrvarsler, regnradaren
   og føret dukker som før op øverst, når der er brug for dem.
 
+- **Kalender for sol og måne:** tryk på feltet Sol og måne for at se
+  solopgang og solnedgang dag for dag, med dagens længde og månens
+  faser. Dobbelttryk for at komme tilbage til i dag.
+
+- **Temperaturen i statuslinjen:** under Notifikationer kan du slå
+  temperaturen ved siden af uret til. Den vises som en lydløs
+  notifikation, der bliver liggende og opdateres hver time. Den er slået
+  fra fra start.
+
 - **Snemand om vinteren:** om vinteren står en snemand med sort hat og
   halstørklæde på snedriven nederst. Den blinker indimellem, og
   halstørklædet blafrer i vinden. Den vises, når Årstidsfigurer er slået

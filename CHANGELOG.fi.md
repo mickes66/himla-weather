@@ -15,6 +15,15 @@
   säävaroitukset, sadetutka ja ajokeli näkyvät edelleen ylimpänä, kun
   niitä tarvitaan.
 
+- **Auringon ja kuun kalenteri:** napauta Aurinko ja kuu -ruutua, niin
+  näet auringonnousun ja -laskun päivä päivältä, päivän pituuden ja kuun
+  vaiheet. Kaksoisnapautus palaa tähän päivään.
+
+- **Lämpötila tilarivillä:** Ilmoitukset-kohdasta voit laittaa
+  lämpötilan näkyviin kellon viereen. Se näkyy äänettömänä ilmoituksena,
+  joka pysyy paikallaan ja päivittyy kerran tunnissa. Se on aluksi pois
+  päältä.
+
 - **Lumiukko talvella:** talvella alareunan kinoksella seisoo lumiukko,
   jolla on musta hattu ja kaulaliina. Se räpäyttää silmiään silloin
   tällöin, ja kaulaliina lepattaa tuulessa. Se näkyy, kun Vuodenaikojen

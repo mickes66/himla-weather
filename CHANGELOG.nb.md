@@ -12,6 +12,14 @@
   ordner seg selv to og to, og farevarsler, regnradaren og føret dukker
   som før opp øverst når det trengs.
 
+- **Kalender for sol og måne:** trykk på ruten Sol og måne for å se
+  soloppgang og solnedgang dag for dag, med dagens lengde og månens
+  faser. Dobbelttrykk for å komme tilbake til i dag.
+
+- **Temperaturen i statusfeltet:** under Varsler kan du slå på
+  temperaturen ved siden av klokken. Den vises som et stille varsel som
+  blir liggende og oppdateres hver time. Den er slått av fra start.
+
 - **Snømann om vinteren:** om vinteren står en snømann med svart hatt og
   skjerf på snøfonna nederst. Den blunker av og til, og skjerfet blafrer
   i vinden. Den vises når Årstidsfigurer er slått på i innstillingene.
