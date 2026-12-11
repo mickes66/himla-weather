@@ -1,0 +1,5 @@
+• Indret startsiden: flyt og skjul felterne (Indstillinger, eller langt tryk på et felt)
+• Kalender for sol og måne: solopgang, solnedgang og månens faser dag for dag
+• Temperaturen i statuslinjen ved uret (slået fra fra start, under Notifikationer)
+• En snemand om vinteren
+• Rettet: grå startside i nord på den første dag med mørketid

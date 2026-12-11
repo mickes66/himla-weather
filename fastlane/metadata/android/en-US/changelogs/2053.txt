@@ -1,0 +1,5 @@
+• Arrange the main screen: move and hide the tiles (Settings, or long press a tile)
+• Sun and moon calendar: sunrise, sunset and the moon's phases day by day
+• Temperature in the status bar, next to the clock (off by default, under Notifications)
+• A snowman in winter
+• Fixed a grey main screen in the far north on the first day of polar night

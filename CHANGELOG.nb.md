@@ -4,7 +4,7 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
-## Kommende
+## 2.0.6 (2026-12-11)
 
 - **Ordne forsiden slik du vil:** under Innstillinger → Forsiden kan du
   flytte rutene under Kommende dager (vind, UV, sol og måne, nedbør …) og

@@ -4,7 +4,7 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
-## Kommende
+## 2.0.6 (2026-12-11)
 
 - **Indret forsiden, som du vil:** under Indstillinger → Forsiden kan du
   flytte felterne under De kommende dage (vind, UV, sol og måne, nedbør …)

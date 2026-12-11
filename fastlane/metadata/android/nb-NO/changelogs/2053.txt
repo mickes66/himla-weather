@@ -1,0 +1,5 @@
+• Ordne startsiden: flytt og skjul rutene (Innstillinger, eller langt trykk på en rute)
+• Kalender for sol og måne: soloppgang, solnedgang og månens faser dag for dag
+• Temperaturen i statusfeltet ved klokken (av fra start, under Varsler)
+• En snømann om vinteren
+• Rettet: grå startside i nord den første dagen med mørketid

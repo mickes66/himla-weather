@@ -5,7 +5,7 @@
      el español (después de 2.0.4). Cada versión nueva va en todos los
      archivos de idioma; app/test/changelog_test.dart lo comprueba. -->
 
-## Próximamente
+## 2.0.6 (2026-12-11)
 
 - **Ordena la pantalla principal a tu gusto:** en Ajustes → Pantalla
   principal puedes mover los recuadros que hay debajo de Próximos días

@@ -5,7 +5,7 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
-## Upcoming
+## 2.0.6 (2026-12-11)
 
 - **Arrange the main screen your way:** under Settings → Main screen
   you can move the tiles below Coming days (wind, UV, sun and moon,

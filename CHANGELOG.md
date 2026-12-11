@@ -1,6 +1,6 @@
 # Ändringar
 
-## Kommande
+## 2.0.6 (2026-12-11)
 
 - **Ordna startsidan som du vill:** under Inställningar → Startsidan kan
   du flytta rutorna under Kommande dagar (vind, UV, sol och måne,

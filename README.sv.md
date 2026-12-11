@@ -52,15 +52,15 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 - 🌧️ **Regnradar två timmar framåt** i Norden (MET Norway): "Lätt regn om 15 min". I resten av Europa Open-Meteos prognos per kvart
 - ⚠️ **Vädervarningar** från SMHI, MET Norway, FMI och DMI, och i resten av Europa från ländernas vädertjänster (via MeteoAlarm; DWD i Tyskland): gula, orange och röda varningar där du är, i appen och som notis
 - 🌡️ **Just nu, rättat:** temperatur och molnighet avstämda mot väderstationer i närheten
-- 📱 **Fem widgetar för hemskärmen**, alla går att ändra storlek på. Om du vill följer de och notiserna med dig i bakgrunden
+- 📱 **Fem widgetar för hemskärmen**, alla går att ändra storlek på. Om du vill följer de och notiserna med dig i bakgrunden, och temperaturen kan stå bredvid klockan i statusfältet
 - 🔔 **Notiser:** varningar, regn på väg, regnet slutar snart, dagens väder på morgonen, mitt på dagen och på kvällen, med tysta nätter
 - 🚗 **Väglag** i Sverige (Trafikverket): halka i närheten
 - 💡 **Vardagstips:** när det är dags att byta däck, frost, norrsken, svampväder
 - 🎄 **Dagens extra:** högtider, fullmåne, meteorskurar, förmörkelser, första frosten
-- 🌸 **Pollen, UV-index**, känns som, luftfuktighet, sol och måne
+- 🌸 **Pollen, UV-index**, känns som, luftfuktighet och en kalender med soluppgång, solnedgång och månens faser dag för dag
 - ☕ **En vänlig sammanfattning** med tips som passar vädret
 - 📍 **Platser:** där du är, sparade platser och sök, var och en i sin egen tidszon
-- ⚙️ **Inställningar:** språk, tema, rörlig himmel, vind i m/s, km/h eller mph, 12- eller 24-timmarsklocka
+- ⚙️ **Inställningar:** språk, tema, rörlig himmel, vind i m/s, km/h eller mph, 12- eller 24-timmarsklocka, och rutorna på startsidan i den ordning du vill
 - 🎨 **En tecknad himmel** som rör sig med vädret, tiden på dygnet och årstiderna
 - 🌍 **Sex språk:** svenska, engelska, norska, danska, finska och spanska
 

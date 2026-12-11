@@ -6,7 +6,7 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 2.0.6 (2026-12-11)
 
 - **Järjestä etusivu mieleiseksesi:** kohdassa Asetukset → Etusivu voit
   siirtää Tulevat päivät -osion alla olevia ruutuja (tuuli, UV, aurinko ja

@@ -1,0 +1,5 @@
+• Järjestä aloitusnäyttö: siirrä ja piilota ruutuja (Asetukset tai pitkä painallus ruudussa)
+• Auringon ja kuun kalenteri: auringonnousu, -lasku ja kuun vaiheet päivä päivältä
+• Lämpötila tilarivillä kellon vieressä (aluksi pois päältä, Ilmoitukset-kohdassa)
+• Lumiukko talvella
+• Korjattu: harmaa aloitusnäyttö pohjoisessa kaamoksen ensimmäisenä päivänä

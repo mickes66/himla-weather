@@ -52,15 +52,15 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 - 🌧️ **Rain radar two hours ahead** in the Nordics (MET Norway): "Light rain in 15 min". Elsewhere in Europe, Open-Meteo's 15-minute forecast, and in most countries EUMETNET's OPERA radar image for the rain right now
 - ⚠️ **Weather warnings** from SMHI, MET Norway, FMI and DMI, and in the rest of Europe from the national weather services (via MeteoAlarm; DWD in Germany): yellow, orange and red warnings where you are, in the app and as a notification
 - 🌡️ **Right now, corrected:** temperature and cloud cover checked against nearby weather stations
-- 📱 **Five home-screen widgets**, all resizable. If you want, they and the notifications follow you in the background
+- 📱 **Five home-screen widgets**, all resizable. If you want, they and the notifications follow you in the background, and the temperature can sit next to the clock in the status bar
 - 🔔 **Notifications:** warnings, rain on its way, rain stopping soon, the day's weather in the morning, at midday and in the evening, with quiet nights
 - 🚗 **Road weather** in Sweden (Trafikverket): slippery roads nearby
 - 💡 **Everyday tips:** when to change tyres, frost, aurora, mushroom weather
 - 🎄 **Today's extras:** holidays, full moon, meteor showers, eclipses, the first frost
-- 🌸 **Pollen, UV index**, feels-like temperature, humidity, sun and moon
+- 🌸 **Pollen, UV index**, feels-like temperature, humidity, and a calendar of sunrise, sunset and the moon's phases day by day
 - ☕ **A friendly summary** with tips that fit the weather
 - 📍 **Places:** your location, saved places and search, each in its own time zone
-- ⚙️ **Settings:** language, theme, moving sky, wind in m/s, km/h or mph, 12 or 24-hour clock
+- ⚙️ **Settings:** language, theme, moving sky, wind in m/s, km/h or mph, 12 or 24-hour clock, and the tiles on the main screen in your own order
 - 🎨 **An illustrated sky** that moves with the weather, the time of day and the seasons
 - 🌍 **Six languages:** Swedish, English, Norwegian, Danish, Finnish and Spanish
 

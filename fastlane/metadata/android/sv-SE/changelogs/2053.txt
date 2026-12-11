@@ -1,0 +1,5 @@
+• Ordna startsidan: flytta och dölj rutorna (Inställningar, eller långt tryck på en ruta)
+• Kalender för sol och måne: soluppgång, solnedgång och månens faser dag för dag
+• Temperaturen i statusfältet bredvid klockan (av från början, under Notiser)
+• En snögubbe på vintern
+• Rättat: grå startsida i norr den första dagen med mörkertid
