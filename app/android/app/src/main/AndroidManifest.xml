@@ -80,13 +80,15 @@
         <receiver
             android:name=".ObsReceiver"
             android:exported="false" />
-        <!-- Efter en omstart (BootReceiver.kt). Inte exporterad: bara Android
-             skickar BOOT_COMPLETED, som WorkManagers egen mottagare. -->
+        <!-- Efter en omstart och efter en uppdatering av appen (BootReceiver.kt).
+             Inte exporterad: bara Android skickar BOOT_COMPLETED och
+             MY_PACKAGE_REPLACED, som WorkManagers egen mottagare. -->
         <receiver
             android:name=".BootReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
         <!-- Temperaturen i statusfältet: knappen Stäng av och larmet varje hel timme (StatusTemp.kt). -->
