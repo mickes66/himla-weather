@@ -2646,4 +2646,43 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get homeTilesPollenNote => 'Näkyy siellä, missä siitepölyä mitataan';
+
+  @override
+  String get sunCalHint => 'näyttää auringonnousun ja -laskun päivä päivältä';
+
+  @override
+  String get sunCalAbout =>
+      'Auringonnousu ja -lasku päivä päivältä, päivän pituus ja kuun vaiheet. Palaa tähän päivään kaksoisnapauttamalla.';
+
+  @override
+  String sunCalLength(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String sunCalChange(String change) {
+    return '$change min';
+  }
+
+  @override
+  String sunCalEvent(String event, String time) {
+    return '$event $time';
+  }
+
+  @override
+  String sunCalMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get sunCalSpringEquinox => 'Kevätpäiväntasaus';
+
+  @override
+  String get sunCalSummerSolstice => 'Kesäpäivänseisaus';
+
+  @override
+  String get sunCalAutumnEquinox => 'Syyspäiväntasaus';
+
+  @override
+  String get sunCalWinterSolstice => 'Talvipäivänseisaus';
 }

@@ -2634,4 +2634,43 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get homeTilesPollenNote => 'Vises der det finnes pollenmålinger';
+
+  @override
+  String get sunCalHint => 'viser soloppgang og solnedgang dag for dag';
+
+  @override
+  String get sunCalAbout =>
+      'Soloppgang og solnedgang dag for dag, med dagens lengde og månens faser. Dobbelttrykk for å komme tilbake til i dag.';
+
+  @override
+  String sunCalLength(int hours, int minutes) {
+    return '$hours t $minutes min';
+  }
+
+  @override
+  String sunCalChange(String change) {
+    return '$change min';
+  }
+
+  @override
+  String sunCalEvent(String event, String time) {
+    return '$event $time';
+  }
+
+  @override
+  String sunCalMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get sunCalSpringEquinox => 'Vårjevndøgn';
+
+  @override
+  String get sunCalSummerSolstice => 'Sommersolverv';
+
+  @override
+  String get sunCalAutumnEquinox => 'Høstjevndøgn';
+
+  @override
+  String get sunCalWinterSolstice => 'Vintersolverv';
 }

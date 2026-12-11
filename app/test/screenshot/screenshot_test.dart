@@ -24,6 +24,7 @@ import 'package:vader/data/pollen.dart';
 import 'package:vader/data/repository.dart';
 import 'package:vader/ui/home_page.dart';
 import 'package:vader/ui/hourly_sheet.dart';
+import 'package:vader/ui/sun_sheet.dart';
 import 'package:vader/data/blend.dart' show Hour;
 import 'package:vader/ui/horizon.dart';
 import 'package:vader/ui/icons.dart';
@@ -1350,6 +1351,64 @@ void main() {
         final image = await boundary.toImage(pixelRatio: 2);
         final png = await image.toByteData(format: ui.ImageByteFormat.png);
         File('$dir/timvy-${kind.name}.png')
+            .writeAsBytesSync(png!.buffer.asUint8List());
+      });
+    });
+  }
+
+  // Kalendern bakom Sol och måne, ljus och mörk, i Eskilstuna och i
+  // Kiruna (mörkertid).
+  for (final (name, lat, lon, dark) in [
+    ('ljus', 59.37, 16.51, false),
+    ('mork', 59.37, 16.51, true),
+    ('kiruna', 67.86, 20.23, true),
+  ]) {
+    testWidgets('bild solkalender $name', skip: dir == null, (tester) async {
+      await tester.runAsync(loadFonts);
+      await initializeDateFormatting();
+      tester.view.physicalSize = const Size(412 * 3, 915 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: key,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(fontFamily: 'Nunito'),
+            home: Builder(
+              builder: (c) {
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => showSunCalendar(
+                    c,
+                    DateTime(2026, 12, 9, 20),
+                    Palette(
+                      skyTop: dark ? Colors.black : const Color(0xFF5DB2EE),
+                      skyBottom: dark ? Colors.black : const Color(0xFFFDE5C9),
+                      dark: dark,
+                    ),
+                    lat: lat,
+                    lon: lon,
+                  ),
+                );
+                return Scaffold(
+                  backgroundColor: dark
+                      ? const Color(0xFF12172C)
+                      : const Color(0xFF5DB2EE),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.runAsync(() async {
+        final boundary =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        clipped(tester, boundary);
+        final image = await boundary.toImage(pixelRatio: 2);
+        final png = await image.toByteData(format: ui.ImageByteFormat.png);
+        File('$dir/solkalender-$name.png')
             .writeAsBytesSync(png!.buffer.asUint8List());
       });
     });

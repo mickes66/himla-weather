@@ -3843,6 +3843,66 @@ abstract class AppLocalizations {
   /// In sv, this message translates to:
   /// **'Visas där det finns pollenmätningar'**
   String get homeTilesPollenNote;
+
+  /// Skärmläsarens tips på Sol och måne-rutan: trycket öppnar kalendern (som hourlyHint).
+  ///
+  /// In sv, this message translates to:
+  /// **'visar soluppgång och solnedgång dag för dag'**
+  String get sunCalHint;
+
+  /// Raden under rubriken i kalenderbladet för solen och månen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Soluppgång och solnedgång dag för dag, med dagens längd och månens faser. Dubbeltryck för att komma tillbaka till idag.'**
+  String get sunCalAbout;
+
+  /// Dagens längd i kalenderbladet, kort: "6 h 12 min".
+  ///
+  /// In sv, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String sunCalLength(int hours, int minutes);
+
+  /// Hur mycket längre eller kortare dagen är än dagen innan: change är "+2", "−3" eller "±0".
+  ///
+  /// In sv, this message translates to:
+  /// **'{change} min'**
+  String sunCalChange(String change);
+
+  /// En månfas med klockslaget i kalenderbladet: "Fullmåne 23:41".
+  ///
+  /// In sv, this message translates to:
+  /// **'{event} {time}'**
+  String sunCalEvent(String event, String time);
+
+  /// Dagens längd i kalenderbladet när den är under en timme: "58 min".
+  ///
+  /// In sv, this message translates to:
+  /// **'{minutes} min'**
+  String sunCalMinutes(int minutes);
+
+  /// Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där.
+  ///
+  /// In sv, this message translates to:
+  /// **'Vårdagjämning'**
+  String get sunCalSpringEquinox;
+
+  /// Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där.
+  ///
+  /// In sv, this message translates to:
+  /// **'Sommarsolstånd'**
+  String get sunCalSummerSolstice;
+
+  /// Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där.
+  ///
+  /// In sv, this message translates to:
+  /// **'Höstdagjämning'**
+  String get sunCalAutumnEquinox;
+
+  /// Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där.
+  ///
+  /// In sv, this message translates to:
+  /// **'Vintersolstånd'**
+  String get sunCalWinterSolstice;
 }
 
 class _AppLocalizationsDelegate
