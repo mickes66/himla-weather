@@ -442,6 +442,18 @@ abstract class AppLocalizations {
   /// **'{region, select, se{En vecka innan: 9 april (dubbdäcken av) och 24 november (vinterdäck krävs)} no{En vecka innan: 25 oktober (dubbdäck tillåtna) och annandag påsk (dubbdäcken av en vecka senare)} noNorth{En vecka innan: 9 oktober (dubbdäck tillåtna) och 24 april (dubbdäcken av)} dk{En vecka innan: 25 oktober (dubbdäck tillåtna) och 9 april (dubbdäcken av)} fi{En vecka innan: 25 oktober (vinterdäck krävs) och 25 mars (dubbdäcken av)} other{Bara i Sverige, Norge, Danmark och Finland}}'**
   String setTyresHint(String region);
 
+  /// Reglaget under Notiser för temperaturen i statusfältet (StatusTemp.kt); Androids ord för statusfältet.
+  ///
+  /// In sv, this message translates to:
+  /// **'Temperaturen i statusfältet'**
+  String get setStatusTemp;
+
+  /// Förklaringen under reglaget setStatusTemp.
+  ///
+  /// In sv, this message translates to:
+  /// **'Temperaturen bredvid klockan, som en tyst notis som ligger kvar'**
+  String get setStatusTempHint;
+
   /// Rubrik i Inställningar.
   ///
   /// In sv, this message translates to:

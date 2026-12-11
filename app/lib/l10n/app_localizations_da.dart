@@ -201,6 +201,13 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get setStatusTemp => 'Temperaturen i statuslinjen';
+
+  @override
+  String get setStatusTempHint =>
+      'Temperaturen ved siden af uret som en lydløs notifikation, der bliver liggende';
+
+  @override
   String get setHolidaysHeading => 'Højtider';
 
   @override

@@ -56,6 +56,8 @@
   "setBatteryHint": "El teléfono ahorra batería con la app. Toca y pon el uso de batería de la app en Sin restricciones",
   "setTyres": "Cambio de neumáticos",
   "setTyresHint": "{region, select, se{Una semana antes: 9 de abril (fuera los neumáticos de clavos) y 24 de noviembre (neumáticos de invierno obligatorios)} no{Una semana antes: 25 de octubre (se permiten los neumáticos de clavos) y lunes de Pascua (fuera los de clavos una semana después)} noNorth{Una semana antes: 9 de octubre (se permiten los neumáticos de clavos) y 24 de abril (fuera los de clavos)} dk{Una semana antes: 25 de octubre (se permiten los neumáticos de clavos) y 9 de abril (fuera los de clavos)} fi{Una semana antes: 25 de octubre (neumáticos de invierno obligatorios) y 25 de marzo (fuera los de clavos)} other{Solo en Suecia, Noruega, Dinamarca y Finlandia}}",
+  "setStatusTemp": "Temperatura en la barra de estado",
+  "setStatusTempHint": "La temperatura junto al reloj, como una notificación silenciosa que se queda fija",
   "setHolidaysHeading": "Festivos",
   "setHolidaysHere": "El país donde estás",
   "setHolidaysHereHint": "Los festivos cambian al país donde estás. Ahora: {country, select, se{Suecia} no{Noruega} dk{Dinamarca} fi{Finlandia} newYear{{name} (Año Nuevo)} other{{name} (Navidad, Semana Santa y Año Nuevo)}}{abroad, select, yes{ (la región de tu teléfono, estás en el extranjero)} other{}}",

@@ -203,6 +203,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get setStatusTemp => 'Temperatura en la barra de estado';
+
+  @override
+  String get setStatusTempHint =>
+      'La temperatura junto al reloj, como una notificación silenciosa que se queda fija';
+
+  @override
   String get setHolidaysHeading => 'Festivos';
 
   @override

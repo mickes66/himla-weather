@@ -201,6 +201,13 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get setStatusTemp => 'Temperaturen i statusfeltet';
+
+  @override
+  String get setStatusTempHint =>
+      'Temperaturen ved siden av klokken, som et lydløst varsel som blir liggende';
+
+  @override
   String get setHolidaysHeading => 'Høytider';
 
   @override

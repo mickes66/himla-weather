@@ -20,5 +20,8 @@ class BootReceiver : BroadcastReceiver() {
         // Väderkontrollen kl 10 (bara i bygget med OBS_CHECK; annars av och
         // gör schedule ingenting). Saknades efter omstarten 2026-12-02.
         runCatching { ObsCheck.schedule(app) }
+        // Notiserna är borta efter en omstart: temperaturen i statusfältet
+        // tillbaka direkt, inte först med bakgrundskollen.
+        runCatching { StatusTemp.update(app) }
     }
 }

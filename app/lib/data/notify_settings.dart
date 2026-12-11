@@ -21,6 +21,7 @@ class NotifySettings {
     this.dayMiddayAt = 12 * 60,
     this.dayEvening = true,
     this.dayEveningAt = 18 * 60,
+    this.statusTemp = false,
     this.allowed = true,
     this.exact = true,
     this.optimized = false,
@@ -53,6 +54,10 @@ class NotifySettings {
   final bool dayMorning, dayMidday, dayEvening;
   final int dayMorningAt, dayMiddayAt, dayEveningAt;
 
+  /// Temperaturen i statusfältet (StatusTemp.kt): en notis som ligger kvar
+  /// med temperaturen som ikon. Av från början.
+  final bool statusTemp;
+
   /// Telefonen tillåter appens notiser.
   final bool allowed;
 
@@ -81,6 +86,7 @@ class NotifySettings {
     int? dayMiddayAt,
     bool? dayEvening,
     int? dayEveningAt,
+    bool? statusTemp,
   }) => NotifySettings(
     rain: rain ?? this.rain,
     stop: stop ?? this.stop,
@@ -97,6 +103,7 @@ class NotifySettings {
     dayMiddayAt: dayMiddayAt ?? this.dayMiddayAt,
     dayEvening: dayEvening ?? this.dayEvening,
     dayEveningAt: dayEveningAt ?? this.dayEveningAt,
+    statusTemp: statusTemp ?? this.statusTemp,
     allowed: allowed,
     exact: exact,
     optimized: optimized,
@@ -123,6 +130,7 @@ class NotifySettings {
         dayMiddayAt: m['dayMiddayAt'] as int? ?? 12 * 60,
         dayEvening: m['dayEvening'] as bool? ?? true,
         dayEveningAt: m['dayEveningAt'] as int? ?? 18 * 60,
+        statusTemp: m['statusTemp'] as bool? ?? false,
         allowed: m['allowed'] as bool,
         exact: m['exact'] as bool? ?? true,
         optimized: m['optimized'] as bool? ?? false,
@@ -148,6 +156,7 @@ class NotifySettings {
     'dayMiddayAt': dayMiddayAt,
     'dayEvening': dayEvening,
     'dayEveningAt': dayEveningAt,
+    'statusTemp': statusTemp,
   });
 
   /// Tipset Norrsken (AppSettings) speglas till kvällens notis, som bara

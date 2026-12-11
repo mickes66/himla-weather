@@ -201,6 +201,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get setStatusTemp => 'Temperature in the status bar';
+
+  @override
+  String get setStatusTempHint =>
+      'The temperature next to the clock, as a silent notification that stays';
+
+  @override
   String get setHolidaysHeading => 'Holidays';
 
   @override

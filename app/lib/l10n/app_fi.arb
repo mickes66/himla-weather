@@ -56,6 +56,8 @@
   "setBatteryHint": "Puhelin rajoittaa sovellusta säästääkseen akkua. Napauta ja valitse sovelluksen akun käytöksi Rajoittamaton",
   "setTyres": "Renkaanvaihto",
   "setTyresHint": "{region, select, se{Viikkoa ennen: 9. huhtikuuta (nastarenkaat pois) ja 24. marraskuuta (talvirenkaat pakollisia)} no{Viikkoa ennen: 25. lokakuuta (nastarenkaat sallittuja) ja toisena pääsiäispäivänä (nastarenkaat pois viikkoa myöhemmin)} noNorth{Viikkoa ennen: 9. lokakuuta (nastarenkaat sallittuja) ja 24. huhtikuuta (nastarenkaat pois)} dk{Viikkoa ennen: 25. lokakuuta (nastarenkaat sallittuja) ja 9. huhtikuuta (nastarenkaat pois)} fi{Viikkoa ennen: 25. lokakuuta (talvirenkaat pakollisia) ja 25. maaliskuuta (nastarenkaat pois)} other{Vain Ruotsissa, Norjassa, Tanskassa ja Suomessa}}",
+  "setStatusTemp": "Lämpötila tilarivillä",
+  "setStatusTempHint": "Lämpötila kellon vieressä hiljaisena ilmoituksena, joka pysyy näkyvissä",
   "setHolidaysHeading": "Juhlapäivät",
   "setHolidaysHere": "Maa, jossa olet",
   "setHolidaysHereHint": "Juhlapäivät vaihtuvat sen maan mukaan, jossa olet. Nyt: {country, select, se{Ruotsi} no{Norja} dk{Tanska} fi{Suomi} newYear{{name} (uusivuosi)} other{{name} (joulu, pääsiäinen ja uusivuosi)}}{abroad, select, yes{ (puhelimen alue, olet ulkomailla)} other{}}",

@@ -229,6 +229,14 @@
       }
     }
   },
+  "setStatusTemp": "Temperaturen i statusfältet",
+  "@setStatusTemp": {
+    "description": "Reglaget under Notiser för temperaturen i statusfältet (StatusTemp.kt); Androids ord för statusfältet."
+  },
+  "setStatusTempHint": "Temperaturen bredvid klockan, som en tyst notis som ligger kvar",
+  "@setStatusTempHint": {
+    "description": "Förklaringen under reglaget setStatusTemp."
+  },
   "setHolidaysHeading": "Högtider",
   "@setHolidaysHeading": {
     "description": "Rubrik i Inställningar."

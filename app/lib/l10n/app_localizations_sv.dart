@@ -200,6 +200,13 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get setStatusTemp => 'Temperaturen i statusfältet';
+
+  @override
+  String get setStatusTempHint =>
+      'Temperaturen bredvid klockan, som en tyst notis som ligger kvar';
+
+  @override
   String get setHolidaysHeading => 'Högtider';
 
   @override
