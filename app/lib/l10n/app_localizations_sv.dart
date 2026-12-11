@@ -2515,7 +2515,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get welcomeClose => 'Stäng';
 
   @override
-  String get aboutWelcome => 'Välkomsten';
+  String get aboutWelcome => 'Introduktionen';
 
   @override
   String get aboutWelcomeHint => 'sidorna som visades första gången';

@@ -3321,7 +3321,7 @@
   "@welcomeClose": {
     "description": "Sista knappen när välkomsten öppnats från Om."
   },
-  "aboutWelcome": "Välkomsten",
+  "aboutWelcome": "Introduktionen",
   "@aboutWelcome": {
     "description": "Om-sidan: visa välkomsten igen."
   },

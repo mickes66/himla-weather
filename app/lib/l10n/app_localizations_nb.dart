@@ -2521,7 +2521,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get welcomeClose => 'Lukk';
 
   @override
-  String get aboutWelcome => 'Velkomsten';
+  String get aboutWelcome => 'Introduksjonen';
 
   @override
   String get aboutWelcomeHint => 'sidene som ble vist første gang';

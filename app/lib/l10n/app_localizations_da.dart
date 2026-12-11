@@ -2522,7 +2522,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get welcomeClose => 'Luk';
 
   @override
-  String get aboutWelcome => 'Velkomsten';
+  String get aboutWelcome => 'Introduktionen';
 
   @override
   String get aboutWelcomeHint => 'siderne, der blev vist første gang';
