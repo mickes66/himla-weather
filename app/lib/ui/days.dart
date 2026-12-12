@@ -108,7 +108,7 @@ class _DaysListState extends State<DaysList> {
                       // Krymper hellre än bryter raden: finskans "Huomenna"
                       // (imorgon) är bredare än kolumnen på smala skärmar.
                       SizedBox(
-                        width: 96,
+                        width: 88,
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.centerLeft,
@@ -135,14 +135,23 @@ class _DaysListState extends State<DaysList> {
                       ),
                       // Dagens högsta först och störst, nattens lägsta efter
                       // stapeln.
+                      // Bredare och krymper hellre än bryter: "-11°" fick
+                      // gradtecknet på en egen rad i Tromsø (2026-12-12).
+                      // De 8 punkterna kommer från dagens namn (som också
+                      // krymper), så raden får plats på 360 punkter med
+                      // 130 % text.
                       SizedBox(
-                        width: 38,
-                        child: Text(
-                          '${d.high.round()}°',
-                          textAlign: TextAlign.right,
-                          style: body.copyWith(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
+                        width: 42,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerRight,
+                          child: Text(
+                            '${d.high.round()}°',
+                            maxLines: 1,
+                            style: body.copyWith(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                         ),
                       ),
@@ -156,10 +165,15 @@ class _DaysListState extends State<DaysList> {
                         ),
                       ),
                       SizedBox(
-                        width: 30,
-                        child: Text(
-                          '${d.low.round()}°',
-                          style: small.copyWith(fontSize: 15),
+                        width: 34,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            '${d.low.round()}°',
+                            maxLines: 1,
+                            style: small.copyWith(fontSize: 15),
+                          ),
                         ),
                       ),
                       SizedBox(

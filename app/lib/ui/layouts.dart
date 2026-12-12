@@ -3,7 +3,8 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
-import 'package:flutter/services.dart' show HapticFeedback;
+import 'package:flutter/services.dart'
+    show HapticFeedback, SystemUiOverlayStyle;
 
 import '../data/blend.dart';
 import '../app_name.dart';
@@ -232,6 +233,32 @@ Widget buildLayout(
     ),
     Layout.bentoGlass => null,
   };
+  // Statusfältets ikoner efter himlen överst. Startsidan säger det själv,
+  // annars låg förra sidans kvar: Platser har en rubrikrad i förra ortens
+  // färger, och Bergens ljusa himmel gav mörka ikoner över Tromsøs
+  // polarnatt (2026-12-12). Vita på alla vanliga himlar (de ljusaste,
+  // dagens blå och solnedgången, har luminans under 0,47), mörka bara på
+  // pastellens ljusa.
+  final top = layout == Layout.pastel
+      ? pastel(v.look, v.sky.dark).skyTop
+      : v.sky.skyTop;
+  final lightTop = top.computeLuminance() > 0.5;
+  return AnnotatedRegion<SystemUiOverlayStyle>(
+    value: SystemUiOverlayStyle(
+      statusBarIconBrightness: lightTop ? Brightness.dark : Brightness.light,
+      statusBarBrightness: lightTop ? Brightness.light : Brightness.dark,
+    ),
+    child: _screen(layout, v, body, background, onRefresh),
+  );
+}
+
+Widget _screen(
+  Layout layout,
+  ScreenData v,
+  Widget body,
+  Widget? background,
+  Future<void> Function() onRefresh,
+) {
   return Scaffold(
     body: Builder(
       builder: (context) {
@@ -260,9 +287,8 @@ Widget buildLayout(
               // sekund när listan slog i toppen). Dra ner för att uppdatera
               // fungerar som förut.
               child: ScrollConfiguration(
-                behavior: ScrollConfiguration.of(
-                  context,
-                ).copyWith(overscroll: false),
+                behavior: ScrollConfiguration.of(context)
+                    .copyWith(overscroll: false),
                 child: RefreshIndicator(onRefresh: onRefresh, child: body),
               ),
             ),

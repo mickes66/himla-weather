@@ -34,6 +34,11 @@
   notification. The tile says when it applies and when it returns after a
   break, and Read more shows each day with its area.
 
+- **Status bar and the cold:** the status bar icons could turn dark over a
+  dark sky after the Places page, and with double-digit minus degrees the
+  degree sign ended up on a line of its own in the day list. Both are
+  fixed.
+
 - **Menu button:** the blur behind the menu button disappeared for a
   moment when the list bounced at the top. Now it stays.
 

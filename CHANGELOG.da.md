@@ -30,6 +30,10 @@
   Feltet siger, hvornår det gælder, og hvornår det kommer igen efter en
   pause, og Læs mere viser hvert døgn med sit område.
 
+- **Statuslinjen og kulden:** ikonerne i statuslinjen kunne blive mørke
+  over en mørk himmel efter siden Steder, og ved tocifrede minusgrader
+  endte gradtegnet på sin egen linje i dagslisten. Begge dele er rettet.
+
 - **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
   listen sprang mod toppen. Nu bliver den hele tiden.
 

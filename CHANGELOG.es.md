@@ -34,6 +34,12 @@
   recuadro y una sola notificación. El recuadro dice cuándo está vigente y
   cuándo vuelve tras una pausa, y Leer más muestra cada día con su zona.
 
+- **La barra de estado y el frío:** los iconos de la barra de estado
+  podían volverse oscuros sobre un cielo oscuro después de la página
+  Lugares, y con temperaturas bajo cero de dos cifras el signo de grado
+  quedaba en su propia línea en la lista de días. Ambas cosas están
+  corregidas.
+
 - **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
   un momento cuando la lista rebotaba arriba. Ahora se queda.
 

@@ -26,6 +26,10 @@
   säger när den gäller och när den kommer igen efter ett uppehåll, och Läs
   mer visar varje dygn med sitt område.
 
+- **Statusfältet och kylan:** ikonerna i statusfältet kunde bli mörka över
+  en mörk himmel efter sidan Platser, och vid tvåsiffriga minusgrader
+  hamnade gradtecknet på en egen rad i dagslistan. Båda är rättade.
+
 - **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
   när listan studsade mot toppen. Nu ligger den kvar hela tiden.
 

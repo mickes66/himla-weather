@@ -34,6 +34,11 @@
   voimassa ja milloin se palaa tauon jälkeen, ja Lue lisää näyttää
   jokaisen vuorokauden alueineen.
 
+- **Tilarivi ja pakkanen:** tilarivin kuvakkeet saattoivat muuttua
+  tummiksi tumman taivaan päällä Paikat-sivun jälkeen, ja
+  kaksinumeroisilla pakkaslukemilla asteen merkki siirtyi päivälistassa
+  omalle rivilleen. Molemmat on korjattu.
+
 - **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
   hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.
 

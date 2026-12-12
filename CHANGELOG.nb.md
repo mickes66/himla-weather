@@ -29,6 +29,10 @@
   Ruten sier når det gjelder og når det kommer igjen etter et opphold, og
   Les mer viser hvert døgn med sitt område.
 
+- **Statuslinjen og kulden:** ikonene i statuslinjen kunne bli mørke over
+  en mørk himmel etter Steder-siden, og ved tosifrede minusgrader havnet
+  gradtegnet på en egen linje i dagslisten. Begge er rettet.
+
 - **Menyknappen:** uskarpheten bak menyknappen forsvant et øyeblikk når
   listen spratt mot toppen. Nå blir den liggende hele tiden.
 
