@@ -2577,6 +2577,21 @@
       }
     }
   },
+  "ncMore": "{text}, mer {kind, select, snow{snö} sleet{snöblandat} other{regn}} {at}",
+  "@ncMore": {
+    "description": "Radarrutan när nederbörden kommer tillbaka efter uppehållet inom radarns fönster: text = meningen om det första (\"Lätt snöfall nu, uppehåll om 20 min\"), at = ncInMinutes eller ncAround.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
   "ncLasting": "{word} {when}, verkar ihållande",
   "@ncLasting": {
     "description": "when = ncSoon, ncInMinutes eller ncAround.",

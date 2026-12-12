@@ -480,6 +480,7 @@
   "ncNowLasting": "{word} now, looks set to continue",
   "ncStopsSoon": "{kind, select, snow{The snow} sleet{The sleet} other{The rain}} stops shortly",
   "ncNowStops": "{word} now, stops {at}",
+  "ncMore": "{text}, more {kind, select, snow{snow} sleet{sleet} other{rain}} {at}",
   "ncLasting": "{word} {when}, looks set to last",
   "ncShower": "{kind, select, snow{Short snow shower} sleet{Short sleet shower} other{Short shower}} {when}, lasts about {minutes} min",
   "ncLasts": "{word} {when}, lasts about {minutes} min",

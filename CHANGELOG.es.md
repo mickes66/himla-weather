@@ -20,7 +20,8 @@
   tenía, a veces se contaba como lluvia, y la app podía recomendar el
   paraguas bajo cero. Ahora decide la temperatura. El resumen también
   dice cuándo vuelve la nieve o la lluvia tras una pausa corta, y la
-  temperatura en la barra de estado muestra la nevada que ve el radar.
+  temperatura en la barra de estado muestra la nevada que ve el radar. El
+  recuadro del radar también dice cuándo vuelve tras la pausa.
 
 - **Más consejos de invierno:** cuando nieva, los consejos cambian de un
   día a otro, con bufanda y manoplas cuando la nieve dura varias horas.

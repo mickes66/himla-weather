@@ -1935,6 +1935,16 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String ncMore(String text, String kind, String at) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'snow': 'snø',
+      'sleet': 'sludd',
+      'other': 'regn',
+    });
+    return '$text, mer $_temp0 $at';
+  }
+
+  @override
   String ncLasting(String word, String when) {
     return '$word $when, ser ut til å bli langvarig';
   }

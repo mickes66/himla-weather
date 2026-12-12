@@ -273,9 +273,34 @@ class Nowcast {
         .reduce((a, b) => a > b ? a : b);
     final k = kind;
     final word = k.word(peak);
+    if (end == null) {
+      if (start == 0) return tr.ncNowLasting(word);
+      final at = _until(s[start].$1, now);
+      return tr.ncLasting(word, at <= 5 ? tr.ncSoon : _at(s[start].$1, at));
+    }
+    final first = _first(s, start, end, now, k, word);
+    // Kommer det mer efter uppehållet inom fönstret säger rutan det, så att
+    // den inte bara säger "uppehåll om 20 min" fast snön kommer tillbaka
+    // (Eskilstuna 2026-12-12).
+    final again = Iterable<int>.generate(
+      s.length - end,
+      (i) => end + i,
+    ).where((i) => s[i].$2 >= nowcastRain).firstOrNull;
+    if (again == null) return first;
+    final at = _until(s[again].$1, now);
+    return tr.ncMore(first, k.name, _at(s[again].$1, at));
+  }
 
+  /// Meningen om det första regnet (som tar slut inom fönstret, vid [end]).
+  static String _first(
+    List<(DateTime, double)> s,
+    int start,
+    int end,
+    DateTime now,
+    Precip k,
+    String word,
+  ) {
     if (start == 0) {
-      if (end == null) return tr.ncNowLasting(word);
       final stop = _until(s[end].$1, now);
       return stop <= 5
           ? tr.ncStopsSoon(k.name)
@@ -283,7 +308,6 @@ class Nowcast {
     }
     final at = _until(s[start].$1, now);
     final when = at <= 5 ? tr.ncSoon : _at(s[start].$1, at);
-    if (end == null) return tr.ncLasting(word, when);
     final minutes = (end - start) * 5;
     if (minutes <= 30) return tr.ncShower(k.name, when, minutes);
     if (minutes < 60) return tr.ncLasts(word, when, minutes);

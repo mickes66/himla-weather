@@ -19,7 +19,8 @@
   have, it was sometimes counted as rain, and the app could suggest an
   umbrella below freezing. Now the temperature decides. The summary also
   says when snow or rain comes back after a short break, and the
-  temperature in the status bar shows the snowfall the radar sees.
+  temperature in the status bar shows the snowfall the radar sees. The
+  radar tile also says when more is coming after the break.
 
 - **More winter tips:** when it snows, the tips vary from day to day,
   with a scarf and mittens when the snow keeps falling for hours. When

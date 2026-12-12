@@ -480,6 +480,7 @@
   "ncNowLasting": "{word} ahora, parece que seguirá",
   "ncStopsSoon": "{kind, select, snow{La nieve} sleet{La aguanieve} other{La lluvia}} parará enseguida",
   "ncNowStops": "{word} ahora, parará {at}",
+  "ncMore": "{text}, más {kind, select, snow{nieve} sleet{aguanieve} other{lluvia}} {at}",
   "ncLasting": "{word} {when}, parece persistente",
   "ncShower": "{kind, select, snow{Chubasco de nieve breve} sleet{Chubasco de aguanieve breve} other{Chubasco breve}} {when}, dura unos {minutes} min",
   "ncLasts": "{word} {when}, dura unos {minutes} min",

@@ -17,7 +17,8 @@
   den noen ganger regnet som regn, og appen kunne tipse om paraplyen i
   minusgrader. Nå avgjør temperaturen. Sammendraget sier også når snøen
   eller regnet kommer tilbake etter et kort opphold, og temperaturen i
-  statuslinjen viser snøfallet radaren ser.
+  statuslinjen viser snøfallet radaren ser. Radarruten sier også når det
+  kommer mer etter oppholdet.
 
 - **Flere vintertips:** når det snør, varierer tipsene fra dag til dag,
   med skjerf og votter når snøen varer i flere timer. Ventes det rundt en

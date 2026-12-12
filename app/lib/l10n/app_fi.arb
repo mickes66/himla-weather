@@ -480,6 +480,7 @@
   "ncNowLasting": "{word} nyt, näyttää jatkuvan",
   "ncStopsSoon": "{kind, select, snow{Lumisade} sleet{Räntäsade} other{Sade}} lakkaa kohta",
   "ncNowStops": "{word} nyt, poutaa {at}",
+  "ncMore": "{text}, lisää {kind, select, snow{lunta} sleet{räntää} other{sadetta}} {at}",
   "ncLasting": "{word} {when}, näyttää jatkuvan pitkään",
   "ncShower": "{kind, select, snow{Lyhyt lumikuuro} sleet{Lyhyt räntäkuuro} other{Lyhyt sadekuuro}} {when}, kestää noin {minutes} min",
   "ncLasts": "{word} {when}, kestää noin {minutes} min",

@@ -480,6 +480,7 @@
   "ncNowLasting": "{word} nå, ser ut til å vare",
   "ncStopsSoon": "{kind, select, snow{Snøfallet} sleet{Sluddet} other{Regnet}} stopper straks",
   "ncNowStops": "{word} nå, opphold {at}",
+  "ncMore": "{text}, mer {kind, select, snow{snø} sleet{sludd} other{regn}} {at}",
   "ncLasting": "{word} {when}, ser ut til å bli langvarig",
   "ncShower": "{kind, select, snow{Kort snøbyge} sleet{Kort sluddbyge} other{Kort regnbyge}} {when}, varer ca. {minutes} min",
   "ncLasts": "{word} {when}, varer ca. {minutes} min",
