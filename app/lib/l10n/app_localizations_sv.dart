@@ -486,7 +486,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aboutRoadsText =>
-      'från Trafikverkets stationer: halka och besvärligt väglag i närheten.';
+      'från Trafikverkets stationer i Sverige, Fintraffics i Finland, Vejdirektoratets i Danmark och Statens vegvesens i Norge: halka och besvärligt väglag i närheten.';
 
   @override
   String get aboutTips => 'Vardagstips';
@@ -548,7 +548,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aboutSources =>
-      'Prognoser: Open-Meteo (CC BY 4.0), med modeller från ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA och CMA. Mätningar: SMHI (CC BY 4.0). Vädervarningar: SMHI, MET Norway och FMI (CC BY 4.0), DMI och resten av Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varningsområdena Eurostat GISCO, © EuroGeographics för de administrativa gränserna. Molnen just nu i grannländerna: DMI, FMI och MET Norway (CC BY 4.0). Satellitbilden för molnen: innehåller modifierad EUMETSAT Meteosat-data 2026 (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utanför Norden EUMETNET OPERA (CC BY 4.0) för regnet just nu och Open-Meteos kvartsprognos framåt. Pollen: CAMS via Open-Meteo. Vägväder: Trafikverket. Norrsken: NOAA Space Weather Prediction Center. Förmörkelser: USNO och NASA. Ortnamn: telefonens egen tjänst, annars OpenStreetMap.';
+      'Prognoser: Open-Meteo (CC BY 4.0), med modeller från ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA och CMA. Mätningar: SMHI (CC BY 4.0). Vädervarningar: SMHI, MET Norway och FMI (CC BY 4.0), DMI och resten av Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varningsområdena Eurostat GISCO, © EuroGeographics för de administrativa gränserna. Molnen just nu i grannländerna: DMI, FMI och MET Norway (CC BY 4.0). Satellitbilden för molnen: innehåller modifierad EUMETSAT Meteosat-data 2026 (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utanför Norden EUMETNET OPERA (CC BY 4.0) för regnet just nu och Open-Meteos kvartsprognos framåt. Pollen: CAMS via Open-Meteo. Vägväder: Trafikverket, i Finland Fintraffic / digitraffic.fi (CC BY 4.0), i Danmark Vejdirektoratet (vd.dk, CC BY 4.0), i Norge Statens vegvesen (NLOD). Norrsken: NOAA Space Weather Prediction Center. Förmörkelser: USNO och NASA. Ortnamn: telefonens egen tjänst, annars OpenStreetMap.';
 
   @override
   String get aboutNews => 'Nytt i appen';
@@ -1369,6 +1369,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get roadsSource => 'Källa: Trafikverket';
+
+  @override
+  String get roadsSourceFintraffic =>
+      'Källa: Fintraffic / digitraffic.fi, licens CC BY 4.0';
+
+  @override
+  String get roadsSourceVejdirektoratet =>
+      'Källa: Vejdirektoratet (vd.dk), licens CC BY 4.0';
+
+  @override
+  String get roadsSourceVegvesen => 'Källa: Statens vegvesen, licens NLOD';
+
+  @override
+  String roadsObserved(String state, String station) {
+    return '$state på vägbanan ($station)';
+  }
 
   @override
   String get roadsRiskLine => 'Risk för besvärligt väglag';
@@ -2483,6 +2499,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get roadSnowSmoke => 'Snörök';
+
+  @override
+  String get roadPartlyIcy => 'Fläckvis is';
 
   @override
   String get pollenAbout =>

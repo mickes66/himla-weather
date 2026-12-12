@@ -36,3 +36,17 @@ IzzyOnDroid
 Play
 Play-testen
 Play-versionen
+
+# Väglaget i Finland (Fintraffic, 2026-12-10)
+Fintraffic
+Fintraffics
+digitraffic
+
+# Vägvädret i Danmark (Vejdirektoratet, 2026-12-10)
+dk
+vd
+
+# Vägvädret i Norge (Statens vegvesen, 2026-12-12)
+NLOD
+vegvesen
+vegvesens

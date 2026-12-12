@@ -282,4 +282,199 @@ void main() {
     final wet = RoadReport.parse(raw(5, precipitation: 'rain'), 59.37, 16.51);
     expect(wet.stretches, hasLength(2));
   });
+
+  // Workern med fi=1 i Helsingfors: Fintraffics väglag i Trafikverkets form
+  // (worker/src/roads_fi.js), med källorna i SOURCES.
+  test('Finland: Fintraffics väglag och källan under', () {
+    final r = RoadReport.parse(
+      jsonEncode({
+        'RESPONSE': {
+          'RESULT': [
+            {
+              'RoadCondition': [
+                {
+                  'RoadNumber': 'Vt 1',
+                  'LocationText': 'Helsinki - Kehä III',
+                  'ConditionCode': 3,
+                  'ConditionText': 'Mycket besvärligt',
+                  'Cause': 'Snö',
+                },
+                {
+                  'RoadNumber': 'Kt 45',
+                  'LocationText': 'Helsinki - Kehä I',
+                  'ConditionCode': 2,
+                  'ConditionText': 'Besvärligt',
+                  'Cause': 'Fläckvis is',
+                },
+              ],
+            },
+            {
+              'WeatherMeasurepoint': [
+                station(
+                  'Helsinki Lapinlahti',
+                  24.898,
+                  60.167,
+                  -2.3,
+                  -1.2,
+                  -2.3,
+                  precipitation: 'snow',
+                ),
+              ],
+            },
+          ],
+          'SOURCES': ['Fintraffic'],
+        },
+      }),
+      60.17,
+      24.94,
+    );
+    expect(r.stretches.length, 2);
+    expect(r.stretches.first.cause, 'Snö');
+    expect(r.stretches.last.cause, 'Fläckvis is');
+    expect(r.warns, isTrue);
+    expect(r.sources, ['Fintraffic']);
+    expect(r.sourceLines, [
+      'Källa: Fintraffic / digitraffic.fi, licens CC BY 4.0',
+    ]);
+
+    Language.force('fi');
+    addTearDown(() => Language.force('sv'));
+    final fi = RoadReport.parse(
+      response([
+        {
+          'RoadNumber': 'Kt 45',
+          'LocationText': 'Helsinki - Kehä I',
+          'ConditionCode': 2,
+          'ConditionText': 'Besvärligt',
+          'Cause': 'Fläckvis is',
+        },
+      ], []),
+      60.17,
+      24.94,
+    );
+    expect(fi.stretches.single.cause, 'Paikoin jäätä');
+  });
+
+  test(
+    'vid gränsen båda källorna; utan SOURCES (äldre Worker) Trafikverket',
+    () {
+      final both = RoadReport.parse(
+        jsonEncode({
+          'RESPONSE': {
+            'RESULT': [],
+            'SOURCES': ['Trafikverket', 'Fintraffic'],
+          },
+        }),
+        65.84,
+        24.15,
+      );
+      expect(both.sourceLines, [
+        'Källa: Trafikverket',
+        'Källa: Fintraffic / digitraffic.fi, licens CC BY 4.0',
+      ]);
+      final old = RoadReport.parse(response([], []), 59.37, 16.51);
+      expect(old.sourceLines, ['Källa: Trafikverket']);
+    },
+  );
+
+  // Workern med fi=1 i Danmark: Vejdirektoratets stationer, där stationen
+  // själv säger hur vägbanan är (Surface.State, worker/src/roads_dk.js).
+  test('Danmark: stationen ser is, rubriken säger det, källan länkar', () {
+    Map dk(String name, double surface, {String? state}) => {
+      ...station(name, 10.82, 56.43, 0.4, surface, -1.0),
+      'Observation': {
+        'Air': {
+          'Temperature': {'Value': 0.4},
+          'Dewpoint': {'Value': -1.0},
+        },
+        'Surface': {
+          'Temperature': {'Value': surface},
+          'State': ?state,
+        },
+        'Weather': {'Precipitation': 'no'},
+      },
+    };
+    String answer(List<Map> stations) => jsonEncode({
+      'RESPONSE': {
+        'RESULT': [
+          {'WeatherMeasurepoint': stations},
+        ],
+        'SOURCES': ['Vejdirektoratet'],
+      },
+    });
+    // Vägbanan +1,3° och torrare än daggpunkten: ingen uträknad risk, men
+    // stationen ser is.
+    final r = RoadReport.parse(
+      answer([dk('Enslev', 1.3, state: 'Is'), dk('Auning', 1.8)]),
+      56.43,
+      10.82,
+    );
+    expect(r.warns, isTrue);
+    expect(r.headline, 'Is på vägbanan (Enslev)');
+    expect(r.sourceLinks.single.url, 'https://www.vd.dk');
+    expect(r.sourceLines, ['Källa: Vejdirektoratet (vd.dk), licens CC BY 4.0']);
+    // Utan tillstånd och utan risk: ingen ruta.
+    final dry = RoadReport.parse(answer([dk('Auning', 1.8)]), 56.43, 10.82);
+    expect(dry.warns, isFalse);
+
+    Language.force('da');
+    addTearDown(() => Language.force('sv'));
+    final da = RoadReport.parse(
+      answer([dk('Enslev', -0.5, state: 'Snömodd')]),
+      56.43,
+      10.82,
+    );
+    expect(da.headline, 'Sjap på vejen (Enslev)');
+  });
+
+  // Workern med fi=1 i Norge: Statens vegvesens stationer, en del säger
+  // själva hur vägbanan är (worker/src/roads_no.js).
+  test(
+    'Norge: stationen ser snö, rubriken säger det, källan är Statens vegvesen',
+    () {
+      final answer = jsonEncode({
+        'RESPONSE': {
+          'RESULT': [
+            {
+              'WeatherMeasurepoint': [
+                {
+                  ...station(
+                    'E6 Saltfjellet',
+                    15.32,
+                    66.56,
+                    -11.4,
+                    -10.6,
+                    -14.4,
+                  ),
+                  'Observation': {
+                    'Air': {
+                      'Temperature': {'Value': -11.4},
+                      'Dewpoint': {'Value': -14.4},
+                    },
+                    'Surface': {
+                      'Temperature': {'Value': -10.6},
+                      'State': 'Snö',
+                    },
+                    'Weather': {'Precipitation': 'no'},
+                  },
+                },
+              ],
+            },
+          ],
+          'SOURCES': ['Vegvesen'],
+        },
+      });
+      final r = RoadReport.parse(answer, 66.56, 15.32);
+      expect(r.warns, isTrue);
+      expect(r.headline, 'Snö på vägbanan (E6 Saltfjellet)');
+      expect(r.sourceLines, ['Källa: Statens vegvesen, licens NLOD']);
+      expect(r.sourceLinks.single.url, isNull);
+
+      Language.force('nb');
+      addTearDown(() => Language.force('sv'));
+      expect(RoadReport.parse(answer, 66.56, 15.32).sourceLines, [
+        'Kilde: Statens vegvesen, lisens NLOD',
+      ]);
+    },
+  );
 }

@@ -2,7 +2,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { coarse, handle, USER_AGENT } from "../src/handler.js";
+import { readFileSync } from "node:fs";
+
+import { coarse, forgetDenmark, forgetFinland, forgetNorway, handle, USER_AGENT } from "../src/handler.js";
 import { satCovers } from "../src/satellite.js";
 
 /** Cache i minnet som Cloudflares (match/put på URL, max-age räknas). */
@@ -120,6 +122,250 @@ test("roads: nyckeln från Workern, samma fråga som appen, cachad", async () =>
   assert.equal(calls.length, 1);
   const noKey = await call("/v1/roads?lat=59&lon=16", { net, cache });
   assert.equal(noKey.status, 503);
+});
+
+/** Digitraffic och Trafikverket låtsade: de riktiga svaren kring Helsingfors (test/fixtures). */
+function roadSources({ fintraffic = true } = {}) {
+  const read = (name) => readFileSync(new URL(`fixtures/${name}`, import.meta.url), "utf8");
+  return upstream((url) => {
+    if (url.startsWith("https://api.trafikinfo.trafikverket.se/")) {
+      return new Response(JSON.stringify({ RESPONSE: { RESULT: [
+        { RoadCondition: [{ RoadNumber: "E 4", LocationText: "E 4 Haparanda - Kalix", ConditionCode: 2, ConditionText: "Besvärligt (risk för)" }] },
+        { WeatherMeasurepoint: [] },
+      ] } }));
+    }
+    if (!fintraffic) return new Response("", { status: 503 });
+    if (url.endsWith("/forecast-sections-simple")) return new Response(read("fi_sections.json"), { headers: { ETag: 'W/"s1"' } });
+    if (url.endsWith("/forecast-sections-simple/forecasts")) return new Response(read("fi_forecasts.json"), { headers: { ETag: 'W/"f1"' } });
+    if (url.endsWith("/api/weather/v2/stations")) return new Response(read("fi_stations.json"));
+    if (/\/stations\/\d+\/data$/.test(url)) {
+      // Samma mätning för alla stationer, med tiden satt till nu (inte gammal).
+      const data = JSON.parse(read("fi_station_1001.json"));
+      for (const v of data.sensorValues) v.measuredTime = new Date().toISOString();
+      return new Response(JSON.stringify(data));
+    }
+    return new Response("", { status: 404 });
+  });
+}
+
+test("roads fi=1 i Helsingfors: bara Fintraffic, i Trafikverkets form, utan platsen", async () => {
+  forgetFinland();
+  const cache = memoryCache();
+  const { calls, net } = roadSources();
+  const env = { TRAFIKVERKET_KEY: "hemlig" };
+  const r = await call("/v1/roads?lat=60.171&lon=24.941&fi=1", { env, net, cache });
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.deepEqual(body.RESPONSE.SOURCES, ["Fintraffic"]);
+  const [roads, stations] = body.RESPONSE.RESULT;
+  assert.ok(roads.RoadCondition.some((s) => s.RoadNumber === "Vt 1" && s.ConditionCode === 3 && s.Cause === "Snö"));
+  assert.equal(stations.WeatherMeasurepoint.length, 3);
+  assert.equal(stations.WeatherMeasurepoint[0].Name, "Helsinki Lapinlahti");
+  // Ingen fråga till Trafikverket, och Fintraffic får aldrig platsen: bara
+  // listor för hela landet och stationer per id.
+  assert.ok(!calls.some((c) => c.url.includes("trafikverket")));
+  for (const c of calls) {
+    assert.ok(!/60\.17|24\.94/.test(c.url), c.url);
+    assert.equal(c.init.headers["Digitraffic-User"], "HimlaVader");
+  }
+  assert.equal(calls.length, 3 + 3);
+  // Samma ruta igen: ur cachen, inga nya anrop.
+  await call("/v1/roads?lat=60.17&lon=24.94&fi=1", { env, net, cache });
+  assert.equal(calls.length, 6);
+  // Grannrutan: listorna är redan hämtade; bara en station som inte var
+  // bland de tre närmaste förut kan tillkomma.
+  await call("/v1/roads?lat=60.18&lon=24.94&fi=1", { env, net, cache });
+  const lists = calls.filter((c) => !/\/stations\/\d+\/data$/.test(c.url));
+  assert.equal(lists.length, 3);
+  assert.ok(calls.length <= 9);
+});
+
+test("roads fi=1 vid Haparanda: både Trafikverket och Fintraffic", async () => {
+  forgetFinland();
+  const { calls, net } = roadSources();
+  const r = await call("/v1/roads?lat=65.84&lon=24.15&fi=1", { env: { TRAFIKVERKET_KEY: "k" }, net, cache: memoryCache() });
+  const body = await r.json();
+  assert.ok(calls.some((c) => c.url.includes("trafikverket")));
+  assert.ok(calls.some((c) => c.url.includes("digitraffic")));
+  assert.equal(body.RESPONSE.RESULT[0].RoadCondition[0].RoadNumber, "E 4");
+  assert.deepEqual(body.RESPONSE.SOURCES, ["Trafikverket"]); // utklippet har inget kring Torneå
+});
+
+test("roads fi=1 i Eskilstuna bara Trafikverket, utomlands inga anrop alls", async () => {
+  forgetFinland();
+  const { calls, net } = roadSources();
+  const env = { TRAFIKVERKET_KEY: "k" };
+  const se = await (await call("/v1/roads?lat=59.37&lon=16.51&fi=1", { env, net, cache: memoryCache() })).json();
+  assert.deepEqual(se.RESPONSE.SOURCES, ["Trafikverket"]);
+  assert.ok(!calls.some((c) => c.url.includes("digitraffic")));
+  const before = calls.length;
+  const madrid = await call("/v1/roads?lat=40.42&lon=-3.7&fi=1", { env, net, cache: memoryCache() });
+  assert.equal(madrid.status, 200);
+  assert.deepEqual(await madrid.json(), { RESPONSE: { RESULT: [], SOURCES: [] } });
+  assert.equal(calls.length, before);
+});
+
+test("roads fi=1: Fintraffic nere i Finland ger 502, appen visar då ingen ruta", async () => {
+  forgetFinland();
+  const { net } = roadSources({ fintraffic: false });
+  const r = await call("/v1/roads?lat=60.17&lon=24.94&fi=1", { env: {}, net, cache: memoryCache() });
+  assert.equal(r.status, 502);
+});
+
+test("roads utan fi=1 (äldre appar): bara Trafikverket, även i Finland", async () => {
+  forgetFinland();
+  const { calls, net } = roadSources();
+  const r = await call("/v1/roads?lat=60.17&lon=24.94", { env: { TRAFIKVERKET_KEY: "k" }, net, cache: memoryCache() });
+  assert.equal(r.status, 200);
+  assert.equal(calls.length, 1);
+  assert.ok(calls[0].url.includes("trafikverket"));
+  assert.equal((await r.json()).RESPONSE.SOURCES, undefined);
+});
+
+/** Vejdirektoratet låtsat: en token och de riktiga mätningarna, med tiden satt till nu. */
+function danishSources({ down = false } = {}) {
+  const xml = readFileSync(new URL("fixtures/dk_measurements.xml", import.meta.url), "utf8").replace(
+    /<ns5:timeValue>[^<]+</g,
+    `<ns5:timeValue>${new Date().toISOString()}<`,
+  );
+  return upstream((url) => {
+    if (url.startsWith("https://login.microsoftonline.com/")) {
+      return new Response(JSON.stringify({ access_token: "tok", expires_in: 3599 }));
+    }
+    if (url.startsWith("https://distribution.dataudveksler.app.vd.dk/")) {
+      return down ? new Response("", { status: 503 }) : new Response(xml);
+    }
+    if (url.startsWith("https://api.trafikinfo.trafikverket.se/")) {
+      return new Response(JSON.stringify({ RESPONSE: { RESULT: [{ RoadCondition: [] }, { WeatherMeasurepoint: [] }] } }));
+    }
+    return new Response("", { status: 404 });
+  });
+}
+
+test("roads fi=1 i Hundested: Vejdirektoratets stationer, token och XML en gång", async () => {
+  forgetDenmark();
+  const cache = memoryCache();
+  const { calls, net } = danishSources();
+  const env = { VD_PASSWORD: "hemligt", TRAFIKVERKET_KEY: "k" };
+  const r = await call("/v1/roads?lat=55.96&lon=11.92&fi=1", { env, net, cache });
+  assert.equal(r.status, 200);
+  const body = (await r.json()).RESPONSE;
+  assert.ok(body.SOURCES.includes("Vejdirektoratet"));
+  const stations = body.RESULT.flatMap((x) => x.WeatherMeasurepoint ?? []);
+  const hundested = stations.find((s) => s.Name === "Hundested");
+  assert.equal(hundested.Observation.Air.Dewpoint.Value, -3.3);
+  // Token med lösenordet, sedan XML:en med token; ingen position någonstans.
+  const token = calls.find((c) => c.url.startsWith("https://login.microsoftonline.com/"));
+  assert.match(token.init.body, /client_secret=hemligt/);
+  const data = calls.filter((c) => c.url.startsWith("https://distribution."));
+  assert.equal(data.length, 1);
+  assert.equal(data[0].init.headers.Authorization, "Bearer tok");
+  // Hundested ligger för långt från Sverige för Trafikverket.
+  assert.ok(!calls.some((c) => c.url.includes("trafikverket")));
+  for (const c of calls) assert.ok(!/55\.96|11\.92/.test(c.url + (c.init?.body ?? "")), c.url);
+  // Grannrutan: stationerna och XML:en finns redan, ingen ny hämtning.
+  await call("/v1/roads?lat=55.95&lon=11.93&fi=1", { env, net, cache });
+  assert.equal(calls.filter((c) => c.url.startsWith("https://distribution.")).length, 1);
+  assert.equal(calls.filter((c) => c.url.startsWith("https://login.")).length, 1);
+});
+
+test("roads fi=1 i Enslev: is på vägbanan som Surface.State", async () => {
+  forgetDenmark();
+  const { net } = danishSources();
+  const r = await call("/v1/roads?lat=56.43&lon=10.82&fi=1", { env: { VD_PASSWORD: "x" }, net, cache: memoryCache() });
+  const stations = (await r.json()).RESPONSE.RESULT.flatMap((x) => x.WeatherMeasurepoint ?? []);
+  assert.equal(stations.find((s) => s.Name === "Enslev").Observation.Surface.State, "Is");
+});
+
+test("roads fi=1 i Göteborg: ingen dansk station inom 25 km, ingen fråga dit", async () => {
+  forgetDenmark();
+  const { calls, net } = danishSources();
+  await call("/v1/roads?lat=57.71&lon=11.97&fi=1", { env: { VD_PASSWORD: "x", TRAFIKVERKET_KEY: "k" }, net, cache: memoryCache() });
+  assert.ok(!calls.some((c) => c.url.includes("dataudveksler") || c.url.includes("microsoftonline")));
+});
+
+test("roads fi=1 i Danmark utan lösenord, eller med Vejdirektoratet nere", async () => {
+  forgetDenmark();
+  const { calls, net } = danishSources();
+  const none = await call("/v1/roads?lat=55.96&lon=11.92&fi=1", { env: {}, net, cache: memoryCache() });
+  assert.deepEqual((await none.json()).RESPONSE.SOURCES, []);
+  assert.equal(calls.length, 0);
+  forgetDenmark();
+  const down = danishSources({ down: true });
+  const r = await call("/v1/roads?lat=55.96&lon=11.92&fi=1", { env: { VD_PASSWORD: "x" }, net: down.net, cache: memoryCache() });
+  assert.equal(r.status, 502);
+});
+
+/** Statens vegvesen låtsat: de riktiga mätningarna, med tiden satt till nu. */
+function norwegianSources({ status = 200 } = {}) {
+  const xml = readFileSync(new URL("fixtures/no_measurements.xml", import.meta.url), "utf8").replace(
+    /<ns6:timeValue>[^<]+</g,
+    `<ns6:timeValue>${new Date().toISOString()}<`,
+  );
+  return upstream((url) => {
+    if (url.startsWith("https://datex-server-get-v3-1.atlas.vegvesen.no/")) {
+      if (status !== 200) return new Response("", { status });
+      return new Response(xml, { headers: { "Last-Modified": "Sat, 12 Dec 2026 12:34:22 GMT" } });
+    }
+    return new Response("", { status: 404 });
+  });
+}
+
+const NPRA = { NPRA_USER: "anv", NPRA_PASSWORD: "lösen" };
+
+test("roads fi=1 på Saltfjellet: Statens vegvesens station med snö, XML:en en gång", async () => {
+  forgetNorway();
+  const cache = memoryCache();
+  const { calls, net } = norwegianSources();
+  const r = await call("/v1/roads?lat=66.56&lon=15.32&fi=1", { env: NPRA, net, cache });
+  assert.equal(r.status, 200);
+  const body = (await r.json()).RESPONSE;
+  assert.deepEqual(body.SOURCES, ["Vegvesen"]);
+  const stations = body.RESULT.flatMap((x) => x.WeatherMeasurepoint ?? []);
+  const salt = stations.find((s) => s.Name === "E6 Saltfjellet");
+  assert.equal(salt.Observation.Surface.State, "Snö");
+  // Basic-inloggning, och ingen position någonstans.
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].init.headers.Authorization, `Basic ${Buffer.from("anv:lösen").toString("base64")}`);
+  for (const c of calls) assert.ok(!/66\.56|15\.32/.test(c.url), c.url);
+  // Grannrutan: XML:en finns redan, ingen ny hämtning.
+  await call("/v1/roads?lat=66.55&lon=15.33&fi=1", { env: NPRA, net, cache });
+  assert.equal(calls.length, 1);
+});
+
+test("roads fi=1 i Norge efter fem minuter: If-Modified-Since, 304 behåller filen", async (t) => {
+  forgetNorway();
+  const cache = memoryCache();
+  const first = norwegianSources();
+  await call("/v1/roads?lat=66.56&lon=15.32&fi=1", { env: NPRA, net: first.net, cache });
+  const start = Date.now();
+  t.mock.method(Date, "now", () => start + 6 * 60_000);
+  const later = norwegianSources({ status: 304 });
+  // En annan ruta (Grovfjord), så att stationen inte redan finns i cachen.
+  const r = await call("/v1/roads?lat=68.54&lon=17.22&fi=1", { env: NPRA, net: later.net, cache });
+  assert.equal(later.calls.length, 1);
+  assert.equal(later.calls[0].init.headers["If-Modified-Since"], "Sat, 12 Dec 2026 12:34:22 GMT");
+  const stations = (await r.json()).RESPONSE.RESULT.flatMap((x) => x.WeatherMeasurepoint ?? []);
+  assert.equal(stations.find((s) => s.Name === "E10 Grovfjord vegkryss").Observation.Surface.State, "Is");
+});
+
+test("roads fi=1 i Stockholm: ingen norsk station inom 25 km, ingen fråga dit", async () => {
+  forgetNorway();
+  const { calls, net } = norwegianSources();
+  await call("/v1/roads?lat=59.33&lon=18.07&fi=1", { env: NPRA, net, cache: memoryCache() });
+  assert.ok(!calls.some((c) => c.url.includes("vegvesen")));
+});
+
+test("roads fi=1 i Norge utan inloggning, eller med Statens vegvesen nere", async () => {
+  forgetNorway();
+  const { calls, net } = norwegianSources();
+  const none = await call("/v1/roads?lat=66.56&lon=15.32&fi=1", { env: {}, net, cache: memoryCache() });
+  assert.deepEqual((await none.json()).RESPONSE.SOURCES, []);
+  assert.equal(calls.length, 0);
+  forgetNorway();
+  const down = norwegianSources({ status: 503 });
+  const r = await call("/v1/roads?lat=66.56&lon=15.32&fi=1", { env: NPRA, net: down.net, cache: memoryCache() });
+  assert.equal(r.status, 502);
 });
 
 test("place: Nominatim med appens namn, cachad länge", async () => {

@@ -66,3 +66,22 @@ Play
 Play-versio
 Playhin
 Playn
+
+# Väglaget i Finland (Fintraffic, 2026-12-10)
+Fintraffic
+Fintrafficin
+digitraffic
+CC
+BY
+
+# Vägvädret i Danmark (Vejdirektoratet, 2026-12-10)
+Vejdirektoratet
+Vejdirektoratetin
+dk
+vd
+
+# Vägvädret i Norge (Statens vegvesen, 2026-12-12)
+NLOD
+Statens
+vegvesen
+vegvesenin

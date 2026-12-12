@@ -487,7 +487,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get aboutRoadsText =>
-      'fra svenske Trafikverkets stasjoner: glatte veier og vanskelig føre i nærheten.';
+      'fra svenske Trafikverkets, finske Fintraffics, danske Vejdirektoratets og Statens vegvesens stasjoner: glatte veier og vanskelig føre i nærheten.';
 
   @override
   String get aboutTips => 'Hverdagstips';
@@ -549,7 +549,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get aboutSources =>
-      'Prognoser: Open-Meteo (CC BY 4.0), med modeller fra ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA og CMA. Målinger: SMHI (CC BY 4.0). Farevarsler: SMHI, MET Norway og FMI (CC BY 4.0), DMI og resten av Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varselområdene Eurostat GISCO, © EuroGeographics for de administrative grensene. Skyene akkurat nå i nabolandene: DMI, FMI og MET Norway (CC BY 4.0). Satellittbildet for skyene: inneholder modifiserte EUMETSAT Meteosat-data 2026 (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utenfor Norden EUMETNET OPERA (CC BY 4.0) for nedbøren akkurat nå og Open-Meteos kvartersprognose fremover. Pollen: CAMS via Open-Meteo. Veivær: Trafikverket. Nordlys: NOAA Space Weather Prediction Center. Formørkelser: USNO og NASA. Stedsnavn: telefonens egen tjeneste, ellers OpenStreetMap.';
+      'Prognoser: Open-Meteo (CC BY 4.0), med modeller fra ECMWF, DWD, NOAA, Météo-France, UK Met Office, MET Norway, DMI, KNMI, ECCC, JMA og CMA. Målinger: SMHI (CC BY 4.0). Farevarsler: SMHI, MET Norway og FMI (CC BY 4.0), DMI og resten av Europa via MeteoAlarm (EUMETNET, CC BY 4.0), Tyskland DWD; varselområdene Eurostat GISCO, © EuroGeographics for de administrative grensene. Skyene akkurat nå i nabolandene: DMI, FMI og MET Norway (CC BY 4.0). Satellittbildet for skyene: inneholder modifiserte EUMETSAT Meteosat-data 2026 (CC BY 4.0). Regnradar: MET Norway (CC BY 4.0), utenfor Norden EUMETNET OPERA (CC BY 4.0) for nedbøren akkurat nå og Open-Meteos kvartersprognose fremover. Pollen: CAMS via Open-Meteo. Veivær: Trafikverket, i Finland Fintraffic / digitraffic.fi (CC BY 4.0), i Danmark Vejdirektoratet (vd.dk, CC BY 4.0), i Norge Statens vegvesen (NLOD). Nordlys: NOAA Space Weather Prediction Center. Formørkelser: USNO og NASA. Stedsnavn: telefonens egen tjeneste, ellers OpenStreetMap.';
 
   @override
   String get aboutNews => 'Nytt i appen';
@@ -1370,6 +1370,22 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get roadsSource => 'Kilde: Trafikverket';
+
+  @override
+  String get roadsSourceFintraffic =>
+      'Kilde: Fintraffic / digitraffic.fi, lisens CC BY 4.0';
+
+  @override
+  String get roadsSourceVejdirektoratet =>
+      'Kilde: Vejdirektoratet (vd.dk), lisens CC BY 4.0';
+
+  @override
+  String get roadsSourceVegvesen => 'Kilde: Statens vegvesen, lisens NLOD';
+
+  @override
+  String roadsObserved(String state, String station) {
+    return '$state på veien ($station)';
+  }
 
   @override
   String get roadsRiskLine => 'Fare for vanskelig føre';
@@ -2489,6 +2505,9 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get roadSnowSmoke => 'Snørøyk';
+
+  @override
+  String get roadPartlyIcy => 'Stedvis is';
 
   @override
   String get pollenAbout =>
