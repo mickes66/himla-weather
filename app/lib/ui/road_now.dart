@@ -55,6 +55,28 @@ List<Widget> _stretch(RoadStretch s, Palette p, DateTime now) => [
   ),
 ];
 
+/// Källraderna, en per källa; Vejdirektoratets länkar till vd.dk, som deras
+/// villkor ber om. Står både i rutan och i bladet: licenserna vill ha källan
+/// vid datan, och i Danmark och Norge (bara stationer) går rutan inte att
+/// öppna (2026-12-12).
+List<Widget> _sources(RoadReport report, Palette p, double size) => [
+  for (final source in report.sourceLinks)
+    source.url == null
+        ? Text(source.text, style: _style(p, size, FontWeight.w600, soft: true))
+        : InkWell(
+            onTap: () => openLink(source.url!),
+            child: Text(
+              source.text,
+              style: _style(
+                p,
+                size,
+                FontWeight.w600,
+                soft: true,
+              ).copyWith(decoration: TextDecoration.underline),
+            ),
+          ),
+];
+
 /// Vägvädret när det finns något att varna för: en varningstriangel och en
 /// rubrik, de drabbade vägsträckorna (högst tre, sedda från [place]) och
 /// närmaste mätstation. Finns det fler sträckor går rutan att trycka på och
@@ -96,6 +118,8 @@ class RoadNow extends StatelessWidget {
           const SizedBox(height: 8),
           Text(measured, style: _style(p, 13.5, FontWeight.w700, soft: true)),
         ],
+        const SizedBox(height: 8),
+        ..._sources(report, p, 12.5),
       ],
     );
     return Semantics(
@@ -105,6 +129,7 @@ class RoadNow extends StatelessWidget {
         for (final s in shown) '${s.road} ${s.place}: ${s.text}',
         if (more > 0) tr.roadsMore(more),
         ?measured,
+        ...report.sourceLines,
         if (more > 0) tr.warningTapForMore,
       ].join('. '),
       excludeSemantics: true,
@@ -155,25 +180,7 @@ void showRoads(
             Text(measured, style: _style(p, 14, FontWeight.w700, soft: true)),
           ],
           const SizedBox(height: 24),
-          for (final source in report.sourceLinks)
-            source.url == null
-                ? Text(
-                    source.text,
-                    style: _style(p, 13, FontWeight.w600, soft: true),
-                  )
-                // Vejdirektoratet vill att källan länkar till vd.dk.
-                : InkWell(
-                    onTap: () => openLink(source.url!),
-                    child: Text(
-                      source.text,
-                      style: _style(
-                        p,
-                        13,
-                        FontWeight.w600,
-                        soft: true,
-                      ).copyWith(decoration: TextDecoration.underline),
-                    ),
-                  ),
+          ..._sources(report, p, 13),
         ],
       ),
     ),

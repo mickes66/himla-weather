@@ -6,9 +6,9 @@
   väderstationer finns nu också i Finland (Fintraffic), Danmark
   (Vejdirektoratet) och Norge (Statens vegvesen). I Danmark och Norge
   säger en del stationer själva om det ligger is, snö eller snömodd på
-  vägen, och då står det i rutan. Platsen skickas som förut avrundad och
-  bara till appens egen server. Vägmyndigheterna får aldrig veta var du
-  är.
+  vägen, och då står det i rutan. Rutan visar källan längst ner. Platsen
+  skickas som förut avrundad och bara till appens egen server.
+  Vägmyndigheterna får aldrig veta var du är.
 
 - **Snö, inte regn:** när radarn såg snö som prognosen inte hade räknades
   den ibland som regn, och appen kunde tipsa om paraplyet i minusgrader.
@@ -20,6 +20,11 @@
 - **Fler vintertips:** när det snöar varierar tipsen från dag till dag,
   med halsduk och vantar när snön håller på i flera timmar. Väntas runt en
   decimeter snö eller mer i kylan påminner appen om kängorna.
+
+- **Samma varning en gång:** när en vädertjänst delar upp en varning per
+  dygn, som FMI gör i Finland, blir den nu en ruta och en notis för hela
+  tiden. Läs mer visar varje dygn med sitt område, och fler olika
+  varningar får plats.
 
 - **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
   när listan studsade mot toppen. Nu ligger den kvar hela tiden.

@@ -8,11 +8,11 @@
 
 ## Tulossa
 
-- **Tiesää Suomessa, Tanskassa ja Norjassa:** ajokeli ja tiesääasemat
-  ovat nyt mukana myös Suomessa (Fintraffic), Tanskassa
-  (Vejdirektoratet) ja Norjassa (Statens vegvesen). Tanskassa ja
-  Norjassa osa asemista kertoo itse, onko tiellä jäätä, lunta tai sohjoa,
-  ja silloin se näkyy ruudussa. Sijainti pyöristetään kuten ennenkin ja
+- **Tiesää Suomessa, Tanskassa ja Norjassa:** ajokeli ja tiesääasemat ovat
+  nyt mukana myös Suomessa (Fintraffic), Tanskassa (Vejdirektoratet) ja
+  Norjassa (Statens vegvesen). Tanskassa ja Norjassa osa asemista kertoo
+  itse, onko tiellä jäätä, lunta tai sohjoa, ja silloin se näkyy ruudussa.
+  Ruudun alareunassa näkyy lähde. Sijainti pyöristetään kuten ennenkin ja
   lähetetään vain sovelluksen omalle palvelimelle. Tieviranomaiset eivät
   koskaan saa tietää, missä olet.
 
@@ -27,6 +27,11 @@
   ja kaulaliina ja lapaset mainitaan, kun lunta sataa useita tunteja. Kun
   pakkasella odotetaan noin kymmenen senttiä lunta tai enemmän, sovellus
   muistuttaa talvikengistä.
+
+- **Sama varoitus kerran:** kun sääpalvelu jakaa varoituksen
+  vuorokausittain, kuten Ilmatieteen laitos tekee, se näkyy nyt yhtenä
+  ruutuna ja yhtenä ilmoituksena koko ajalta. Lue lisää näyttää jokaisen
+  vuorokauden alueineen, ja useampi eri varoitus mahtuu mukaan.
 
 - **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
   hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.

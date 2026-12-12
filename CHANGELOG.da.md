@@ -9,9 +9,9 @@
 - **Vejvejr i Finland, Danmark og Norge:** føret og vejens vejrstationer
   findes nu også i Finland (Fintraffic), Danmark (Vejdirektoratet) og
   Norge (Statens vegvesen). I Danmark og Norge siger nogle stationer selv,
-  om der er is, sne eller sjap på vejen, og så står det i feltet.
-  Positionen afrundes som før og sendes kun til appens egen server.
-  Vejmyndighederne får aldrig at vide, hvor du er.
+  om der er is, sne eller sjap på vejen, og så står det i feltet. Feltet
+  viser kilden nederst. Positionen afrundes som før og sendes kun til
+  appens egen server. Vejmyndighederne får aldrig at vide, hvor du er.
 
 - **Sne, ikke regn:** når radaren så sne, som prognosen ikke havde, blev
   den nogle gange regnet som regn, og appen kunne foreslå paraplyen i
@@ -24,6 +24,11 @@
   med halstørklæde og vanter, når sneen varer i flere timer. Ventes der
   omkring ti centimeter sne eller mere i frostvejr, minder appen dig om
   vinterstøvlerne.
+
+- **Samme varsel én gang:** når en vejrtjeneste deler et varsel op per
+  døgn, som FMI gør i Finland, bliver det nu ét felt og én notifikation
+  for hele tiden. Læs mere viser hvert døgn med sit område, og flere
+  forskellige varsler får plads.
 
 - **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
   listen sprang mod toppen. Nu bliver den hele tiden.

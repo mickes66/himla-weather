@@ -28,7 +28,23 @@ class Warning {
     required this._start,
     required this._end,
     required this.sections,
+    this.parts = const [],
   });
+
+  /// Flera varningar som är samma varning dygn för dygn ([joinWarnings]):
+  /// den första delens id-del, källa, område och texter, från den första
+  /// delens början till den sista delens slut.
+  Warning._joined(this.parts)
+    : id = parts.map((w) => w.id).join('+'),
+      source = parts.first.source,
+      level = parts.first.level,
+      event = parts.first.event,
+      area = parts.first.area,
+      _start = parts.first._start,
+      _end = parts.any((w) => w._end == null)
+          ? null
+          : parts.reduce((a, b) => a.end!.isAfter(b.end!) ? a : b)._end,
+      sections = parts.first.sections;
 
   /// Källans id för varningen (samma varning vid nästa hämtning): SMHI:s
   /// varningsområde ("12345"), Workerns "no-…" och "fi-…".
@@ -65,6 +81,10 @@ class Warning {
   /// INCIDENT, WHERE, AFFECT; Workern: HAPPENS, AFFECT, ADVICE), rubriken
   /// ("Vad händer?") och texten.
   final List<(String, String, String)> sections;
+
+  /// Delarna i tidsordning när flera varningar slagits ihop till den här
+  /// ([joinWarnings]); tom för en vanlig varning.
+  final List<Warning> parts;
 
   /// "Gul varning".
   String get levelName => switch (level) {
@@ -143,6 +163,35 @@ List<Warning> parseWarnings(
     }
   }
   return _bySeverity(found);
+}
+
+/// Samma varning dygn för dygn blir en: FMI delar upp en varning per dygn
+/// med egna områden ("Dåligt körväder" lokalt i hela landet till midnatt,
+/// sedan lokalt i södra och mellersta delarna till måndag; Helsingfors
+/// 2026-12-12 fick fyra sådana, och rutorna räckte inte till annat).
+/// Varningar med samma källa, nivå och händelse där nästa börjar senast när
+/// de förra slutar slås ihop; olika nivåer får egna rutor. Rutan visar den
+/// första delen och hela tiden, bladet varje del. Samma som
+/// WarningCheck.join i Android (notisen).
+List<Warning> joinWarnings(List<Warning> list) {
+  final chains = <List<Warning>>[];
+  for (final w in [...list]..sort((a, b) => a.start.compareTo(b.start))) {
+    List<Warning>? into;
+    for (final c in chains) {
+      final first = c.first;
+      if (first.source != w.source ||
+          first.level != w.level ||
+          first.event != w.event) {
+        continue;
+      }
+      final ends = c.map((x) => x.end);
+      if (ends.any((e) => e == null || !w.start.isAfter(e))) into = c;
+    }
+    into == null ? chains.add([w]) : into.add(w);
+  }
+  return _bySeverity([
+    for (final c in chains) c.length == 1 ? c.first : Warning._joined(c),
+  ]);
 }
 
 /// Den allvarligaste först, sedan den som börjar först.
@@ -298,7 +347,7 @@ Future<List<Warning>?> fetchWarnings(double lat, double lon) async {
     _fetchSmhi(lat, lon),
   ).wait;
   if (smhi == null && nordic == null) return null;
-  return _bySeverity([...?smhi, ...?nordic]);
+  return joinWarnings([...?smhi, ...?nordic]);
 }
 
 String? _nordicKey;

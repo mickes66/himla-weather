@@ -12,9 +12,9 @@
   también a Finlandia (Fintraffic), Dinamarca (Vejdirektoratet) y Noruega
   (Statens vegvesen). En Dinamarca y Noruega algunas estaciones dicen
   ellas mismas si hay hielo, nieve o nieve fundente en la calzada, y
-  entonces aparece en el recuadro. Tu ubicación se redondea como antes y
-  solo va al servidor propio de la app. Las autoridades de carreteras
-  nunca saben dónde estás.
+  entonces aparece en el recuadro. El recuadro muestra la fuente abajo. Tu
+  ubicación se redondea como antes y solo va al servidor propio de la app.
+  Las autoridades de carreteras nunca saben dónde estás.
 
 - **Nieve, no lluvia:** cuando el radar veía nieve que el pronóstico no
   tenía, a veces se contaba como lluvia, y la app podía recomendar el
@@ -28,6 +28,11 @@
   día a otro, con bufanda y manoplas cuando la nieve dura varias horas.
   Si se esperan unos diez centímetros de nieve o más con frío, la app te
   recuerda las botas.
+
+- **El mismo aviso una vez:** cuando un servicio meteorológico divide un
+  aviso en uno por día, como hace FMI en Finlandia, ahora es un solo
+  recuadro y una sola notificación para todo el periodo. Leer más muestra
+  cada día con su zona, y caben más avisos distintos.
 
 - **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
   un momento cuando la lista rebotaba arriba. Ahora se queda.

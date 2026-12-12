@@ -192,20 +192,25 @@ void showWarning(BuildContext context, Warning w, DateTime now, Palette p) {
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            '${w.area} · ${warningTime(w, now)}',
-            style: style(15, FontWeight.w700, soft: true),
-          ),
-          for (final (code, title, text) in w.sections)
-            // "Var?" (WHERE) säger ofta bara området igen.
-            if (code != 'WHERE' ||
-                text.replaceAll('.', '').trim() != w.area) ...[
-              const SizedBox(height: 18),
-              Text(title, style: style(15, FontWeight.w800)),
-              const SizedBox(height: 4),
-              Text(text, style: style(15.5, FontWeight.w600)),
-            ],
+          // Ihopslagna varningar (FMI:s dygn): varje del med sitt område,
+          // sin tid och sina texter.
+          for (final (i, part)
+              in (w.parts.isEmpty ? [w] : w.parts).indexed) ...[
+            SizedBox(height: i == 0 ? 8 : 30),
+            Text(
+              '${part.area} · ${warningTime(part, now)}',
+              style: style(15, FontWeight.w700, soft: true),
+            ),
+            for (final (code, title, text) in part.sections)
+              // "Var?" (WHERE) säger ofta bara området igen.
+              if (code != 'WHERE' ||
+                  text.replaceAll('.', '').trim() != part.area) ...[
+                const SizedBox(height: 18),
+                Text(title, style: style(15, FontWeight.w800)),
+                const SizedBox(height: 4),
+                Text(text, style: style(15.5, FontWeight.w600)),
+              ],
+          ],
           const SizedBox(height: 24),
           Text(
             tr.warningSource(w.source),

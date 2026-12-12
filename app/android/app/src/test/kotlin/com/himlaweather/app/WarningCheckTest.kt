@@ -146,4 +146,29 @@ class WarningCheckTest {
         )
         for ((name, p) in places) assertEquals(name, p.third, WarningCheck.askWorker(p.first, p.second))
     }
+
+    // FMI 2026-12-12 i Helsingfors: fyra dygnsdelar av "Dåligt körväder"
+    // och "Halt för fotgängare" blir tre notiser, som rutorna i appen.
+    @Test
+    fun sammaVarningDygnForDygn() {
+        val fmi = File("../../test/fixtures/fmi_varningar_dygn.json").readText()
+        val at = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(2026, Calendar.DECEMBER, 12, 13, 8)
+        }.timeInMillis
+        fun dec(day: Int, hour: Int) = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(2026, Calendar.DECEMBER, day, hour, 0)
+        }.timeInMillis
+        val w = WarningCheck.join(WarningCheck.parseWorker(fmi, at))
+        assertEquals(listOf(2, 1, 2), w.map { it.ids.size })
+        assertEquals(listOf("Dåligt körväder", "Halt för fotgängare", "Dåligt körväder"), w.map { it.event })
+        assertEquals("Lokalt i hela landet", w[0].area)
+        assertEquals(w[0].ids[0], w[0].id)
+        assertEquals(dec(13, 22), w[0].end)
+        assertEquals(dec(14, 22), w[2].start)
+        assertEquals(dec(16, 22), w[2].end)
+        // Notisen visar telefonens tid; testerna körs med svensk tid.
+        assertEquals("Gäller nu till imorgon 23:00", WarningCheck.timeText(w[0], at, sv))
+    }
 }

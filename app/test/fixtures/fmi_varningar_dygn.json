@@ -1,0 +1,109 @@
+{
+ "warnings": [
+  {
+   "id": "fi-125842702925782289276748103851874327445",
+   "source": "FMI",
+   "level": "yellow",
+   "event": "Dåligt körväder",
+   "area": "Lokalt i hela landet",
+   "start": "2026-12-12T12:53:17.000Z",
+   "end": "2026-12-12T22:00:00.000Z",
+   "sections": [
+    {
+     "code": "HAPPENS",
+     "title": "Vad händer?",
+     "text": "Väglaget är dåligt till en början p.g.a. Snöfall och uppvirvlande snö."
+    },
+    {
+     "code": "AFFECT",
+     "title": "Vad kan det leda till?",
+     "text": "Trafikens smidighet försämras och medelhastigheten sjunker. Ökad olycksrisk."
+    }
+   ]
+  },
+  {
+   "id": "fi-178407503036044339752389848670699056951",
+   "source": "FMI",
+   "level": "yellow",
+   "event": "Halt för fotgängare",
+   "area": "Nyland",
+   "start": "2026-12-12T12:53:17.000Z",
+   "end": "2026-12-12T22:00:00.000Z",
+   "sections": [
+    {
+     "code": "HAPPENS",
+     "title": "Vad händer?",
+     "text": "Trottoarerna är till en början mycket hala på grund av ett tunt lager snö ovanpå isiga ytor."
+    },
+    {
+     "code": "AFFECT",
+     "title": "Vad kan det leda till?",
+     "text": "Lättrafiklederna är mycket hala i stora områden. Avsevärd halkningsrisk."
+    }
+   ]
+  },
+  {
+   "id": "fi-22246936372475253425782960317524312927",
+   "source": "FMI",
+   "level": "yellow",
+   "event": "Dåligt körväder",
+   "area": "Lokalt i landets västra del",
+   "start": "2026-12-14T22:00:00.000Z",
+   "end": "2026-12-15T22:00:00.000Z",
+   "sections": [
+    {
+     "code": "HAPPENS",
+     "title": "Vad händer?",
+     "text": "Från och med natten mellan måndag och tisdag fram till natten mellan tisdag och onsdag är sannolikheten 20 % för dåligt väglag p.g.a. Snöfall och stigande temperatur."
+    },
+    {
+     "code": "AFFECT",
+     "title": "Vad kan det leda till?",
+     "text": "Trafikens smidighet försämras och medelhastigheten sjunker. Ökad olycksrisk."
+    }
+   ]
+  },
+  {
+   "id": "fi-118416427494129599052569750328758430210",
+   "source": "FMI",
+   "level": "yellow",
+   "event": "Dåligt körväder",
+   "area": "Lokalt i landets södra och mellersta delar",
+   "start": "2026-12-12T22:00:00.000Z",
+   "end": "2026-12-13T22:00:00.000Z",
+   "sections": [
+    {
+     "code": "HAPPENS",
+     "title": "Vad händer?",
+     "text": "Väglaget blir dåligt från och med midnatten p.g.a. Snöfall och uppvirvlande snö."
+    },
+    {
+     "code": "AFFECT",
+     "title": "Vad kan det leda till?",
+     "text": "Trafikens smidighet försämras och medelhastigheten sjunker. Ökad olycksrisk."
+    }
+   ]
+  },
+  {
+   "id": "fi-98385908341082017264008690857142742394",
+   "source": "FMI",
+   "level": "yellow",
+   "event": "Dåligt körväder",
+   "area": "Lokalt i hela landet",
+   "start": "2026-12-15T22:00:00.000Z",
+   "end": "2026-12-16T22:00:00.000Z",
+   "sections": [
+    {
+     "code": "HAPPENS",
+     "title": "Vad händer?",
+     "text": "Från och med natten mellan tisdag och onsdag fram till natten mellan onsdag och torsdag är sannolikheten 20 % för dåligt väglag p.g.a. Snöfall eller snöblandat regn och stigande temperatur."
+    },
+    {
+     "code": "AFFECT",
+     "title": "Vad kan det leda till?",
+     "text": "Trafikens smidighet försämras och medelhastigheten sjunker. Ökad olycksrisk."
+    }
+   ]
+  }
+ ]
+}

@@ -9,9 +9,9 @@
 - **Veivær i Finland, Danmark og Norge:** føret og værstasjonene langs
   veien finnes nå også i Finland (Fintraffic), Danmark (Vejdirektoratet)
   og Norge (Statens vegvesen). I Danmark og Norge sier noen stasjoner selv
-  om det er is, snø eller sørpe på veien, og da står det i ruten.
-  Posisjonen avrundes som før og sendes bare til appens egen server.
-  Veimyndighetene får aldri vite hvor du er.
+  om det er is, snø eller sørpe på veien, og da står det i ruten. Ruten
+  viser kilden nederst. Posisjonen avrundes som før og sendes bare til
+  appens egen server. Veimyndighetene får aldri vite hvor du er.
 
 - **Snø, ikke regn:** når radaren så snø som prognosen ikke hadde, ble
   den noen ganger regnet som regn, og appen kunne tipse om paraplyen i
@@ -23,6 +23,11 @@
 - **Flere vintertips:** når det snør, varierer tipsene fra dag til dag,
   med skjerf og votter når snøen varer i flere timer. Ventes det rundt en
   desimeter snø eller mer i kulda, minner appen deg på vinterstøvlene.
+
+- **Samme farevarsel én gang:** når en værtjeneste deler opp et farevarsel
+  per døgn, slik FMI gjør i Finland, blir det nå én rute og ett varsel for
+  hele tiden. Les mer viser hvert døgn med sitt område, og flere ulike
+  farevarsler får plass.
 
 - **Menyknappen:** uskarpheten bak menyknappen forsvant et øyeblikk når
   listen spratt mot toppen. Nå blir den liggende hele tiden.

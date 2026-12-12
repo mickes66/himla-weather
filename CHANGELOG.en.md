@@ -12,8 +12,9 @@
   (Danish Road Directorate) and Norway (Norwegian Public Roads
   Administration). In Denmark and Norway some stations report themselves
   whether there is ice, snow or slush on the road, and the tile then says
-  so. Your location is rounded as before and goes only to the app's own
-  server. The road authorities never learn where you are.
+  so. The tile shows the source at the bottom. Your location is rounded as
+  before and goes only to the app's own server. The road authorities never
+  learn where you are.
 
 - **Snow, not rain:** when the radar saw snow that the forecast didn't
   have, it was sometimes counted as rain, and the app could suggest an
@@ -27,6 +28,11 @@
   with a scarf and mittens when the snow keeps falling for hours. When
   about ten centimetres of snow or more is expected in the cold, the app
   reminds you of the boots.
+
+- **Same warning once:** when a weather service splits a warning into one
+  per day, as FMI does in Finland, it is now one tile and one notification
+  for the whole time. Read more shows each day with its area, and more
+  different warnings fit.
 
 - **Menu button:** the blur behind the menu button disappeared for a
   moment when the list bounced at the top. Now it stays.

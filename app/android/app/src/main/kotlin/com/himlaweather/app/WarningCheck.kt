@@ -57,6 +57,13 @@ object WarningCheck {
         val start: Long,
         val end: Long?,
         val summary: String?,
+        /** "SMHI", "FMI", "MET Norway", "DMI" … (Workerns "source"). */
+        val source: String = "SMHI",
+        /**
+         * Alla delarnas id när flera dygn slagits ihop ([join]); [id] är den
+         * första delens, så att en förlängning ersätter samma notis.
+         */
+        val ids: List<String> = listOf(id),
     ) {
         /** Nivåns namn ("Gul varning"), som resurs: Lang.get(context, levelRes). */
         val levelRes get() = when (level) {
@@ -99,17 +106,17 @@ object WarningCheck {
                 complete = false
             }
         }
-        found.sortWith(compareByDescending<Warning> { it.level }.thenBy { it.start })
         // Nivån varje varning senast visades med; utgångna tas bort.
         val shown = JSONObject(prefs.getString("varn_visade", "{}") ?: "{}")
         val active = found.map { it.id }.toSet()
         if (complete) for (key in shown.keys().asSequence().toList()) if (key !in active) shown.remove(key)
-        for (w in found) {
-            if (w.level <= shown.optInt(w.id, 0)) continue
+        // En notis per sammanhängande varning, inte en per dygn (join).
+        for (w in join(found)) {
+            if (w.ids.all { w.level <= shown.optInt(it, 0) }) continue
             if (quiet && w.level < 3) continue
             notify(context, w, now)
-            shown.put(w.id, w.level)
-            log("varningsnotis \"${w.level}: ${w.event}\" (${w.area})")
+            for (id in w.ids) shown.put(id, w.level)
+            log("varningsnotis \"${w.level}: ${w.event}\" (${w.area}${if (w.ids.size > 1) ", ${w.ids.size} delar" else ""})")
         }
         prefs.edit().putString("varn_visade", shown.toString()).apply()
     }
@@ -280,9 +287,46 @@ object WarningCheck {
                 start = time(w.optString("start", "")) ?: now,
                 end = end,
                 summary = text("HAPPENS"),
+                source = w.optString("source"),
             )
         }
         return found.sortedWith(compareByDescending<Warning> { it.level }.thenBy { it.start })
+    }
+
+    /**
+     * Samma varning dygn för dygn blir en, som joinWarnings() i
+     * warnings.dart: samma källa, nivå och händelse där nästa börjar senast
+     * när de förra slutar. Den första delens område och text, från den
+     * första delens början till den sista delens slut (FMI, Helsingfors
+     * 2026-12-12).
+     */
+    fun join(list: List<Warning>): List<Warning> {
+        val chains = mutableListOf<MutableList<Warning>>()
+        for (w in list.sortedBy { it.start }) {
+            val into = chains.lastOrNull { c ->
+                c[0].source == w.source && c[0].level == w.level && c[0].event == w.event &&
+                    c.any { it.end == null || w.start <= it.end }
+            }
+            if (into == null) chains += mutableListOf(w) else into += w
+        }
+        return chains.map { c ->
+            if (c.size == 1) {
+                c[0]
+            } else {
+                val first = c[0]
+                Warning(
+                    id = first.id,
+                    level = first.level,
+                    event = first.event,
+                    area = first.area,
+                    start = first.start,
+                    end = if (c.any { it.end == null }) null else c.maxOf { it.end!! },
+                    summary = first.summary,
+                    source = first.source,
+                    ids = c.map { it.id },
+                )
+            }
+        }.sortedWith(compareByDescending<Warning> { it.level }.thenBy { it.start })
     }
 
     private val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.ROOT).apply {

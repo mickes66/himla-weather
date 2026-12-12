@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vader/data/language.dart';
 import 'package:vader/data/roads.dart';
+import 'package:vader/ui/look.dart';
+import 'package:vader/ui/road_now.dart';
 
 /// Ett svar som Trafikverkets, med [roads] och [stations].
 String response(List<Map> roads, List<Map> stations) => jsonEncode({
@@ -477,4 +480,50 @@ void main() {
       ]);
     },
   );
+
+  // Bara stationer (Danmark, Norge): rutan går inte att öppna, så källan
+  // måste stå i själva rutan (2026-12-12).
+  testWidgets('källraden står i rutan, också när den inte går att öppna', (
+    tester,
+  ) async {
+    final answer = jsonEncode({
+      'RESPONSE': {
+        'RESULT': [
+          {
+            'WeatherMeasurepoint': [
+              {
+                ...station('E39 Eidsvåg', 5.32, 60.39, -3.5, -3.7, -3.5),
+                'Observation': {
+                  'Air': {
+                    'Temperature': {'Value': -3.5},
+                  },
+                  'Surface': {
+                    'Temperature': {'Value': -3.7},
+                    'State': 'Is',
+                  },
+                  'Weather': {'Precipitation': 'no'},
+                },
+              },
+            ],
+          },
+        ],
+        'SOURCES': ['Vegvesen'],
+      },
+    });
+    final report = RoadReport.parse(answer, 60.39, 5.32);
+    const sky = Palette(
+      skyTop: Color(0xFF5DB2EE),
+      skyBottom: Color(0xFFFDE5C9),
+      dark: false,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: RoadNow(report, 'Bergen', DateTime(2026, 12, 12, 14), sky),
+        ),
+      ),
+    );
+    expect(find.text('Is på vägbanan (E39 Eidsvåg)'), findsOneWidget);
+    expect(find.text('Källa: Statens vegvesen, licens NLOD'), findsOneWidget);
+  });
 }

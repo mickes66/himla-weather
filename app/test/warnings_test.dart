@@ -212,4 +212,74 @@ void main() {
     }
     PlaceTime.use(null);
   });
+
+  // FMI 2026-12-12 i Helsingfors: "Dåligt körväder" i fyra dygnsdelar med
+  // olika områden, och "Halt för fotgängare". Fem rutor blev tre.
+  group('samma varning dygn för dygn', () {
+    final fmi = File('test/fixtures/fmi_varningar_dygn.json')
+        .readAsStringSync();
+    final at = PlaceTime.of(DateTime.utc(2026, 12, 12, 13, 8));
+
+    test('slås ihop till en ruta per sammanhängande tid', () {
+      final w = joinWarnings(parseWorkerWarnings(fmi, at));
+      expect(w.map((x) => (x.event, x.parts.length)), [
+        ('Dåligt körväder', 2),
+        ('Halt för fotgängare', 0),
+        ('Dåligt körväder', 2),
+      ]);
+      final first = w.first;
+      expect(first.area, 'Lokalt i hela landet');
+      expect(first.summary, startsWith('Väglaget är dåligt till en början'));
+      expect(
+        first.parts.last.area,
+        'Lokalt i landets södra och mellersta delar',
+      );
+      expect(first.start, PlaceTime.of(DateTime.utc(2026, 12, 12, 12, 53, 17)));
+      expect(first.end, PlaceTime.of(DateTime.utc(2026, 12, 13, 22)));
+      expect(w.last.start, PlaceTime.of(DateTime.utc(2026, 12, 14, 22)));
+      expect(w.last.end, PlaceTime.of(DateTime.utc(2026, 12, 16, 22)));
+    });
+
+    Warning one(String id, WarningLevel level, int from, int? to) => Warning(
+      id: id,
+      source: 'FMI',
+      level: level,
+      event: 'Dåligt körväder',
+      area: id,
+      start: DateTime(2026, 12, 12, from),
+      end: to == null ? null : DateTime(2026, 12, 12, to),
+      sections: const [],
+    );
+
+    test('olika nivåer, glapp och andra källor får egna rutor', () {
+      final orange = one('b', WarningLevel.orange, 18, 22);
+      final gap = one('c', WarningLevel.yellow, 19, 22);
+      final w = joinWarnings([
+        one('a', WarningLevel.yellow, 10, 18),
+        orange,
+        gap,
+      ]);
+      expect(w.map((x) => x.id), ['b', 'a', 'c']);
+      expect(
+        joinWarnings([one('a', WarningLevel.yellow, 10, 18), gap]),
+        hasLength(2),
+      );
+    });
+
+    test('tills vidare och överlapp slås ihop', () {
+      final w = joinWarnings([
+        one('a', WarningLevel.yellow, 10, null),
+        one('b', WarningLevel.yellow, 20, 23),
+        one('c', WarningLevel.yellow, 12, 15),
+      ]);
+      expect(w.single.id, 'a+c+b');
+      expect(w.single.end, isNull);
+      final overlap = joinWarnings([
+        one('a', WarningLevel.yellow, 10, 16),
+        one('b', WarningLevel.yellow, 12, 14),
+        one('c', WarningLevel.yellow, 15, 20),
+      ]);
+      expect(overlap.single.end, DateTime(2026, 12, 12, 20));
+    });
+  });
 }
