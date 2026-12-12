@@ -38,13 +38,13 @@ void main() {
   test('tiden för en varning som börjar senare', () {
     final earlier = DateTime.utc(2026, 10, 26, 18).toLocal();
     final w = parseWarnings(raw, 62.943, 12.723, earlier).first;
-    expect(warningTime(w, earlier), 'Imorgon 09:00–18:00');
+    expect(warningTime(w, earlier), 'Imorgon 09:00–18:00');
   });
 
   test('veckodagen när varningen börjar senare än imorgon', () {
     final before = DateTime.utc(2026, 10, 25, 16).toLocal();
     final w = parseWarnings(raw, 62.943, 12.723, before).first;
-    expect(warningTime(w, before), 'Tisdag 09:00–18:00');
+    expect(warningTime(w, before), 'Tisdag 09:00–18:00');
   });
 
   // Samma fall som WarningCheckTest.kt (notisen), på engelska.
@@ -61,12 +61,12 @@ void main() {
     final earlier = DateTime.utc(2026, 10, 26, 18).toLocal();
     expect(
       warningTime(parseWarnings(raw, 62.943, 12.723, earlier).first, earlier),
-      'Tomorrow 09:00–18:00',
+      'Tomorrow 09:00–18:00',
     );
     final before = DateTime.utc(2026, 10, 25, 16).toLocal();
     expect(
       warningTime(parseWarnings(raw, 62.943, 12.723, before).first, before),
-      'Tuesday 09:00–18:00',
+      'Tuesday\u00A009:00–18:00',
     );
   });
 
@@ -80,12 +80,12 @@ void main() {
     final earlier = DateTime.utc(2026, 10, 26, 18).toLocal();
     expect(
       warningTime(parseWarnings(raw, 62.943, 12.723, earlier).first, earlier),
-      'Huomenna klo 9.00–18.00',
+      'Huomenna klo 9.00–18.00',
     );
     final before = DateTime.utc(2026, 10, 25, 16).toLocal();
     expect(
       warningTime(parseWarnings(raw, 62.943, 12.723, before).first, before),
-      'Tiistaina klo 9.00–18.00',
+      'Tiistaina klo 9.00–18.00',
     );
   });
 
@@ -208,7 +208,7 @@ void main() {
       final w = parseWorkerWarnings(raw, fetched).single;
       PlaceTime.use('Europe/Berlin');
       final now = PlaceTime.of(DateTime.utc(2026, 11, 30, 13, 33));
-      expect(warningTime(w, now), 'Idag 20:00 – imorgon 11:00', reason: other);
+      expect(warningTime(w, now), 'Idag 20:00 – imorgon 11:00', reason: other);
     }
     PlaceTime.use(null);
   });
@@ -243,8 +243,9 @@ void main() {
           PlaceTime.of(DateTime.utc(2026, 12, 16, 22)),
         ),
       ]);
-      expect(warningTime(first, at), 'Gäller nu till måndag 00:00');
-      expect(warningAgain(first, at), 'Igen tisdag 00:00 – torsdag 00:00');
+      // Hårt mellanslag: "måndag 00:00" bryts aldrig isär på två rader.
+      expect(warningTime(first, at), 'Gäller nu till måndag 00:00');
+      expect(warningAgain(first, at), 'Igen tisdag 00:00 – torsdag 00:00');
       expect(warningAgain(w.last, at), isNull);
     });
 
@@ -269,7 +270,7 @@ void main() {
       expect(w.last.end, DateTime(2026, 12, 12, 12));
       expect(
         warningAgain(w.last, DateTime(2026, 12, 12, 11)),
-        'Igen idag 19:00–22:00',
+        'Igen idag 19:00–22:00',
       );
       final smhi = Warning(
         id: 's',
@@ -304,7 +305,7 @@ void main() {
       expect(overlap.end, DateTime(2026, 12, 12, 20));
       expect(
         warningAgain(overlap, DateTime(2026, 12, 12, 11)),
-        'Igen idag 21:00',
+        'Igen idag 21:00',
       );
     });
   });

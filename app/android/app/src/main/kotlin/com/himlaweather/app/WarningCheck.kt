@@ -465,8 +465,9 @@ object WarningCheck {
         return text.replaceFirstChar { it.uppercase(w.locale) }
     }
 
-    /** "tisdag 00:00", "idag 18:00". */
-    private fun at(t: Long, now: Long, w: Words) = w.get(R.string.warn_day_time, day(t, now, w), w.time(t))
+    /** "tisdag 00:00", "idag 18:00", med hårda mellanslag som i appen (dag och tid ihop). */
+    private fun at(t: Long, now: Long, w: Words) =
+        w.get(R.string.warn_day_time, day(t, now, w), w.time(t)).replace(' ', '\u00A0')
 
     /** "tisdag 00:00 – torsdag 00:00", "idag 18:00–21:00". */
     private fun range(start: Long, end: Long, now: Long, w: Words) =

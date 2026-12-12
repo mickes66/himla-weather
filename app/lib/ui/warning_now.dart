@@ -56,9 +56,11 @@ String warningTime(Warning w, DateTime now) {
   return text[0].toUpperCase() + text.substring(1);
 }
 
-/// "tisdag 00:00", "idag 18:00".
+/// "tisdag 00:00", "idag 18:00", med hårda mellanslag så att dag och tid
+/// står ihop på en rad ("Gäller nu till måndag" / "00:00" såg klumpigt ut,
+/// 2026-12-12; finskans "tiistaina klo 00:00" hålls också ihop).
 String _at(DateTime t, DateTime now) =>
-    tr.warnDayTime(_day(t, now), _clock.format(t));
+    tr.warnDayTime(_day(t, now), _clock.format(t)).replaceAll(' ', '\u00A0');
 
 /// "tisdag 00:00 – torsdag 00:00", "idag 18:00–21:00".
 String _range(DateTime start, DateTime end, DateTime now) {
