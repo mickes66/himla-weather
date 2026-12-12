@@ -481,6 +481,22 @@ void main() {
     },
   );
 
+  test('mätraden tar närmaste station som mäter vägbanan', () {
+    // Rovaniemi 2026-12-12: Revontuli närmast men utan givare i vägen.
+    final air = station('Rovaniemi Revontuli', 25.728, 66.505, -8.2, 0, -9);
+    (air['Observation'] as Map).remove('Surface');
+    final r = RoadReport.parse(
+      response([], [
+        air,
+        station('Rovaniemi Santa Claus', 25.785, 66.538, -8.6, -7.7, -10.1),
+      ]),
+      66.5,
+      25.73,
+    );
+    expect(r.stations.first.name, 'Rovaniemi Revontuli');
+    expect(r.measured, 'Vägbanan −8°, luften −9° (Rovaniemi Santa Claus)');
+  });
+
   // Bara stationer (Danmark, Norge): rutan går inte att öppna, så källan
   // måste stå i själva rutan (2026-12-12).
   testWidgets('källraden står i rutan, också när den inte går att öppna', (

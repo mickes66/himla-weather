@@ -137,8 +137,6 @@ class RoadReport {
   /// Stationerna, närmast först.
   final List<RoadStation> stations;
 
-  RoadStation? get nearest => stations.isEmpty ? null : stations.first;
-
   /// Sträckorna sedda från [home] (RoadStretch.from): värst först, och
   /// bland lika svåra de som börjar eller slutar i orten först.
   List<RoadStretch> stretchesFrom(String home) {
@@ -174,8 +172,11 @@ class RoadReport {
 
   /// "Vägbanan −1°, luften +2° (Höksta)".
   String? get measured {
-    final s = nearest;
-    if (s == null || s.surface == null) return null;
+    // Den närmaste som mäter vägbanan: Rovaniemis närmaste (Revontuli,
+    // 500 m) mäter bara luften, och raden försvann fast Santa Claus 4 km
+    // bort mäter vägen (2026-12-12). Stationerna är redan bara de nära.
+    final s = stations.where((s) => s.surface != null).firstOrNull;
+    if (s == null) return null;
     return s.air == null
         ? tr.roadsSurface(_deg(s.surface!), s.name)
         : tr.roadsSurfaceAir(_deg(s.surface!), _deg(s.air!), s.name);
