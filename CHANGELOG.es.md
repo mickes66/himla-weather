@@ -13,6 +13,11 @@
   dice cuándo vuelve la nieve o la lluvia tras una pausa corta, y la
   temperatura en la barra de estado muestra la nevada que ve el radar.
 
+- **Más consejos de invierno:** cuando nieva, los consejos cambian de un
+  día a otro, con bufanda y manoplas cuando la nieve dura varias horas.
+  Si se esperan unos diez centímetros de nieve o más con frío, la app te
+  recuerda las botas.
+
 - **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
   un momento cuando la lista rebotaba arriba. Ahora se queda.
 

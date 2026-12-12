@@ -474,7 +474,7 @@ void main() {
     final text = summary(dry, at, radar: radar);
     // Snö, inte regn: vantarna, inte paraplyet.
     expect(text, isNot(contains('Paraplyet')));
-    expect(text, contains(tr.tipMittens));
+    expect(snowDays(sure: false).any(text.endsWith), isTrue);
     // Uppehållet är kort: radarn säger när snön kommer tillbaka.
     expect(
       text,
@@ -488,6 +488,40 @@ void main() {
     // Varmt: fortfarande regn.
     final mild = hours([], temperature: 6, from: DateTime(2026, 12, 12, 12));
     expect(radar.over(mild, at).first.snowShare, 0);
+  });
+
+  test('snötipsen: vantar, halsduk bara vid säker snö, kängor vid mycket snö', () {
+    final at = DateTime(2026, 12, 12, 9);
+    final from = DateTime(2026, 12, 12, 9);
+    String tip(List<double> mm, {double temperature = -3, double? chance}) {
+      final h = hours(mm, temperature: temperature, snow: 1, from: from);
+      final hs = [
+        for (final x in h)
+          chance == null || x.precipitation == 0
+              ? x
+              : x.withRain(x.precipitation, chance),
+      ];
+      return summary(hs, at);
+    }
+
+    // Ett par timmar lätt snö, osäker: vantarna, inte halsduken.
+    final light = tip([0, 0, 0.3, 0.3], chance: 0.5);
+    expect(snowDays(sure: false).any(light.endsWith), isTrue);
+    // Halsduken finns bara i listan när snön är säker i flera timmar.
+    expect(snowDays(sure: false), isNot(contains(tr.tipMittens3)));
+    expect(snowDays(sure: true), contains(tr.tipMittens3));
+    // Säker snö fyra timmar: någon av de fyra.
+    final sure = tip([0, 0, 0.5, 0.5, 0.5, 0.5], chance: 0.9);
+    expect(snowDays(sure: true).any(sure.endsWith), isTrue);
+    // En decimeter (12 mm smält) i -4: kängorna.
+    expect(tip([0, 2, 2, 2, 2, 2, 2], temperature: -4), endsWith(tr.tipBoots));
+    // Lika mycket men runt noll (slask): inte kängorna.
+    expect(
+      tip([0, 2, 2, 2, 2, 2, 2], temperature: -1),
+      isNot(endsWith(tr.tipBoots)),
+    );
+    // Lite snö i -4: inte kängorna.
+    expect(tip([0, 1, 1], temperature: -4), isNot(endsWith(tr.tipBoots)));
   });
 
   test('regntipset efter när det regnar', () {

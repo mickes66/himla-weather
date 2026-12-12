@@ -242,6 +242,15 @@ List<String> coldDays(bool tomorrow) => [
   tr.tipCold2(_day(tomorrow)),
 ];
 
+/// Snö på dagen (minst 1° kallt), ett per dag. Halsduken bara när snön
+/// är säker i flera timmar ([sure]).
+List<String> snowDays({required bool sure}) => [
+  tr.tipMittens,
+  tr.tipMittens2,
+  if (sure) tr.tipMittens3,
+  tr.tipMittens4,
+];
+
 /// Snökvällens tips, ett per dag som regnkvällens (inte om snön själv).
 List<String> get snowEvenings => [
   tr.tipSnowEvening1,
@@ -310,6 +319,13 @@ String? _tip(List<Hour> next, DateTime now, bool Function(Hour) wet) {
   final rain = rainy.where((h) => h.snowShare < 0.7).toList();
   // Riktig snö till snökvällen, inte slask: minst 1° kallt, två timmar.
   final snow = snowy.where((h) => h.temperature <= -1);
+  // Mycket snö, runt en decimeter eller mer, och kallt nog att inte bli
+  // slask: kängorna, före allt annat om snön (användarens önskan
+  // 2026-12-12). 8 mm smält vatten blir ungefär 8–12 cm i -2 till -5.
+  final snowWater = snowy.fold(0.0, (sum, h) => sum + h.precipitation);
+  if (snowWater >= 8 && snowy.every((h) => h.temperature <= -2)) {
+    return tr.tipBoots;
+  }
   // Långa tipset första dagen, sedan oftast ett kort (CozyStreaks).
   if (snow.where(tonight).length >= 2) {
     return CozyStreaks.fresh(Cozy.snowEvening, now)
@@ -321,7 +337,11 @@ String? _tip(List<Hour> next, DateTime now, bool Function(Hour) wet) {
   // stället när snön är mild (över -1°). Snö blandat med regn faller
   // vidare till paraplyet.
   if (snowy.length >= 2 || (rainy.isNotEmpty && rain.isEmpty)) {
-    return snow.isNotEmpty ? tr.tipMittens : tr.tipBeanie;
+    if (snow.isEmpty) return tr.tipBeanie;
+    // Halsduk och vantar bara när snön är säker och håller på i flera
+    // timmar (användarens önskan 2026-12-12).
+    final sure = snow.where((h) => h.rainChance >= 0.7).length >= 3;
+    return _ofTheDay(now, snowDays(sure: sure));
   }
   // Kallt, minst 5 minus, under dagens ljusa timmar (från 17 morgondagens).
   final tomorrowDay = now.hour >= 17;

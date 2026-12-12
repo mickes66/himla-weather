@@ -12,6 +12,10 @@
   eller regnet kommer tilbake etter et kort opphold, og temperaturen i
   statuslinjen viser snøfallet radaren ser.
 
+- **Flere vintertips:** når det snør, varierer tipsene fra dag til dag,
+  med skjerf og votter når snøen varer i flere timer. Ventes det rundt en
+  desimeter snø eller mer i kulda, minner appen deg på vinterstøvlene.
+
 - **Menyknappen:** uskarpheten bak menyknappen forsvant et øyeblikk når
   listen spratt mot toppen. Nå blir den liggende hele tiden.
 

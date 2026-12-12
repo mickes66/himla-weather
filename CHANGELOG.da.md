@@ -12,6 +12,11 @@
   sneen eller regnen kommer igen efter et kort ophold, og temperaturen i
   statuslinjen viser det snefald, radaren ser.
 
+- **Flere vintertips:** når det sner, skifter tipsene fra dag til dag,
+  med halstørklæde og vanter, når sneen varer i flere timer. Ventes der
+  omkring ti centimeter sne eller mere i frostvejr, minder appen dig om
+  vinterstøvlerne.
+
 - **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
   listen sprang mod toppen. Nu bliver den hele tiden.
 

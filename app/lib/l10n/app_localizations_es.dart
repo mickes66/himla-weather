@@ -1691,6 +1691,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tipBeanie => 'Se acerca la nieve, conviene llevar gorro.';
 
   @override
+  String get tipMittens2 => 'Se acerca la nieve, saca las manoplas.';
+
+  @override
+  String get tipMittens3 =>
+      'La nieve está en camino, bufanda y manoplas vendrán bien.';
+
+  @override
+  String get tipMittens4 => 'Hora de las manoplas, va a nevar.';
+
+  @override
+  String get tipBoots => 'Se acerca mucha nieve, saca las botas.';
+
+  @override
   String tipCold1(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'tomorrow': 'mañana',

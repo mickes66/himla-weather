@@ -14,6 +14,11 @@
   kertoo myös, milloin lumi tai sade palaa lyhyen tauon jälkeen, ja
   tilarivin lämpötila näyttää tutkan näkemän lumisateen.
 
+- **Lisää talvivinkkejä:** lumisateella vinkit vaihtuvat päivittäin,
+  ja kaulaliina ja lapaset mainitaan, kun lunta sataa useita tunteja. Kun
+  pakkasella odotetaan noin kymmenen senttiä lunta tai enemmän, sovellus
+  muistuttaa talvikengistä.
+
 - **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
   hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.
 

@@ -2710,6 +2710,30 @@ abstract class AppLocalizations {
   /// **'Snö på gång, mössan är bra att ha.'**
   String get tipBeanie;
 
+  /// Snö på dagen, varierar med tipMittens (en per dag).
+  ///
+  /// In sv, this message translates to:
+  /// **'Snö på gång, plocka fram vantarna.'**
+  String get tipMittens2;
+
+  /// Bara när snön är säker och håller på flera timmar (användarens önskan 2026-12-12).
+  ///
+  /// In sv, this message translates to:
+  /// **'Snön är på väg, halsduk och vantar passar bra.'**
+  String get tipMittens3;
+
+  /// Snö på dagen, varierar med tipMittens.
+  ///
+  /// In sv, this message translates to:
+  /// **'Dags för vantarna, det blir snö.'**
+  String get tipMittens4;
+
+  /// Runt en decimeter snö eller mer, kallt nog (runt -2 eller kallare) för att inte bli slask.
+  ///
+  /// In sv, this message translates to:
+  /// **'Mycket snö på gång, ta fram kängorna.'**
+  String get tipBoots;
+
   /// Minst 5 minus; day = today eller tomorrow.
   ///
   /// In sv, this message translates to:

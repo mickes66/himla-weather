@@ -2262,6 +2262,22 @@
   "@tipBeanie": {
     "description": "Mild snö på dagen (över -1°), paraplyet passar inte."
   },
+  "tipMittens2": "Snö på gång, plocka fram vantarna.",
+  "@tipMittens2": {
+    "description": "Snö på dagen, varierar med tipMittens (en per dag)."
+  },
+  "tipMittens3": "Snön är på väg, halsduk och vantar passar bra.",
+  "@tipMittens3": {
+    "description": "Bara när snön är säker och håller på flera timmar (användarens önskan 2026-12-12)."
+  },
+  "tipMittens4": "Dags för vantarna, det blir snö.",
+  "@tipMittens4": {
+    "description": "Snö på dagen, varierar med tipMittens."
+  },
+  "tipBoots": "Mycket snö på gång, ta fram kängorna.",
+  "@tipBoots": {
+    "description": "Runt en decimeter snö eller mer, kallt nog (runt -2 eller kallare) för att inte bli slask."
+  },
   "tipCold1": "Kallt {day, select, tomorrow{imorgon} other{idag}}, glöm inte mössan!",
   "@tipCold1": {
     "description": "Minst 5 minus; day = today eller tomorrow.",

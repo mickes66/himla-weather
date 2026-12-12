@@ -1679,6 +1679,18 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tipBeanie => 'Snö på gång, mössan är bra att ha.';
 
   @override
+  String get tipMittens2 => 'Snö på gång, plocka fram vantarna.';
+
+  @override
+  String get tipMittens3 => 'Snön är på väg, halsduk och vantar passar bra.';
+
+  @override
+  String get tipMittens4 => 'Dags för vantarna, det blir snö.';
+
+  @override
+  String get tipBoots => 'Mycket snö på gång, ta fram kängorna.';
+
+  @override
   String tipCold1(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'tomorrow': 'imorgon',

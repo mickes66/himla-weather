@@ -8,6 +8,10 @@
   regnet kommer tillbaka efter ett kort uppehåll, och temperaturen i
   statusfältet visar snöfallet som radarn ser.
 
+- **Fler vintertips:** när det snöar varierar tipsen från dag till dag,
+  med halsduk och vantar när snön håller på i flera timmar. Väntas runt en
+  decimeter snö eller mer i kylan påminner appen om kängorna.
+
 - **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
   när listan studsade mot toppen. Nu ligger den kvar hela tiden.
 

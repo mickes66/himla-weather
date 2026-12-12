@@ -13,6 +13,11 @@
   says when snow or rain comes back after a short break, and the
   temperature in the status bar shows the snowfall the radar sees.
 
+- **More winter tips:** when it snows, the tips vary from day to day,
+  with a scarf and mittens when the snow keeps falling for hours. When
+  about ten centimetres of snow or more is expected in the cold, the app
+  reminds you of the boots.
+
 - **Menu button:** the blur behind the menu button disappeared for a
   moment when the list bounced at the top. Now it stays.
 
