@@ -64,6 +64,12 @@ object WarningCheck {
          * första delens, så att en förlängning ersätter samma notis.
          */
         val ids: List<String> = listOf(id),
+        /**
+         * De sammanhängande tiderna (början, slut; slut null tills vidare):
+         * en för en vanlig varning, fler när ihopslagna delar har uppehåll
+         * emellan. [start] och [end] är den första.
+         */
+        val spans: List<Pair<Long, Long?>> = listOf(start to end),
     ) {
         /** Nivåns namn ("Gul varning"), som resurs: Lang.get(context, levelRes). */
         val levelRes get() = when (level) {
@@ -294,38 +300,47 @@ object WarningCheck {
     }
 
     /**
-     * Samma varning dygn för dygn blir en, som joinWarnings() i
-     * warnings.dart: samma källa, nivå och händelse där nästa börjar senast
-     * när de förra slutar. Den första delens område och text, från den
-     * första delens början till den sista delens slut (FMI, Helsingfors
-     * 2026-12-12).
+     * Samma varning en gång, som joinWarnings() i warnings.dart: samma
+     * källa, nivå och händelse blir en, också med uppehåll emellan (FMI:s
+     * dygn, Helsingfors 2026-12-12). Den första delens område och text, och
+     * tiderna i [Warning.spans].
      */
     fun join(list: List<Warning>): List<Warning> {
         val chains = mutableListOf<MutableList<Warning>>()
         for (w in list.sortedBy { it.start }) {
-            val into = chains.lastOrNull { c ->
-                c[0].source == w.source && c[0].level == w.level && c[0].event == w.event &&
-                    c.any { it.end == null || w.start <= it.end }
+            val into = chains.firstOrNull { c ->
+                c[0].source == w.source && c[0].level == w.level && c[0].event == w.event
             }
             if (into == null) chains += mutableListOf(w) else into += w
         }
         return chains.map { c ->
-            if (c.size == 1) {
-                c[0]
-            } else {
-                val first = c[0]
-                Warning(
-                    id = first.id,
-                    level = first.level,
-                    event = first.event,
-                    area = first.area,
-                    start = first.start,
-                    end = if (c.any { it.end == null }) null else c.maxOf { it.end!! },
-                    summary = first.summary,
-                    source = first.source,
-                    ids = c.map { it.id },
-                )
+            if (c.size == 1) return@map c[0]
+            val spans = mutableListOf<Pair<Long, Long?>>()
+            for (w in c) {
+                val last = spans.lastOrNull()
+                when {
+                    last == null -> spans += w.start to w.end
+                    last.second == null -> {}
+                    w.start <= last.second!! -> {
+                        val end = w.end
+                        if (end == null || end > last.second!!) spans[spans.size - 1] = last.first to end
+                    }
+                    else -> spans += w.start to w.end
+                }
             }
+            val first = c[0]
+            Warning(
+                id = first.id,
+                level = first.level,
+                event = first.event,
+                area = first.area,
+                start = first.start,
+                end = spans[0].second,
+                summary = first.summary,
+                source = first.source,
+                ids = c.map { it.id },
+                spans = spans,
+            )
         }.sortedWith(compareByDescending<Warning> { it.level }.thenBy { it.start })
     }
 
@@ -442,18 +457,33 @@ object WarningCheck {
     /** Som warningTime() i warning_now.dart. */
     fun timeText(warning: Warning, now: Long, w: Words): String {
         val end = warning.end
-        fun at(t: Long) = w.get(R.string.warn_day_time, day(t, now, w), w.time(t))
         if (warning.start <= now) {
             if (end == null) return w.get(R.string.warn_until_further)
-            return w.get(R.string.warn_now_until, if (days(end, now) == 0L) w.time(end) else at(end))
+            return w.get(R.string.warn_now_until, if (days(end, now) == 0L) w.time(end) else at(end, now, w))
         }
-        val from = at(warning.start)
-        val text = when {
-            end == null -> w.get(R.string.warn_from, from)
-            days(end, now) == days(warning.start, now) -> w.get(R.string.warn_range_same_day, from, w.time(end))
-            else -> w.get(R.string.warn_range, from, at(end))
-        }
+        val text = if (end == null) w.get(R.string.warn_from, at(warning.start, now, w)) else range(warning.start, end, now, w)
         return text.replaceFirstChar { it.uppercase(w.locale) }
+    }
+
+    /** "tisdag 00:00", "idag 18:00". */
+    private fun at(t: Long, now: Long, w: Words) = w.get(R.string.warn_day_time, day(t, now, w), w.time(t))
+
+    /** "tisdag 00:00 – torsdag 00:00", "idag 18:00–21:00". */
+    private fun range(start: Long, end: Long, now: Long, w: Words) =
+        if (days(end, now) == days(start, now)) {
+            w.get(R.string.warn_range_same_day, at(start, now, w), w.time(end))
+        } else {
+            w.get(R.string.warn_range, at(start, now, w), at(end, now, w))
+        }
+
+    /** "Igen tisdag 00:00 – torsdag 00:00", som warningAgain() i appen; null i ett sträck. */
+    fun againText(warning: Warning, now: Long, w: Words): String? {
+        val later = warning.spans.drop(1)
+        if (later.isEmpty()) return null
+        return w.get(
+            R.string.warn_again,
+            later.joinToString(", ") { (from, to) -> if (to == null) at(from, now, w) else range(from, to, now, w) },
+        )
     }
 
     /** En påhittad gul varning, för att se hur notisen ser ut. */
@@ -488,7 +518,8 @@ object WarningCheck {
             Intent(context, HimlaActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val line = "${w.area} · ${timeText(w, now, Lang.words(context))}"
+        val words = Lang.words(context)
+        val line = "${w.area} · ${timeText(w, now, words)}"
         val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(context, CHANNEL)
         } else {
@@ -505,12 +536,13 @@ object WarningCheck {
             )
             .setContentTitle("${Lang.get(context, w.levelRes)}: ${w.event}")
             .setContentText(line)
-            .setStyle(Notification.BigTextStyle().bigText(listOfNotNull(line, w.summary).joinToString("\n")))
+            .setStyle(Notification.BigTextStyle().bigText(listOfNotNull(line, againText(w, now, words), w.summary).joinToString("\n")))
             .setContentIntent(open)
             .setAutoCancel(true)
             // Hela varningen på låsskärmen, som regnnotisen (RainCheck.notify).
             .setVisibility(Notification.VISIBILITY_PUBLIC)
-        val end = w.end
+        // Ihopslagna: borta när den sista delen är över.
+        val end = w.spans.last().second
         if (end != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             builder.setTimeoutAfter(maxOf(end - now, 60_000L))
         }

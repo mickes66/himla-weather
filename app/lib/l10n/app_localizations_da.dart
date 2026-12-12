@@ -2025,6 +2025,11 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String warnAgain(String time) {
+    return 'Igen $time';
+  }
+
+  @override
   String warnRange(String from, String to) {
     return '$from – $to';
   }

@@ -26,9 +26,9 @@
   vinterstøvlerne.
 
 - **Samme varsel én gang:** når en vejrtjeneste deler et varsel op per
-  døgn, som FMI gør i Finland, bliver det nu ét felt og én notifikation
-  for hele tiden. Læs mere viser hvert døgn med sit område, og flere
-  forskellige varsler får plads.
+  døgn, som FMI gør i Finland, bliver det nu ét felt og én notifikation.
+  Feltet siger, hvornår det gælder, og hvornår det kommer igen efter en
+  pause, og Læs mere viser hvert døgn med sit område.
 
 - **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
   listen sprang mod toppen. Nu bliver den hele tiden.

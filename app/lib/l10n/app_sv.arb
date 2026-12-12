@@ -2743,6 +2743,15 @@
       }
     }
   },
+  "warnAgain": "Igen {time}",
+  "@warnAgain": {
+    "description": "Under tiden i varningsrutan när samma varning gäller igen efter ett uppehåll (ihopslagna dygn, FMI): \"Igen tisdag 00:00 – torsdag 00:00\". time är warnRange, eller bara dag och tid.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "warnRange": "{from} – {to}",
   "@warnRange": {
     "description": "Olika dagar.",

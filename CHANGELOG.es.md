@@ -31,8 +31,8 @@
 
 - **El mismo aviso una vez:** cuando un servicio meteorológico divide un
   aviso en uno por día, como hace FMI en Finlandia, ahora es un solo
-  recuadro y una sola notificación para todo el periodo. Leer más muestra
-  cada día con su zona, y caben más avisos distintos.
+  recuadro y una sola notificación. El recuadro dice cuándo está vigente y
+  cuándo vuelve tras una pausa, y Leer más muestra cada día con su zona.
 
 - **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
   un momento cuando la lista rebotaba arriba. Ahora se queda.

@@ -497,6 +497,7 @@
   "warnFrom": "Desde {from}",
   "warnDayTime": "{day}, {time}",
   "warnRangeSameDay": "{from}–{to}",
+  "warnAgain": "De nuevo {time}",
   "warnRange": "{from} – {to}",
   "tipWhen": "{when, select, tonight{esta noche} thisEvening{esta noche} today{hoy} tomorrowMorning{mañana por la mañana} tomorrowEvening{mañana por la noche} tomorrow{mañana} morning{{day} por la mañana} evening{{day} por la noche} other{{day}}}",
   "tipWinterTyres": "{what, select, snow{Nieve} risk{Posibles temperaturas bajo cero} other{Temperaturas bajo cero}} {when}, ¿toca cambiar a neumáticos de invierno?",

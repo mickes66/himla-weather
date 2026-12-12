@@ -30,8 +30,9 @@
 
 - **Sama varoitus kerran:** kun sääpalvelu jakaa varoituksen
   vuorokausittain, kuten Ilmatieteen laitos tekee, se näkyy nyt yhtenä
-  ruutuna ja yhtenä ilmoituksena koko ajalta. Lue lisää näyttää jokaisen
-  vuorokauden alueineen, ja useampi eri varoitus mahtuu mukaan.
+  ruutuna ja yhtenä ilmoituksena. Ruutu kertoo, milloin varoitus on
+  voimassa ja milloin se palaa tauon jälkeen, ja Lue lisää näyttää
+  jokaisen vuorokauden alueineen.
 
 - **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
   hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.

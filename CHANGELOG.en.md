@@ -30,9 +30,9 @@
   reminds you of the boots.
 
 - **Same warning once:** when a weather service splits a warning into one
-  per day, as FMI does in Finland, it is now one tile and one notification
-  for the whole time. Read more shows each day with its area, and more
-  different warnings fit.
+  per day, as FMI does in Finland, it is now one tile and one
+  notification. The tile says when it applies and when it returns after a
+  break, and Read more shows each day with its area.
 
 - **Menu button:** the blur behind the menu button disappeared for a
   moment when the list bounced at the top. Now it stays.

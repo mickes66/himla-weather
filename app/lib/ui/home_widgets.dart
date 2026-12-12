@@ -154,14 +154,17 @@ Future<void> updateHomeWidgets({
             'polar': sunFor(d.date).polarNight,
           },
       ],
+      // Ihopslagna varningar som delar, var och en med sin tid (widgeten
+      // visar bara de som gäller).
       'warnings': [
         for (final w in warnings)
-          {
-            'level': w.level.index + 1,
-            'event': w.event,
-            'start': _ms(w.start),
-            'end': _msOrNull(w.end),
-          },
+          for (final part in w.parts.isEmpty ? [w] : w.parts)
+            {
+              'level': part.level.index + 1,
+              'event': part.event,
+              'start': _ms(part.start),
+              'end': _msOrNull(part.end),
+            },
       ],
     };
     await _channel.invokeMethod('update', jsonEncode(data));

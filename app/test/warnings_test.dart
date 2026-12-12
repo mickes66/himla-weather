@@ -214,30 +214,38 @@ void main() {
   });
 
   // FMI 2026-12-12 i Helsingfors: "Dåligt körväder" i fyra dygnsdelar med
-  // olika områden, och "Halt för fotgängare". Fem rutor blev tre.
-  group('samma varning dygn för dygn', () {
+  // olika områden och ett uppehåll på måndagen, och "Halt för
+  // fotgängare". Fem rutor blev två.
+  group('samma varning en gång', () {
     final fmi = File('test/fixtures/fmi_varningar_dygn.json')
         .readAsStringSync();
-    final at = PlaceTime.of(DateTime.utc(2026, 12, 12, 13, 8));
 
-    test('slås ihop till en ruta per sammanhängande tid', () {
+    test('blir en ruta, med uppehållet i tiden', () {
+      // Helsingfors klocka, som i appen när platsen är där.
+      addTearDown(() => PlaceTime.use(null));
+      PlaceTime.use('Europe/Helsinki');
+      final at = PlaceTime.of(DateTime.utc(2026, 12, 12, 13, 8));
       final w = joinWarnings(parseWorkerWarnings(fmi, at));
       expect(w.map((x) => (x.event, x.parts.length)), [
-        ('Dåligt körväder', 2),
+        ('Dåligt körväder', 4),
         ('Halt för fotgängare', 0),
-        ('Dåligt körväder', 2),
       ]);
       final first = w.first;
       expect(first.area, 'Lokalt i hela landet');
       expect(first.summary, startsWith('Väglaget är dåligt till en början'));
-      expect(
-        first.parts.last.area,
-        'Lokalt i landets södra och mellersta delar',
-      );
       expect(first.start, PlaceTime.of(DateTime.utc(2026, 12, 12, 12, 53, 17)));
+      // Rutans tid är det första sträcket, till måndag 00:00 i Helsingfors.
       expect(first.end, PlaceTime.of(DateTime.utc(2026, 12, 13, 22)));
-      expect(w.last.start, PlaceTime.of(DateTime.utc(2026, 12, 14, 22)));
-      expect(w.last.end, PlaceTime.of(DateTime.utc(2026, 12, 16, 22)));
+      expect(first.spans, [
+        (first.start, PlaceTime.of(DateTime.utc(2026, 12, 13, 22))),
+        (
+          PlaceTime.of(DateTime.utc(2026, 12, 14, 22)),
+          PlaceTime.of(DateTime.utc(2026, 12, 16, 22)),
+        ),
+      ]);
+      expect(warningTime(first, at), 'Gäller nu till måndag 00:00');
+      expect(warningAgain(first, at), 'Igen tisdag 00:00 – torsdag 00:00');
+      expect(warningAgain(w.last, at), isNull);
     });
 
     Warning one(String id, WarningLevel level, int from, int? to) => Warning(
@@ -251,35 +259,53 @@ void main() {
       sections: const [],
     );
 
-    test('olika nivåer, glapp och andra källor får egna rutor', () {
-      final orange = one('b', WarningLevel.orange, 18, 22);
-      final gap = one('c', WarningLevel.yellow, 19, 22);
+    test('olika nivåer och andra källor får egna rutor', () {
       final w = joinWarnings([
-        one('a', WarningLevel.yellow, 10, 18),
-        orange,
-        gap,
+        one('a', WarningLevel.yellow, 10, 12),
+        one('b', WarningLevel.orange, 12, 14),
+        one('c', WarningLevel.yellow, 19, 22),
       ]);
-      expect(w.map((x) => x.id), ['b', 'a', 'c']);
+      expect(w.map((x) => x.id), ['b', 'a+c']);
+      expect(w.last.end, DateTime(2026, 12, 12, 12));
       expect(
-        joinWarnings([one('a', WarningLevel.yellow, 10, 18), gap]),
+        warningAgain(w.last, DateTime(2026, 12, 12, 11)),
+        'Igen idag 19:00–22:00',
+      );
+      final smhi = Warning(
+        id: 's',
+        level: WarningLevel.yellow,
+        event: 'Dåligt körväder',
+        area: 's',
+        start: DateTime(2026, 12, 12, 12),
+        end: DateTime(2026, 12, 12, 14),
+        sections: const [],
+      );
+      expect(
+        joinWarnings([one('a', WarningLevel.yellow, 10, 12), smhi]),
         hasLength(2),
       );
     });
 
-    test('tills vidare och överlapp slås ihop', () {
+    test('tills vidare och överlapp', () {
       final w = joinWarnings([
         one('a', WarningLevel.yellow, 10, null),
         one('b', WarningLevel.yellow, 20, 23),
         one('c', WarningLevel.yellow, 12, 15),
-      ]);
-      expect(w.single.id, 'a+c+b');
-      expect(w.single.end, isNull);
+      ]).single;
+      expect(w.id, 'a+c+b');
+      expect(w.end, isNull);
+      expect(w.spans, hasLength(1));
       final overlap = joinWarnings([
         one('a', WarningLevel.yellow, 10, 16),
         one('b', WarningLevel.yellow, 12, 14),
         one('c', WarningLevel.yellow, 15, 20),
-      ]);
-      expect(overlap.single.end, DateTime(2026, 12, 12, 20));
+        one('d', WarningLevel.yellow, 21, null),
+      ]).single;
+      expect(overlap.end, DateTime(2026, 12, 12, 20));
+      expect(
+        warningAgain(overlap, DateTime(2026, 12, 12, 11)),
+        'Igen idag 21:00',
+      );
     });
   });
 }

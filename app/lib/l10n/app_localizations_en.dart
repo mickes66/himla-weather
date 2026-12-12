@@ -2029,6 +2029,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String warnAgain(String time) {
+    return 'Again $time';
+  }
+
+  @override
   String warnRange(String from, String to) {
     return '$from – $to';
   }

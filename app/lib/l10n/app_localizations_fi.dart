@@ -2030,6 +2030,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String warnAgain(String time) {
+    return 'Uudelleen $time';
+  }
+
+  @override
   String warnRange(String from, String to) {
     return '$from – $to';
   }

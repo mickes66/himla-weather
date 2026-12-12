@@ -127,6 +127,7 @@
     <string name="warn_day_time">%1$s %2$s</string>
     <string name="warn_range_same_day">%1$s–%2$s</string>
     <string name="warn_range">%1$s – %2$s</string>
+    <string name="warn_again">Again %1$s</string>
     <string name="wl_rain">Rain</string>
     <string name="wl_sleet">Sleet</string>
     <string name="wl_snow">Snow</string>

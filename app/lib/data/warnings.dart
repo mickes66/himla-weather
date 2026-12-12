@@ -31,9 +31,9 @@ class Warning {
     this.parts = const [],
   });
 
-  /// Flera varningar som är samma varning dygn för dygn ([joinWarnings]):
-  /// den första delens id-del, källa, område och texter, från den första
-  /// delens början till den sista delens slut.
+  /// Flera varningar om samma sak ([joinWarnings]): den första delens
+  /// källa, område och texter, och tiden för det första sammanhängande
+  /// sträcket (resten i [spans]).
   Warning._joined(this.parts)
     : id = parts.map((w) => w.id).join('+'),
       source = parts.first.source,
@@ -41,10 +41,20 @@ class Warning {
       event = parts.first.event,
       area = parts.first.area,
       _start = parts.first._start,
-      _end = parts.any((w) => w._end == null)
-          ? null
-          : parts.reduce((a, b) => a.end!.isAfter(b.end!) ? a : b)._end,
+      _end = _firstEnd(parts),
       sections = parts.first.sections;
+
+  /// Slutet på det första sammanhängande sträcket av [parts] (i tidsordning).
+  static DateTime? _firstEnd(List<Warning> parts) {
+    var last = parts.first;
+    for (final p in parts.skip(1)) {
+      final end = last.end;
+      if (end == null) return null;
+      if (p.start.isAfter(end)) break;
+      if (p.end == null || p.end!.isAfter(end)) last = p;
+    }
+    return last._end;
+  }
 
   /// Källans id för varningen (samma varning vid nästa hämtning): SMHI:s
   /// varningsområde ("12345"), Workerns "no-…" och "fi-…".
@@ -85,6 +95,27 @@ class Warning {
   /// Delarna i tidsordning när flera varningar slagits ihop till den här
   /// ([joinWarnings]); tom för en vanlig varning.
   final List<Warning> parts;
+
+  /// De sammanhängande tiderna (början, slut; slut null tills vidare) i
+  /// tidsordning: en för en vanlig varning, fler när de ihopslagna delarna
+  /// har uppehåll emellan (FMI: till måndag, sedan tisdag–torsdag).
+  List<(DateTime, DateTime?)> get spans {
+    if (parts.isEmpty) return [(start, end)];
+    final out = <(DateTime, DateTime?)>[];
+    for (final p in parts) {
+      if (out.isNotEmpty) {
+        final (from, to) = out.last;
+        if (to == null) continue;
+        if (!p.start.isAfter(to)) {
+          final e = p.end;
+          if (e == null || e.isAfter(to)) out[out.length - 1] = (from, e);
+          continue;
+        }
+      }
+      out.add((p.start, p.end));
+    }
+    return out;
+  }
 
   /// "Gul varning".
   String get levelName => switch (level) {
@@ -165,28 +196,25 @@ List<Warning> parseWarnings(
   return _bySeverity(found);
 }
 
-/// Samma varning dygn för dygn blir en: FMI delar upp en varning per dygn
-/// med egna områden ("Dåligt körväder" lokalt i hela landet till midnatt,
-/// sedan lokalt i södra och mellersta delarna till måndag; Helsingfors
-/// 2026-12-12 fick fyra sådana, och rutorna räckte inte till annat).
-/// Varningar med samma källa, nivå och händelse där nästa börjar senast när
-/// de förra slutar slås ihop; olika nivåer får egna rutor. Rutan visar den
-/// första delen och hela tiden, bladet varje del. Samma som
-/// WarningCheck.join i Android (notisen).
+/// Samma varning en gång: FMI delar upp en varning per dygn med egna
+/// områden ("Dåligt körväder" lokalt i hela landet till midnatt, sedan
+/// lokalt i södra och mellersta delarna till måndag, sedan tisdag–torsdag i
+/// västra delen; Helsingfors 2026-12-12 fick fyra sådana och två rutor om
+/// samma sak). Varningar med samma källa, nivå och händelse blir en, också
+/// med uppehåll emellan; olika nivåer får egna rutor. Rutan visar den första
+/// delen, dess tid och "Igen tisdag 00:00 – torsdag 00:00", bladet varje
+/// del. Samma som WarningCheck.join i Android (notisen).
 List<Warning> joinWarnings(List<Warning> list) {
   final chains = <List<Warning>>[];
   for (final w in [...list]..sort((a, b) => a.start.compareTo(b.start))) {
-    List<Warning>? into;
-    for (final c in chains) {
-      final first = c.first;
-      if (first.source != w.source ||
-          first.level != w.level ||
-          first.event != w.event) {
-        continue;
-      }
-      final ends = c.map((x) => x.end);
-      if (ends.any((e) => e == null || !w.start.isAfter(e))) into = c;
-    }
+    final into = chains
+        .where(
+          (c) =>
+              c.first.source == w.source &&
+              c.first.level == w.level &&
+              c.first.event == w.event,
+        )
+        .firstOrNull;
     into == null ? chains.add([w]) : into.add(w);
   }
   return _bySeverity([

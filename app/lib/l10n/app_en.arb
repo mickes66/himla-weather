@@ -497,6 +497,7 @@
   "warnFrom": "From {from}",
   "warnDayTime": "{day} {time}",
   "warnRangeSameDay": "{from}–{to}",
+  "warnAgain": "Again {time}",
   "warnRange": "{from} – {to}",
   "tipWhen": "{when, select, tonight{tonight} thisEvening{this evening} today{today} tomorrowMorning{tomorrow morning} tomorrowEvening{tomorrow evening} tomorrow{tomorrow} morning{{day} morning} evening{{day} evening} other{{day}}}",
   "tipWinterTyres": "{what, select, snow{Snow} risk{Possible sub-zero temperatures} other{Sub-zero temperatures}} {when}, time to switch to winter tyres?",

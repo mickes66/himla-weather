@@ -497,6 +497,7 @@
   "warnFrom": "Fra {from}",
   "warnDayTime": "{day} {time}",
   "warnRangeSameDay": "{from}–{to}",
+  "warnAgain": "Igjen {time}",
   "warnRange": "{from} – {to}",
   "tipWhen": "{when, select, tonight{i natt} thisEvening{i kveld} today{i dag} tomorrowMorning{i morgen tidlig} tomorrowEvening{i morgen kveld} tomorrow{i morgen} morning{{day} morgen} evening{{day} kveld} other{{day}}}",
   "tipWinterTyres": "{what, select, snow{Snø} risk{Fare for minusgrader} other{Minusgrader}} {when}, på tide å bytte til vinterdekk?",

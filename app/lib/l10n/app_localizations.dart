@@ -3100,6 +3100,12 @@ abstract class AppLocalizations {
   /// **'{from}–{to}'**
   String warnRangeSameDay(String from, String to);
 
+  /// Under tiden i varningsrutan när samma varning gäller igen efter ett uppehåll (ihopslagna dygn, FMI): "Igen tisdag 00:00 – torsdag 00:00". time är warnRange, eller bara dag och tid.
+  ///
+  /// In sv, this message translates to:
+  /// **'Igen {time}'**
+  String warnAgain(String time);
+
   /// Olika dagar.
   ///
   /// In sv, this message translates to:

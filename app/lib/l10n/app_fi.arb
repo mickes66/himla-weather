@@ -497,6 +497,7 @@
   "warnFrom": "{from} alkaen",
   "warnDayTime": "{day} klo {time}",
   "warnRangeSameDay": "{from}–{to}",
+  "warnAgain": "Uudelleen {time}",
   "warnRange": "{from} – {to}",
   "tipWhen": "{when, select, tonight{tänä yönä} thisEvening{tänä iltana} today{tänään} tomorrowMorning{huomenna aamulla} tomorrowEvening{huomenna illalla} tomorrow{huomenna} morning{{day} aamulla} evening{{day} illalla} other{{day}}}",
   "tipWinterTyres": "{what, select, snow{Lunta} risk{Mahdollisesti pakkasta} other{Pakkasta}} {when}, olisiko aika vaihtaa talvirenkaat?",

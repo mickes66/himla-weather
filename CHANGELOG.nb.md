@@ -25,9 +25,9 @@
   desimeter snø eller mer i kulda, minner appen deg på vinterstøvlene.
 
 - **Samme farevarsel én gang:** når en værtjeneste deler opp et farevarsel
-  per døgn, slik FMI gjør i Finland, blir det nå én rute og ett varsel for
-  hele tiden. Les mer viser hvert døgn med sitt område, og flere ulike
-  farevarsler får plass.
+  per døgn, slik FMI gjør i Finland, blir det nå én rute og ett varsel.
+  Ruten sier når det gjelder og når det kommer igjen etter et opphold, og
+  Les mer viser hvert døgn med sitt område.
 
 - **Menyknappen:** uskarpheten bak menyknappen forsvant et øyeblikk når
   listen spratt mot toppen. Nå blir den liggende hele tiden.

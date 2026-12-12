@@ -44,18 +44,42 @@ String _day(DateTime t, DateTime now) => switch (_days(t, now)) {
 /// WarningCheck.timeText i Android (notisen).
 String warningTime(Warning w, DateTime now) {
   final end = w.end;
-  String at(DateTime t) => tr.warnDayTime(_day(t, now), _clock.format(t));
   if (!w.start.isAfter(now)) {
     if (end == null) return tr.warnUntilFurther;
-    return tr.warnNowUntil(_days(end, now) == 0 ? _clock.format(end) : at(end));
+    return tr.warnNowUntil(
+      _days(end, now) == 0 ? _clock.format(end) : _at(end, now),
+    );
   }
-  final from = at(w.start);
   final text = end == null
-      ? tr.warnFrom(from)
-      : _days(end, now) == _days(w.start, now)
-      ? tr.warnRangeSameDay(from, _clock.format(end))
-      : tr.warnRange(from, at(end));
+      ? tr.warnFrom(_at(w.start, now))
+      : _range(w.start, end, now);
   return text[0].toUpperCase() + text.substring(1);
+}
+
+/// "tisdag 00:00", "idag 18:00".
+String _at(DateTime t, DateTime now) =>
+    tr.warnDayTime(_day(t, now), _clock.format(t));
+
+/// "tisdag 00:00 – torsdag 00:00", "idag 18:00–21:00".
+String _range(DateTime start, DateTime end, DateTime now) {
+  final from = _at(start, now);
+  return _days(end, now) == _days(start, now)
+      ? tr.warnRangeSameDay(from, _clock.format(end))
+      : tr.warnRange(from, _at(end, now));
+}
+
+/// När en ihopslagen varning gäller igen efter ett uppehåll: "Igen tisdag
+/// 00:00 – torsdag 00:00" (tills vidare: bara när den börjar); null när den
+/// gäller i ett sträck. Samma som WarningCheck.againText i Android.
+String? warningAgain(Warning w, DateTime now) {
+  final later = w.spans.skip(1);
+  if (later.isEmpty) return null;
+  return tr.warnAgain(
+    [
+      for (final (from, to) in later)
+        to == null ? _at(from, now) : _range(from, to, now),
+    ].join(', '),
+  );
 }
 
 /// En varning från SMHI i en inre ruta med tjock kant i varningens färg:
@@ -80,11 +104,12 @@ class WarningNow extends StatelessWidget {
   Widget build(BuildContext context) {
     final w = warning;
     final summary = w.summary;
+    final again = warningAgain(w, now);
     return Semantics(
       button: true,
       label:
           '${w.levelName}: ${w.event}. ${w.area}. ${warningTime(w, now)}. '
-          '${tr.warningTapForMore}',
+          '${again == null ? '' : '$again. '}${tr.warningTapForMore}',
       excludeSemantics: true,
       child: InkWell(
         onTap: () => showWarning(context, w, now, p),
@@ -120,6 +145,8 @@ class WarningNow extends StatelessWidget {
                 '${w.area} · ${warningTime(w, now)}',
                 style: _style(13.5, FontWeight.w700, soft: true),
               ),
+              if (again != null)
+                Text(again, style: _style(13.5, FontWeight.w700, soft: true)),
               if (summary != null) ...[
                 const SizedBox(height: 6),
                 Text(

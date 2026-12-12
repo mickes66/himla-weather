@@ -22,9 +22,9 @@
   decimeter snö eller mer i kylan påminner appen om kängorna.
 
 - **Samma varning en gång:** när en vädertjänst delar upp en varning per
-  dygn, som FMI gör i Finland, blir den nu en ruta och en notis för hela
-  tiden. Läs mer visar varje dygn med sitt område, och fler olika
-  varningar får plats.
+  dygn, som FMI gör i Finland, blir den nu en ruta och en notis. Rutan
+  säger när den gäller och när den kommer igen efter ett uppehåll, och Läs
+  mer visar varje dygn med sitt område.
 
 - **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
   när listan studsade mot toppen. Nu ligger den kvar hela tiden.

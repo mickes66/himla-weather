@@ -148,9 +148,10 @@ class WarningCheckTest {
     }
 
     // FMI 2026-12-12 i Helsingfors: fyra dygnsdelar av "Dåligt körväder"
-    // och "Halt för fotgängare" blir tre notiser, som rutorna i appen.
+    // med uppehåll på måndagen, och "Halt för fotgängare": två notiser, som
+    // rutorna i appen.
     @Test
-    fun sammaVarningDygnForDygn() {
+    fun sammaVarningEnGang() {
         val fmi = File("../../test/fixtures/fmi_varningar_dygn.json").readText()
         val at = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
             clear()
@@ -161,14 +162,15 @@ class WarningCheckTest {
             set(2026, Calendar.DECEMBER, day, hour, 0)
         }.timeInMillis
         val w = WarningCheck.join(WarningCheck.parseWorker(fmi, at))
-        assertEquals(listOf(2, 1, 2), w.map { it.ids.size })
-        assertEquals(listOf("Dåligt körväder", "Halt för fotgängare", "Dåligt körväder"), w.map { it.event })
+        assertEquals(listOf(4, 1), w.map { it.ids.size })
+        assertEquals(listOf("Dåligt körväder", "Halt för fotgängare"), w.map { it.event })
         assertEquals("Lokalt i hela landet", w[0].area)
         assertEquals(w[0].ids[0], w[0].id)
         assertEquals(dec(13, 22), w[0].end)
-        assertEquals(dec(14, 22), w[2].start)
-        assertEquals(dec(16, 22), w[2].end)
+        assertEquals(listOf(w[0].start to dec(13, 22), dec(14, 22) to dec(16, 22)), w[0].spans)
         // Notisen visar telefonens tid; testerna körs med svensk tid.
         assertEquals("Gäller nu till imorgon 23:00", WarningCheck.timeText(w[0], at, sv))
+        assertEquals("Igen måndag 23:00 – onsdag 23:00", WarningCheck.againText(w[0], at, sv))
+        assertEquals(null, WarningCheck.againText(w[1], at, sv))
     }
 }
