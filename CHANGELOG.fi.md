@@ -6,6 +6,17 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## Tulossa
+
+- **Lunta, ei sadetta:** kun tutka näki lunta, jota ennusteessa ei
+  ollut, se laskettiin joskus vesisateeksi, ja sovellus saattoi
+  suositella sateenvarjoa pakkasella. Nyt lämpötila ratkaisee. Yhteenveto
+  kertoo myös, milloin lumi tai sade palaa lyhyen tauon jälkeen, ja
+  tilarivin lämpötila näyttää tutkan näkemän lumisateen.
+
+- **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
+  hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.
+
 ## 2.0.6 (2026-12-11)
 
 - **Järjestä etusivu mieleiseksesi:** kohdassa Asetukset → Etusivu voit

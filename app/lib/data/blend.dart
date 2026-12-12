@@ -121,14 +121,15 @@ class Hour {
   Hour withCloud(double c) => _copy(cloud: c);
 
   /// Samma timme med nederbörden från regnradarn.
-  Hour withRain(double mm, double chance) =>
-      _copy(precipitation: mm, rainChance: chance);
+  Hour withRain(double mm, double chance, {double? snowShare}) =>
+      _copy(precipitation: mm, rainChance: chance, snowShare: snowShare);
 
   Hour _copy({
     double? temperature,
     double? precipitation,
     double? rainChance,
     double? cloud,
+    double? snowShare,
   }) => Hour(
     time: time,
     models: models,
@@ -141,7 +142,7 @@ class Hour {
     gusts: gusts,
     windFrom: windFrom,
     cloud: cloud ?? this.cloud,
-    snowShare: snowShare,
+    snowShare: snowShare ?? this.snowShare,
     thunderShare: thunderShare,
     fogShare: fogShare,
     humidity: humidity,

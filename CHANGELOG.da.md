@@ -4,6 +4,17 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## Kommende
+
+- **Sne, ikke regn:** når radaren så sne, som prognosen ikke havde, blev
+  den nogle gange regnet som regn, og appen kunne foreslå paraplyen i
+  frostvejr. Nu afgør temperaturen. Opsummeringen siger også, hvornår
+  sneen eller regnen kommer igen efter et kort ophold, og temperaturen i
+  statuslinjen viser det snefald, radaren ser.
+
+- **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
+  listen sprang mod toppen. Nu bliver den hele tiden.
+
 ## 2.0.6 (2026-12-11)
 
 - **Indret forsiden, som du vil:** under Indstillinger → Forsiden kan du

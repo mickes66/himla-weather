@@ -185,12 +185,26 @@ String _withRadar(
         : tr.sumDryThen(kind, _when(at, now));
   }
   final (start, end) = event;
+  // Kommer det mer på radarn efter uppehållet säger den när, inte
+  // modellerna: "… uppehåll strax." fast snön kom tillbaka efter en
+  // halvtimme (Eskilstuna 2026-12-12).
+  String after(int end) {
+    final again = steps.indexed
+        .skip(end)
+        .where((s) => s.$2.$2 >= nowcastRain)
+        .firstOrNull;
+    return again == null
+        ? more
+        : ' ${tr.sumMore(kind, _radarWhen(again.$2.$1, now))}';
+  }
+
   if (start > 0) {
     final at = _radarWhen(steps[start].$1, now);
-    return '${tr.sumComes(kind, at)}${end == null ? '' : more}';
+    return '${tr.sumComes(kind, at)}${end == null ? '' : after(end)}';
   }
   if (end != null) {
-    return '${tr.sumNowUntil(kind, _radarWhen(steps[end].$1, now))}$more';
+    return '${tr.sumNowUntil(kind, _radarWhen(steps[end].$1, now))}'
+        '${after(end)}';
   }
   // Regnar hela radarns fönster: modellerna säger när det slutar.
   final dry = later.indexWhere((h) => !wet(h));

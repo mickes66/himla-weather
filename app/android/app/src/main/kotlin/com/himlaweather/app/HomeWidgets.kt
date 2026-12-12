@@ -936,14 +936,7 @@ object HomeWidgets {
      * timmarna därefter. "Regn om 20 min", "Uppehåll om 15 min", "Snö kl. 21".
      */
     private fun rainLine(context: Context, d: Data, hours: List<Hour>, now: Long): Pair<String, Boolean> {
-        val prefs = context.getSharedPreferences("regn", Context.MODE_PRIVATE)
-        val cast = prefs.getString("nc_body", null)
-            ?.takeIf {
-                abs(prefs.getFloat("nc_lat", 0f) - d.lat) < 0.03 &&
-                    abs(prefs.getFloat("nc_lon", 0f) - d.lon) < 0.05
-            }
-            ?.let { runCatching { RainCheck.parse(it) }.getOrNull() }
-            ?.takeIf { it.coverage }
+        val cast = radar(context, d)
         val steps = cast?.from(now).orEmpty()
         val w = Lang.words(context)
         fun until(t: Long) = (((t - now) / 60_000.0) / 5).roundToInt() * 5
@@ -986,6 +979,32 @@ object HomeWidgets {
             ?: return w.get(R.string.wl_dry) to false
         if (next.time <= now) return w.get(R.string.wl_now, noun(next.snow)) to true
         return at(w, noun(next.snow), next.time, now) to true
+    }
+
+    /** RainCheck:s senaste nowcast, om den gäller platsen i [d] och radarn täcker den. */
+    private fun radar(context: Context, d: Data): RainCheck.Nowcast? {
+        val prefs = context.getSharedPreferences("regn", Context.MODE_PRIVATE)
+        return prefs.getString("nc_body", null)
+            ?.takeIf {
+                abs(prefs.getFloat("nc_lat", 0f) - d.lat) < 0.03 &&
+                    abs(prefs.getFloat("nc_lon", 0f) - d.lon) < 0.05
+            }
+            ?.let { runCatching { RainCheck.parse(it) }.getOrNull() }
+            ?.takeIf { it.coverage }
+    }
+
+    /**
+     * Det som faller just nu enligt radarn (sort och takt i mm/h), eller
+     * null när radarn är torr nu, gammal eller gäller en annan plats. Till
+     * statusfältets rubrik (StatusTemp), som annars bara har modellernas
+     * timme: "Mulet" medan det snöade (Eskilstuna 2026-12-12).
+     */
+    fun fallingNow(context: Context, now: Long = System.currentTimeMillis()): Pair<RainCheck.Precip, Double>? {
+        val d = load(context) ?: return null
+        val cast = radar(context, d) ?: return null
+        val step = cast.from(now).firstOrNull() ?: return null
+        if (step.time > now + 5 * 60_000L || step.rate < 0.1) return null
+        return RainCheck.kind(cast) to step.rate
     }
 
     /** "Regn kl. 21", "vid midnatt", "inatt kl. 3", "imorgon kl. 9" (inom tolv timmar). */

@@ -5,6 +5,17 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **Snow, not rain:** when the radar saw snow that the forecast didn't
+  have, it was sometimes counted as rain, and the app could suggest an
+  umbrella below freezing. Now the temperature decides. The summary also
+  says when snow or rain comes back after a short break, and the
+  temperature in the status bar shows the snowfall the radar sees.
+
+- **Menu button:** the blur behind the menu button disappeared for a
+  moment when the list bounced at the top. Now it stays.
+
 ## 2.0.6 (2026-12-11)
 
 - **Arrange the main screen your way:** under Settings → Main screen

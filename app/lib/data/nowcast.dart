@@ -56,6 +56,21 @@ const nowcastGap = 3;
   return (start, null);
 }
 
+/// Vad som faller vid [t] grader när bara radarn vet att något faller.
+Precip precipAt(double t) => t <= 0.5
+    ? Precip.snow
+    : t <= 2.5
+    ? Precip.sleet
+    : Precip.rain;
+
+/// Snöandelen (som [Hour.snowShare]) för [precipAt]: snö 1, snöblandat
+/// hälften, regn 0.
+double snowShareAt(double t) => switch (precipAt(t)) {
+  Precip.snow => 1.0,
+  Precip.sleet => 0.5,
+  Precip.rain => 0.0,
+};
+
 /// Vad som faller; [name] ("rain", "sleet", "snow") väljer texten i
 /// meningarna (ncStopsSoon, ncShower).
 enum Precip {
@@ -242,14 +257,7 @@ class Nowcast {
 
   /// Snö, snöblandat eller regn: radarn ser bara att något faller, så
   /// temperaturen nu får avgöra.
-  Precip get kind {
-    final t = temperature ?? 5;
-    return t <= 0.5
-        ? Precip.snow
-        : t <= 2.5
-        ? Precip.sleet
-        : Precip.rain;
-  }
+  Precip get kind => precipAt(temperature ?? 5);
 
   /// En kort mening om regnet framåt, eller null om det är uppehåll hela
   /// fönstret. "Lätt regn om 15 min", "Kortare skur om 15 min" …
@@ -334,7 +342,18 @@ class Nowcast {
     }
     // Snittakten under timmens radarsteg (mm/h, alltså ungefär mm).
     final mm = rates.reduce((a, b) => a + b) / rates.length;
-    return h.withRain(max(mm, rainHour), max(h.rainChance, 0.9));
+    // Var modellerna torra timmen vet de inte vad som skulle falla
+    // (snowShare 0 betyder då inget), och radarns snö blev regn: "Det snöar
+    // nu … Paraplyet är en bra följeslagare idag." i -3° (Eskilstuna
+    // 2026-12-12). Då får timmens temperatur avgöra, som [kind] gör nu.
+    final share = h.precipitation < rainHour
+        ? max(h.snowShare, snowShareAt(h.temperature))
+        : null;
+    return h.withRain(
+      max(mm, rainHour),
+      max(h.rainChance, 0.9),
+      snowShare: share,
+    );
   }
 }
 

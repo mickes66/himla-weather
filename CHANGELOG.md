@@ -1,5 +1,16 @@
 # Ändringar
 
+## Kommande
+
+- **Snö, inte regn:** när radarn såg snö som prognosen inte hade räknades
+  den ibland som regn, och appen kunde tipsa om paraplyet i minusgrader.
+  Nu avgör temperaturen. Sammanfattningen säger också när snön eller
+  regnet kommer tillbaka efter ett kort uppehåll, och temperaturen i
+  statusfältet visar snöfallet som radarn ser.
+
+- **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
+  när listan studsade mot toppen. Nu ligger den kvar hela tiden.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordna startsidan som du vill:** under Inställningar → Startsidan kan

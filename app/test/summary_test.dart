@@ -455,6 +455,41 @@ void main() {
     expect(summary(drizzle, at), contains('Paraplyet'));
   });
 
+  test('snö på radarn när modellerna var torra (Eskilstuna 2026-12-12)', () {
+    final at = DateTime(2026, 12, 12, 12, 51);
+    // Modellerna: torrt och -3 hela dagen, så ingen snöandel alls.
+    final dry = hours([], temperature: -3, from: DateTime(2026, 12, 12, 12));
+    // Radarn: snö nu, uppehåll en halvtimme, sedan snö resten av fönstret.
+    final radar = Nowcast(
+      at,
+      [
+        for (var i = 0; i < 24; i++)
+          (
+            DateTime(2026, 12, 12, 12, 50).add(Duration(minutes: 5 * i)),
+            i == 0 || i >= 7 ? 0.3 : 0.0,
+          ),
+      ],
+      temperature: -3,
+    );
+    final text = summary(dry, at, radar: radar);
+    // Snö, inte regn: vantarna, inte paraplyet.
+    expect(text, isNot(contains('Paraplyet')));
+    expect(text, contains(tr.tipMittens));
+    // Uppehållet är kort: radarn säger när snön kommer tillbaka.
+    expect(
+      text,
+      startsWith(
+        '${tr.sumNowUntil('snow', tr.radarSoon)} '
+        '${tr.sumMore('snow', tr.radarInMinutes(35))}',
+      ),
+    );
+    // Radarns timmar får snön, också i timraden.
+    expect(radar.over(dry, at).first.snowShare, 1);
+    // Varmt: fortfarande regn.
+    final mild = hours([], temperature: 6, from: DateTime(2026, 12, 12, 12));
+    expect(radar.over(mild, at).first.snowShare, 0);
+  });
+
   test('regntipset efter när det regnar', () {
     List<double> at(int i) => [for (var j = 0; j <= i; j++) j == i ? 1 : 0];
     // Kl. 19 och 20: två blöta timmar på kvällen.

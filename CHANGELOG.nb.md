@@ -4,6 +4,17 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## Kommende
+
+- **Snø, ikke regn:** når radaren så snø som prognosen ikke hadde, ble
+  den noen ganger regnet som regn, og appen kunne tipse om paraplyen i
+  minusgrader. Nå avgjør temperaturen. Sammendraget sier også når snøen
+  eller regnet kommer tilbake etter et kort opphold, og temperaturen i
+  statuslinjen viser snøfallet radaren ser.
+
+- **Menyknappen:** uskarpheten bak menyknappen forsvant et øyeblikk når
+  listen spratt mot toppen. Nå blir den liggende hele tiden.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordne forsiden slik du vil:** under Innstillinger → Forsiden kan du

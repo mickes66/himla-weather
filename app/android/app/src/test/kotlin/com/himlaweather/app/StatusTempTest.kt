@@ -84,4 +84,16 @@ class StatusTempTest {
         // Inte heller före första timmen.
         assertNull(HomeWidgets.nowOf(d, now - 2 * 3_600_000L))
     }
+
+    @Test
+    fun radarnsSnöNärModellernaVarTorra() {
+        // Mulet (överst mulet, inget faller, dag): radarn ser snö, Eskilstuna 2026-12-12.
+        assertNull(StatusTemp.fallOf("30000"))
+        assertEquals("34000", StatusTemp.withFall("30000", RainCheck.Precip.SNOW))
+        // Klart med dimma blir minst mest mulet, och dimman försvinner när något faller.
+        assertEquals("22100", StatusTemp.withFall("00101", RainCheck.Precip.RAIN))
+        // Duggregn i modellerna och regn på radarn: samma sort, modellernas ord står kvar.
+        assertEquals(RainCheck.Precip.RAIN, StatusTemp.fallOf("31000"))
+        assertEquals(RainCheck.Precip.SNOW, StatusTemp.fallOf("34010"))
+    }
 }

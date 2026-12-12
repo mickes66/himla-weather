@@ -73,13 +73,19 @@ object StatusTemp {
         }
         val lang = Lang.context(context)
         val label = label(current.temp)
-        val head = title(current.temp, current.hour.text)
+        // Ser radarn något falla nu som modellernas timme inte har (eller
+        // annat: snö där modellerna sa regn) gäller radarn, som i appen.
+        val falling = runCatching { HomeWidgets.fallingNow(context, now) }.getOrNull()
+            ?.takeIf { (kind, _) -> fallOf(current.hour.icon) != kind }
+        val look = falling?.let { (kind, rate) -> lang.getString(kind.word(rate)) } ?: current.hour.text
+        val iconKey = falling?.let { (kind, _) -> withFall(current.hour.icon, kind) } ?: current.hour.icon
+        val head = title(current.temp, look)
         val line = text(current.place, current.today?.let { it.hi to it.lo })
         // Samma innehåll och notisen syns redan: inget nytt anrop. Bortsvept
         // (Android 14 tillåter det även för notiser som ligger kvar) kommer
         // den tillbaka vid nästa uppdatering, så länge inställningen är på;
         // knappen Stäng av slår av den på riktigt.
-        val key = "$DRAWING|$label|$head|$line|${current.hour.icon}|${Lang.code(context)}"
+        val key = "$DRAWING|$label|$head|$line|$iconKey|${Lang.code(context)}"
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val showing = runCatching {
             val active = manager.activeNotifications.map { it.id }
@@ -127,7 +133,7 @@ object StatusTemp {
                 .setColor(0xFF3B79D6.toInt())
                 .setContentTitle(head)
                 .setContentText(line)
-                .apply { HomeWidgets.icon(context, current.hour.icon)?.let { setLargeIcon(it) } }
+                .apply { HomeWidgets.icon(context, iconKey)?.let { setLargeIcon(it) } }
                 .setContentIntent(open)
                 .addAction(Notification.Action.Builder(null as Icon?, lang.getString(R.string.status_off), off).build())
                 .setOngoing(true)
@@ -217,6 +223,30 @@ object StatusTemp {
         val r = c.roundToInt()
         val digits = if (r < 0) "−${-r}" else "$r"
         return if (digits.length >= 3) digits else "$digits°"
+    }
+
+    /**
+     * Vad som faller i widgetikonen [icon] (appens iconKey i
+     * home_widgets.dart: molnighet, Fall, natt, åska, dimma, en siffra var;
+     * Fall är none, drizzle, rain, sleet, snow), eller null om inget faller.
+     */
+    internal fun fallOf(icon: String): RainCheck.Precip? = when (icon.getOrNull(1)) {
+        '1', '2' -> RainCheck.Precip.RAIN
+        '3' -> RainCheck.Precip.SLEET
+        '4' -> RainCheck.Precip.SNOW
+        else -> null
+    }
+
+    /** Ikonen [icon] med [fall] i stället, minst mest mulet och utan dimma (dimma bara när inget faller). */
+    internal fun withFall(icon: String, fall: RainCheck.Precip): String {
+        if (icon.length != 5) return icon
+        val cover = maxOf(icon[0].digitToIntOrNull() ?: 2, 2)
+        val digit = when (fall) {
+            RainCheck.Precip.RAIN -> 2
+            RainCheck.Precip.SLEET -> 3
+            RainCheck.Precip.SNOW -> 4
+        }
+        return "$cover$digit${icon[2]}${icon[3]}0"
     }
 
     /** Rubriken: "−3°, Mest moln". */

@@ -5,6 +5,17 @@
      el español (después de 2.0.4). Cada versión nueva va en todos los
      archivos de idioma; app/test/changelog_test.dart lo comprueba. -->
 
+## Próximamente
+
+- **Nieve, no lluvia:** cuando el radar veía nieve que el pronóstico no
+  tenía, a veces se contaba como lluvia, y la app podía recomendar el
+  paraguas bajo cero. Ahora decide la temperatura. El resumen también
+  dice cuándo vuelve la nieve o la lluvia tras una pausa corta, y la
+  temperatura en la barra de estado muestra la nevada que ve el radar.
+
+- **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
+  un momento cuando la lista rebotaba arriba. Ahora se queda.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordena la pantalla principal a tu gusto:** en Ajustes → Pantalla
