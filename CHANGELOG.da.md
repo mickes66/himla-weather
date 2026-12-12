@@ -6,6 +6,13 @@
 
 ## Kommende
 
+- **Vejvejr i Finland, Danmark og Norge:** føret og vejens vejrstationer
+  findes nu også i Finland (Fintraffic), Danmark (Vejdirektoratet) og
+  Norge (Statens vegvesen). I Danmark og Norge siger nogle stationer selv,
+  om der er is, sne eller sjap på vejen, og så står det i feltet.
+  Positionen afrundes som før og sendes kun til appens egen server.
+  Vejmyndighederne får aldrig at vide, hvor du er.
+
 - **Sne, ikke regn:** når radaren så sne, som prognosen ikke havde, blev
   den nogle gange regnet som regn, og appen kunne foreslå paraplyen i
   frostvejr. Nu afgør temperaturen. Opsummeringen siger også, hvornår

@@ -2,6 +2,14 @@
 
 ## Kommande
 
+- **Vägväder i Finland, Danmark och Norge:** väglaget och vägens
+  väderstationer finns nu också i Finland (Fintraffic), Danmark
+  (Vejdirektoratet) och Norge (Statens vegvesen). I Danmark och Norge
+  säger en del stationer själva om det ligger is, snö eller snömodd på
+  vägen, och då står det i rutan. Platsen skickas som förut avrundad och
+  bara till appens egen server. Vägmyndigheterna får aldrig veta var du
+  är.
+
 - **Snö, inte regn:** när radarn såg snö som prognosen inte hade räknades
   den ibland som regn, och appen kunde tipsa om paraplyet i minusgrader.
   Nu avgör temperaturen. Sammanfattningen säger också när snön eller

@@ -7,6 +7,14 @@
 
 ## Upcoming
 
+- **Road weather in Finland, Denmark and Norway:** road conditions and
+  road weather stations now also cover Finland (Fintraffic), Denmark
+  (Danish Road Directorate) and Norway (Norwegian Public Roads
+  Administration). In Denmark and Norway some stations report themselves
+  whether there is ice, snow or slush on the road, and the tile then says
+  so. Your location is rounded as before and goes only to the app's own
+  server. The road authorities never learn where you are.
+
 - **Snow, not rain:** when the radar saw snow that the forecast didn't
   have, it was sometimes counted as rain, and the app could suggest an
   umbrella below freezing. Now the temperature decides. The summary also

@@ -8,6 +8,14 @@
 
 ## Tulossa
 
+- **Tiesää Suomessa, Tanskassa ja Norjassa:** ajokeli ja tiesääasemat
+  ovat nyt mukana myös Suomessa (Fintraffic), Tanskassa
+  (Vejdirektoratet) ja Norjassa (Statens vegvesen). Tanskassa ja
+  Norjassa osa asemista kertoo itse, onko tiellä jäätä, lunta tai sohjoa,
+  ja silloin se näkyy ruudussa. Sijainti pyöristetään kuten ennenkin ja
+  lähetetään vain sovelluksen omalle palvelimelle. Tieviranomaiset eivät
+  koskaan saa tietää, missä olet.
+
 - **Lunta, ei sadetta:** kun tutka näki lunta, jota ennusteessa ei
   ollut, se laskettiin joskus vesisateeksi, ja sovellus saattoi
   suositella sateenvarjoa pakkasella. Nyt lämpötila ratkaisee. Yhteenveto

@@ -7,6 +7,15 @@
 
 ## Próximamente
 
+- **Estado de las carreteras en Finlandia, Dinamarca y Noruega:** el
+  estado de las carreteras y sus estaciones meteorológicas llegan ahora
+  también a Finlandia (Fintraffic), Dinamarca (Vejdirektoratet) y Noruega
+  (Statens vegvesen). En Dinamarca y Noruega algunas estaciones dicen
+  ellas mismas si hay hielo, nieve o nieve fundente en la calzada, y
+  entonces aparece en el recuadro. Tu ubicación se redondea como antes y
+  solo va al servidor propio de la app. Las autoridades de carreteras
+  nunca saben dónde estás.
+
 - **Nieve, no lluvia:** cuando el radar veía nieve que el pronóstico no
   tenía, a veces se contaba como lluvia, y la app podía recomendar el
   paraguas bajo cero. Ahora decide la temperatura. El resumen también
