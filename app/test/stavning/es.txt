@@ -76,3 +76,8 @@ BY
 Vejdirektoratet
 dk
 vd
+
+# Vägvädret i Norge (Statens vegvesen, 2026-12-12)
+NLOD
+Statens
+vegvesen

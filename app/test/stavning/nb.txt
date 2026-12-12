@@ -52,3 +52,6 @@ Vejdirektoratet
 Vejdirektoratets
 dk
 vd
+
+# Vägvädret i Norge (Statens vegvesen, 2026-12-12)
+NLOD

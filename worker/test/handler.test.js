@@ -4,7 +4,7 @@ import { test } from "node:test";
 
 import { readFileSync } from "node:fs";
 
-import { coarse, forgetDenmark, forgetFinland, handle, USER_AGENT } from "../src/handler.js";
+import { coarse, forgetDenmark, forgetFinland, forgetNorway, handle, USER_AGENT } from "../src/handler.js";
 import { satCovers } from "../src/satellite.js";
 
 /** Cache i minnet som Cloudflares (match/put på URL, max-age räknas). */
@@ -293,6 +293,78 @@ test("roads fi=1 i Danmark utan lösenord, eller med Vejdirektoratet nere", asyn
   forgetDenmark();
   const down = danishSources({ down: true });
   const r = await call("/v1/roads?lat=55.96&lon=11.92&fi=1", { env: { VD_PASSWORD: "x" }, net: down.net, cache: memoryCache() });
+  assert.equal(r.status, 502);
+});
+
+/** Statens vegvesen låtsat: de riktiga mätningarna, med tiden satt till nu. */
+function norwegianSources({ status = 200 } = {}) {
+  const xml = readFileSync(new URL("fixtures/no_measurements.xml", import.meta.url), "utf8").replace(
+    /<ns6:timeValue>[^<]+</g,
+    `<ns6:timeValue>${new Date().toISOString()}<`,
+  );
+  return upstream((url) => {
+    if (url.startsWith("https://datex-server-get-v3-1.atlas.vegvesen.no/")) {
+      if (status !== 200) return new Response("", { status });
+      return new Response(xml, { headers: { "Last-Modified": "Sat, 12 Dec 2026 12:34:22 GMT" } });
+    }
+    return new Response("", { status: 404 });
+  });
+}
+
+const NPRA = { NPRA_USER: "anv", NPRA_PASSWORD: "lösen" };
+
+test("roads fi=1 på Saltfjellet: Statens vegvesens station med snö, XML:en en gång", async () => {
+  forgetNorway();
+  const cache = memoryCache();
+  const { calls, net } = norwegianSources();
+  const r = await call("/v1/roads?lat=66.56&lon=15.32&fi=1", { env: NPRA, net, cache });
+  assert.equal(r.status, 200);
+  const body = (await r.json()).RESPONSE;
+  assert.deepEqual(body.SOURCES, ["Vegvesen"]);
+  const stations = body.RESULT.flatMap((x) => x.WeatherMeasurepoint ?? []);
+  const salt = stations.find((s) => s.Name === "E6 Saltfjellet");
+  assert.equal(salt.Observation.Surface.State, "Snö");
+  // Basic-inloggning, och ingen position någonstans.
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].init.headers.Authorization, `Basic ${Buffer.from("anv:lösen").toString("base64")}`);
+  for (const c of calls) assert.ok(!/66\.56|15\.32/.test(c.url), c.url);
+  // Grannrutan: XML:en finns redan, ingen ny hämtning.
+  await call("/v1/roads?lat=66.55&lon=15.33&fi=1", { env: NPRA, net, cache });
+  assert.equal(calls.length, 1);
+});
+
+test("roads fi=1 i Norge efter fem minuter: If-Modified-Since, 304 behåller filen", async (t) => {
+  forgetNorway();
+  const cache = memoryCache();
+  const first = norwegianSources();
+  await call("/v1/roads?lat=66.56&lon=15.32&fi=1", { env: NPRA, net: first.net, cache });
+  const start = Date.now();
+  t.mock.method(Date, "now", () => start + 6 * 60_000);
+  const later = norwegianSources({ status: 304 });
+  // En annan ruta (Grovfjord), så att stationen inte redan finns i cachen.
+  const r = await call("/v1/roads?lat=68.54&lon=17.22&fi=1", { env: NPRA, net: later.net, cache });
+  assert.equal(later.calls.length, 1);
+  assert.equal(later.calls[0].init.headers["If-Modified-Since"], "Sat, 12 Dec 2026 12:34:22 GMT");
+  const stations = (await r.json()).RESPONSE.RESULT.flatMap((x) => x.WeatherMeasurepoint ?? []);
+  assert.equal(stations.find((s) => s.Name === "E10 Grovfjord vegkryss").Observation.Surface.State, "Is");
+});
+
+test("roads fi=1 i Stockholm: ingen norsk station inom 25 km, ingen fråga dit", async () => {
+  forgetNorway();
+  const { calls, net } = norwegianSources();
+  await call("/v1/roads?lat=59.33&lon=18.07&fi=1", { env: NPRA, net, cache: memoryCache() });
+  assert.ok(!calls.some((c) => c.url.includes("vegvesen")));
+});
+
+test("roads fi=1 i Norge utan inloggning, eller med Statens vegvesen nere", async () => {
+  forgetNorway();
+  const { calls, net } = norwegianSources();
+  const none = await call("/v1/roads?lat=66.56&lon=15.32&fi=1", { env: {}, net, cache: memoryCache() });
+  assert.deepEqual((await none.json()).RESPONSE.SOURCES, []);
+  assert.equal(calls.length, 0);
+  forgetNorway();
+  const down = norwegianSources({ status: 503 });
+  const r = await call("/v1/roads?lat=66.56&lon=15.32&fi=1", { env: NPRA, net: down.net, cache: memoryCache() });
   assert.equal(r.status, 502);
 });
 

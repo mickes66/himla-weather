@@ -12,10 +12,11 @@
  *   GET  /v1/nowcast?lat=&lon=   MET:s nowcast 2.0 complete, oförändrad JSON
  *   GET  /v1/roads?lat=&lon=     Trafikverkets väglag (30 km) och väderstationer
  *                                (25 km), oförändrad JSON
- *   GET  /v1/roads?lat=&lon=&fi=1  dessutom Fintraffics i Finland och
- *                                Vejdirektoratets stationer i Danmark, i samma
- *                                form, med källorna i RESPONSE.SOURCES
- *                                (roads_fi.js, roads_dk.js)
+ *   GET  /v1/roads?lat=&lon=&fi=1  dessutom Fintraffics i Finland,
+ *                                Vejdirektoratets stationer i Danmark och
+ *                                Statens vegvesens i Norge, i samma form, med
+ *                                källorna i RESPONSE.SOURCES (roads_fi.js,
+ *                                roads_dk.js, roads_no.js)
  *   GET  /v1/place?lat=&lon=[&lang=] Nominatims reverse (zoom 14, svenska eller lang), oförändrad JSON
  *   GET  /v1/clouds?country=dk|fi|no  senaste molnmängden vid alla stationer
  *                                i landet (DMI, FMI, MET:s Frost), egen JSON
@@ -62,6 +63,14 @@ import {
   VD_TOKEN_URL,
 } from "./roads_dk.js";
 import { VEJVEJR_STATIONS } from "../data/vejvejr-stations.js";
+import {
+  basicAuth,
+  measurepoint as noMeasurepoint,
+  NO_BOX,
+  NPRA_MEASUREMENTS_URL,
+  stationBlock as noStationBlock,
+} from "./roads_no.js";
+import { VEGVESEN_STATIONS } from "../data/vegvesen-stations.js";
 import { grayToC, parseGray, SAT_DELAY_MS, SAT_NORTH, satCell, satCovers, satHour, satUrl } from "./satellite.js";
 import {
   addDwdEnglish,
@@ -260,14 +269,19 @@ async function roads(url, env, ctx, net, cache) {
   // Danmark bara när någon station ligger inom 25 km (inte i Göteborg).
   const dkNear = env.VD_PASSWORD && inBox(DK_BOX, lat, lon) ? nearStations(VEJVEJR_STATIONS, lat, lon) : [];
   const dk = dkNear.length > 0;
-  const [tv, fin, den] = await Promise.all([
+  // Norge likadant: bara när någon station ligger inom 25 km.
+  const noNear =
+    env.NPRA_USER && env.NPRA_PASSWORD && inBox(NO_BOX, lat, lon) ? nearStations(VEGVESEN_STATIONS, lat, lon) : [];
+  const no = noNear.length > 0;
+  const [tv, fin, den, nor] = await Promise.all([
     se ? trafikverket(env, net, lat, lon).catch(() => null) : [],
     fi ? finland(url, ctx, net, cache, lat, lon).catch(() => null) : null,
     dk ? denmark(url, env, ctx, net, cache, dkNear).catch(() => null) : null,
+    no ? norway(url, env, ctx, net, cache, noNear).catch(() => null) : null,
   ]);
   // Ingen av källorna som frågades svarade: appen visar då ingen ruta
   // (hellre än ett tomt svar som ser ut som normalt väglag).
-  const asked = [se && tv, fi && fin, dk && den].filter((x) => x !== false);
+  const asked = [se && tv, fi && fin, dk && den, no && nor].filter((x) => x !== false);
   if (asked.length && asked.every((x) => x === null)) return text(502, "Källan svarade inte");
   const result = [...(tv ?? [])];
   const sources = [];
@@ -279,6 +293,10 @@ async function roads(url, env, ctx, net, cache) {
   if (den) {
     result.push({ WeatherMeasurepoint: den });
     if (den.length) sources.push("Vejdirektoratet");
+  }
+  if (nor) {
+    result.push({ WeatherMeasurepoint: nor });
+    if (nor.length) sources.push("Vegvesen");
   }
   const response = new Response(JSON.stringify({ RESPONSE: { RESULT: result, SOURCES: sources } }), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -461,6 +479,73 @@ async function vdMeasurements(url, env, ctx, net, cache) {
   }
   store(ctx, cache, key, new Response(vdMemo.text, { headers: { "X-Fetched": String(now) } }), KEEP_SECONDS);
   return vdMemo.text;
+}
+
+/**
+ * Norge: de närmaste stationernas mätningar som WeatherMeasurepoint
+ * (roads_no.js), som Danmark: varje station delad ROADS_SECONDS, och
+ * saknas någon i cachen behövs mätningarnas XML (npraMeasurements). null
+ * om Statens vegvesen inte svarade och inget fanns sparat.
+ */
+async function norway(url, env, ctx, net, cache, near) {
+  const keys = near.map((s) => new Request(`${url.origin}/cache/no/station/${s[0]}`));
+  const hits = await Promise.all(keys.map((k) => cache.match(k)));
+  const points = await Promise.all(hits.map((h) => (h ? h.json() : undefined)));
+  if (points.some((p) => p === undefined)) {
+    const xml = await npraMeasurements(url, env, ctx, net, cache);
+    if (xml === null && points.every((p) => p === undefined)) return null;
+    const now = Date.now();
+    for (let i = 0; i < near.length; i++) {
+      if (points[i] !== undefined || xml === null) continue;
+      points[i] = noMeasurepoint(near[i], noStationBlock(xml, near[i][0]), now);
+      // Också "ingen mätning" sparas, så att filen inte letas igenom igen för den.
+      store(ctx, cache, keys[i], new Response(JSON.stringify(points[i])), ROADS_SECONDS);
+    }
+  }
+  return points.filter(Boolean);
+}
+
+/** Mätningarna i minnet (isolatet); XML:en också i cachen. */
+let npraMemo = null;
+
+/** Testerna: glöm Norge i minnet. */
+export function forgetNorway() {
+  npraMemo = null;
+}
+
+/**
+ * Mätningarnas XML, hämtad högst var femte minut (VD_FRESH_MS, samma
+ * takt som Danmark; stationerna mäter var tionde minut). Filen har
+ * Last-Modified: med If-Modified-Since svarar servern 304 när inget nytt
+ * kommit, och då behöver de 2,2 MB inte hämtas igen.
+ */
+async function npraMeasurements(url, env, ctx, net, cache) {
+  const now = Date.now();
+  if (npraMemo && now - npraMemo.at < VD_FRESH_MS) return npraMemo.text;
+  const key = new Request(`${url.origin}/cache/no/measurements`);
+  const hit = npraMemo ? null : await cache.match(key);
+  if (hit) {
+    npraMemo = { text: await hit.text(), at: Number(hit.headers.get("X-Fetched")), modified: hit.headers.get("X-Modified") };
+    if (now - npraMemo.at < VD_FRESH_MS) return npraMemo.text;
+  }
+  try {
+    const headers = { Authorization: basicAuth(env.NPRA_USER, env.NPRA_PASSWORD), "User-Agent": USER_AGENT };
+    if (npraMemo?.modified) headers["If-Modified-Since"] = npraMemo.modified;
+    const r = await net(NPRA_MEASUREMENTS_URL, { headers });
+    if (r.status === 304 && npraMemo) {
+      npraMemo = { ...npraMemo, at: now };
+    } else if (r.status === 200) {
+      npraMemo = { text: await r.text(), at: now, modified: r.headers.get("Last-Modified") };
+    } else {
+      throw new Error(`Statens vegvesen ${r.status}`);
+    }
+  } catch {
+    // Hellre en äldre fil (mätningarna själva gallras efter två timmar) än ingen.
+    return npraMemo?.text ?? null;
+  }
+  const meta = { "X-Fetched": String(now), ...(npraMemo.modified ? { "X-Modified": npraMemo.modified } : {}) };
+  store(ctx, cache, key, new Response(npraMemo.text, { headers: meta }), KEEP_SECONDS);
+  return npraMemo.text;
 }
 
 /** En token för servicekontot (giltig en timme), ny efter 50 minuter. */

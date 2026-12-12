@@ -45,3 +45,8 @@ digitraffic
 # Vägvädret i Danmark (Vejdirektoratet, 2026-12-10)
 dk
 vd
+
+# Vägvädret i Norge (Statens vegvesen, 2026-12-12)
+NLOD
+vegvesen
+vegvesens

@@ -91,7 +91,8 @@ class RoadStation {
 
   /// Vad stationen själv ser på vägbanan ("Is", "Snö", "Rimfrost" …, på
   /// appens språk), när den säger det: Vejdirektoratets stationer i Danmark
-  /// (Workerns Surface.State). Trafikverkets och Fintraffics säger det inte.
+  /// och en del av Statens vegvesens i Norge (Workerns Surface.State).
+  /// Trafikverkets och Fintraffics säger det inte.
   final String? state;
 
   final String name;
@@ -125,8 +126,9 @@ class RoadReport {
     this.sources = const ['Trafikverket'],
   });
 
-  /// Varifrån väglaget kommer: "Trafikverket", "Fintraffic" och/eller
-  /// "Vejdirektoratet" (Workerns RESPONSE.SOURCES). Licenserna kräver källan.
+  /// Varifrån väglaget kommer: "Trafikverket", "Fintraffic",
+  /// "Vejdirektoratet" och/eller "Vegvesen" (Statens vegvesen, Workerns
+  /// RESPONSE.SOURCES). Licenserna kräver källan.
   final List<String> sources;
 
   /// Sträckor med besvärligt väglag eller sämre, värst först.
@@ -301,6 +303,7 @@ class RoadReport {
           text: tr.roadsSourceVejdirektoratet,
           url: 'https://www.vd.dk',
         ),
+        'Vegvesen' => (text: tr.roadsSourceVegvesen, url: null),
         _ => (text: tr.roadsSource, url: null),
       },
   ];
@@ -326,9 +329,9 @@ class RoadReport {
 }
 
 /// Väglag inom 30 km och väderstationer inom 25 km från platsen (avrundad
-/// till ~1 km), från Trafikverket, i Finland Fintraffic och i Danmark
-/// Vejdirektoratets stationer (fi=1), via appens server (api.dart), som har
-/// nycklarna; null om det inte går.
+/// till ~1 km), från Trafikverket, i Finland Fintraffic, i Danmark
+/// Vejdirektoratets och i Norge Statens vegvesens stationer (fi=1), via
+/// appens server (api.dart), som har nycklarna; null om det inte går.
 Future<RoadReport?> fetchRoads(double lat, double lon) async {
   try {
     final response = await http

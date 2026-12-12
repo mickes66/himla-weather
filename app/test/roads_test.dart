@@ -426,4 +426,55 @@ void main() {
     );
     expect(da.headline, 'Sjap på vejen (Enslev)');
   });
+
+  // Workern med fi=1 i Norge: Statens vegvesens stationer, en del säger
+  // själva hur vägbanan är (worker/src/roads_no.js).
+  test(
+    'Norge: stationen ser snö, rubriken säger det, källan är Statens vegvesen',
+    () {
+      final answer = jsonEncode({
+        'RESPONSE': {
+          'RESULT': [
+            {
+              'WeatherMeasurepoint': [
+                {
+                  ...station(
+                    'E6 Saltfjellet',
+                    15.32,
+                    66.56,
+                    -11.4,
+                    -10.6,
+                    -14.4,
+                  ),
+                  'Observation': {
+                    'Air': {
+                      'Temperature': {'Value': -11.4},
+                      'Dewpoint': {'Value': -14.4},
+                    },
+                    'Surface': {
+                      'Temperature': {'Value': -10.6},
+                      'State': 'Snö',
+                    },
+                    'Weather': {'Precipitation': 'no'},
+                  },
+                },
+              ],
+            },
+          ],
+          'SOURCES': ['Vegvesen'],
+        },
+      });
+      final r = RoadReport.parse(answer, 66.56, 15.32);
+      expect(r.warns, isTrue);
+      expect(r.headline, 'Snö på vägbanan (E6 Saltfjellet)');
+      expect(r.sourceLines, ['Källa: Statens vegvesen, licens NLOD']);
+      expect(r.sourceLinks.single.url, isNull);
+
+      Language.force('nb');
+      addTearDown(() => Language.force('sv'));
+      expect(RoadReport.parse(answer, 66.56, 15.32).sourceLines, [
+        'Kilde: Statens vegvesen, lisens NLOD',
+      ]);
+    },
+  );
 }
