@@ -182,8 +182,7 @@ object WarningCheck {
         // Två minuter tillgodo: kontrollerna kommer inte på minuten.
         if (cached != null && System.currentTimeMillis() - file.lastModified() < NORDIC_EVERY - 2 * 60_000L) return cached
         return try {
-            val url = URL("https://api.himlaweather.com/v1/warnings?lat=${coarse(lat)}&lon=${coarse(lon)}&lang=$lang")
-            val conn = url.openConnection() as HttpURLConnection
+            val conn = Api.open("/v1/warnings?lat=${coarse(lat)}&lon=${coarse(lon)}&lang=$lang") ?: return cached
             conn.connectTimeout = 20_000
             conn.readTimeout = 20_000
             try {

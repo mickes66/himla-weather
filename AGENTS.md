@@ -39,6 +39,7 @@ Run `dart format` on Dart files you change.
 - `flutter run` can't find a launcher activity (the icons are activity aliases): install with adb and start `com.himlaweather.app/.HimlaActivity`.
 - The Worker has 10 ms CPU per request on the free plan; heavy parsing only when a source has changed (ETag).
 - Never run `wrangler deploy` for anything but the Worker in `worker/`.
+- The server address is a build flag (`--dart-define=API_HOST=…`, read in `lib/data/api.dart` and, via Gradle, `BuildConfig.API_HOST` in `Api.kt`). Without it the app has no server; that's on purpose. Release builds go through `scripts/bygg-*.sh`, which add it and check it. All server calls go through `apiUri`/`apiHeaders` (Dart) or `Api.open` (Kotlin).
 - The website has no third-party scripts or fonts.
 
 ## Privacy

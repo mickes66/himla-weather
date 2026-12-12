@@ -598,8 +598,7 @@ object RainCheck {
             return fromCache()
         }
         return try {
-            val url = URL("https://api.himlaweather.com/v1/nowcast?lat=$lat&lon=$lon")
-            val conn = url.openConnection() as HttpURLConnection
+            val conn = Api.open("/v1/nowcast?lat=$lat&lon=$lon") ?: return fromCache()
             if (cached != null) {
                 prefs.getString("nc_modified", null)?.let { conn.setRequestProperty("If-Modified-Since", it) }
             }
@@ -971,7 +970,9 @@ class RainWorker(context: Context, params: WorkerParameters) : Worker(context, p
      * räckte inte alltid (användarens WireGuard, alltid på, efter djupsömnen).
      */
     private fun waitForDns(): Boolean {
-        fun resolves() = runCatching { InetAddress.getByName("api.himlaweather.com") }.isSuccess
+        // Utan server (fork utan API_HOST) räcker Open-Meteo som prov.
+        val host = Api.host.ifEmpty { "api.open-meteo.com" }
+        fun resolves() = runCatching { InetAddress.getByName(host) }.isSuccess
         if (resolves()) return true
         Thread.sleep(8_000)
         val ok = resolves()

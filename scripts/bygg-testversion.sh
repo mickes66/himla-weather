@@ -8,8 +8,10 @@
 #
 #   scripts/bygg-testversion.sh   → app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 set -euo pipefail
+. "$(dirname "$0")/server.sh"
 cd "$(dirname "$0")/../app"
 conf="$HOME/.config/himla/testare.json"
 [ -f "$conf" ] || { echo "Saknar $conf (TESTER_UPDATE_URL och TESTER_UPDATE_API)" >&2; exit 1; }
-flutter build apk --release --split-per-abi --dart-define-from-file="$conf"
+flutter build apk --release --split-per-abi --dart-define-from-file="$conf" "${SERVER_DEFINE[@]}"
+kolla_server build/app/outputs/flutter-apk/app-arm64-v8a-release.apk 'classes*.dex'
 echo "Testarnas APK: $PWD/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"

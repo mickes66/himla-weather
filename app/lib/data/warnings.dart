@@ -396,11 +396,8 @@ Future<List<Warning>?> _fetchNordic(double lat, double lon) async {
     try {
       final response = await http
           .get(
-            Uri.https(apiHost, '/v1/warnings', {
-              'lat': '$la',
-              'lon': '$lo',
-              'lang': lang,
-            }),
+            apiUri('/v1/warnings', {'lat': '$la', 'lon': '$lo', 'lang': lang}),
+            headers: apiHeaders(),
           )
           .timeout(const Duration(seconds: 20));
       if (response.statusCode == 200) {

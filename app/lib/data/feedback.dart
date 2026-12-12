@@ -13,11 +13,11 @@ Future<bool> sendFeedback(String text) async {
   try {
     final response = await http
         .post(
-          Uri.https(apiHost, '/v1/feedback'),
-          headers: {
+          apiUri('/v1/feedback'),
+          headers: apiHeaders({
             'Content-Type': 'text/plain; charset=utf-8',
             'X-Version': ?version,
-          },
+          }),
           body: text,
         )
         .timeout(const Duration(seconds: 15));

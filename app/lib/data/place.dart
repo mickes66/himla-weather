@@ -235,11 +235,12 @@ Future<(String?, String?)> _nominatim(
           // Nominatims reverse (zoom 14, appens språk) via appens server,
           // som cachar svaret: Nominatim tillåter ett anrop i sekunden för
           // hela appen. Äldre server utan lang svarar på svenska.
-          Uri.https(apiHost, '/v1/place', {
+          apiUri('/v1/place', {
             'lat': '${coarse(lat)}',
             'lon': '${coarse(lon)}',
             if (lang != 'sv') 'lang': lang,
           }),
+          headers: apiHeaders(),
         )
         .timeout(const Duration(seconds: 10));
     if (response.statusCode != 200) return (null, null);

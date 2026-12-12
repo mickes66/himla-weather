@@ -37,6 +37,8 @@ adb shell am start -n com.himlaweather.app/.HimlaActivity
 
 No API keys are built into the app; they live on the server (`worker/`).
 
+**The server address is added at build time, not in the code.** A plain build has no server, so the rain radar in the Nordics, road weather, warnings outside Sweden, current clouds, place names and feedback are left out. The build scripts in `scripts/` add `--dart-define=API_HOST=api.himlaweather.com` and refuse to finish without it. api.himlaweather.com is for Himla Weather only: for your own builds, set up your own server from `worker/` and pass its address as `API_HOST`. Requests to the server carry the User-Agent `HimlaVader/1.0`.
+
 ### The builds
 
 `app/lib/data/links.dart` describes them. All are built from the same code:

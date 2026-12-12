@@ -281,8 +281,7 @@ object Follow {
 
     private fun fromServer(context: Context, lat: Double, lon: Double, lang: String): String? = runCatching {
         val query = "lat=$lat&lon=$lon" + if (lang != "sv") "&lang=" + URLEncoder.encode(lang, "UTF-8") else ""
-        val conn = URL("https://api.himlaweather.com/v1/place?$query").openConnection() as HttpURLConnection
-        conn.setRequestProperty("User-Agent", "HimlaVader/1.0 https://himlaweather.com")
+        val conn = Api.open("/v1/place?$query") ?: return@runCatching null
         conn.connectTimeout = 10_000
         conn.readTimeout = 10_000
         val body = try {

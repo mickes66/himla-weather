@@ -10,6 +10,7 @@
 # De tre byggena (app/lib/data/links.dart): testarnas (bygg-testversion.sh),
 # det offentliga (det här) och Play (bygg-play.sh).
 set -euo pipefail
+. "$(dirname "$0")/server.sh"
 cd "$(dirname "$0")/../app"
 # Det egna bygget heter "<version>-dev" (t.ex. 1.9.0-alpha-dev) så att det syns
 # på Om appen och i feedbacken; versionCode är densamma.
@@ -18,8 +19,9 @@ if [ -n "${OBS_CHECK:-}" ]; then
     name=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
     extra=(--dart-define=OBS_CHECK=true --build-name="$name-dev")
 fi
-flutter build apk --release --split-per-abi "${extra[@]}"
+flutter build apk --release --split-per-abi "${SERVER_DEFINE[@]}" "${extra[@]}"
 apk=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+kolla_server "$apk" 'classes*.dex'
 conf="$HOME/.config/himla/testare.json"
 if [ -f "$conf" ]; then
     api=$(sed -n 's/.*"TESTER_UPDATE_API": *"\([^"]*\)".*/\1/p' "$conf")

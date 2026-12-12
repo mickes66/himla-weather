@@ -337,12 +337,13 @@ Future<RoadReport?> fetchRoads(double lat, double lon) async {
   try {
     final response = await http
         .get(
-          Uri.https(apiHost, '/v1/roads', {
+          apiUri('/v1/roads', {
             'lat': '${coarse(lat)}',
             'lon': '${coarse(lon)}',
             // Fintraffics väglag i Finland, med källorna i svaret.
             'fi': '1',
           }),
+          headers: apiHeaders(),
         )
         .timeout(const Duration(seconds: 20));
     if (response.statusCode != 200) return null;

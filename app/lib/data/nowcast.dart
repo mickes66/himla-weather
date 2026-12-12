@@ -409,11 +409,11 @@ Future<Nowcast?> fetchNowcast(double lat, double lon) async {
   try {
     final response = await http
         .get(
-          Uri.https(apiHost, '/v1/nowcast', {'lat': '$la', 'lon': '$lo'}),
-          headers: {
+          apiUri('/v1/nowcast', {'lat': '$la', 'lon': '$lo'}),
+          headers: apiHeaders({
             if (cached?['lastModified'] != null)
               'If-Modified-Since': cached!['lastModified'] as String,
-          },
+          }),
         )
         .timeout(const Duration(seconds: 20));
     final status = response.statusCode;

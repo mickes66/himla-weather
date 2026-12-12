@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -5,6 +6,17 @@ plugins {
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Byggets --dart-define (Flutter skickar dem base64-kodade, kommaseparerade
+// i egenskapen dart-defines), så att Kotlin-delarna får samma API_HOST som
+// Dart (lib/data/api.dart).
+val dartDefines: Map<String, String> =
+    (project.findProperty("dart-defines") as String?)
+        ?.split(",")
+        ?.mapNotNull { runCatching { String(Base64.getDecoder().decode(it)) }.getOrNull() }
+        ?.mapNotNull { it.split("=", limit = 2).takeIf { p -> p.size == 2 }?.let { p -> p[0] to p[1] } }
+        ?.toMap()
+        ?: emptyMap()
 
 android {
     namespace = "com.himlaweather.app"
@@ -29,6 +41,12 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Appens server, tom utan --dart-define=API_HOST (se Api.kt).
+        buildConfigField("String", "API_HOST", "\"${dartDefines["API_HOST"] ?: ""}\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     // Releasenyckeln: android/key.properties (inte i git) pekar på

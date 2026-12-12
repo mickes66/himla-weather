@@ -341,10 +341,11 @@ Future<SatTop?> fetchSatellite(double lat, double lon) async {
   try {
     final response = await http
         .get(
-          Uri.https(apiHost, '/v1/satellite', {
+          apiUri('/v1/satellite', {
             'lat': coarse(lat).toString(),
             'lon': coarse(lon).toString(),
           }),
+          headers: apiHeaders(),
         )
         .timeout(const Duration(seconds: 20));
     if (response.statusCode != 200) return null;
@@ -410,7 +411,7 @@ Future<List<Station>> fetchWorkerClouds(String country) async {
   }
   try {
     final response = await http
-        .get(Uri.https(apiHost, '/v1/clouds', {'country': country}))
+        .get(apiUri('/v1/clouds', {'country': country}), headers: apiHeaders())
         .timeout(const Duration(seconds: 20));
     if (response.statusCode != 200) return cached ?? const [];
     final parsed = parseWorkerClouds(utf8.decode(response.bodyBytes));
