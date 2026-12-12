@@ -1946,10 +1946,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String ncMore(String text, String kind, String at) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'snow': 'snow',
-      'sleet': 'sleet',
       'other': 'rain',
     });
-    return '$text, more $_temp0 $at';
+    return '$text, but more $_temp0 $at';
   }
 
   @override

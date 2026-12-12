@@ -20,8 +20,8 @@
   ollut, se laskettiin joskus vesisateeksi, ja sovellus saattoi
   suositella sateenvarjoa pakkasella. Nyt lämpötila ratkaisee. Yhteenveto
   kertoo myös, milloin lumi tai sade palaa lyhyen tauon jälkeen, ja
-  tilarivin lämpötila näyttää tutkan näkemän lumisateen. Tutkaruutu
-  kertoo myös, milloin tauon jälkeen tulee lisää.
+  tilarivin lämpötila näyttää tutkan näkemän lumisateen. Tutkaruutu ja
+  sadeilmoitus kertovat myös, milloin tauon jälkeen tulee lisää.
 
 - **Lisää talvivinkkejä:** lumisateella vinkit vaihtuvat päivittäin,
   ja kaulaliina ja lapaset mainitaan, kun lunta sataa useita tunteja. Kun

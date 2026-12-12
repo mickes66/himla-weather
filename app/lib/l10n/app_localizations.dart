@@ -2998,10 +2998,10 @@ abstract class AppLocalizations {
   /// **'{word} nu, uppehåll {at}'**
   String ncNowStops(String word, String at);
 
-  /// Radarrutan när nederbörden kommer tillbaka efter uppehållet inom radarns fönster: text = meningen om det första ("Lätt snöfall nu, uppehåll om 20 min"), at = ncInMinutes eller ncAround.
+  /// Radarrutan när nederbörden kommer tillbaka efter uppehållet inom radarns fönster, samma ord som notisens nc_but_more_rain/snow; snöblandat räknas som regn där också: text = meningen om det första ("Lätt snöfall nu, uppehåll om 20 min"), at = ncInMinutes eller ncAround.
   ///
   /// In sv, this message translates to:
-  /// **'{text}, mer {kind, select, snow{snö} sleet{snöblandat} other{regn}} {at}'**
+  /// **'{text}, men nytt {kind, select, snow{snöfall} other{regn}} {at}'**
   String ncMore(String text, String kind, String at);
 
   /// when = ncSoon, ncInMinutes eller ncAround.

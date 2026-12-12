@@ -113,7 +113,7 @@ void main() {
     // Och då säger rutan också när regnet kommer tillbaka.
     expect(
       fake(now, split).text(now),
-      'Regn nu, uppehåll om 20 min, mer regn om 35 min',
+      'Regn nu, uppehåll om 20 min, men nytt regn om 35 min',
     );
     // Torrt i fönstrets sista steg räknas som uppehåll (radarn ser inte
     // längre).
@@ -128,17 +128,17 @@ void main() {
     final snow = [...rain(0, 4, 0.3, 16), ...rain(0, 8, 0.6, 8)];
     expect(
       fake(now, snow, temp: -3).text(now),
-      'Lätt snöfall nu, uppehåll om 20 min, mer snö runt 15:20',
+      'Lätt snöfall nu, uppehåll om 20 min, men nytt snöfall runt 15:20',
     );
     // Slutar strax, mer om en halvtimme.
     expect(
       fake(now, [...rain(0, 1, 2, 7), ...rain(0, 17, 2, 17)]).text(now),
-      'Regnet slutar strax, mer regn om 35 min',
+      'Regnet slutar strax, men nytt regn om 35 min',
     );
     // En skur, sedan mer regn.
     expect(
       fake(now, [...rain(3, 4, 3, 10), ...rain(0, 14, 2, 14)]).text(now),
-      'Kortare skur om 15 min, varar ca 20 min, mer regn om 50 min',
+      'Kortare skur om 15 min, varar ca 20 min, men nytt regn om 50 min',
     );
     // Inget mer efter uppehållet: som förut.
     expect(fake(now, rain(0, 5, 2)).text(now), 'Regn nu, uppehåll om 25 min');
@@ -146,7 +146,7 @@ void main() {
     addTearDown(() => Language.force('sv'));
     expect(
       fake(now, snow, temp: -3).text(now),
-      'Light snow now, stops in 20 min, more snow around 15:20',
+      'Light snow now, stops in 20 min, but more snow around 15:20',
     );
   });
 

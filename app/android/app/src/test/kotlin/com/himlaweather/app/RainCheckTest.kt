@@ -67,8 +67,23 @@ class RainCheckTest {
         val kortGlapp = rain(0, 4, 2.0, 4) + listOf(0.0, 0.0) + rain(0, 4, 2.0, 4) + rain(0, 0, 0.0, 14)
         assertEquals("Regn nu, uppehåll om 50 min", text(kortGlapp))
         val uppehall = rain(0, 4, 2.0, 4) + listOf(0.0, 0.0, 0.0) + rain(0, 4, 2.0, 4) + rain(0, 0, 0.0, 13)
-        assertEquals("Regn nu, uppehåll om 20 min", text(uppehall))
+        // Och då säger notisen också när regnet kommer tillbaka, som appen.
+        assertEquals("Regn nu, uppehåll om 20 min, men nytt regn om 35 min", text(uppehall))
         assertEquals("Regn om 15 min, varar till runt 15:55", text(rain(3, 20, 2.0, 23) + listOf(0.0)))
+    }
+
+    @Test
+    fun merEfterUppehallet() {
+        // Samma fall som nowcast_test.dart (Eskilstuna 2026-12-12).
+        val sno = rain(0, 4, 0.3, 16) + rain(0, 8, 0.6, 8)
+        assertEquals("Lätt snöfall nu, uppehåll om 20 min, men nytt snöfall runt 15:20", text(sno, -3.0))
+        assertEquals("Regnet slutar strax, men nytt regn om 35 min", text(rain(0, 1, 2.0, 7) + rain(0, 17, 2.0, 17)))
+        assertEquals(
+            "Kortare skur om 15 min, varar ca 20 min, men nytt regn om 50 min",
+            text(rain(3, 4, 3.0, 10) + rain(0, 14, 2.0, 14)),
+        )
+        assertEquals("Regn nu, uppehåll om 25 min", text(rain(0, 5, 2.0)))
+        assertEquals("Light snow now, stops in 20 min, but more snow around 15:20", text(sno, -3.0, en))
     }
 
     @Test

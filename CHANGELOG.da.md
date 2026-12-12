@@ -17,8 +17,8 @@
   den nogle gange regnet som regn, og appen kunne foreslå paraplyen i
   frostvejr. Nu afgør temperaturen. Opsummeringen siger også, hvornår
   sneen eller regnen kommer igen efter et kort ophold, og temperaturen i
-  statuslinjen viser det snefald, radaren ser. Radarfeltet siger også,
-  hvornår der kommer mere efter tørvejret.
+  statuslinjen viser det snefald, radaren ser. Radarfeltet og
+  regnnotifikationen siger også, hvornår der kommer mere efter tørvejret.
 
 - **Flere vintertips:** når det sner, skifter tipsene fra dag til dag,
   med halstørklæde og vanter, når sneen varer i flere timer. Ventes der

@@ -558,6 +558,15 @@ object RainCheck {
         if (c.forecast) return w.get(k.stopsAround, w.time(steps[end].time))
         val m = until(steps[end].time, now)
         val base = if (m <= 5) w.get(k.stopsSoon) else w.get(k.stopsIn, m)
+        return withMore(base, k, steps, end, now, w, threshold)
+    }
+
+    /**
+     * [base] och, om radarn ser mer efter uppehållet vid [end], "men nytt
+     * regn om 35 min". Samma ord som appens radarruta (ncMore i
+     * Nowcast.text): snöblandat räknas som regn.
+     */
+    private fun withMore(base: String, k: Precip, steps: List<Step>, end: Int, now: Long, w: Words, threshold: Double): String {
         val next = (end until steps.size).firstOrNull { steps[it].rate >= threshold }
             ?: return base
         val at = until(steps[next].time, now)
@@ -796,18 +805,24 @@ object RainCheck {
             val at = w.time(s[start].time)
             return if (stop == null) w.get(R.string.nc_fc_at, word, at) else w.get(R.string.nc_fc_at_stop, word, at, stop)
         }
-        if (start == 0) {
-            if (end == null) return w.get(R.string.nc_now_lasting, word)
-            val stop = until(s[end].time, now)
-            return if (stop <= 5) w.get(k.stopsSoon) else w.get(R.string.nc_now_stops, word, at(w, s[end].time, stop))
-        }
+        if (start == 0 && end == null) return w.get(R.string.nc_now_lasting, word)
         val a = until(s[start].time, now)
         val whenText = if (a <= 5) w.get(R.string.nc_soon) else at(w, s[start].time, a)
         if (end == null) return w.get(R.string.nc_lasting, word, whenText)
-        val minutes = (end - start) * 5
-        if (minutes <= 30) return w.get(k.shower, whenText, minutes)
-        if (minutes < 60) return w.get(R.string.nc_lasts, word, whenText, minutes)
-        return w.get(R.string.nc_lasts_until, word, whenText, w.time(s[end].time))
+        // Kommer det mer efter uppehållet säger notisen när, som appens ruta
+        // (Eskilstuna 2026-12-12).
+        val first = if (start == 0) {
+            val stop = until(s[end].time, now)
+            if (stop <= 5) w.get(k.stopsSoon) else w.get(R.string.nc_now_stops, word, at(w, s[end].time, stop))
+        } else {
+            val minutes = (end - start) * 5
+            when {
+                minutes <= 30 -> w.get(k.shower, whenText, minutes)
+                minutes < 60 -> w.get(R.string.nc_lasts, word, whenText, minutes)
+                else -> w.get(R.string.nc_lasts_until, word, whenText, w.time(s[end].time))
+            }
+        }
+        return withMore(first, k, s, end, now, w, threshold)
     }
 
     // ------------------------------------------------------------- notis
