@@ -243,13 +243,16 @@ List<String> coldDays(bool tomorrow) => [
 ];
 
 /// Snö på dagen (minst 1° kallt), ett per dag. Halsduken bara när snön
-/// är säker i flera timmar ([sure]).
-List<String> snowDays({required bool sure}) => [
-  tr.tipMittens,
-  tr.tipMittens2,
-  if (sure) tr.tipMittens3,
-  tr.tipMittens4,
-];
+/// är säker i flera timmar ([sure]); utan "på gång" när det redan snöar
+/// ([now]).
+List<String> snowDays({required bool sure, bool now = false}) => now
+    ? [
+        tr.tipMittensNow1,
+        tr.tipMittensNow2,
+        if (sure) tr.tipMittensNow3,
+        tr.tipMittensNow4,
+      ]
+    : [tr.tipMittens, tr.tipMittens2, if (sure) tr.tipMittens3, tr.tipMittens4];
 
 /// Snökvällens tips, ett per dag som regnkvällens (inte om snön själv).
 List<String> get snowEvenings => [
@@ -337,11 +340,15 @@ String? _tip(List<Hour> next, DateTime now, bool Function(Hour) wet) {
   // stället när snön är mild (över -1°). Snö blandat med regn faller
   // vidare till paraplyet.
   if (snowy.length >= 2 || (rainy.isNotEmpty && rain.isEmpty)) {
-    if (snow.isEmpty) return tr.tipBeanie;
+    // Snöar det redan (timmen som pågår) är snön inte "på gång"
+    // (Eskilstuna 2026-12-12: "Det snöar nu … Snö på gång, plocka fram
+    // vantarna.").
+    final snowingNow = snowy.isNotEmpty && snowy.first.time == next.first.time;
+    if (snow.isEmpty) return snowingNow ? tr.tipBeanieNow : tr.tipBeanie;
     // Halsduk och vantar bara när snön är säker och håller på i flera
     // timmar (användarens önskan 2026-12-12).
     final sure = snow.where((h) => h.rainChance >= 0.7).length >= 3;
-    return _ofTheDay(now, snowDays(sure: sure));
+    return _ofTheDay(now, snowDays(sure: sure, now: snowingNow));
   }
   // Kallt, minst 5 minus, under dagens ljusa timmar (från 17 morgondagens).
   final tomorrowDay = now.hour >= 17;

@@ -1715,6 +1715,21 @@ class AppLocalizationsDa extends AppLocalizations {
   String get tipBoots => 'Meget sne på vej, find vinterstøvlerne frem.';
 
   @override
+  String get tipMittensNow1 => 'Vantevejr i dag.';
+
+  @override
+  String get tipMittensNow2 => 'Find vanterne frem i dag.';
+
+  @override
+  String get tipMittensNow3 => 'Halstørklæde og vanter er gode at have i dag.';
+
+  @override
+  String get tipMittensNow4 => 'Tid til vanter.';
+
+  @override
+  String get tipBeanieNow => 'Huen er god at have i dag.';
+
+  @override
   String tipCold1(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'tomorrow': 'i morgen',

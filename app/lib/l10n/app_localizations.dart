@@ -2758,6 +2758,36 @@ abstract class AppLocalizations {
   /// **'Mycket snö på gång, ta fram kängorna.'**
   String get tipBoots;
 
+  /// Snöar redan (timmen som pågår): tipMittens utan "på gång".
+  ///
+  /// In sv, this message translates to:
+  /// **'Vantväder idag.'**
+  String get tipMittensNow1;
+
+  /// Snöar redan: tipMittens2 utan "på gång".
+  ///
+  /// In sv, this message translates to:
+  /// **'Plocka fram vantarna idag.'**
+  String get tipMittensNow2;
+
+  /// Snöar redan, och snön är säker i flera timmar: tipMittens3.
+  ///
+  /// In sv, this message translates to:
+  /// **'Halsduk och vantar passar bra idag.'**
+  String get tipMittensNow3;
+
+  /// Snöar redan: tipMittens4 utan "det blir snö".
+  ///
+  /// In sv, this message translates to:
+  /// **'Dags för vantarna.'**
+  String get tipMittensNow4;
+
+  /// Snöar redan, mild snö (över -1°): tipBeanie utan "på gång".
+  ///
+  /// In sv, this message translates to:
+  /// **'Mössan är bra att ha idag.'**
+  String get tipBeanieNow;
+
   /// Minst 5 minus; day = today eller tomorrow.
   ///
   /// In sv, this message translates to:

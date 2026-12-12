@@ -1720,6 +1720,21 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tipBoots => 'Paljon lunta tulossa, kaiva talvikengät esiin.';
 
   @override
+  String get tipMittensNow1 => 'Lapaskeli tänään.';
+
+  @override
+  String get tipMittensNow2 => 'Kaiva lapaset esiin tänään.';
+
+  @override
+  String get tipMittensNow3 => 'Kaulaliina ja lapaset ovat tänään paikallaan.';
+
+  @override
+  String get tipMittensNow4 => 'Lapasten aika.';
+
+  @override
+  String get tipBeanieNow => 'Pipo päähän tänään.';
+
+  @override
   String tipCold1(String day) {
     String _temp0 = intl.Intl.selectLogic(day, {
       'tomorrow': 'huomenna',

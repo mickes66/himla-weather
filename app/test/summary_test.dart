@@ -460,21 +460,19 @@ void main() {
     // Modellerna: torrt och -3 hela dagen, så ingen snöandel alls.
     final dry = hours([], temperature: -3, from: DateTime(2026, 12, 12, 12));
     // Radarn: snö nu, uppehåll en halvtimme, sedan snö resten av fönstret.
-    final radar = Nowcast(
-      at,
-      [
-        for (var i = 0; i < 24; i++)
-          (
-            DateTime(2026, 12, 12, 12, 50).add(Duration(minutes: 5 * i)),
-            i == 0 || i >= 7 ? 0.3 : 0.0,
-          ),
-      ],
-      temperature: -3,
-    );
+    final radar = Nowcast(at, [
+      for (var i = 0; i < 24; i++)
+        (
+          DateTime(2026, 12, 12, 12, 50).add(Duration(minutes: 5 * i)),
+          i == 0 || i >= 7 ? 0.3 : 0.0,
+        ),
+    ], temperature: -3);
     final text = summary(dry, at, radar: radar);
     // Snö, inte regn: vantarna, inte paraplyet.
     expect(text, isNot(contains('Paraplyet')));
-    expect(snowDays(sure: false).any(text.endsWith), isTrue);
+    // Det snöar redan: inte "på gång" (2026-12-12 13:56).
+    expect(snowDays(sure: false, now: true).any(text.endsWith), isTrue);
+    expect(text, isNot(contains('på gång')));
     // Uppehållet är kort: radarn säger när snön kommer tillbaka.
     expect(
       text,
@@ -490,39 +488,52 @@ void main() {
     expect(radar.over(mild, at).first.snowShare, 0);
   });
 
-  test('snötipsen: vantar, halsduk bara vid säker snö, kängor vid mycket snö', () {
-    final at = DateTime(2026, 12, 12, 9);
-    final from = DateTime(2026, 12, 12, 9);
-    String tip(List<double> mm, {double temperature = -3, double? chance}) {
-      final h = hours(mm, temperature: temperature, snow: 1, from: from);
-      final hs = [
-        for (final x in h)
-          chance == null || x.precipitation == 0
-              ? x
-              : x.withRain(x.precipitation, chance),
-      ];
-      return summary(hs, at);
-    }
+  test(
+    'snötipsen: vantar, halsduk bara vid säker snö, kängor vid mycket snö',
+    () {
+      final at = DateTime(2026, 12, 12, 9);
+      final from = DateTime(2026, 12, 12, 9);
+      String tip(List<double> mm, {double temperature = -3, double? chance}) {
+        final h = hours(mm, temperature: temperature, snow: 1, from: from);
+        final hs = [
+          for (final x in h)
+            chance == null || x.precipitation == 0
+                ? x
+                : x.withRain(x.precipitation, chance),
+        ];
+        return summary(hs, at);
+      }
 
-    // Ett par timmar lätt snö, osäker: vantarna, inte halsduken.
-    final light = tip([0, 0, 0.3, 0.3], chance: 0.5);
-    expect(snowDays(sure: false).any(light.endsWith), isTrue);
-    // Halsduken finns bara i listan när snön är säker i flera timmar.
-    expect(snowDays(sure: false), isNot(contains(tr.tipMittens3)));
-    expect(snowDays(sure: true), contains(tr.tipMittens3));
-    // Säker snö fyra timmar: någon av de fyra.
-    final sure = tip([0, 0, 0.5, 0.5, 0.5, 0.5], chance: 0.9);
-    expect(snowDays(sure: true).any(sure.endsWith), isTrue);
-    // En decimeter (12 mm smält) i -4: kängorna.
-    expect(tip([0, 2, 2, 2, 2, 2, 2], temperature: -4), endsWith(tr.tipBoots));
-    // Lika mycket men runt noll (slask): inte kängorna.
-    expect(
-      tip([0, 2, 2, 2, 2, 2, 2], temperature: -1),
-      isNot(endsWith(tr.tipBoots)),
-    );
-    // Lite snö i -4: inte kängorna.
-    expect(tip([0, 1, 1], temperature: -4), isNot(endsWith(tr.tipBoots)));
-  });
+      // Ett par timmar lätt snö, osäker: vantarna, inte halsduken.
+      final light = tip([0, 0, 0.3, 0.3], chance: 0.5);
+      expect(snowDays(sure: false).any(light.endsWith), isTrue);
+      // Halsduken finns bara i listan när snön är säker i flera timmar.
+      expect(snowDays(sure: false), isNot(contains(tr.tipMittens3)));
+      expect(snowDays(sure: true), contains(tr.tipMittens3));
+      // Säker snö fyra timmar: någon av de fyra.
+      final sure = tip([0, 0, 0.5, 0.5, 0.5, 0.5], chance: 0.9);
+      expect(snowDays(sure: true).any(sure.endsWith), isTrue);
+      // En decimeter (12 mm smält) i -4: kängorna.
+      expect(
+        tip([0, 2, 2, 2, 2, 2, 2], temperature: -4),
+        endsWith(tr.tipBoots),
+      );
+      // Lika mycket men runt noll (slask): inte kängorna.
+      expect(
+        tip([0, 2, 2, 2, 2, 2, 2], temperature: -1),
+        isNot(endsWith(tr.tipBoots)),
+      );
+      // Lite snö i -4: inte kängorna.
+      expect(tip([0, 1, 1], temperature: -4), isNot(endsWith(tr.tipBoots)));
+      // Snöar det redan blir det utan "på gång", också för mössan.
+      final falling = tip([0.4, 0.4, 0.4], chance: 0.9);
+      expect(snowDays(sure: true, now: true).any(falling.endsWith), isTrue);
+      expect(falling, isNot(contains('på gång')));
+      expect(tip([0.4, 0.4], temperature: 0), endsWith(tr.tipBeanieNow));
+      // Snön kommer först senare: "på gång" som förut.
+      expect(tip([0, 0, 0.4], temperature: 0), endsWith(tr.tipBeanie));
+    },
+  );
 
   test('regntipset efter när det regnar', () {
     List<double> at(int i) => [for (var j = 0; j <= i; j++) j == i ? 1 : 0];

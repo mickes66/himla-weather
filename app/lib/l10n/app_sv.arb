@@ -2302,6 +2302,26 @@
   "@tipBoots": {
     "description": "Runt en decimeter snö eller mer, kallt nog (runt -2 eller kallare) för att inte bli slask."
   },
+  "tipMittensNow1": "Vantväder idag.",
+  "@tipMittensNow1": {
+    "description": "Snöar redan (timmen som pågår): tipMittens utan \"på gång\"."
+  },
+  "tipMittensNow2": "Plocka fram vantarna idag.",
+  "@tipMittensNow2": {
+    "description": "Snöar redan: tipMittens2 utan \"på gång\"."
+  },
+  "tipMittensNow3": "Halsduk och vantar passar bra idag.",
+  "@tipMittensNow3": {
+    "description": "Snöar redan, och snön är säker i flera timmar: tipMittens3."
+  },
+  "tipMittensNow4": "Dags för vantarna.",
+  "@tipMittensNow4": {
+    "description": "Snöar redan: tipMittens4 utan \"det blir snö\"."
+  },
+  "tipBeanieNow": "Mössan är bra att ha idag.",
+  "@tipBeanieNow": {
+    "description": "Snöar redan, mild snö (över -1°): tipBeanie utan \"på gång\"."
+  },
   "tipCold1": "Kallt {day, select, tomorrow{imorgon} other{idag}}, glöm inte mössan!",
   "@tipCold1": {
     "description": "Minst 5 minus; day = today eller tomorrow.",
