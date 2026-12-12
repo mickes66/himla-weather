@@ -116,3 +116,5 @@ Kommentarerna i koden är på **svenska**; allt annat (README, ärenden, commit-
 - Licensen ger inga rättigheter till namnet "Himla Väder"/"Himla Weather" eller dess logotyper. Ändrade versioner ska på rimligt sätt märkas som andra än originalet.
 
 **Gör du en egen app av koden?** Kör [`scripts/free-art.sh`](scripts/free-art.sh) på din kopia: den byter till fria, enkla ersättningar för grafiken ([`app/lib/art/free/`](app/lib/art/free/)) och tar bort vår. Byt sedan appens namn, ikon och `applicationId`, så att den inte kan förväxlas med Himla Väder.
+
+**Servern är bara till för Himla Väder.** api.himlaweather.com körs på en begränsad plan som delas av alla som använder appen, så använd den inte från andra appar, skript eller integrationer. Anropen är begränsade per IP-adress. Sätt upp en egen server i stället: koden finns i [`worker/`](worker/), med instruktioner i dess README.

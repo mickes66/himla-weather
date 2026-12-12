@@ -116,3 +116,5 @@ The code comments are in **Swedish**; everything else (this README, issues, comm
 - This license does not grant any rights in the name "Himla Weather"/"Himla Väder" or its logos. Modified versions must be marked in reasonable ways as different from the original.
 
 **Making your own app from the code?** Run [`scripts/free-art.sh`](scripts/free-art.sh) on your copy: it switches to free, plain replacements for the artwork ([`app/lib/art/free/`](app/lib/art/free/)) and removes ours. Then change the app name, the icon and the `applicationId`, so it can't be mistaken for Himla Weather.
+
+**The server is for Himla Weather only.** api.himlaweather.com runs on a limited plan that is shared by everyone who uses the app, so please don't use it from other apps, scripts or integrations. Calls are limited per IP address. Set up your own server instead: the code is in [`worker/`](worker/), with instructions in its README.
