@@ -21,7 +21,7 @@ WIDGETIT
 • Viisi sääwidgetiä aloitusnäytölle, kaikkien kokoa voi muuttaa
 
 LISÄKSI
-• Tiesää Ruotsissa (Trafikverket): liukkaus lähistöllä
+• Tiesää Ruotsissa, Suomessa, Tanskassa ja Norjassa (Trafikverket, Fintraffic, Vejdirektoratet, Statens vegvesen): liukkaus lähistöllä
 • Arjen vinkit silloin, kun niistä on hyötyä: talvi- ja kesärenkaat, halla, revontulet, sienisää
 • Päivän erikoiset: juhlapäivät, täysikuu, tähdenlennot, pimennykset ja vuoden ensimmäinen halla
 • Sijaintisi, tallennetut paikat ja haku, kukin omalla aikavyöhykkeellään

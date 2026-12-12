@@ -21,7 +21,7 @@ WIDGETS
 • Fem vejrwidgets til hjemmeskærmen, alle i justerbar størrelse
 
 MERE
-• Vejvejr i Sverige (Trafikverket): glatte veje i nærheden
+• Vejvejr i Sverige, Finland, Danmark og Norge (Trafikverket, Fintraffic, Vejdirektoratet, Statens vegvesen): glatte veje i nærheden
 • Hverdagstips, når de passer: vinterdæk og sommerdæk, frost, nordlys, svampevejr
 • Dagens ekstra: højtider, fuldmåne, meteorsværme, formørkelser og årets første frost
 • Din position, gemte steder og søgning, hver i sin egen tidszone

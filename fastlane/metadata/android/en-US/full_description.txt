@@ -21,7 +21,7 @@ WIDGETS
 • Five home screen weather widgets, all resizable
 
 MORE
-• Road weather in Sweden (Trafikverket): slippery roads nearby
+• Road weather in Sweden, Finland, Denmark and Norway (Trafikverket, Fintraffic, Vejdirektoratet, Statens vegvesen): slippery roads nearby
 • Everyday tips when they fit: winter and summer tyres, frost, northern lights, mushroom weather
 • Today's extras: holidays, full moon, meteor showers, eclipses and the year's first frost
 • Your location, saved places and search, each in its own time zone

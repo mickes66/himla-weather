@@ -21,7 +21,7 @@ WIDGETAR
 • Fem väderwidgetar för hemskärmen, alla går att ändra storlek på
 
 MER
-• Väglag i Sverige (Trafikverket): halka i närheten
+• Väglag i Sverige, Finland, Danmark och Norge (Trafikverket, Fintraffic, Vejdirektoratet, Statens vegvesen): halka i närheten
 • Vardagstips när de passar: vinter- och sommardäck, frost, norrsken, svampväder
 • Dagens extra: högtider, fullmåne, meteorskurar, förmörkelser och årets första frost
 • Där du är, sparade platser och sök, var och en i sin egen tidszon

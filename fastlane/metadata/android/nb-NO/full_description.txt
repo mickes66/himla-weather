@@ -21,7 +21,7 @@ VÆRMODULER
 • Fem værmoduler (widgets) til startskjermen, alle i justerbar størrelse
 
 MER
-• Veivær i Sverige (Trafikverket): glatte veier i nærheten
+• Veivær i Sverige, Finland, Danmark og Norge (Trafikverket, Fintraffic, Vejdirektoratet, Statens vegvesen): glatte veier i nærheten
 • Hverdagstips når de passer: vinterdekk og sommerdekk, frost, nordlys, soppvær
 • Dagens ekstra: høytider, fullmåne, meteorsvermer, formørkelser og årets første frost
 • Din posisjon, lagrede steder og søk, hvert i sin egen tidssone
