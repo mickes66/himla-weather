@@ -8,6 +8,13 @@ compatibility_date = "2026-10-20"
 workers_dev = false
 routes = [{ pattern = "api.himlaweather.com", custom_domain = true }]
 
+# Alla GET-adresser: högst 120 per IP och minut (src/handler.js, withinLimit).
+# En telefon gör ungefär sex anrop per plats den visar.
+[[ratelimits]]
+name = "API_LIMIT"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }
+
 # Feedback: högst 3 per IP och minut.
 [[ratelimits]]
 name = "FEEDBACK_LIMIT"

@@ -120,6 +120,12 @@ export async function handle(request, env, ctx, deps = {}) {
   const cache = deps.cache ?? caches.default;
   const url = new URL(request.url);
   try {
+    if (request.method === "GET" && !(await withinLimit(request, env))) {
+      return new Response("För många anrop på kort tid, vänta en stund", {
+        status: 429,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" },
+      });
+    }
     switch (`${request.method} ${url.pathname}`) {
       case "GET /v1/nowcast":
         return await nowcast(request, url, ctx, net, cache);
@@ -145,6 +151,20 @@ export async function handle(request, env, ctx, deps = {}) {
 }
 
 class BadRequest extends Error {}
+
+/**
+ * Begränsningen per IP för alla GET-adresser (API_LIMIT, Cloudflares rate
+ * limiting): generös nog att en telefon som bläddrar mellan många platser
+ * aldrig når den, också när flera delar IP-adress hos operatören, men den
+ * stoppar den som använder servern som sin egen. Appen tål 429 och visar då
+ * det senast sparade. Feedbacken har sin egen, strängare (FEEDBACK_LIMIT).
+ */
+async function withinLimit(request, env) {
+  if (!env.API_LIMIT) return true;
+  const ip = request.headers.get("CF-Connecting-IP") ?? "okänd";
+  const { success } = await env.API_LIMIT.limit({ key: ip });
+  return success;
+}
 
 function text(status, body) {
   return new Response(body, {

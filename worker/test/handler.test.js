@@ -604,3 +604,26 @@ test("satCovers: Norden och Svalbard med, Amerika och Ostasien utanför", () => 
 function text200(body) {
   return new Response(body, { status: 200, headers: { "Content-Type": "text/xml" } });
 }
+
+test("begränsningen per IP: 429 utan anrop utåt, nyckeln är IP-adressen", async () => {
+  const keys = [];
+  let allowed = false;
+  const env = { API_LIMIT: { limit: async ({ key }) => (keys.push(key), { success: allowed }) } };
+  const net = () => assert.fail("inget anrop utåt när gränsen är nådd");
+  const stopped = await call("/v1/place?lat=59.37&lon=16.51", {
+    env, net, cache: memoryCache(), headers: { "CF-Connecting-IP": "203.0.113.7" },
+  });
+  assert.equal(stopped.status, 429);
+  assert.equal(stopped.headers.get("Retry-After"), "60");
+  assert.deepEqual(keys, ["203.0.113.7"]);
+
+  // Under gränsen går anropet igenom som vanligt (här fel position, 400).
+  allowed = true;
+  const through = await call("/v1/place", { env, net, cache: memoryCache() });
+  assert.equal(through.status, 400);
+});
+
+test("utan API_LIMIT (lokalt och i testerna) släpps allt igenom", async () => {
+  const r = await call("/v1/place", { env: {}, net: () => assert.fail(), cache: memoryCache() });
+  assert.equal(r.status, 400);
+});
