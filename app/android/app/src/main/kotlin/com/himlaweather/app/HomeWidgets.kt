@@ -421,9 +421,6 @@ object HomeWidgets {
             // Bredden i dp (stående), för dygnsraderna i den stora.
             val options = manager.getAppWidgetOptions(id)
             val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-            // Höjden stående. Sonys hemskärm valde den låga varianten på en
-            // 4×2 som var ca 265 dp hög, så Mellan med dygn går på den.
-            val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
             val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 // Telefonen väljer den största som får plats (bredd × höjd i dp).
                 RemoteViews(
@@ -435,21 +432,13 @@ object HomeWidgets {
                         SizeF(110f, 195f) to build(context, frame, R.layout.widget_small, hourCount = 3, width = width),
                         SizeF(220f, 40f) to build(context, frame, R.layout.widget_strip),
                         // Mellan med dygn på 4×2: tätare och utan vindraden, och
-                        // utan timmarna när rutan är låg (Pixel: 236 dp hög).
+                        // bara det som får plats helt (withDays).
                         if (days) {
-                            SizeF(220f, 150f) to build(
-                                context, frame, R.layout.widget_large, 2, width = width, compact = true,
-                                hourCount = if (height >= 225) 5 else 0,
-                            )
+                            SizeF(220f, 150f) to withDays(context, frame, width, 150)
                         } else {
                             SizeF(220f, 150f) to medium(context, frame, width, 150)
                         },
-                        if (days) {
-                            SizeF(220f, 225f) to build(context, frame, R.layout.widget_large, 2, width = width, compact = true)
-                        } else {
-                            null
-                        },
-                    ) + (if (days) emptyList() else mediumSteps(context, frame, width)) + listOf(
+                    ) + (if (days) daysSteps(context, frame, width) else mediumSteps(context, frame, width)) + listOf(
                         // Stor: så många dygn som får plats helt (ett dygn ≈ 30 dp).
                         SizeF(220f, 270f) to build(context, frame, R.layout.widget_large, 2, width = width),
                         SizeF(220f, 335f) to build(context, frame, R.layout.widget_large, 3, width = width),
@@ -619,10 +608,11 @@ object HomeWidgets {
         text(v, R.id.desc, desc, t.soft)
         text(v, R.id.wind, windText, t.soft)
         val tight = compact && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        val tightest = tighter && tight && layout == R.layout.widget_medium
-        if (layout == R.layout.widget_medium && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Tätast (Sonys 4×2 i rutnätet 5×8, 150–168 dp): smalare kanter
-            // och mindre ikon. Sätts alltid, annars ligger de kvar.
+        val tightest = tighter && tight && hasWind
+        if (hasWind && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // Tätast (Sonys 4×2 i rutnätet 5×8, 150–168 dp, och Mellan med
+            // dygn på en låg 4×2): smalare kanter och mindre ikon. Sätts
+            // alltid, även i Stor, annars ligger de kvar.
             val pad = (TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_DIP, if (tightest) 10f else 14f, context.resources.displayMetrics,
             )).toInt()
@@ -809,6 +799,68 @@ object HomeWidgets {
             mediumNeed(context, tight = true, hours = true, wet = wet),
             mediumNeed(context, tight = false, hours = true, wet = wet),
         ).distinct().filter { it in 151..269 }.map { h -> SizeF(220f, h.toFloat()) to medium(context, f, width, h) }
+    }
+
+    /**
+     * Mellan med dygn på höjden [height] dp: det första steget i [daysFits]
+     * som får plats helt. Med en fast gräns (225 dp) klipptes det andra
+     * dygnet på en 4×2 strax över gränsen, och strax under försvann
+     * timmarna fast de hade fått plats tätare (Sweclockers, Pixel 8a,
+     * 2026-12-13).
+     */
+    private fun withDays(context: Context, f: Frame, width: Int, height: Int): RemoteViews {
+        val fit = daysFit({ lineHeight(context, it) }, height, wet = f.hours.take(5).any { it.wet }, warn = f.warning > 0)
+        return build(
+            context, f, R.layout.widget_large, fit.dayRows, hourCount = if (fit.hours) 5 else 0,
+            width = width, compact = true, tighter = fit.tighter,
+        )
+    }
+
+    /** Mellan med dygn i fler höjder än 150 dp: där varje steg får plats (under Stor, 270 dp). */
+    private fun daysSteps(context: Context, f: Frame, width: Int): List<Pair<SizeF, RemoteViews>> {
+        val wet = f.hours.take(5).any { it.wet }
+        return daysFits.map { daysNeed({ lineHeight(context, it) }, it, wet, f.warning > 0) }
+            .distinct().filter { it in 151..269 }.map { h -> SizeF(220f, h.toFloat()) to withDays(context, f, width, h) }
+    }
+
+    /** Ett sätt att rita Mellan med dygn: med timraden, tätast, antal dygn. */
+    internal data class DaysFit(val hours: Boolean, val tighter: Boolean, val dayRows: Int)
+
+    /**
+     * Stegen, bäst först: hellre mindre ikoner än ett dygn mindre, och
+     * hellre timmarna och morgondagen än bara dygnen. Det sista ritas
+     * också när ingenting får plats, som förut.
+     */
+    internal val daysFits = listOf(
+        DaysFit(hours = true, tighter = false, dayRows = 2),
+        DaysFit(hours = true, tighter = true, dayRows = 2),
+        DaysFit(hours = true, tighter = false, dayRows = 1),
+        DaysFit(hours = true, tighter = true, dayRows = 1),
+        DaysFit(hours = false, tighter = false, dayRows = 2),
+    )
+
+    internal fun daysFit(line: (Float) -> Float, height: Int, wet: Boolean, warn: Boolean): DaysFit =
+        daysFits.firstOrNull { daysNeed(line, it, wet, warn) <= height } ?: daysFits.last()
+
+    /**
+     * Höjden (dp) Mellan med dygn behöver, efter widget_large.xml,
+     * widget_hour.xml och widget_day.xml i den täta varianten (utan
+     * vindraden, 26 dp per dygn, 4 dp kring linjerna). [line] ger en
+     * textrads höjd i dp för en textstorlek i sp.
+     */
+    internal fun daysNeed(line: (Float) -> Float, fit: DaysFit, wet: Boolean, warn: Boolean): Int {
+        // Platsen, läget och regnet, 3 dp emellan, och varningen i klartext.
+        val column = line(15f) + 3 + line(13f) + 3 + line(13.5f) + if (warn) 3 + line(13f) else 0f
+        val top = maxOf(if (fit.tighter) 48f else 58f, line(42f), column)
+        val hourRow = if (!fit.hours) {
+            0f
+        } else {
+            9 + line(12.5f) + (if (fit.tighter) 28f else 36f) + line(15f) + if (wet) 1 + line(11f) else 0f
+        }
+        val days = 9f + 26 * fit.dayRows
+        // Kanterna (14 dp, tätast 10) och 4 dp marginal: hellre ett steg
+        // för lite än en klippt rad.
+        return ceil((if (fit.tighter) 20 else 28) + top + hourRow + days).toInt() + 4
     }
 
     /** Höjden (dp) Mellan behöver, efter widget_medium.xml och widget_hour.xml i telefonens textstorlek. */

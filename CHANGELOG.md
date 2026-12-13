@@ -33,6 +33,11 @@
 - **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
   när listan studsade mot toppen. Nu ligger den kvar hela tiden.
 
+- **Mellan med dygn får plats:** på en del telefoner klipptes det andra
+  dygnet längst ned, och på andra försvann timmarna fast de hade fått
+  plats. Nu visar widgeten det som får plats helt. Blir det trångt blir
+  ikonerna mindre, och sedan visas timmarna och morgondagen.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordna startsidan som du vill:** under Inställningar → Startsidan kan
