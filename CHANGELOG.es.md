@@ -43,6 +43,11 @@
 - **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
   un momento cuando la lista rebotaba arriba. Ahora se queda.
 
+- **Mediano con días cabe:** en algunos teléfonos el segundo día se
+  cortaba abajo, y en otros las horas desaparecían aunque habrían cabido.
+  Ahora el widget muestra lo que cabe entero. Si falta espacio, los iconos
+  se hacen más pequeños, y luego muestra las horas y mañana.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordena la pantalla principal a tu gusto:** en Ajustes → Pantalla

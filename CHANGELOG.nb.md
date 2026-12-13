@@ -36,6 +36,11 @@
 - **Menyknappen:** uskarpheten bak menyknappen forsvant et øyeblikk når
   listen spratt mot toppen. Nå blir den liggende hele tiden.
 
+- **Middels med døgn får plass:** på noen telefoner ble det andre døgnet
+  kuttet nederst, og på andre forsvant timene selv om de ville fått
+  plass. Nå viser widgeten det som får plass helt. Blir det trangt, blir
+  ikonene mindre, og så vises timene og morgendagen.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordne forsiden slik du vil:** under Innstillinger → Forsiden kan du

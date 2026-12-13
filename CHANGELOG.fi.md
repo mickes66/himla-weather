@@ -42,6 +42,11 @@
 - **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
   hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.
 
+- **Keskikokoinen ja päivät mahtuu:** joissakin puhelimissa toinen päivä
+  leikkautui alareunasta, ja toisissa tunnit katosivat, vaikka ne olisivat
+  mahtuneet. Nyt widget näyttää sen, mikä mahtuu kokonaan. Jos tilaa on
+  vähän, kuvakkeet pienenevät, ja sitten näytetään tunnit ja huominen.
+
 ## 2.0.6 (2026-12-11)
 
 - **Järjestä etusivu mieleiseksesi:** kohdassa Asetukset → Etusivu voit

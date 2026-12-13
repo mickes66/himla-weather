@@ -42,6 +42,11 @@
 - **Menu button:** the blur behind the menu button disappeared for a
   moment when the list bounced at the top. Now it stays.
 
+- **Medium with days fits:** on some phones the second day was cut off at
+  the bottom, and on others the hours disappeared even though they would
+  have fit. Now the widget shows what fits completely. When space is
+  tight the icons get smaller, and then it shows the hours and tomorrow.
+
 ## 2.0.6 (2026-12-11)
 
 - **Arrange the main screen your way:** under Settings → Main screen

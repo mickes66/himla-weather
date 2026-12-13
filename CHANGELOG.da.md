@@ -37,6 +37,11 @@
 - **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
   listen sprang mod toppen. Nu bliver den hele tiden.
 
+- **Mellem med døgn er der plads til:** på nogle telefoner blev det andet
+  døgn skåret af nederst, og på andre forsvandt timerne, selvom der var
+  plads til dem. Nu viser widgetten det, der er plads til. Bliver der
+  trangt, bliver ikonerne mindre, og så vises timerne og i morgen.
+
 ## 2.0.6 (2026-12-11)
 
 - **Indret forsiden, som du vil:** under Indstillinger → Forsiden kan du
