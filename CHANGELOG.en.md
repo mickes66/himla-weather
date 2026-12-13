@@ -47,6 +47,11 @@
   have fit. Now the widget shows what fits completely. When space is
   tight the icons get smaller, and then it shows the hours and tomorrow.
 
+- **Widgets without a background:** under Widgets → Background there is
+  now None, only text and icons right on the wallpaper. The text is light,
+  or dark with the Light theme. The choices are now called Solid, Mostly
+  solid, See-through and None, from most to least covering.
+
 ## 2.0.6 (2026-12-11)
 
 - **Arrange the main screen your way:** under Settings → Main screen

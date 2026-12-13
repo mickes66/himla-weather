@@ -1519,7 +1519,7 @@ abstract class AppLocalizations {
   /// Förklaring.
   ///
   /// In sv, this message translates to:
-  /// **'Som frostat glas'**
+  /// **'Bakgrundsbilden anas svagt'**
   String get widgetGlassHint;
 
   /// Förklaring.
@@ -1537,7 +1537,7 @@ abstract class AppLocalizations {
   /// Knapp.
   ///
   /// In sv, this message translates to:
-  /// **'Glas'**
+  /// **'Halvtät'**
   String get widgetGlass;
 
   /// Knapp.
@@ -1545,6 +1545,18 @@ abstract class AppLocalizations {
   /// In sv, this message translates to:
   /// **'Genomskinlig'**
   String get widgetClear;
+
+  /// Knapp: ingen bakgrund alls.
+  ///
+  /// In sv, this message translates to:
+  /// **'Ingen'**
+  String get widgetNone;
+
+  /// Förklaring. Ljust = temat Ljust ovanför (setThemeLight).
+  ///
+  /// In sv, this message translates to:
+  /// **'Bara text och ikoner. Välj Ljust för mörk text'**
+  String get widgetNoneHint;
 
   /// Skärmläsaren.
   ///

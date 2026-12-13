@@ -42,6 +42,11 @@
   plads til dem. Nu viser widgetten det, der er plads til. Bliver der
   trangt, bliver ikonerne mindre, og så vises timerne og i morgen.
 
+- **Widgets uden baggrund:** under Widgets → Baggrund findes nu Ingen,
+  kun tekst og ikoner direkte på baggrundsbilledet. Teksten er lys, eller
+  mørk med temaet Lyst. Valgene hedder nu Tæt, Halvtæt, Gennemsigtig og
+  Ingen, fra mest til mindst dækkende.
+
 ## 2.0.6 (2026-12-11)
 
 - **Indret forsiden, som du vil:** under Indstillinger → Forsiden kan du

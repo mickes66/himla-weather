@@ -879,7 +879,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get widgetSolidHint => 'Peittää kokonaan';
 
   @override
-  String get widgetGlassHint => 'Kuin huurrelasi';
+  String get widgetGlassHint => 'Taustakuva erottuu heikosti';
 
   @override
   String get widgetClearHint => 'Taustakuva näkyy läpi';
@@ -888,10 +888,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get widgetSolid => 'Peittävä';
 
   @override
-  String get widgetGlass => 'Lasi';
+  String get widgetGlass => 'Puolipeittävä';
 
   @override
   String get widgetClear => 'Läpinäkyvä';
+
+  @override
+  String get widgetNone => 'Ei taustaa';
+
+  @override
+  String get widgetNoneHint =>
+      'Vain teksti ja kuvakkeet. Valitse Vaalea, jos haluat tumman tekstin';
 
   @override
   String widgetExample(String name) {

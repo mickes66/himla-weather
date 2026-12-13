@@ -41,6 +41,11 @@
   plass. Nå viser widgeten det som får plass helt. Blir det trangt, blir
   ikonene mindre, og så vises timene og morgendagen.
 
+- **Moduler uten bakgrunn:** under Moduler → Bakgrunn finnes nå Ingen,
+  bare tekst og ikoner rett på bakgrunnsbildet. Teksten er lys, eller
+  mørk med temaet Lyst. Valgene heter nå Tett, Halvtett, Gjennomsiktig og
+  Ingen, fra mest til minst dekkende.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordne forsiden slik du vil:** under Innstillinger → Forsiden kan du

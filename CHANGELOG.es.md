@@ -48,6 +48,11 @@
   Ahora el widget muestra lo que cabe entero. Si falta espacio, los iconos
   se hacen más pequeños, y luego muestra las horas y mañana.
 
+- **Widgets sin fondo:** en Widgets → Fondo ahora está Sin fondo, solo
+  texto e iconos directamente sobre el fondo de pantalla. El texto es
+  claro, u oscuro con el tema Claro. Las opciones se llaman ahora Opaco,
+  Casi opaco, Transparente y Sin fondo, de más a menos cubriente.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordena la pantalla principal a tu gusto:** en Ajustes → Pantalla

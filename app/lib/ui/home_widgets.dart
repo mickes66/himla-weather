@@ -209,8 +209,8 @@ Future<void> setHomeWidgetTheme(WidgetTheme theme) async {
   }
 }
 
-/// Widgetarnas bakgrund: tät, glas (standard) eller genomskinlig.
-enum WidgetOpacity { solid, glass, clear }
+/// Widgetarnas bakgrund: tät, halvtät (glass, standard), genomskinlig eller ingen.
+enum WidgetOpacity { solid, glass, clear, none }
 
 Future<WidgetOpacity> homeWidgetOpacity() async {
   try {

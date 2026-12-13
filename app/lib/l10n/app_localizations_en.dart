@@ -880,7 +880,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetSolidHint => 'Fully covers';
 
   @override
-  String get widgetGlassHint => 'Like frosted glass';
+  String get widgetGlassHint => 'The wallpaper shows faintly';
 
   @override
   String get widgetClearHint => 'The wallpaper shows through';
@@ -889,10 +889,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetSolid => 'Solid';
 
   @override
-  String get widgetGlass => 'Glass';
+  String get widgetGlass => 'Mostly solid';
 
   @override
-  String get widgetClear => 'Clear';
+  String get widgetClear => 'See-through';
+
+  @override
+  String get widgetNone => 'None';
+
+  @override
+  String get widgetNoneHint => 'Only text and icons. Pick Light for dark text';
 
   @override
   String widgetExample(String name) {

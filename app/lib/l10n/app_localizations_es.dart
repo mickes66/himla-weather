@@ -884,7 +884,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get widgetSolidHint => 'Cubre por completo';
 
   @override
-  String get widgetGlassHint => 'Como cristal esmerilado';
+  String get widgetGlassHint => 'Se intuye un poco el fondo de pantalla';
 
   @override
   String get widgetClearHint => 'Se ve el fondo de pantalla';
@@ -893,10 +893,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get widgetSolid => 'Opaco';
 
   @override
-  String get widgetGlass => 'Cristal';
+  String get widgetGlass => 'Casi opaco';
 
   @override
   String get widgetClear => 'Transparente';
+
+  @override
+  String get widgetNone => 'Sin fondo';
+
+  @override
+  String get widgetNoneHint =>
+      'Solo texto e iconos. Elige Claro para texto oscuro';
 
   @override
   String widgetExample(String name) {

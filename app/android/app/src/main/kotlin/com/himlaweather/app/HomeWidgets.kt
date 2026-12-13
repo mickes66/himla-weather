@@ -195,7 +195,7 @@ object HomeWidgets {
         updateAll(context)
     }
 
-    /** Bakgrunden: "solid" (tät), "glass" (som standard) eller "clear" (genomskinlig). */
+    /** Bakgrunden: "solid" (tät), "glass" (som standard), "clear" (genomskinlig) eller "none" (ingen). */
     fun opacity(context: Context): String =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("opacitet", "glass") ?: "glass"
 
@@ -371,6 +371,7 @@ object HomeWidgets {
         val background = when (opacity) {
             "solid" -> if (dark) R.drawable.widget_bg_dark_solid else R.drawable.widget_bg_light_solid
             "clear" -> if (dark) R.drawable.widget_bg_dark_clear else R.drawable.widget_bg_light_clear
+            "none" -> R.drawable.widget_bg_none
             else -> if (dark) R.drawable.widget_bg_dark_glass else R.drawable.widget_bg_light_glass
         }
 
@@ -475,13 +476,18 @@ object HomeWidgets {
         val hours = data?.hours?.filter { it.time + 3_600_000L > now }.orEmpty()
         val today = startOfDay(now)
         val days = data?.days.orEmpty()
+        val opacity = opacity(context)
         val theme = Theme(
             when (theme(context)) {
                 "light" -> false
                 "dark" -> true
-                else -> days.firstOrNull { it.date == today }?.let { night(it, now) } ?: dayNight(now)
+                // Utan bakgrund syns bakgrundsbilden bakom texten, och den
+                // byter inte färg vid solnedgången: ljus text, som
+                // hemskärmens egna. Mörk text med temat Ljust.
+                else -> opacity == "none" ||
+                    (days.firstOrNull { it.date == today }?.let { night(it, now) } ?: dayNight(now))
             },
-            opacity(context),
+            opacity,
         )
         val dir = File(context.filesDir, ICONS)
         val cache = HashMap<String, Bitmap?>()

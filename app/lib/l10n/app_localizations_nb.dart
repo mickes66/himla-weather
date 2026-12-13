@@ -880,7 +880,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get widgetSolidHint => 'Dekker helt';
 
   @override
-  String get widgetGlassHint => 'Som frostet glass';
+  String get widgetGlassHint => 'Bakgrunnsbildet anes svakt';
 
   @override
   String get widgetClearHint => 'Bakgrunnsbildet synes gjennom';
@@ -889,10 +889,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get widgetSolid => 'Tett';
 
   @override
-  String get widgetGlass => 'Glass';
+  String get widgetGlass => 'Halvtett';
 
   @override
   String get widgetClear => 'Gjennomsiktig';
+
+  @override
+  String get widgetNone => 'Ingen';
+
+  @override
+  String get widgetNoneHint => 'Bare tekst og ikoner. Velg Lyst for mørk tekst';
 
   @override
   String widgetExample(String name) {

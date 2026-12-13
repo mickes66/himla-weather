@@ -194,6 +194,7 @@ class _WidgetsPageState extends State<WidgetsPage> {
             WidgetOpacity.solid => tr.widgetSolidHint,
             WidgetOpacity.glass => tr.widgetGlassHint,
             WidgetOpacity.clear => tr.widgetClearHint,
+            WidgetOpacity.none => tr.widgetNoneHint,
           }, style: style(14, FontWeight.w600, soft: true)),
           const SizedBox(height: 8),
           pills(
@@ -201,6 +202,7 @@ class _WidgetsPageState extends State<WidgetsPage> {
               (WidgetOpacity.solid, tr.widgetSolid),
               (WidgetOpacity.glass, tr.widgetGlass),
               (WidgetOpacity.clear, tr.widgetClear),
+              (WidgetOpacity.none, tr.widgetNone),
             ],
             _opacity,
             (o) {

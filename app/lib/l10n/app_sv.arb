@@ -1091,7 +1091,7 @@
   "@widgetSolidHint": {
     "description": "Förklaring."
   },
-  "widgetGlassHint": "Som frostat glas",
+  "widgetGlassHint": "Bakgrundsbilden anas svagt",
   "@widgetGlassHint": {
     "description": "Förklaring."
   },
@@ -1103,13 +1103,21 @@
   "@widgetSolid": {
     "description": "Knapp."
   },
-  "widgetGlass": "Glas",
+  "widgetGlass": "Halvtät",
   "@widgetGlass": {
     "description": "Knapp."
   },
   "widgetClear": "Genomskinlig",
   "@widgetClear": {
     "description": "Knapp."
+  },
+  "widgetNone": "Ingen",
+  "@widgetNone": {
+    "description": "Knapp: ingen bakgrund alls."
+  },
+  "widgetNoneHint": "Bara text och ikoner. Välj Ljust för mörk text",
+  "@widgetNoneHint": {
+    "description": "Förklaring. Ljust = temat Ljust ovanför (setThemeLight)."
   },
   "widgetExample": "Exempel på widgeten {name}",
   "@widgetExample": {

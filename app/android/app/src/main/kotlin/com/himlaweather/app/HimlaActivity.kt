@@ -54,7 +54,7 @@ import io.flutter.plugin.common.MethodChannel
  *   pin          → ber hemskärmen lägga ut widgeten kind; falskt om den inte kan
  *   theme        → widgetarnas utseende ("sky", "light", "dark")
  *   setTheme     → sparar det (theme) och ritar om widgetarna
- *   opacity      → bakgrunden ("solid", "glass", "clear")
+ *   opacity      → bakgrunden ("solid", "glass", "clear", "none")
  *   setOpacity   → sparar den (opacity) och ritar om widgetarna
  * Kanalen "vader/app":
  *   version    → appens versionsnamn ("0.5.0-alpha")

@@ -38,6 +38,11 @@
   plats. Nu visar widgeten det som får plats helt. Blir det trångt blir
   ikonerna mindre, och sedan visas timmarna och morgondagen.
 
+- **Widgetar utan bakgrund:** under Widgetar → Bakgrund finns nu Ingen,
+  bara text och ikoner direkt på bakgrundsbilden. Texten är ljus, eller
+  mörk med temat Ljust. Valen heter nu Tät, Halvtät, Genomskinlig och
+  Ingen, från mest till minst täckande.
+
 ## 2.0.6 (2026-12-11)
 
 - **Ordna startsidan som du vill:** under Inställningar → Startsidan kan
