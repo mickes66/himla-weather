@@ -42,6 +42,10 @@
   den behöver, så det blev tomt ovanför och under innehållet. Nu mäts
   höjden i telefonens textstorlek, och fler dygn får plats på samma yta.
 
+- **Liten klipper inte timmarna:** på en del telefoner klipptes
+  temperaturerna under timmarna längst ned. Nu visas timmarna bara när de
+  får plats helt, med mindre ikoner när det är trångt.
+
 - **Widgetar utan bakgrund:** under Widgetar → Bakgrund finns nu Ingen,
   bara text och ikoner direkt på bakgrundsbilden. Texten är ljus, eller
   mörk med temat Ljust. Valen heter nu Tät, Halvtät, Genomskinlig och

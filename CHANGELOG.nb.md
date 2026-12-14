@@ -45,6 +45,10 @@
   den trenger, så det ble tomt over og under innholdet. Nå måles høyden i
   telefonens tekststørrelse, og flere døgn får plass på samme flate.
 
+- **Liten kutter ikke timene:** på noen telefoner ble temperaturene under
+  timene kuttet nederst. Nå vises timene bare når de får plass helt, med
+  mindre ikoner når det er trangt.
+
 - **Moduler uten bakgrunn:** under Moduler → Bakgrunn finnes nå Ingen,
   bare tekst og ikoner rett på bakgrunnsbildet. Teksten er lys, eller
   mørk med temaet Lyst. Valgene heter nå Tett, Halvtett, Gjennomsiktig og

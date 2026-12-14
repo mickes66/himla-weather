@@ -429,8 +429,7 @@ object HomeWidgets {
                         SizeF(40f, 40f) to build(context, frame, R.layout.widget_tiny),
                         SizeF(110f, 80f) to build(context, frame, R.layout.widget_mini),
                         SizeF(110f, 150f) to build(context, frame, R.layout.widget_small, hourCount = 0, width = width),
-                        // Hög liten (Pixels rutor): tre timmar längst ned.
-                        SizeF(110f, 195f) to build(context, frame, R.layout.widget_small, hourCount = 3, width = width),
+                    ) + smallSteps(context, frame, width) + listOfNotNull(
                         SizeF(220f, 40f) to build(context, frame, R.layout.widget_strip),
                         // Mellan med dygn på 4×2: tätare och utan vindraden, och
                         // bara det som får plats helt (withDays).
@@ -577,7 +576,9 @@ object HomeWidgets {
             // Liten: temperaturen krymper när den inte får plats bredvid
             // ikonen (OnePlus 119 dp: "4" utan gradtecken). Storleken sätts
             // alltid, annars ligger en mindre kvar från förra varianten.
-            val room = width - 28 - 54 - 4
+            // Tätast: kanterna 20 dp och ikonen 48 dp (smallSteps).
+            val tightSmall = tighter && compact && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+            val room = width - (if (tightSmall) 20 else 28) - (if (tightSmall) 48 else 54) - 4
             val need = textWidth(context, listOf(deg(temp)), 40f, 400)
             val sp = if (need > room) max(24f, 40f * room / need) else 40f
             v.setTextViewTextSize(R.id.temp, TypedValue.COMPLEX_UNIT_SP, sp)
@@ -609,8 +610,8 @@ object HomeWidgets {
         text(v, R.id.desc, desc, t.soft)
         text(v, R.id.wind, windText, t.soft)
         val tight = compact && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        val tightest = tighter && tight && hasWind
-        if (hasWind && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val tightest = tighter && tight && hasHours
+        if (hasHours && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // Tätast (Sonys 4×2 i rutnätet 5×8, 150–168 dp, och Mellan med
             // dygn på en låg 4×2): smalare kanter och mindre ikon. Sätts
             // alltid, även i Stor, annars ligger de kvar.
@@ -618,12 +619,12 @@ object HomeWidgets {
                 TypedValue.COMPLEX_UNIT_DIP, if (tightest) 10f else 14f, context.resources.displayMetrics,
             )).toInt()
             v.setViewPadding(root, pad, pad, pad, pad)
-            val icon = if (tightest) 48f else 58f
+            val icon = if (tightest) 48f else if (layout == R.layout.widget_small) 54f else 58f
             v.setViewLayoutWidth(R.id.icon, icon, TypedValue.COMPLEX_UNIT_DIP)
             v.setViewLayoutHeight(R.id.icon, icon, TypedValue.COMPLEX_UNIT_DIP)
         }
         if (hasWind) show(v, R.id.wind, !tight)
-        if (hasWind && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (hasHours && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // Tät: 4 dp kring linjerna, annars layoutens 8 dp.
             val margin = if (tight) 4f else 8f
             val lines = if (layout == R.layout.widget_large) intArrayOf(R.id.line1, R.id.line2) else intArrayOf(R.id.line1)
@@ -857,6 +858,41 @@ object HomeWidgets {
         // Kanterna (28 dp) och 4 dp för vindpilen, som kommer från ett annat
         // typsnitt och gör raden 2–3 dp högre (se mediumNeed).
         return ceil(28 + top + hourRow + days).toInt() + 4
+    }
+
+    /**
+     * Hög Liten: tre timmar längst ned där de får plats helt, annars
+     * tätare (mindre ikoner, smalare kanter) och sist utan timmar (150 dp).
+     * Den fasta gränsen (195 dp) klippte temperaturerna under timmarna på
+     * en OnePlus med tätare skärm (ca 215 dp, 2026-12-14).
+     */
+    private fun smallSteps(context: Context, f: Frame, width: Int): List<Pair<SizeF, RemoteViews>> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return emptyList()
+        val wet = f.hours.take(3).any { it.wet }
+        return listOf(true, false).map { tighter ->
+            smallNeed({ lineHeight(context, it) }, tighter, wet) to tighter
+        }.filter { it.first > 150 }.distinctBy { it.first }.map { (h, tighter) ->
+            SizeF(110f, h.toFloat()) to build(
+                context, f, R.layout.widget_small, hourCount = 3, width = width,
+                compact = tighter, tighter = tighter,
+            )
+        }
+    }
+
+    /**
+     * Höjden (dp) Liten med tre timmar behöver, efter widget_small.xml och
+     * widget_hour.xml. Tätast: kanterna 10 dp, ikonen 48 dp, timikonerna
+     * 24 dp och 4 dp kring linjen.
+     */
+    internal fun smallNeed(line: (Float) -> Float, tighter: Boolean, wet: Boolean): Int {
+        // Platsen (varningspricken 16 dp), ikonen och temperaturen, högsta
+        // och lägsta, regnet.
+        val top = maxOf(line(15f), 16f) + 6 + maxOf(if (tighter) 48f else 54f, line(40f)) + 2 + line(13f) +
+            maxOf(line(13.5f), 12f)
+        val hourRow = (if (tighter) 9f else 17f) + line(12.5f) + (if (tighter) 28f else 36f) + line(15f) +
+            if (wet) 1 + line(11f) else 0f
+        // Ingen vindrad här, så bara 2 dp marginal.
+        return ceil((if (tighter) 20 else 28) + top + hourRow).toInt() + 2
     }
 
     /** Ett sätt att rita Mellan med dygn: med timraden, tätast, antal dygn. */

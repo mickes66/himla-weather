@@ -52,6 +52,10 @@
   tyhjää. Nyt korkeus mitataan puhelimen tekstikoossa, ja samaan tilaan
   mahtuu useampia päiviä.
 
+- **Pieni ei leikkaa tunteja:** joissakin puhelimissa tuntien alla
+  olevat lämpötilat leikkautuivat alareunasta. Nyt tunnit näytetään vain,
+  kun ne mahtuvat kokonaan, ja ahtaassa tilassa kuvakkeet ovat pienempiä.
+
 - **Widgetit ilman taustaa:** kohdassa Widgetit → Tausta on nyt Ei
   taustaa, pelkkä teksti ja kuvakkeet suoraan taustakuvan päällä. Teksti
   on vaalea, tai tumma Vaalea-teemalla. Vaihtoehdot ovat nyt Peittävä,

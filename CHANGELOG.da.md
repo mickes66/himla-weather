@@ -47,6 +47,10 @@
   måles højden i telefonens tekststørrelse, og der er plads til flere
   døgn på samme flade.
 
+- **Lille skærer ikke timerne af:** på nogle telefoner blev
+  temperaturerne under timerne skåret af nederst. Nu vises timerne kun,
+  når der er plads til dem, med mindre ikoner, når der er trangt.
+
 - **Widgets uden baggrund:** under Widgets → Baggrund findes nu Ingen,
   kun tekst og ikoner direkte på baggrundsbilledet. Teksten er lys, eller
   mørk med temaet Lyst. Valgene hedder nu Tæt, Halvtæt, Gennemsigtig og

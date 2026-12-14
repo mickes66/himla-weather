@@ -52,6 +52,10 @@
   measures the height in the phone's text size, and more days fit in the
   same space.
 
+- **Small doesn't cut off the hours:** on some phones the temperatures
+  under the hours were cut off at the bottom. Now the hours only show when
+  they fit completely, with smaller icons when space is tight.
+
 - **Widgets without a background:** under Widgets → Background there is
   now None, only text and icons right on the wallpaper. The text is light,
   or dark with the Light theme. The choices are now called Solid, Mostly

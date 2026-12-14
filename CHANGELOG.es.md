@@ -53,6 +53,10 @@
   contenido. Ahora mide la altura con el tamaño de texto del teléfono, y
   caben más días en el mismo espacio.
 
+- **Pequeño no corta las horas:** en algunos teléfonos las temperaturas
+  bajo las horas se cortaban abajo. Ahora las horas solo se muestran
+  cuando caben enteras, con iconos más pequeños si falta espacio.
+
 - **Widgets sin fondo:** en Widgets → Fondo ahora está Sin fondo, solo
   texto e iconos directamente sobre el fondo de pantalla. El texto es
   claro, u oscuro con el tema Claro. Las opciones se llaman ahora Opaco,
