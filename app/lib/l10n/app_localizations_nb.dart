@@ -542,7 +542,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Slår du på Følg med i bakgrunnen (av som standard), leses posisjonen også når appen er lukket, omtrent hvert 15. minutt og når en annen app likevel har hentet den, avrundet på samme måte. Regnradaren, farevarslene utenfor Sverige, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com). Utenfor Norden henter telefonen regnradaren direkte fra EUMETNET, som bare ser hvilken del av Europa det gjelder (en rute på omtrent 1000 km), ikke hvor du er. Tilbakemeldinger du sender, går derfra på e-post til den som lager appen.';
+      'Posisjonen rundes av til omtrent én kilometer på telefonen før den sendes, også når du har gitt appen nøyaktig posisjon. Ingen konto og ingen sporing. Slår du på Følg med i bakgrunnen (av som standard), leses posisjonen også når appen er lukket, omtrent hvert 15. minutt og når en annen app likevel har hentet den, avrundet på samme måte. Regnradaren, farevarslene utenfor Sverige, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com). Utenfor Norden henter telefonen regnradaren direkte fra EUMETNET, som bare ser hvilken del av Europa det gjelder (en rute på omtrent 1000 km), ikke hvor du er. Tilbakemeldinger du sender, går derfra på e-post til den som lager appen.';
 
   @override
   String get aboutSourcesHeading => 'Kilder';
@@ -2632,7 +2632,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Appen bruker bare omtrentlig posisjon, avrundet til omtrent én kilometer før den sendes. Ingen konto og ingen sporing. Slår du på Følg med i bakgrunnen (av som standard), leses posisjonen også når appen er lukket, omtrent hvert 15. minutt og når en annen app likevel har hentet den, avrundet på samme måte. Regnradaren, farevarslene utenfor Sverige, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com). Utenfor Norden henter telefonen regnradaren direkte fra EUMETNET, som bare ser hvilken del av Europa det gjelder (en rute på omtrent 1000 km), ikke hvor du er.';
+      'Posisjonen rundes av til omtrent én kilometer på telefonen før den sendes, også når du har gitt appen nøyaktig posisjon. Ingen konto og ingen sporing. Slår du på Følg med i bakgrunnen (av som standard), leses posisjonen også når appen er lukket, omtrent hvert 15. minutt og når en annen app likevel har hentet den, avrundet på samme måte. Regnradaren, farevarslene utenfor Sverige, føret, skydekket akkurat nå og stedsnavn hentes anonymt via appens egen server (api.himlaweather.com). Utenfor Norden henter telefonen regnradaren direkte fra EUMETNET, som bare ser hvilken del av Europa det gjelder (en rute på omtrent 1000 km), ikke hvor du er.';
 
   @override
   String placeNorth(String city) {

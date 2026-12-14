@@ -997,7 +997,7 @@ abstract class AppLocalizations {
   /// Integritet.
   ///
   /// In sv, this message translates to:
-  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut och när en annan app ändå tagit fram platsen, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Utanför Norden hämtar telefonen regnradarn direkt från EUMETNET, som bara ser vilken del av Europa det gäller (en ruta på ungefär 100 mil), inte var du är. Feedback du skickar mejlas därifrån till den som gör appen.'**
+  /// **'Platsen avrundas till ungefär en kilometer i telefonen innan den skickas, även när du gett appen exakt plats. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut och när en annan app ändå tagit fram platsen, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Utanför Norden hämtar telefonen regnradarn direkt från EUMETNET, som bara ser vilken del av Europa det gäller (en ruta på ungefär 100 mil), inte var du är. Feedback du skickar mejlas därifrån till den som gör appen.'**
   String get aboutPrivacy;
 
   /// Rubrik (versaler).
@@ -3859,7 +3859,7 @@ abstract class AppLocalizations {
   /// Integritet på Om appen i det offentliga bygget (ingen Feedback).
   ///
   /// In sv, this message translates to:
-  /// **'Appen använder bara ungefärlig plats, avrundad till ungefär en kilometer innan den skickas. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut och när en annan app ändå tagit fram platsen, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Utanför Norden hämtar telefonen regnradarn direkt från EUMETNET, som bara ser vilken del av Europa det gäller (en ruta på ungefär 100 mil), inte var du är.'**
+  /// **'Platsen avrundas till ungefär en kilometer i telefonen innan den skickas, även när du gett appen exakt plats. Inget konto och ingen spårning. Slår du på Följ med i bakgrunden (av från början) läses platsen även när appen är stängd, ungefär var 15:e minut och när en annan app ändå tagit fram platsen, avrundad på samma sätt. Regnradarn, vädervarningarna utanför Sverige, väglaget, molnen just nu och ortnamn hämtas anonymt via appens egen server (api.himlaweather.com). Utanför Norden hämtar telefonen regnradarn direkt från EUMETNET, som bara ser vilken del av Europa det gäller (en ruta på ungefär 100 mil), inte var du är.'**
   String get aboutPrivacyPublic;
 
   /// Ortnamnet när OpenStreetMaps stadsområde heter Norr (Malmö).

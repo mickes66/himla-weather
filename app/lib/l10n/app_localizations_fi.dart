@@ -541,7 +541,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Pohjoismaiden ulkopuolella puhelin hakee sadetutkan suoraan EUMETNET:iltä, joka näkee vain, mitä Euroopan osaa haku koskee (noin 1 000 kilometrin ruutu), ei sitä, missä olet. Lähettämäsi palaute välitetään sieltä sähköpostilla sovelluksen tekijälle.';
+      'Sijainti pyöristetään puhelimessa noin kilometrin tarkkuuteen ennen lähettämistä, myös kun olet antanut sovellukselle tarkan sijainnin. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Pohjoismaiden ulkopuolella puhelin hakee sadetutkan suoraan EUMETNET:iltä, joka näkee vain, mitä Euroopan osaa haku koskee (noin 1 000 kilometrin ruutu), ei sitä, missä olet. Lähettämäsi palaute välitetään sieltä sähköpostilla sovelluksen tekijälle.';
 
   @override
   String get aboutSourcesHeading => 'Lähteet';
@@ -2646,7 +2646,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'Sovellus käyttää vain likimääräistä sijaintia, joka pyöristetään noin kilometrin tarkkuuteen ennen lähettämistä. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Pohjoismaiden ulkopuolella puhelin hakee sadetutkan suoraan EUMETNET:iltä, joka näkee vain, mitä Euroopan osaa haku koskee (noin 1 000 kilometrin ruutu), ei sitä, missä olet.';
+      'Sijainti pyöristetään puhelimessa noin kilometrin tarkkuuteen ennen lähettämistä, myös kun olet antanut sovellukselle tarkan sijainnin. Ei tiliä eikä seurantaa. Jos otat käyttöön Seuraa taustalla -asetuksen (oletuksena pois), sijainti luetaan myös sovelluksen ollessa suljettuna noin 15 minuutin välein ja aina, kun jokin muu sovellus on joka tapauksessa hakenut sen, pyöristettynä samalla tavalla. Sadetutka, säävaroitukset Ruotsin ulkopuolella, keli, pilvisyys juuri nyt ja paikannimet haetaan nimettömästi sovelluksen oman palvelimen kautta (api.himlaweather.com). Pohjoismaiden ulkopuolella puhelin hakee sadetutkan suoraan EUMETNET:iltä, joka näkee vain, mitä Euroopan osaa haku koskee (noin 1 000 kilometrin ruutu), ei sitä, missä olet.';
 
   @override
   String placeNorth(String city) {

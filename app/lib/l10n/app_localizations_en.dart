@@ -542,7 +542,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacy =>
-      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes and whenever another app has already got it, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Outside the Nordics the phone fetches the rain radar directly from EUMETNET, which only sees which part of Europe it is for (a square of about 1,000 km), not where you are. Feedback you send is emailed from there to the app\'s maker.';
+      'Your location is rounded to about a kilometre on your phone before it is sent, even when you have given the app precise location. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes and whenever another app has already got it, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Outside the Nordics the phone fetches the rain radar directly from EUMETNET, which only sees which part of Europe it is for (a square of about 1,000 km), not where you are. Feedback you send is emailed from there to the app\'s maker.';
 
   @override
   String get aboutSourcesHeading => 'Sources';
@@ -2643,7 +2643,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutPrivacyPublic =>
-      'The app only uses your approximate location, rounded to about a kilometre before it is sent. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes and whenever another app has already got it, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Outside the Nordics the phone fetches the rain radar directly from EUMETNET, which only sees which part of Europe it is for (a square of about 1,000 km), not where you are.';
+      'Your location is rounded to about a kilometre on your phone before it is sent, even when you have given the app precise location. No account and no tracking. If you turn on Follow along in the background (off by default), the location is also read while the app is closed, about every 15 minutes and whenever another app has already got it, rounded the same way. The rain radar, weather warnings outside Sweden, road conditions, cloud cover right now and place names are fetched anonymously through the app\'s own server (api.himlaweather.com). Outside the Nordics the phone fetches the rain radar directly from EUMETNET, which only sees which part of Europe it is for (a square of about 1,000 km), not where you are.';
 
   @override
   String placeNorth(String city) {
