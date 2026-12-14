@@ -112,7 +112,7 @@ The code comments are in **Swedish**; everything else (this README, issues, comm
 
 ## Related projects
 
-- **[Weather Model Mix](https://github.com/attefall/weather-model-mix)** by Magnus Attefall: the same model blend for Home Assistant, as a HACS integration. An independent project, ported from v2.0.6.
+- **[Weather Model Mix](https://github.com/attefall/weather-model-mix)** by Magnus Attefall: the same model blend for Home Assistant, as a HACS integration. An independent project, ported from Himla Weather v2.0.6.
 
 ## License
 
