@@ -33,6 +33,7 @@ Himla Weather blends up to 13 weather models instead of trusting a single one, a
 - [Help](#help)
 - [Contributing](#contributing)
 - [Technical details](#technical-details)
+- [Related projects](#related-projects)
 - [License](#license)
 
 ## Download
@@ -108,6 +109,10 @@ The code comments are in **Swedish**; everything else (this README, issues, comm
 - **No proprietary dependencies:** no Google Play services, no Firebase, no crash reporters.
 - **Weather sources:** Open-Meteo, MET Norway, SMHI, FMI, DMI, Trafikverket, Fintraffic, Vejdirektoratet, Statens vegvesen and OpenStreetMap. Their terms are in [docs/SOURCES.md](docs/SOURCES.md).
 - **The server** ([`worker/`](worker/)) is a small Cloudflare Worker that holds the API keys and caches answers per area.
+
+## Related projects
+
+- **[Weather Model Mix](https://github.com/attefall/weather-model-mix)** by Magnus Attefall: the same model blend for Home Assistant, as a HACS integration. An independent project, ported from v2.0.6.
 
 ## License
 
