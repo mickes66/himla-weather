@@ -44,7 +44,9 @@
 
 - **Liten klipper inte timmarna:** på en del telefoner klipptes
   temperaturerna under timmarna längst ned. Nu visas timmarna bara när de
-  får plats helt, med mindre ikoner när det är trångt.
+  får plats helt, med mindre ikoner när det är trångt. Den stora
+  temperaturen krymper i stället för att klippas, så en tvåsiffrig
+  minusgrad visas alltid hel.
 
 - **Widgetar utan bakgrund:** under Widgetar → Bakgrund finns nu Ingen,
   bara text och ikoner direkt på bakgrundsbilden. Texten är ljus, eller

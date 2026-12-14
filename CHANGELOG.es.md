@@ -55,7 +55,9 @@
 
 - **Pequeño no corta las horas:** en algunos teléfonos las temperaturas
   bajo las horas se cortaban abajo. Ahora las horas solo se muestran
-  cuando caben enteras, con iconos más pequeños si falta espacio.
+  cuando caben enteras, con iconos más pequeños si falta espacio. La
+  temperatura grande se reduce en vez de cortarse, así que una
+  temperatura bajo cero de dos cifras siempre se ve entera.
 
 - **Widgets sin fondo:** en Widgets → Fondo ahora está Sin fondo, solo
   texto e iconos directamente sobre el fondo de pantalla. El texto es

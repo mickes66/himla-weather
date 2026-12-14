@@ -55,6 +55,8 @@
 - **Pieni ei leikkaa tunteja:** joissakin puhelimissa tuntien alla
   olevat lämpötilat leikkautuivat alareunasta. Nyt tunnit näytetään vain,
   kun ne mahtuvat kokonaan, ja ahtaassa tilassa kuvakkeet ovat pienempiä.
+  Iso lämpötila pienenee eikä leikkaudu, joten kaksinumeroinen
+  pakkaslukema näkyy aina kokonaan.
 
 - **Widgetit ilman taustaa:** kohdassa Widgetit → Tausta on nyt Ei
   taustaa, pelkkä teksti ja kuvakkeet suoraan taustakuvan päällä. Teksti

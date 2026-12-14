@@ -47,7 +47,8 @@
 
 - **Liten kutter ikke timene:** på noen telefoner ble temperaturene under
   timene kuttet nederst. Nå vises timene bare når de får plass helt, med
-  mindre ikoner når det er trangt.
+  mindre ikoner når det er trangt. Den store temperaturen krymper i
+  stedet for å bli kuttet, så en tosifret minusgrad alltid vises hel.
 
 - **Moduler uten bakgrunn:** under Moduler → Bakgrunn finnes nå Ingen,
   bare tekst og ikoner rett på bakgrunnsbildet. Teksten er lys, eller

@@ -54,7 +54,9 @@
 
 - **Small doesn't cut off the hours:** on some phones the temperatures
   under the hours were cut off at the bottom. Now the hours only show when
-  they fit completely, with smaller icons when space is tight.
+  they fit completely, with smaller icons when space is tight. The big
+  temperature shrinks instead of being cut off, so a two-digit
+  temperature below zero always shows in full.
 
 - **Widgets without a background:** under Widgets → Background there is
   now None, only text and icons right on the wallpaper. The text is light,

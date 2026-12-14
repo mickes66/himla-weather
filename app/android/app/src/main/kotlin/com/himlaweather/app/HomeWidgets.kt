@@ -572,10 +572,12 @@ object HomeWidgets {
         val temp = tempOf(data, h0)
         v.setTextViewText(R.id.temp, deg(temp))
         v.setTextColor(R.id.temp, t.ink)
-        if (layout == R.layout.widget_small && width > 0) {
-            // Liten: temperaturen krymper när den inte får plats bredvid
-            // ikonen (OnePlus 119 dp: "4" utan gradtecken). Storleken sätts
-            // alltid, annars ligger en mindre kvar från förra varianten.
+        if (layout == R.layout.widget_small && width > 0 && Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            // Liten före Android 8 (utan autoSize i widget_small.xml):
+            // temperaturen krymper när den inte får plats bredvid ikonen
+            // (OnePlus 119 dp: "4" utan gradtecken), efter hemskärmens bredd.
+            // Storleken sätts alltid, annars ligger en mindre kvar från
+            // förra varianten.
             // Tätast: kanterna 20 dp och ikonen 48 dp (smallSteps).
             val tightSmall = tighter && compact && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             val room = width - (if (tightSmall) 20 else 28) - (if (tightSmall) 48 else 54) - 4
@@ -622,6 +624,8 @@ object HomeWidgets {
             val icon = if (tightest) 48f else if (layout == R.layout.widget_small) 54f else 58f
             v.setViewLayoutWidth(R.id.icon, icon, TypedValue.COMPLEX_UNIT_DIP)
             v.setViewLayoutHeight(R.id.icon, icon, TypedValue.COMPLEX_UNIT_DIP)
+            // Litens temperatur är lika hög som ikonen och krymper själv.
+            if (layout == R.layout.widget_small) v.setViewLayoutHeight(R.id.temp, icon, TypedValue.COMPLEX_UNIT_DIP)
         }
         if (hasWind) show(v, R.id.wind, !tight)
         if (hasHours && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -887,7 +891,8 @@ object HomeWidgets {
     internal fun smallNeed(line: (Float) -> Float, tighter: Boolean, wet: Boolean): Int {
         // Platsen (varningspricken 16 dp), ikonen och temperaturen, högsta
         // och lägsta, regnet.
-        val top = maxOf(line(15f), 16f) + 6 + maxOf(if (tighter) 48f else 54f, line(40f)) + 2 + line(13f) +
+        // Temperaturen är lika hög som ikonen och krymper själv (autoSize).
+        val top = maxOf(line(15f), 16f) + 6 + (if (tighter) 48f else 54f) + 2 + line(13f) +
             maxOf(line(13.5f), 12f)
         val hourRow = (if (tighter) 9f else 17f) + line(12.5f) + (if (tighter) 28f else 36f) + line(15f) +
             if (wet) 1 + line(11f) else 0f

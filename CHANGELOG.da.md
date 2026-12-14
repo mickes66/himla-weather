@@ -49,7 +49,9 @@
 
 - **Lille skærer ikke timerne af:** på nogle telefoner blev
   temperaturerne under timerne skåret af nederst. Nu vises timerne kun,
-  når der er plads til dem, med mindre ikoner, når der er trangt.
+  når der er plads til dem, med mindre ikoner, når der er trangt. Den
+  store temperatur bliver mindre i stedet for at blive skåret af, så en
+  tocifret minusgrad altid vises hel.
 
 - **Widgets uden baggrund:** under Widgets → Baggrund findes nu Ingen,
   kun tekst og ikoner direkte på baggrundsbilledet. Teksten er lys, eller
