@@ -38,6 +38,10 @@
   plats. Nu visar widgeten det som får plats helt. Blir det trångt blir
   ikonerna mindre, och sedan visas timmarna och morgondagen.
 
+- **Stor visar fler dygn:** widgeten räknade med mer plats per dygn än
+  den behöver, så det blev tomt ovanför och under innehållet. Nu mäts
+  höjden i telefonens textstorlek, och fler dygn får plats på samma yta.
+
 - **Widgetar utan bakgrund:** under Widgetar → Bakgrund finns nu Ingen,
   bara text och ikoner direkt på bakgrundsbilden. Texten är ljus, eller
   mörk med temat Ljust. Valen heter nu Tät, Halvtät, Genomskinlig och

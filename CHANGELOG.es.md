@@ -48,6 +48,11 @@
   Ahora el widget muestra lo que cabe entero. Si falta espacio, los iconos
   se hacen más pequeños, y luego muestra las horas y mañana.
 
+- **Grande muestra más días:** el widget reservaba más espacio por día
+  del que necesita, y quedaba espacio vacío encima y debajo del
+  contenido. Ahora mide la altura con el tamaño de texto del teléfono, y
+  caben más días en el mismo espacio.
+
 - **Widgets sin fondo:** en Widgets → Fondo ahora está Sin fondo, solo
   texto e iconos directamente sobre el fondo de pantalla. El texto es
   claro, u oscuro con el tema Claro. Las opciones se llaman ahora Opaco,

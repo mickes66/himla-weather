@@ -47,6 +47,11 @@
   mahtuneet. Nyt widget näyttää sen, mikä mahtuu kokonaan. Jos tilaa on
   vähän, kuvakkeet pienenevät, ja sitten näytetään tunnit ja huominen.
 
+- **Suuri näyttää useampia päiviä:** widget varasi jokaiselle päivälle
+  enemmän tilaa kuin se tarvitsee, joten sisällön ylä- ja alapuolelle jäi
+  tyhjää. Nyt korkeus mitataan puhelimen tekstikoossa, ja samaan tilaan
+  mahtuu useampia päiviä.
+
 - **Widgetit ilman taustaa:** kohdassa Widgetit → Tausta on nyt Ei
   taustaa, pelkkä teksti ja kuvakkeet suoraan taustakuvan päällä. Teksti
   on vaalea, tai tumma Vaalea-teemalla. Vaihtoehdot ovat nyt Peittävä,

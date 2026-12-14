@@ -47,6 +47,11 @@
   have fit. Now the widget shows what fits completely. When space is
   tight the icons get smaller, and then it shows the hours and tomorrow.
 
+- **Large shows more days:** the widget allowed more room per day than it
+  needs, which left empty space above and below the content. Now it
+  measures the height in the phone's text size, and more days fit in the
+  same space.
+
 - **Widgets without a background:** under Widgets → Background there is
   now None, only text and icons right on the wallpaper. The text is light,
   or dark with the Light theme. The choices are now called Solid, Mostly

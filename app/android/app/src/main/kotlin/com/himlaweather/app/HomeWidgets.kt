@@ -439,13 +439,8 @@ object HomeWidgets {
                         } else {
                             SizeF(220f, 150f) to medium(context, frame, width, 150)
                         },
-                    ) + (if (days) daysSteps(context, frame, width) else mediumSteps(context, frame, width)) + listOf(
-                        // Stor: så många dygn som får plats helt (ett dygn ≈ 30 dp).
-                        SizeF(220f, 270f) to build(context, frame, R.layout.widget_large, 2, width = width),
-                        SizeF(220f, 335f) to build(context, frame, R.layout.widget_large, 3, width = width),
-                        SizeF(220f, 365f) to build(context, frame, R.layout.widget_large, 4, width = width),
-                        SizeF(220f, 395f) to build(context, frame, R.layout.widget_large, 5, width = width),
-                    )).toMap()
+                    ) + (if (days) daysSteps(context, frame, width) else mediumSteps(context, frame, width)) +
+                        largeSteps(context, frame, width)).toMap()
                 )
             } else {
                 // Liten utan timmar (den får plats först i den höga varianten ovan).
@@ -827,6 +822,41 @@ object HomeWidgets {
         val wet = f.hours.take(5).any { it.wet }
         return daysFits.map { daysNeed({ lineHeight(context, it) }, it, wet, f.warning > 0) }
             .distinct().filter { it in 151..269 }.map { h -> SizeF(220f, h.toFloat()) to withDays(context, f, width, h) }
+    }
+
+    /**
+     * Stor: så många dygn som får plats helt, på höjden [largeNeed] räknar
+     * ut i telefonens textstorlek. De fasta gränserna (270/335/365/395 dp)
+     * var för försiktiga från tre dygn: en Samsung med fyra dygn hade en
+     * tom rad ovanför och nedanför innehållet (Sweclockers 2026-12-14).
+     * Två dygn tidigast på 270 dp, där Mellans steg slutar.
+     */
+    private fun largeSteps(context: Context, f: Frame, width: Int): List<Pair<SizeF, RemoteViews>> {
+        val wet = f.hours.take(5).any { it.wet }
+        return (2..LARGE_MAX_DAYS).map { n -> max(270, largeNeed({ lineHeight(context, it) }, n, wet, f.warning > 0)) to n }
+            .distinctBy { it.first }
+            .map { (h, n) -> SizeF(220f, h.toFloat()) to build(context, f, R.layout.widget_large, n, width = width) }
+    }
+
+    internal const val LARGE_MAX_DAYS = 5
+
+    /**
+     * Höjden (dp) Stor behöver med [dayRows] dygn, efter widget_large.xml,
+     * widget_hour.xml och widget_day.xml (30 dp per dygn, 8 dp kring
+     * linjerna, vindraden med). [line] ger en textrads höjd i dp för en
+     * textstorlek i sp.
+     */
+    internal fun largeNeed(line: (Float) -> Float, dayRows: Int, wet: Boolean, warn: Boolean): Int {
+        // Platsen (varningspricken 16 dp), läget, vinden och regnet, 3 dp
+        // emellan, och varningen i klartext.
+        val column = maxOf(line(15f), 16f) + 3 + line(13f) + 3 + line(13f) + 3 + line(13.5f) +
+            if (warn) 3 + line(13f) else 0f
+        val top = maxOf(58f, line(42f), column)
+        val hourRow = 17 + line(12.5f) + 36 + line(15f) + if (wet) 1 + line(11f) else 0f
+        val days = 17f + 30 * dayRows
+        // Kanterna (28 dp) och 4 dp för vindpilen, som kommer från ett annat
+        // typsnitt och gör raden 2–3 dp högre (se mediumNeed).
+        return ceil(28 + top + hourRow + days).toInt() + 4
     }
 
     /** Ett sätt att rita Mellan med dygn: med timraden, tätast, antal dygn. */

@@ -41,6 +41,10 @@
   plass. Nå viser widgeten det som får plass helt. Blir det trangt, blir
   ikonene mindre, og så vises timene og morgendagen.
 
+- **Stor viser flere døgn:** widgeten regnet med mer plass per døgn enn
+  den trenger, så det ble tomt over og under innholdet. Nå måles høyden i
+  telefonens tekststørrelse, og flere døgn får plass på samme flate.
+
 - **Moduler uten bakgrunn:** under Moduler → Bakgrunn finnes nå Ingen,
   bare tekst og ikoner rett på bakgrunnsbildet. Teksten er lys, eller
   mørk med temaet Lyst. Valgene heter nå Tett, Halvtett, Gjennomsiktig og

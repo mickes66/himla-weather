@@ -42,6 +42,11 @@
   plads til dem. Nu viser widgetten det, der er plads til. Bliver der
   trangt, bliver ikonerne mindre, og så vises timerne og i morgen.
 
+- **Stor viser flere døgn:** widgetten regnede med mere plads per døgn,
+  end den har brug for, så der blev tomt over og under indholdet. Nu
+  måles højden i telefonens tekststørrelse, og der er plads til flere
+  døgn på samme flade.
+
 - **Widgets uden baggrund:** under Widgets → Baggrund findes nu Ingen,
   kun tekst og ikoner direkte på baggrundsbilledet. Teksten er lys, eller
   mørk med temaet Lyst. Valgene hedder nu Tæt, Halvtæt, Gennemsigtig og
