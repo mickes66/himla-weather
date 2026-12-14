@@ -76,7 +76,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 
 ## Privacy
 
-- **Approximate location only**, through Android's own location service (no Google Play services). It is rounded to about 1 km before it leaves the phone.
+- **Your location is rounded to about 1 km before it leaves the phone.** The app asks for precise location so it keeps up when you are on the move, through Android's own location service (no Google Play services). The precise position stays on the phone. You can choose approximate location instead, but then Android updates it less often.
 - **No account, no ads, no analytics, no tracking.** Settings and saved places stay on the phone.
 - **Background location is optional and off by default.** With *Follow along in the background* on (Settings → Location), the location is read about every 15 minutes even when the app is closed, and whenever another app has already got it, rounded the same way, so the widgets and notifications are for where you are. The app keeps no location history.
 - Forecasts come straight from Open-Meteo, and SMHI's observations and warnings straight from SMHI (for all of Sweden at once, without your location). Radar, warnings, road weather and place names go through the app's own server, which keeps no logs of who asks.
