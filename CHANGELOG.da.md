@@ -43,17 +43,17 @@
 - **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
   listen sprang mod toppen. Nu bliver den hele tiden.
 
-- **Mellem med døgn er der plads til:** på nogle telefoner blev det andet
-  døgn skåret af nederst, og på andre forsvandt timerne, selvom der var
-  plads til dem. Nu viser widgetten det, der er plads til. Bliver der
-  trangt, bliver ikonerne mindre, og så vises timerne og i morgen.
+- **Der er plads til widgetten Mellem med døgn:** på nogle telefoner blev
+  det andet døgn skåret af nederst, og på andre forsvandt timerne, selvom
+  der var plads til dem. Nu viser widgetten det, der er plads til. Bliver
+  der trangt, bliver ikonerne mindre, og så vises timerne og i morgen.
 
-- **Stor viser flere døgn:** widgetten regnede med mere plads per døgn,
-  end den har brug for, så der blev tomt over og under indholdet. Nu
-  måles højden i telefonens tekststørrelse, og der er plads til flere
-  døgn på samme flade.
+- **Stor widget viser flere døgn:** widgetten regnede med mere plads per
+  døgn, end den har brug for, så der blev tomt over og under indholdet. Nu
+  måles højden i telefonens tekststørrelse, og der er plads til flere døgn
+  på samme flade.
 
-- **Lille skærer ikke timerne af:** på nogle telefoner blev
+- **Lille widget skærer ikke timerne af:** på nogle telefoner blev
   temperaturerne under timerne skåret af nederst. Nu vises timerne kun,
   når der er plads til dem, med mindre ikoner, når der er trangt. Den
   store temperatur bliver mindre i stedet for at blive skåret af, så en

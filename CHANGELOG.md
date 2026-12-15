@@ -39,16 +39,16 @@
 - **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
   när listan studsade mot toppen. Nu ligger den kvar hela tiden.
 
-- **Mellan med dygn får plats:** på en del telefoner klipptes det andra
-  dygnet längst ned, och på andra försvann timmarna fast de hade fått
-  plats. Nu visar widgeten det som får plats helt. Blir det trångt blir
-  ikonerna mindre, och sedan visas timmarna och morgondagen.
+- **Widgeten Mellan med dygn får plats:** på en del telefoner klipptes det
+  andra dygnet längst ned, och på andra försvann timmarna fast de hade
+  fått plats. Nu visar widgeten det som får plats helt. Blir det trångt
+  blir ikonerna mindre, och sedan visas timmarna och morgondagen.
 
-- **Stor visar fler dygn:** widgeten räknade med mer plats per dygn än
-  den behöver, så det blev tomt ovanför och under innehållet. Nu mäts
+- **Stor widget visar fler dygn:** widgeten räknade med mer plats per dygn
+  än den behöver, så det blev tomt ovanför och under innehållet. Nu mäts
   höjden i telefonens textstorlek, och fler dygn får plats på samma yta.
 
-- **Liten klipper inte timmarna:** på en del telefoner klipptes
+- **Liten widget klipper inte timmarna:** på en del telefoner klipptes
   temperaturerna under timmarna längst ned. Nu visas timmarna bara när de
   får plats helt, med mindre ikoner när det är trångt. Den stora
   temperaturen krymper i stället för att klippas, så en tvåsiffrig

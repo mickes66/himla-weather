@@ -48,21 +48,22 @@
 - **Menu button:** the blur behind the menu button disappeared for a
   moment when the list bounced at the top. Now it stays.
 
-- **Medium with days fits:** on some phones the second day was cut off at
-  the bottom, and on others the hours disappeared even though they would
-  have fit. Now the widget shows what fits completely. When space is
-  tight the icons get smaller, and then it shows the hours and tomorrow.
+- **The Medium with days widget fits:** on some phones the second day was
+  cut off at the bottom, and on others the hours disappeared even though
+  they would have fit. Now the widget shows what fits completely. When
+  space is tight the icons get smaller, and then it shows the hours and
+  tomorrow.
 
-- **Large shows more days:** the widget allowed more room per day than it
-  needs, which left empty space above and below the content. Now it
-  measures the height in the phone's text size, and more days fit in the
-  same space.
+- **Large widget shows more days:** the widget allowed more room per day
+  than it needs, which left empty space above and below the content. Now
+  it measures the height in the phone's text size, and more days fit in
+  the same space.
 
-- **Small doesn't cut off the hours:** on some phones the temperatures
-  under the hours were cut off at the bottom. Now the hours only show when
-  they fit completely, with smaller icons when space is tight. The big
-  temperature shrinks instead of being cut off, so a two-digit
-  temperature below zero always shows in full.
+- **Small widget doesn't cut off the hours:** on some phones the
+  temperatures under the hours were cut off at the bottom. Now the hours
+  only show when they fit completely, with smaller icons when space is
+  tight. The big temperature shrinks instead of being cut off, so a
+  two-digit temperature below zero always shows in full.
 
 - **Widgets without a background:** under Widgets → Background there is
   now None, only text and icons right on the wallpaper. The text is light,

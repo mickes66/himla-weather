@@ -50,20 +50,20 @@
 - **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
   un momento cuando la lista rebotaba arriba. Ahora se queda.
 
-- **Mediano con días cabe:** en algunos teléfonos el segundo día se
-  cortaba abajo, y en otros las horas desaparecían aunque habrían cabido.
-  Ahora el widget muestra lo que cabe entero. Si falta espacio, los iconos
-  se hacen más pequeños, y luego muestra las horas y mañana.
+- **El widget Mediano con días cabe:** en algunos teléfonos el segundo día
+  se cortaba abajo, y en otros las horas desaparecían aunque habrían
+  cabido. Ahora el widget muestra lo que cabe entero. Si falta espacio,
+  los iconos se hacen más pequeños, y luego muestra las horas y mañana.
 
-- **Grande muestra más días:** el widget reservaba más espacio por día
-  del que necesita, y quedaba espacio vacío encima y debajo del
+- **El widget Grande muestra más días:** el widget reservaba más espacio
+  por día del que necesita, y quedaba espacio vacío encima y debajo del
   contenido. Ahora mide la altura con el tamaño de texto del teléfono, y
   caben más días en el mismo espacio.
 
-- **Pequeño no corta las horas:** en algunos teléfonos las temperaturas
-  bajo las horas se cortaban abajo. Ahora las horas solo se muestran
-  cuando caben enteras, con iconos más pequeños si falta espacio. La
-  temperatura grande se reduce en vez de cortarse, así que una
+- **El widget Pequeño no corta las horas:** en algunos teléfonos las
+  temperaturas bajo las horas se cortaban abajo. Ahora las horas solo se
+  muestran cuando caben enteras, con iconos más pequeños si falta espacio.
+  La temperatura grande se reduce en vez de cortarse, así que una
   temperatura bajo cero de dos cifras siempre se ve entera.
 
 - **Widgets sin fondo:** en Widgets → Fondo ahora está Sin fondo, solo

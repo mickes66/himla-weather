@@ -42,18 +42,19 @@
 - **Menyknappen:** uskarpheten bak menyknappen forsvant et øyeblikk når
   listen spratt mot toppen. Nå blir den liggende hele tiden.
 
-- **Middels med døgn får plass:** på noen telefoner ble det andre døgnet
-  kuttet nederst, og på andre forsvant timene selv om de ville fått
+- **Modulen Middels med døgn får plass:** på noen telefoner ble det andre
+  døgnet kuttet nederst, og på andre forsvant timene selv om de ville fått
   plass. Nå viser widgeten det som får plass helt. Blir det trangt, blir
   ikonene mindre, og så vises timene og morgendagen.
 
-- **Stor viser flere døgn:** widgeten regnet med mer plass per døgn enn
-  den trenger, så det ble tomt over og under innholdet. Nå måles høyden i
-  telefonens tekststørrelse, og flere døgn får plass på samme flate.
+- **Stor modul viser flere døgn:** widgeten regnet med mer plass per døgn
+  enn den trenger, så det ble tomt over og under innholdet. Nå måles
+  høyden i telefonens tekststørrelse, og flere døgn får plass på samme
+  flate.
 
-- **Liten kutter ikke timene:** på noen telefoner ble temperaturene under
-  timene kuttet nederst. Nå vises timene bare når de får plass helt, med
-  mindre ikoner når det er trangt. Den store temperaturen krymper i
+- **Liten modul kutter ikke timene:** på noen telefoner ble temperaturene
+  under timene kuttet nederst. Nå vises timene bare når de får plass helt,
+  med mindre ikoner når det er trangt. Den store temperaturen krymper i
   stedet for å bli kuttet, så en tosifret minusgrad alltid vises hel.
 
 - **Moduler uten bakgrunn:** under Moduler → Bakgrunn finnes nå Ingen,

@@ -49,17 +49,18 @@
 - **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
   hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.
 
-- **Keskikokoinen ja päivät mahtuu:** joissakin puhelimissa toinen päivä
-  leikkautui alareunasta, ja toisissa tunnit katosivat, vaikka ne olisivat
-  mahtuneet. Nyt widget näyttää sen, mikä mahtuu kokonaan. Jos tilaa on
-  vähän, kuvakkeet pienenevät, ja sitten näytetään tunnit ja huominen.
+- **Keskikokoinen ja päivät -widget mahtuu:** joissakin puhelimissa toinen
+  päivä leikkautui alareunasta, ja toisissa tunnit katosivat, vaikka ne
+  olisivat mahtuneet. Nyt widget näyttää sen, mikä mahtuu kokonaan. Jos
+  tilaa on vähän, kuvakkeet pienenevät, ja sitten näytetään tunnit ja
+  huominen.
 
-- **Suuri näyttää useampia päiviä:** widget varasi jokaiselle päivälle
-  enemmän tilaa kuin se tarvitsee, joten sisällön ylä- ja alapuolelle jäi
-  tyhjää. Nyt korkeus mitataan puhelimen tekstikoossa, ja samaan tilaan
-  mahtuu useampia päiviä.
+- **Suuri widget näyttää useampia päiviä:** widget varasi jokaiselle
+  päivälle enemmän tilaa kuin se tarvitsee, joten sisällön ylä- ja
+  alapuolelle jäi tyhjää. Nyt korkeus mitataan puhelimen tekstikoossa, ja
+  samaan tilaan mahtuu useampia päiviä.
 
-- **Pieni ei leikkaa tunteja:** joissakin puhelimissa tuntien alla
+- **Pieni widget ei leikkaa tunteja:** joissakin puhelimissa tuntien alla
   olevat lämpötilat leikkautuivat alareunasta. Nyt tunnit näytetään vain,
   kun ne mahtuvat kokonaan, ja ahtaassa tilassa kuvakkeet ovat pienempiä.
   Iso lämpötila pienenee eikä leikkaudu, joten kaksinumeroinen
