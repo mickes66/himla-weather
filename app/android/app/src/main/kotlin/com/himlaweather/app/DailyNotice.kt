@@ -493,7 +493,7 @@ object DailyNotice {
     // högst en extra mening om något är viktigt. På kvällen sist morgondagen.
 
     private fun deg(t: Double): String {
-        val r = t.roundToInt()
+        val r = HomeWidgets.whole(t)
         return if (r < 0) "−${-r}°" else "$r°"
     }
 

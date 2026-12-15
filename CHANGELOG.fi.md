@@ -39,6 +39,13 @@
   kaksinumeroisilla pakkaslukemilla asteen merkki siirtyi päivälistassa
   omalle rivilleen. Molemmat on korjattu.
 
+- **Tilarivi kuten sovellus:** kun tutka ei nähnyt mitään sadetta,
+  tilarivin lämpötila saattoi silti sanoa ennusteen mukaan Tihkusadetta,
+  vaikka sovellus sanoi Pilvistä. Nyt se seuraa tutkaa molempiin suuntiin
+  kuten sovellus. Myös puolikkaat asteet pyöristetään kuten sovelluksessa,
+  joten tilarivi, widgetit ja päivän ilmoitus sanovat −5° eikä −4°, kun on
+  −4,5°.
+
 - **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
   hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.
 

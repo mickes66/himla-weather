@@ -96,4 +96,51 @@ class StatusTempTest {
         assertEquals(RainCheck.Precip.RAIN, StatusTemp.fallOf("31000"))
         assertEquals(RainCheck.Precip.SNOW, StatusTemp.fallOf("34010"))
     }
+
+    private val sv = TestWords("values-sv")
+
+    @Test
+    fun radarnAtBadaHallen() {
+        val word = { id: Int -> sv.get(id) }
+        // Torr radar medan timmen har dugg: molnen utan nederbörd, som appen
+        // (Eskilstuna 2026-12-15: notisen sa Duggregn, appen Mulet).
+        assertEquals("30000" to "Mulet", StatusTemp.withRadar("31000", "Duggregn", RainCheck.Precip.SNOW to 0.0, word))
+        // Natten och åskan står kvar.
+        assertEquals("20110", StatusTemp.withoutFall("22110"))
+        // Torr radar och torr timme: timmen som den är.
+        assertEquals("30000" to "Mulet", StatusTemp.withRadar("30000", "Mulet", RainCheck.Precip.RAIN to 0.0, word))
+        // Snö på radarn där timmen var mulen: radarns snö.
+        assertEquals("34000" to "Lätt snöfall", StatusTemp.withRadar("30000", "Mulet", RainCheck.Precip.SNOW to 0.4, word))
+        // Ingen färsk radar: timmen som den är.
+        assertEquals("31000" to "Duggregn", StatusTemp.withRadar("31000", "Duggregn", null, word))
+    }
+
+    @Test
+    fun torrRadarBaraFarskOchRiktig() {
+        val now = 1797345099_000L
+        fun cast(rate: Double, age: Long, forecast: Boolean = false) = RainCheck.Nowcast(
+            now - age,
+            List(24) { RainCheck.Step(now - age + it * 5 * 60_000L, rate) },
+            true,
+            -1.0,
+            forecast = forecast,
+        )
+        assertEquals(0.0, HomeWidgets.radarNowOf(cast(0.0, 10 * 60_000L), now)!!.second, 0.0)
+        // En gammal bild vet inte att det börjat, och Open-Meteos prognos är ingen radar.
+        assertNull(HomeWidgets.radarNowOf(cast(0.0, 45 * 60_000L), now))
+        assertNull(HomeWidgets.radarNowOf(cast(0.0, 0L, forecast = true), now))
+        // Något som faller räknas som förut, även från prognosen.
+        assertEquals(RainCheck.Precip.SNOW, HomeWidgets.radarNowOf(cast(0.6, 0L, forecast = true), now)!!.first)
+    }
+
+    @Test
+    fun halvaGraderSomAppen() {
+        // Darts round: halvorna bort från noll (roundToInt gav −4 för −4,5).
+        assertEquals("−5°", HomeWidgets.deg(-4.5))
+        assertEquals("−4°", HomeWidgets.deg(-4.4))
+        assertEquals("5°", HomeWidgets.deg(4.5))
+        assertEquals("0°", HomeWidgets.deg(-0.4))
+        assertEquals("−1°", HomeWidgets.deg(-0.5))
+        assertEquals("−5°", StatusTemp.label(-4.5))
+    }
 }

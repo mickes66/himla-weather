@@ -30,6 +30,12 @@
   en mörk himmel efter sidan Platser, och vid tvåsiffriga minusgrader
   hamnade gradtecknet på en egen rad i dagslistan. Båda är rättade.
 
+- **Statusfältet som appen:** när radarn inte såg något falla kunde
+  temperaturen i statusfältet ändå säga Duggregn från prognosen, medan
+  appen sa Mulet. Nu följer den radarn åt båda hållen, som appen. Halva
+  grader avrundas också som i appen, så statusfältet, widgetarna och
+  dagens notis säger −5° och inte −4° när det är −4,5°.
+
 - **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
   när listan studsade mot toppen. Nu ligger den kvar hela tiden.
 

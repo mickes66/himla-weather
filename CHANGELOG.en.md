@@ -39,6 +39,12 @@
   degree sign ended up on a line of its own in the day list. Both are
   fixed.
 
+- **Status bar like the app:** when the radar saw nothing falling, the
+  temperature in the status bar could still say Drizzle from the forecast
+  while the app said Overcast. Now it follows the radar both ways, like the
+  app. Half degrees are also rounded as in the app, so the status bar, the
+  widgets and the daily notification say −5° rather than −4° at −4.5°.
+
 - **Menu button:** the blur behind the menu button disappeared for a
   moment when the list bounced at the top. Now it stays.
 

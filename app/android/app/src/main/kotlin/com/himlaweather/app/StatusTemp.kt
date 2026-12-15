@@ -73,12 +73,10 @@ object StatusTemp {
         }
         val lang = Lang.context(context)
         val label = label(current.temp)
-        // Ser radarn något falla nu som modellernas timme inte har (eller
-        // annat: snö där modellerna sa regn) gäller radarn, som i appen.
-        val falling = runCatching { HomeWidgets.fallingNow(context, now) }.getOrNull()
-            ?.takeIf { (kind, _) -> fallOf(current.hour.icon) != kind }
-        val look = falling?.let { (kind, rate) -> lang.getString(kind.word(rate)) } ?: current.hour.text
-        val iconKey = falling?.let { (kind, _) -> withFall(current.hour.icon, kind) } ?: current.hour.icon
+        // Radarn säger hur det är nu, åt båda hållen som i appen
+        // (home_page.dart, Look.withRadar).
+        val radar = runCatching { HomeWidgets.radarNow(context, now) }.getOrNull()
+        val (iconKey, look) = withRadar(current.hour.icon, current.hour.text, radar) { lang.getString(it) }
         val head = title(current.temp, look)
         val line = text(current.place, current.today?.let { it.hi to it.lo })
         // Samma innehåll och notisen syns redan: inget nytt anrop. Bortsvept
@@ -220,7 +218,7 @@ object StatusTemp {
      * för små, så då står det utan.
      */
     internal fun label(c: Double): String {
-        val r = c.roundToInt()
+        val r = HomeWidgets.whole(c)
         val digits = if (r < 0) "−${-r}" else "$r"
         return if (digits.length >= 3) digits else "$digits°"
     }
@@ -247,6 +245,36 @@ object StatusTemp {
             RainCheck.Precip.SNOW -> 4
         }
         return "$cover$digit${icon[2]}${icon[3]}0"
+    }
+
+    /** Ikonen [icon] utan nederbörd: radarn är torr. Molnen, natten och åskan står kvar. */
+    internal fun withoutFall(icon: String): String =
+        if (icon.length != 5) icon else "${icon[0]}0${icon[2]}${icon[3]}${icon[4]}"
+
+    /**
+     * Ikonen och texten för timmen ([icon], [text]) med radarn just nu
+     * ([radar]: sort och takt, takt 0 när den är torr; null utan färsk
+     * radar). Ser radarn något falla som timmen inte har (eller annat: snö
+     * där modellerna sa regn) gäller radarn; är den torr medan timmen har
+     * nederbörd blir det molnen utan nederbörd, "Mulet" och inte "Duggregn"
+     * efter att snön slutat (2026-12-15).
+     */
+    internal fun withRadar(
+        icon: String,
+        text: String,
+        radar: Pair<RainCheck.Precip, Double>?,
+        word: (Int) -> String,
+    ): Pair<String, String> {
+        val (kind, rate) = radar ?: return icon to text
+        val hourFall = fallOf(icon)
+        if (rate < 0.1) {
+            if (hourFall == null) return icon to text
+            val dry = withoutFall(icon)
+            val res = HomeWidgets.lookTextRes(dry) ?: return icon to text
+            return dry to word(res)
+        }
+        if (hourFall == kind) return icon to text
+        return withFall(icon, kind) to word(kind.word(rate))
     }
 
     /** Rubriken: "−3°, Mest moln". */

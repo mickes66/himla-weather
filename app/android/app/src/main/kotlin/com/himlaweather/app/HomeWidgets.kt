@@ -983,9 +983,17 @@ object HomeWidgets {
         return ceil(widest / metrics.density).toInt()
     }
 
+    /**
+     * Hela grader som i appen (Darts round): halvorna bort från noll, så
+     * −4,5 blir −5. roundToInt rundar halvorna uppåt och gav −4, och
+     * notisen sa min −4° när appen sa −5° (2026-12-15).
+     */
+    internal fun whole(c: Double): Int =
+        if (c < 0) -kotlin.math.floor(-c + 0.5).toInt() else kotlin.math.floor(c + 0.5).toInt()
+
     /** "8°", "−3°". */
     internal fun deg(c: Double): String {
-        val r = c.roundToInt()
+        val r = whole(c)
         return if (r < 0) "−${-r}°" else "$r°"
     }
 
@@ -1123,17 +1131,38 @@ object HomeWidgets {
     }
 
     /**
-     * Det som faller just nu enligt radarn (sort och takt i mm/h), eller
-     * null när radarn är torr nu, gammal eller gäller en annan plats. Till
-     * statusfältets rubrik (StatusTemp), som annars bara har modellernas
-     * timme: "Mulet" medan det snöade (Eskilstuna 2026-12-12).
+     * Det som faller just nu enligt radarn (sort och takt i mm/h; takt 0
+     * när radarn är torr), eller null när radarn saknas, är gammal eller
+     * gäller en annan plats. Till statusfältets rubrik (StatusTemp), som
+     * annars bara har modellernas timme: "Mulet" medan det snöade
+     * (Eskilstuna 2026-12-12), "Duggregn" när snön slutat och radarn var
+     * torr medan appen sa "Mulet" (2026-12-15).
      */
-    fun fallingNow(context: Context, now: Long = System.currentTimeMillis()): Pair<RainCheck.Precip, Double>? {
+    fun radarNow(context: Context, now: Long = System.currentTimeMillis()): Pair<RainCheck.Precip, Double>? {
         val d = load(context) ?: return null
         val cast = radar(context, d) ?: return null
+        return radarNowOf(cast, now)
+    }
+
+    /** Radarns bild är högst så gammal när den får säga att det är torrt. */
+    private const val DRY_MAX_AGE = 30 * 60_000L
+
+    internal fun radarNowOf(cast: RainCheck.Nowcast, now: Long): Pair<RainCheck.Precip, Double>? {
         val step = cast.from(now).firstOrNull() ?: return null
-        if (step.time > now + 5 * 60_000L || step.rate < 0.1) return null
-        return RainCheck.kind(cast) to step.rate
+        if (step.time > now + 5 * 60_000L) return null
+        if (step.rate >= 0.1) return RainCheck.kind(cast) to step.rate
+        // Torrt säger bara en riktig radarbild som är färsk: utomlands är det
+        // Open-Meteos prognos (forecast), och en gammal bild vet inte att det
+        // börjat.
+        if (cast.forecast || now - cast.updated > DRY_MAX_AGE) return null
+        return RainCheck.kind(cast) to 0.0
+    }
+
+    /** Texten ("Mulet", "Duggregn" …) till en widgetikon [key] (Look.key), eller null. */
+    internal fun lookTextRes(key: String): Int? {
+        if (key.length != 5) return null
+        val d = key.map { it.digitToIntOrNull() ?: return null }
+        return Look(d[0], d[1], d[2] == 1, d[3] == 1, d[4] == 1).textRes
     }
 
     /** "Regn kl. 21", "vid midnatt", "inatt kl. 3", "imorgon kl. 9" (inom tolv timmar). */

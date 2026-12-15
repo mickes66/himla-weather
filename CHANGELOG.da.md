@@ -34,6 +34,12 @@
   over en mørk himmel efter siden Steder, og ved tocifrede minusgrader
   endte gradtegnet på sin egen linje i dagslisten. Begge dele er rettet.
 
+- **Statuslinjen som appen:** når radaren ikke så noget falde, kunne
+  temperaturen i statuslinjen alligevel sige Støvregn fra prognosen, mens
+  appen sagde Overskyet. Nu følger den radaren begge veje, som appen. Halve
+  grader afrundes også som i appen, så statuslinjen, widgetterne og dagens
+  notifikation siger −5° og ikke −4°, når det er −4,5°.
+
 - **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
   listen sprang mod toppen. Nu bliver den hele tiden.
 

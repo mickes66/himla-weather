@@ -40,6 +40,13 @@
   quedaba en su propia línea en la lista de días. Ambas cosas están
   corregidas.
 
+- **La barra de estado como la app:** cuando el radar no veía caer nada,
+  la temperatura en la barra de estado podía decir igualmente Llovizna
+  según la previsión, mientras la app decía Cubierto. Ahora sigue al radar
+  en ambos sentidos, como la app. Los medios grados también se redondean
+  como en la app, así que la barra de estado, los widgets y la notificación
+  del día dicen −5° y no −4° cuando hace −4,5°.
+
 - **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
   un momento cuando la lista rebotaba arriba. Ahora se queda.
 
