@@ -6,6 +6,8 @@
 
 ## 2.0.7 (2026-12-15)
 
+**Nyt**
+
 - **Vejvejr i Finland, Danmark og Norge:** føret og vejens vejrstationer
   findes nu også i Finland (Fintraffic), Danmark (Vejdirektoratet) og
   Norge (Statens vegvesen). I Danmark og Norge siger nogle stationer selv,
@@ -25,23 +27,17 @@
   omkring ti centimeter sne eller mere i frostvejr, minder appen dig om
   vinterstøvlerne.
 
+- **Widgets uden baggrund:** under Widgets → Baggrund findes nu Ingen,
+  kun tekst og ikoner direkte på baggrundsbilledet. Teksten er lys, eller
+  mørk med temaet Lyst. Valgene hedder nu Tæt, Halvtæt, Gennemsigtig og
+  Ingen, fra mest til mindst dækkende.
+
+**Rettet**
+
 - **Samme varsel én gang:** når en vejrtjeneste deler et varsel op per
   døgn, som FMI gør i Finland, bliver det nu ét felt og én notifikation.
   Feltet siger, hvornår det gælder, og hvornår det kommer igen efter en
   pause, og Læs mere viser hvert døgn med sit område.
-
-- **Statuslinjen og kulden:** ikonerne i statuslinjen kunne blive mørke
-  over en mørk himmel efter siden Steder, og ved tocifrede minusgrader
-  endte gradtegnet på sin egen linje i dagslisten. Begge dele er rettet.
-
-- **Statuslinjen som appen:** når radaren ikke så noget falde, kunne
-  temperaturen i statuslinjen alligevel sige Støvregn fra prognosen, mens
-  appen sagde Overskyet. Nu følger den radaren begge veje, som appen. Halve
-  grader afrundes også som i appen, så statuslinjen, widgetterne og dagens
-  notifikation siger −5° og ikke −4°, når det er −4,5°.
-
-- **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
-  listen sprang mod toppen. Nu bliver den hele tiden.
 
 - **Der er plads til widgetten Mellem med døgn:** på nogle telefoner blev
   det andet døgn skåret af nederst, og på andre forsvandt timerne, selvom
@@ -59,10 +55,18 @@
   store temperatur bliver mindre i stedet for at blive skåret af, så en
   tocifret minusgrad altid vises hel.
 
-- **Widgets uden baggrund:** under Widgets → Baggrund findes nu Ingen,
-  kun tekst og ikoner direkte på baggrundsbilledet. Teksten er lys, eller
-  mørk med temaet Lyst. Valgene hedder nu Tæt, Halvtæt, Gennemsigtig og
-  Ingen, fra mest til mindst dækkende.
+- **Statuslinjen som appen:** når radaren ikke så noget falde, kunne
+  temperaturen i statuslinjen alligevel sige Støvregn fra prognosen, mens
+  appen sagde Overskyet. Nu følger den radaren begge veje, som appen. Halve
+  grader afrundes også som i appen, så statuslinjen, widgetterne og dagens
+  notifikation siger −5° og ikke −4°, når det er −4,5°.
+
+- **Statuslinjen og kulden:** ikonerne i statuslinjen kunne blive mørke
+  over en mørk himmel efter siden Steder, og ved tocifrede minusgrader
+  endte gradtegnet på sin egen linje i dagslisten. Begge dele er rettet.
+
+- **Menuknappen:** sløringen bag menuknappen forsvandt et øjeblik, når
+  listen sprang mod toppen. Nu bliver den hele tiden.
 
 ## 2.0.6 (2026-12-11)
 

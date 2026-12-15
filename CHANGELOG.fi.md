@@ -8,6 +8,8 @@
 
 ## 2.0.7 (2026-12-15)
 
+**Uutta**
+
 - **Tiesää Suomessa, Tanskassa ja Norjassa:** ajokeli ja tiesääasemat ovat
   nyt mukana myös Suomessa (Fintraffic), Tanskassa (Vejdirektoratet) ja
   Norjassa (Statens vegvesen). Tanskassa ja Norjassa osa asemista kertoo
@@ -28,26 +30,19 @@
   pakkasella odotetaan noin kymmenen senttiä lunta tai enemmän, sovellus
   muistuttaa talvikengistä.
 
+- **Widgetit ilman taustaa:** kohdassa Widgetit → Tausta on nyt Ei
+  taustaa, pelkkä teksti ja kuvakkeet suoraan taustakuvan päällä. Teksti
+  on vaalea, tai tumma Vaalea-teemalla. Vaihtoehdot ovat nyt Peittävä,
+  Puolipeittävä, Läpinäkyvä ja Ei taustaa, eniten peittävästä vähiten
+  peittävään.
+
+**Korjattu**
+
 - **Sama varoitus kerran:** kun sääpalvelu jakaa varoituksen
   vuorokausittain, kuten Ilmatieteen laitos tekee, se näkyy nyt yhtenä
   ruutuna ja yhtenä ilmoituksena. Ruutu kertoo, milloin varoitus on
   voimassa ja milloin se palaa tauon jälkeen, ja Lue lisää näyttää
   jokaisen vuorokauden alueineen.
-
-- **Tilarivi ja pakkanen:** tilarivin kuvakkeet saattoivat muuttua
-  tummiksi tumman taivaan päällä Paikat-sivun jälkeen, ja
-  kaksinumeroisilla pakkaslukemilla asteen merkki siirtyi päivälistassa
-  omalle rivilleen. Molemmat on korjattu.
-
-- **Tilarivi kuten sovellus:** kun tutka ei nähnyt mitään sadetta,
-  tilarivin lämpötila saattoi silti sanoa ennusteen mukaan Tihkusadetta,
-  vaikka sovellus sanoi Pilvistä. Nyt se seuraa tutkaa molempiin suuntiin
-  kuten sovellus. Myös puolikkaat asteet pyöristetään kuten sovelluksessa,
-  joten tilarivi, widgetit ja päivän ilmoitus sanovat −5° eikä −4°, kun on
-  −4,5°.
-
-- **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
-  hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.
 
 - **Keskikokoinen ja päivät -widget mahtuu:** joissakin puhelimissa toinen
   päivä leikkautui alareunasta, ja toisissa tunnit katosivat, vaikka ne
@@ -66,11 +61,20 @@
   Iso lämpötila pienenee eikä leikkaudu, joten kaksinumeroinen
   pakkaslukema näkyy aina kokonaan.
 
-- **Widgetit ilman taustaa:** kohdassa Widgetit → Tausta on nyt Ei
-  taustaa, pelkkä teksti ja kuvakkeet suoraan taustakuvan päällä. Teksti
-  on vaalea, tai tumma Vaalea-teemalla. Vaihtoehdot ovat nyt Peittävä,
-  Puolipeittävä, Läpinäkyvä ja Ei taustaa, eniten peittävästä vähiten
-  peittävään.
+- **Tilarivi kuten sovellus:** kun tutka ei nähnyt mitään sadetta,
+  tilarivin lämpötila saattoi silti sanoa ennusteen mukaan Tihkusadetta,
+  vaikka sovellus sanoi Pilvistä. Nyt se seuraa tutkaa molempiin suuntiin
+  kuten sovellus. Myös puolikkaat asteet pyöristetään kuten sovelluksessa,
+  joten tilarivi, widgetit ja päivän ilmoitus sanovat −5° eikä −4°, kun on
+  −4,5°.
+
+- **Tilarivi ja pakkanen:** tilarivin kuvakkeet saattoivat muuttua
+  tummiksi tumman taivaan päällä Paikat-sivun jälkeen, ja
+  kaksinumeroisilla pakkaslukemilla asteen merkki siirtyi päivälistassa
+  omalle rivilleen. Molemmat on korjattu.
+
+- **Valikkopainike:** valikkopainikkeen takana oleva sumennus katosi
+  hetkeksi, kun lista pomppasi yläreunaan. Nyt se pysyy.
 
 ## 2.0.6 (2026-12-11)
 

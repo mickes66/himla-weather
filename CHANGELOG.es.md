@@ -7,6 +7,8 @@
 
 ## 2.0.7 (2026-12-15)
 
+**Novedades**
+
 - **Estado de las carreteras en Finlandia, Dinamarca y Noruega:** el
   estado de las carreteras y sus estaciones meteorológicas llegan ahora
   también a Finlandia (Fintraffic), Dinamarca (Vejdirektoratet) y Noruega
@@ -29,26 +31,17 @@
   Si se esperan unos diez centímetros de nieve o más con frío, la app te
   recuerda las botas.
 
+- **Widgets sin fondo:** en Widgets → Fondo ahora está Sin fondo, solo
+  texto e iconos directamente sobre el fondo de pantalla. El texto es
+  claro, u oscuro con el tema Claro. Las opciones se llaman ahora Opaco,
+  Casi opaco, Transparente y Sin fondo, de más a menos cubriente.
+
+**Corregido**
+
 - **El mismo aviso una vez:** cuando un servicio meteorológico divide un
   aviso en uno por día, como hace FMI en Finlandia, ahora es un solo
   recuadro y una sola notificación. El recuadro dice cuándo está vigente y
   cuándo vuelve tras una pausa, y Leer más muestra cada día con su zona.
-
-- **La barra de estado y el frío:** los iconos de la barra de estado
-  podían volverse oscuros sobre un cielo oscuro después de la página
-  Lugares, y con temperaturas bajo cero de dos cifras el signo de grado
-  quedaba en su propia línea en la lista de días. Ambas cosas están
-  corregidas.
-
-- **La barra de estado como la app:** cuando el radar no veía caer nada,
-  la temperatura en la barra de estado podía decir igualmente Llovizna
-  según la previsión, mientras la app decía Cubierto. Ahora sigue al radar
-  en ambos sentidos, como la app. Los medios grados también se redondean
-  como en la app, así que la barra de estado, los widgets y la notificación
-  del día dicen −5° y no −4° cuando hace −4,5°.
-
-- **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
-  un momento cuando la lista rebotaba arriba. Ahora se queda.
 
 - **El widget Mediano con días cabe:** en algunos teléfonos el segundo día
   se cortaba abajo, y en otros las horas desaparecían aunque habrían
@@ -66,10 +59,21 @@
   La temperatura grande se reduce en vez de cortarse, así que una
   temperatura bajo cero de dos cifras siempre se ve entera.
 
-- **Widgets sin fondo:** en Widgets → Fondo ahora está Sin fondo, solo
-  texto e iconos directamente sobre el fondo de pantalla. El texto es
-  claro, u oscuro con el tema Claro. Las opciones se llaman ahora Opaco,
-  Casi opaco, Transparente y Sin fondo, de más a menos cubriente.
+- **La barra de estado como la app:** cuando el radar no veía caer nada,
+  la temperatura en la barra de estado podía decir igualmente Llovizna
+  según la previsión, mientras la app decía Cubierto. Ahora sigue al radar
+  en ambos sentidos, como la app. Los medios grados también se redondean
+  como en la app, así que la barra de estado, los widgets y la notificación
+  del día dicen −5° y no −4° cuando hace −4,5°.
+
+- **La barra de estado y el frío:** los iconos de la barra de estado
+  podían volverse oscuros sobre un cielo oscuro después de la página
+  Lugares, y con temperaturas bajo cero de dos cifras el signo de grado
+  quedaba en su propia línea en la lista de días. Ambas cosas están
+  corregidas.
+
+- **Botón del menú:** el desenfoque detrás del botón del menú desaparecía
+  un momento cuando la lista rebotaba arriba. Ahora se queda.
 
 ## 2.0.6 (2026-12-11)
 

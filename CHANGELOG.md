@@ -2,6 +2,8 @@
 
 ## 2.0.7 (2026-12-15)
 
+**Nytt**
+
 - **Vägväder i Finland, Danmark och Norge:** väglaget och vägens
   väderstationer finns nu också i Finland (Fintraffic), Danmark
   (Vejdirektoratet) och Norge (Statens vegvesen). I Danmark och Norge
@@ -21,23 +23,17 @@
   med halsduk och vantar när snön håller på i flera timmar. Väntas runt en
   decimeter snö eller mer i kylan påminner appen om kängorna.
 
+- **Widgetar utan bakgrund:** under Widgetar → Bakgrund finns nu Ingen,
+  bara text och ikoner direkt på bakgrundsbilden. Texten är ljus, eller
+  mörk med temat Ljust. Valen heter nu Tät, Halvtät, Genomskinlig och
+  Ingen, från mest till minst täckande.
+
+**Rättat**
+
 - **Samma varning en gång:** när en vädertjänst delar upp en varning per
   dygn, som FMI gör i Finland, blir den nu en ruta och en notis. Rutan
   säger när den gäller och när den kommer igen efter ett uppehåll, och Läs
   mer visar varje dygn med sitt område.
-
-- **Statusfältet och kylan:** ikonerna i statusfältet kunde bli mörka över
-  en mörk himmel efter sidan Platser, och vid tvåsiffriga minusgrader
-  hamnade gradtecknet på en egen rad i dagslistan. Båda är rättade.
-
-- **Statusfältet som appen:** när radarn inte såg något falla kunde
-  temperaturen i statusfältet ändå säga Duggregn från prognosen, medan
-  appen sa Mulet. Nu följer den radarn åt båda hållen, som appen. Halva
-  grader avrundas också som i appen, så statusfältet, widgetarna och
-  dagens notis säger −5° och inte −4° när det är −4,5°.
-
-- **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
-  när listan studsade mot toppen. Nu ligger den kvar hela tiden.
 
 - **Widgeten Mellan med dygn får plats:** på en del telefoner klipptes det
   andra dygnet längst ned, och på andra försvann timmarna fast de hade
@@ -54,10 +50,18 @@
   temperaturen krymper i stället för att klippas, så en tvåsiffrig
   minusgrad visas alltid hel.
 
-- **Widgetar utan bakgrund:** under Widgetar → Bakgrund finns nu Ingen,
-  bara text och ikoner direkt på bakgrundsbilden. Texten är ljus, eller
-  mörk med temat Ljust. Valen heter nu Tät, Halvtät, Genomskinlig och
-  Ingen, från mest till minst täckande.
+- **Statusfältet som appen:** när radarn inte såg något falla kunde
+  temperaturen i statusfältet ändå säga Duggregn från prognosen, medan
+  appen sa Mulet. Nu följer den radarn åt båda hållen, som appen. Halva
+  grader avrundas också som i appen, så statusfältet, widgetarna och
+  dagens notis säger −5° och inte −4° när det är −4,5°.
+
+- **Statusfältet och kylan:** ikonerna i statusfältet kunde bli mörka över
+  en mörk himmel efter sidan Platser, och vid tvåsiffriga minusgrader
+  hamnade gradtecknet på en egen rad i dagslistan. Båda är rättade.
+
+- **Menyknappen:** suddningen bakom menyknappen försvann en kort stund
+  när listan studsade mot toppen. Nu ligger den kvar hela tiden.
 
 ## 2.0.6 (2026-12-11)
 
