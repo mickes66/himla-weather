@@ -1,0 +1,6 @@
+• Road weather now also in Finland, Denmark and Norway
+• Snow on the radar counts as snow, and the app says when more is coming after a break
+• More winter tips when it snows
+• The same warning shows once, even when it is split by day
+• The Small, Medium and Large widgets show what fits, and the background can be None
+• Fixed: the temperature in the status bar follows the radar like the app

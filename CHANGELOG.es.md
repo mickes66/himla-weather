@@ -5,7 +5,7 @@
      el español (después de 2.0.4). Cada versión nueva va en todos los
      archivos de idioma; app/test/changelog_test.dart lo comprueba. -->
 
-## Próximamente
+## 2.0.7 (2026-12-15)
 
 - **Estado de las carreteras en Finlandia, Dinamarca y Noruega:** el
   estado de las carreteras y sus estaciones meteorológicas llegan ahora

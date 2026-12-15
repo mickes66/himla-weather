@@ -4,7 +4,7 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
-## Kommende
+## 2.0.7 (2026-12-15)
 
 - **Veivær i Finland, Danmark og Norge:** føret og værstasjonene langs
   veien finnes nå også i Finland (Fintraffic), Danmark (Vejdirektoratet)

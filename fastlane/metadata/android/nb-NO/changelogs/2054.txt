@@ -1,0 +1,6 @@
+• Veivær nå også i Finland, Danmark og Norge
+• Snø på radaren regnes som snø, og appen sier når det kommer mer etter et opphold
+• Flere vintertips når det snør
+• Samme farevarsel vises én gang, også når det deles opp per døgn
+• Modulene Liten, Middels og Stor viser det som får plass, og bakgrunnen kan være Ingen
+• Rettet: temperaturen i statuslinjen følger radaren som appen

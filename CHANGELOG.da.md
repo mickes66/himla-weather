@@ -4,7 +4,7 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
-## Kommende
+## 2.0.7 (2026-12-15)
 
 - **Vejvejr i Finland, Danmark og Norge:** føret og vejens vejrstationer
   findes nu også i Finland (Fintraffic), Danmark (Vejdirektoratet) og

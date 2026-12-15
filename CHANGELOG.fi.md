@@ -6,7 +6,7 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 2.0.7 (2026-12-15)
 
 - **Tiesää Suomessa, Tanskassa ja Norjassa:** ajokeli ja tiesääasemat ovat
   nyt mukana myös Suomessa (Fintraffic), Tanskassa (Vejdirektoratet) ja

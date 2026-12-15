@@ -1,0 +1,6 @@
+• Tiesää nyt myös Suomessa, Tanskassa ja Norjassa
+• Tutkan lumi lasketaan lumeksi, ja sovellus kertoo, milloin tauon jälkeen tulee lisää
+• Lisää talvivinkkejä lumisateella
+• Sama varoitus näkyy kerran, vaikka se jaettaisiin päivittäin
+• Pieni, Keskikokoinen ja Suuri widget näyttävät sen, mikä mahtuu, ja taustaksi voi valita Ei
+• Korjattu: tilarivin lämpötila seuraa tutkaa kuten sovellus

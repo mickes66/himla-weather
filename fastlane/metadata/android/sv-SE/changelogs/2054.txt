@@ -1,0 +1,6 @@
+• Vägväder även i Finland, Danmark och Norge
+• Snö på radarn räknas som snö, och appen säger när det kommer mer efter ett uppehåll
+• Fler vintertips när det snöar
+• Samma varning visas en gång även när den delas upp per dygn
+• Widgetarna Liten, Mellan och Stor visar det som får plats, och bakgrunden kan vara Ingen
+• Rättat: temperaturen i statusfältet följer radarn som appen

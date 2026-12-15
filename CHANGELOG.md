@@ -1,6 +1,6 @@
 # Ändringar
 
-## Kommande
+## 2.0.7 (2026-12-15)
 
 - **Vägväder i Finland, Danmark och Norge:** väglaget och vägens
   väderstationer finns nu också i Finland (Fintraffic), Danmark
