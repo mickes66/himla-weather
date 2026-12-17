@@ -287,39 +287,29 @@ void _winterSun(Canvas c) {
   c.restore();
 }
 
-/// Vindens streck, från vänster till höger.
-void _gusts(Canvas c, List<Path> paths) {
-  for (final path in paths) {
-    outlinedStroke(
-      c,
-      path,
-      4.2,
-      const Rect.fromLTRB(2, 0, 98, 100),
-      const Color(0xFFE6F6FF),
-      const Color(0xFF8CCBF7),
+/// Ett vindstreck: rakt från [from] till [to] på höjden [y], och med [curl]
+/// en rund båge på slutet (uppåt om den är negativ).
+void _gust(Canvas c, double y, double from, double to, [double curl = 0]) {
+  final path = Path()
+    ..moveTo(from, y)
+    ..lineTo(to, y);
+  if (curl != 0) {
+    path.arcTo(
+      Rect.fromCircle(center: Offset(to, y + curl), radius: curl.abs()),
+      curl < 0 ? pi / 2 : -pi / 2,
+      (curl < 0 ? -1 : 1) * pi * 1.3,
+      false,
     );
   }
+  c.drawPath(path, linePaint(const Color(0xFF5FADF0), 3.6));
 }
 
 /// Mössan som blåste av: upp och ner på väg bort åt höger.
 void _flyingBeanie(Canvas c) {
-  _gusts(c, [
-    Path()
-      ..moveTo(6, 26)
-      ..lineTo(34, 26)
-      ..cubicTo(48, 26, 47, 8, 36, 9)
-      ..cubicTo(31, 9.5, 29, 13, 30, 16),
-    Path()
-      ..moveTo(6, 46)
-      ..lineTo(32, 46),
-    Path()
-      ..moveTo(6, 66)
-      ..lineTo(38, 66),
-    Path()
-      ..moveTo(18, 84)
-      ..lineTo(56, 84)
-      ..cubicTo(68, 84, 68, 97, 58, 96),
-  ]);
+  _gust(c, 25, 10, 31, -8.5);
+  _gust(c, 44, 3, 29);
+  _gust(c, 62, 10, 36);
+  _gust(c, 80, 5, 58, 7.5);
   c.save();
   c.translate(67, 47);
   c.rotate(pi - 0.5);
@@ -332,25 +322,10 @@ void _flyingBeanie(Canvas c) {
 /// Någon som lutar sig mot vinden och skrattar, med halsduken rakt ut.
 void _windWalker(Canvas c) {
   // Strecken går förbi hela vägen, bakom den som går.
-  _gusts(c, [
-    Path()
-      ..moveTo(5, 24)
-      ..lineTo(82, 24)
-      ..cubicTo(97, 24, 96, 6, 85, 7)
-      ..cubicTo(80, 7.5, 78, 11, 79, 14),
-    Path()
-      ..moveTo(5, 45)
-      ..lineTo(24, 45),
-    Path()
-      ..moveTo(5, 64)
-      ..lineTo(95, 64),
-    Path()
-      ..moveTo(12, 82)
-      ..lineTo(30, 82),
-    Path()
-      ..moveTo(80, 82)
-      ..lineTo(92, 82),
-  ]);
+  _gust(c, 25, 6, 83, -8.5);
+  _gust(c, 43, 2, 20);
+  _gust(c, 61, 6, 87, 7.5);
+  _gust(c, 79, 10, 30);
   c.save();
   c.translate(8, 8);
   c.scale(0.92);
