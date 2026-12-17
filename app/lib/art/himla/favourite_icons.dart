@@ -301,7 +301,7 @@ void _gust(Canvas c, double y, double from, double to, [double curl = 0]) {
       false,
     );
   }
-  c.drawPath(path, linePaint(const Color(0xFF5FADF0), 3.6));
+  c.drawPath(path, linePaint(const Color(0xFF5FADF0), 2.5));
 }
 
 /// Mössan som blåste av: upp och ner på väg bort åt höger.
