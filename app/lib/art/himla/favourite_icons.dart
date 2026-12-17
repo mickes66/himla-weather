@@ -31,8 +31,8 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       _teaCup(canvas);
     case FavouriteIcon.happySun:
       _happySun(canvas);
-    case FavouriteIcon.sunrise:
-      _sunrise(canvas);
+    case FavouriteIcon.beamingSun:
+      _beamingSun(canvas);
     case FavouriteIcon.swimRing:
       _swimRing(canvas);
     case FavouriteIcon.beanie:
@@ -588,28 +588,56 @@ void _happySun(Canvas c) {
   _face(c, const Offset(50, 50), 1.1, ink: const Color(0xFF8A4B12));
 }
 
-/// Solen på väg upp ur vattnet.
-void _sunrise(Canvas c) {
-  c.save();
-  c.clipRect(const Rect.fromLTRB(0, 0, 100, 74));
-  drawSun(c, const Offset(50, 60), 30);
-  c.restore();
-  final sea = Path()
-    ..moveTo(5, 68)
-    ..quadraticBezierTo(16, 61, 27.5, 68)
-    ..quadraticBezierTo(39, 75, 50, 68)
-    ..quadraticBezierTo(61, 61, 72.5, 68)
-    ..quadraticBezierTo(84, 75, 95, 68)
-    ..cubicTo(95, 84, 84, 92, 70, 92)
-    ..lineTo(30, 92)
-    ..cubicTo(16, 92, 5, 84, 5, 68)
-    ..close();
-  _shape(c, sea, const Color(0xFFA8DCFF), const Color(0xFF4F9BE8));
-  c.drawLine(
-    const Offset(38, 82),
-    const Offset(62, 82),
-    linePaint(const Color(0xFFFFE08A), 4),
+/// En sol som strålar: fristående strålar, blundande ögon och ett skratt.
+void _beamingSun(Canvas c) {
+  const at = Offset(50, 50), box = Rect.fromLTRB(4, 4, 96, 96);
+  for (var i = 0; i < 10; i++) {
+    final a = 2 * pi / 10 * i - pi / 2;
+    final dir = Offset(cos(a), sin(a));
+    // Varannan stråle kort.
+    final ray = Path()
+      ..moveTo(at.dx + dir.dx * 37, at.dy + dir.dy * 37)
+      ..lineTo(
+        at.dx + dir.dx * (i.isEven ? 45 : 41),
+        at.dy + dir.dy * (i.isEven ? 45 : 41),
+      );
+    outlinedStroke(
+      c,
+      ray,
+      6.5,
+      box,
+      const Color(0xFFFFD84F),
+      const Color(0xFFFFA62B),
+    );
+  }
+  _shape(
+    c,
+    _oval(50, 50, 29),
+    const Color(0xFFFFE87A),
+    const Color(0xFFFFB52E),
   );
+  glossArc(c, at, 22);
+  const ink = Color(0xFF8A4B12);
+  for (final x in [-1.0, 1.0]) {
+    c.drawPath(
+      Path()
+        ..moveTo(50 + x * 11 - 5, 48)
+        ..quadraticBezierTo(50 + x * 11, 40.5, 50 + x * 11 + 5, 48),
+      linePaint(ink, 3.4),
+    );
+    c.drawCircle(
+      Offset(50 + x * 18.5, 55),
+      4,
+      Paint()..color = const Color(0xFFFF8A80).withValues(alpha: 0.75),
+    );
+  }
+  final mouth = Path()
+    ..moveTo(40, 55)
+    ..lineTo(60, 55)
+    ..cubicTo(60, 71, 40, 71, 40, 55)
+    ..close();
+  c.drawPath(mouth, Paint()..color = const Color(0xFFD9534A));
+  c.drawPath(mouth, linePaint(ink, 3));
 }
 
 void _swimRing(Canvas c) {

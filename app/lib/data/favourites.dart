@@ -23,7 +23,7 @@ enum FavouriteIcon {
   bolts,
   teaCup,
   happySun,
-  sunrise,
+  beamingSun,
   swimRing,
   beanie,
   mittens,
@@ -254,9 +254,9 @@ List<FavouriteMatch> favouriteMatches(
     add(FavouriteKind.sun, [
       if (top >= 19.5 && now.hour < 17)
         FavouriteLine(1, tr.favSun1, FavouriteIcon.coolSun),
-      if (long) FavouriteLine(2, tr.favSun2, FavouriteIcon.sunrise),
+      if (long) FavouriteLine(2, tr.favSun2, FavouriteIcon.beamingSun),
       FavouriteLine(3, tr.favSun3, FavouriteIcon.happySun),
-      if (!long) FavouriteLine(4, tr.favSun4, FavouriteIcon.sunrise),
+      if (!long) FavouriteLine(4, tr.favSun4, FavouriteIcon.beamingSun),
     ]);
   }
   return matches;
@@ -267,9 +267,9 @@ List<FavouriteMatch> favouriteMatches(
 List<FavouriteLine> favouriteExamples(Favourite f) => switch (f) {
   Favourite.sun => [
     FavouriteLine(1, tr.favSun1, FavouriteIcon.coolSun),
-    FavouriteLine(2, tr.favSun2, FavouriteIcon.sunrise),
+    FavouriteLine(2, tr.favSun2, FavouriteIcon.beamingSun),
     FavouriteLine(3, tr.favSun3, FavouriteIcon.happySun),
-    FavouriteLine(4, tr.favSun4, FavouriteIcon.sunrise),
+    FavouriteLine(4, tr.favSun4, FavouriteIcon.beamingSun),
   ],
   Favourite.warmth => [
     FavouriteLine(2, tr.favWarmth2, FavouriteIcon.iceCream),
