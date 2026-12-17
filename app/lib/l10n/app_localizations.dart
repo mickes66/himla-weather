@@ -4053,6 +4053,240 @@ abstract class AppLocalizations {
   /// In sv, this message translates to:
   /// **'Vintersolstånd'**
   String get sunCalWinterSolstice;
+
+  /// Inställningar: rubriken och sidan där man väljer favoritväder.
+  ///
+  /// In sv, this message translates to:
+  /// **'Favoritväder'**
+  String get favTitle;
+
+  /// Inställningar: raden som öppnar sidan Favoritväder.
+  ///
+  /// In sv, this message translates to:
+  /// **'Väder du tycker om'**
+  String get favRow;
+
+  /// Under raden när inget är valt.
+  ///
+  /// In sv, this message translates to:
+  /// **'Välj ett eller flera för en egen rad ibland på startsidan'**
+  String get favRowNone;
+
+  /// Överst på sidan Favoritväder.
+  ///
+  /// In sv, this message translates to:
+  /// **'Tryck på hjärtat för väder du tycker om, ett eller flera. När det verkligen blir sådant väder får du ibland en egen rad på startsidan.'**
+  String get favIntro;
+
+  /// Rubrik över ett exempel på raden.
+  ///
+  /// In sv, this message translates to:
+  /// **'Så kan det se ut'**
+  String get favExample;
+
+  /// Under exemplet.
+  ///
+  /// In sv, this message translates to:
+  /// **'Dina val stannar i telefonen och skickas aldrig någonstans.'**
+  String get favPrivacy;
+
+  /// Vädren på sidan Favoritväder.
+  ///
+  /// In sv, this message translates to:
+  /// **'{weather, select, sun{Sol} warmth{Värme} cold{Kyla} snow{Snöfall} rain{Regn} wind{Blåst} other{Åska}}'**
+  String favNames(String weather);
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol, minst 20 grader.
+  ///
+  /// In sv, this message translates to:
+  /// **'Ditt favvoväder idag, ut och sola!'**
+  String get favSun1;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol en lång dag.
+  ///
+  /// In sv, this message translates to:
+  /// **'Din sorts dag: solen skiner från morgon till kväll.'**
+  String get favSun2;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol hela dagen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Idag får du precis det du gillar, sol hela dagen!'**
+  String get favSun3;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol en kort dag (höst och vinter).
+  ///
+  /// In sv, this message translates to:
+  /// **'Solen skiner hela dagen idag, ta vara på ljuset!'**
+  String get favSun4;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme, {degrees} = dagens högsta.
+  ///
+  /// In sv, this message translates to:
+  /// **'Härlig värme idag, upp mot {degrees}°!'**
+  String favWarmth1(int degrees);
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme.
+  ///
+  /// In sv, this message translates to:
+  /// **'Riktig sommarvärme idag. En glass i skuggan, kanske?'**
+  String get favWarmth2;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme.
+  ///
+  /// In sv, this message translates to:
+  /// **'Varmt och skönt hela dagen, perfekt för ett dopp!'**
+  String get favWarmth3;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Kyla, minst 10 minus.
+  ///
+  /// In sv, this message translates to:
+  /// **'Frisk luft och riktig kyla idag, precis som du gillar det!'**
+  String get favCold1;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Kyla, {degrees} = minusgrader utan minustecken (11).
+  ///
+  /// In sv, this message translates to:
+  /// **'Krispigt kallt idag, ner mot {degrees} minus. Ut och njut av den friska luften!'**
+  String favCold2(int degrees);
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Kyla.
+  ///
+  /// In sv, this message translates to:
+  /// **'Äntligen kallt på riktigt! Fram med mössan och ta en promenad.'**
+  String get favCold3;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Kyla.
+  ///
+  /// In sv, this message translates to:
+  /// **'Riktig vinterkyla idag. Efteråt smakar en kopp te extra gott!'**
+  String get favCold4;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och kyla, när man valt båda.
+  ///
+  /// In sv, this message translates to:
+  /// **'Kallt och soligt idag, en härlig vinterdag!'**
+  String get favSunCold1;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och kyla, när man valt båda.
+  ///
+  /// In sv, this message translates to:
+  /// **'Sol och frisk kyla hela dagen, två favoriter på en gång!'**
+  String get favSunCold2;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och kyla, när man valt båda. {degrees} = minusgrader utan minustecken (12).
+  ///
+  /// In sv, this message translates to:
+  /// **'Solen skiner och det är ner mot {degrees} minus. Klä dig varmt och njut!'**
+  String favSunCold3(int degrees);
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och värme, när man valt båda.
+  ///
+  /// In sv, this message translates to:
+  /// **'Underbart, sol och värme hela dagen idag!'**
+  String get favSunWarmth1;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och värme, när man valt båda.
+  ///
+  /// In sv, this message translates to:
+  /// **'Varmt och soligt idag, en härlig sommardag!'**
+  String get favSunWarmth2;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och värme, när man valt båda. {degrees} = dagens högsta.
+  ///
+  /// In sv, this message translates to:
+  /// **'Sol från morgon till kväll och upp mot {degrees}°, två favoriter på en gång!'**
+  String favSunWarmth3(int degrees);
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Snöfall.
+  ///
+  /// In sv, this message translates to:
+  /// **'Äntligen massa snö, perfekt för snöänglar och pulka!'**
+  String get favSnow1;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Snö till imorgon. {when} = evening, night, both (kvällen och natten) eller said (första meningen har redan sagt när snön kommer).
+  ///
+  /// In sv, this message translates to:
+  /// **'{when, select, evening{Ikväll snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!} night{Inatt snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!} both{Ikväll och inatt snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!} other{Imorgon vaknar du upp till ett härligt vinterparadis!}}'**
+  String favSnow2(String when);
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Snöfall.
+  ///
+  /// In sv, this message translates to:
+  /// **'Vantarna på, idag blir det riktigt med snö.'**
+  String get favSnow3;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Regn hela dagen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Ditt favoritväder idag, regn hela dagen!'**
+  String get favRain1;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Mycket regn.
+  ///
+  /// In sv, this message translates to:
+  /// **'Härligt, ett riktigt regn idag!'**
+  String get favRain2;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Regn hela dagen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Regn mot rutan hela dagen, precis som du vill ha det.'**
+  String get favRain3;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Mycket regn.
+  ///
+  /// In sv, this message translates to:
+  /// **'Fram med stövlarna, idag blir det härliga pölar att hoppa i!'**
+  String get favRain4;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Blåst.
+  ///
+  /// In sv, this message translates to:
+  /// **'Äntligen blåser det för fullt idag!'**
+  String get favWind1;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Det börjar blåsa inom några timmar.
+  ///
+  /// In sv, this message translates to:
+  /// **'Nu blåser det upp ordentligt, precis som du vill ha det!'**
+  String get favWind2;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Blåst.
+  ///
+  /// In sv, this message translates to:
+  /// **'Håll i mössan, idag viner det äntligen runt knutarna!'**
+  String get favWind3;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Blåst.
+  ///
+  /// In sv, this message translates to:
+  /// **'Vilken blåst idag! Skönast är den inifrån.'**
+  String get favWind4;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Åska. {when} = evening eller today.
+  ///
+  /// In sv, this message translates to:
+  /// **'Muller och blixtar, ett underbart skådespel {when, select, evening{ikväll} other{idag}}!'**
+  String favThunder1(String when);
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Åska på kvällen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Åska ikväll! Sätt dig vid fönstret och njut av ljusshowen.'**
+  String get favThunder2;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Åska om några timmar.
+  ///
+  /// In sv, this message translates to:
+  /// **'Det drar ihop sig till åska, precis som du gillar det.'**
+  String get favThunder3;
+
+  /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Åska på dagen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Blixt och dunder idag. Bästa platsen är inne vid fönstret.'**
+  String get favThunder4;
 }
 
 class _AppLocalizationsDelegate

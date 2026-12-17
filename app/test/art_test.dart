@@ -6,6 +6,7 @@ import 'package:vader/art/art.dart' as art;
 import 'package:vader/art/base.dart';
 import 'package:vader/art/free/free.dart' as free;
 import 'package:vader/data/calendar.dart';
+import 'package:vader/data/favourites.dart';
 import 'package:vader/data/moon.dart';
 import 'package:vader/ui/look.dart';
 
@@ -32,6 +33,7 @@ void draw(void Function(Canvas) paint) {
 typedef Art = ({
   void Function(Canvas, Size, Look) weather,
   void Function(Canvas, Size, DayIcon) day,
+  void Function(Canvas, Size, FavouriteIcon) favourite,
   void Function(Canvas, Path, Offset, double) moon,
   void Function(Canvas, Offset, double, {double turn}) sun,
   CustomPainter Function({
@@ -60,6 +62,7 @@ void main() {
   const Art used = (
     weather: art.paintWeatherIcon,
     day: art.paintDayIcon,
+    favourite: art.paintFavouriteIcon,
     moon: art.paintMoonSurface,
     sun: art.drawSun,
     appIcon: art.appIconPainter,
@@ -68,6 +71,7 @@ void main() {
   const Art replacement = (
     weather: free.paintWeatherIcon,
     day: free.paintDayIcon,
+    favourite: free.paintFavouriteIcon,
     moon: free.paintMoonSurface,
     sun: free.drawSun,
     appIcon: free.appIconPainter,
@@ -81,6 +85,9 @@ void main() {
       }
       for (final icon in DayIcon.values) {
         draw((c) => a.day(c, size, icon));
+      }
+      for (final icon in FavouriteIcon.values) {
+        draw((c) => a.favourite(c, size, icon));
       }
       draw((c) => a.sun(c, const Offset(50, 50), 20, turn: 1));
       for (final f in [0.0, 0.25, 0.5, 0.75]) {

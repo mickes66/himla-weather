@@ -14,11 +14,15 @@ import 'look.dart';
 /// Med [radar] bestämmer regnradarn så långt den ser (ungefär två timmar,
 /// den är säkrare än modellerna så nära), modellerna därefter; så motsäger
 /// meningen aldrig regnradarns ruta.
+///
+/// [personal]: favoritvädrets rad (favourites.dart), som går före tipset.
+/// Den får första meningen och svarar med raden, eller null.
 String summary(
   List<Hour> hours,
   DateTime now, {
   Nowcast? radar,
   bool Function(DateTime)? isNight,
+  String? Function(String first)? personal,
 }) {
   final night = isNight ?? (t) => t.hour >= 18 || t.hour < 5;
   final start = DateTime(now.year, now.month, now.day, now.hour);
@@ -69,6 +73,9 @@ String summary(
       first = _dry(next, now, night);
     }
   }
+
+  final own = personal?.call(first);
+  if (own != null) return '$first $own';
 
   // Tipset räknar med samma timmar som timraden: radarns (utanför Norden
   // kvartsprognosens) regn där den når, modellernas efter. Annars kunde det

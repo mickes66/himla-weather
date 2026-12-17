@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'country.dart';
+import 'favourites.dart';
 import 'home_tiles.dart';
 import 'language.dart';
 import 'notify_settings.dart';
@@ -32,6 +33,7 @@ class AppSettings {
     this.themeDays = true,
     this.tiles = HomeTile.values,
     this.hiddenTiles = const {},
+    this.favourites = const {},
   });
 
   /// Himlen rör sig (moln, regn, stjärnor …); annars står den still.
@@ -69,6 +71,9 @@ class AppSettings {
   final List<HomeTile> tiles;
   final Set<HomeTile> hiddenTiles;
 
+  /// Favoritväder (Inställningar → Favoritväder); tomt = inga egna rader.
+  final Set<Favourite> favourites;
+
   /// Rutorna som visas, i vald ordning.
   List<HomeTile> get shownTiles => [
     for (final t in tiles)
@@ -98,6 +103,7 @@ class AppSettings {
     bool? themeDays,
     List<HomeTile>? tiles,
     Set<HomeTile>? hiddenTiles,
+    Set<Favourite>? favourites,
   }) => AppSettings(
     motion: motion ?? this.motion,
     figures: figures ?? this.figures,
@@ -112,6 +118,7 @@ class AppSettings {
     themeDays: themeDays ?? this.themeDays,
     tiles: tiles ?? this.tiles,
     hiddenTiles: hiddenTiles ?? this.hiddenTiles,
+    favourites: favourites ?? this.favourites,
   );
 
   static Future<void> load() async {
@@ -147,6 +154,10 @@ class AppSettings {
         hiddenTiles: {
           for (final n in prefs.getStringList('set.rutorDolda') ?? const [])
             ?HomeTile.values.asNameMap()[n],
+        },
+        favourites: {
+          for (final n in prefs.getStringList('set.favoriter') ?? const [])
+            ?Favourite.values.asNameMap()[n],
         },
       );
     } catch (_) {
@@ -189,6 +200,10 @@ class AppSettings {
     await prefs.setStringList('set.rutorDolda', [
       for (final t in tiles)
         if (hiddenTiles.contains(t)) t.name,
+    ]);
+    await prefs.setStringList('set.favoriter', [
+      for (final f in Favourite.values)
+        if (favourites.contains(f)) f.name,
     ]);
     if (language == null) {
       await prefs.remove('set.language');

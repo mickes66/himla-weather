@@ -41,6 +41,8 @@ import 'package:vader/ui/places_page.dart';
 import 'package:vader/ui/notifications_page.dart';
 import 'package:vader/ui/settings_page.dart';
 import 'package:vader/ui/home_tiles_page.dart';
+import 'package:vader/data/favourites.dart';
+import 'package:vader/ui/favourites_page.dart';
 import 'package:vader/data/home_tiles.dart';
 
 import 'package:vader/ui/sky_scene.dart';
@@ -1199,7 +1201,7 @@ void main() {
   // Android. Skalas till varje täthet med magick efteråt.
   // Inställningarna med låtsade värden från Android-sidan.
   for (final (page, name, dark) in [
-    for (final page in ['installningar', 'notiser', 'startsidan'])
+    for (final page in ['installningar', 'notiser', 'startsidan', 'favoriter'])
       for (final (name, dark) in [('ljus', false), ('mork', true)])
         (page, name, dark),
   ]) {
@@ -1237,6 +1239,13 @@ void main() {
         );
         addTearDown(() => AppSettings.notifier.value = before);
       }
+      if (page == 'favoriter') {
+        final before = AppSettings.current;
+        AppSettings.notifier.value = before.copyWith(
+          favourites: {Favourite.sun, Favourite.cold, Favourite.snow},
+        );
+        addTearDown(() => AppSettings.notifier.value = before);
+      }
       final key = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(
@@ -1246,6 +1255,13 @@ void main() {
             theme: ThemeData(fontFamily: 'Nunito'),
             home: switch (page) {
               'notiser' => NotificationsPage(
+                sky: Palette(
+                  skyTop: Colors.black,
+                  skyBottom: Colors.black,
+                  dark: dark,
+                ),
+              ),
+              'favoriter' => FavouritesPage(
                 sky: Palette(
                   skyTop: Colors.black,
                   skyBottom: Colors.black,

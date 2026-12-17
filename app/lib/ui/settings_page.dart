@@ -5,13 +5,15 @@ import '../data/app_settings.dart';
 import '../data/country.dart';
 import '../data/follow.dart';
 import '../data/tips.dart';
+import 'favourites_page.dart';
 import 'home_tiles_page.dart';
 import 'look.dart';
 import 'settings_kit.dart';
 import '../data/language.dart';
 import '../data/links.dart';
 
-/// Inställningarna: platsen (Följ med i bakgrunden), vägarna, tipsen,
+/// Inställningarna: platsen (Följ med i bakgrunden), vägarna,
+/// favoritvädret (egen sida, favourites_page.dart), tipsen,
 /// helgdagarna, utseendet (ljust/mörkt, rörlig himmel, årstidsfigurer,
 /// appikon), språket och enheterna. Notiserna har en egen sida
 /// (notifications_page.dart).
@@ -221,6 +223,22 @@ class _SettingsPageState extends State<SettingsPage>
             tr.setRoadsHint,
             app.roads,
             (v) => app.copyWith(roads: v).save(),
+          ),
+          heading(tr.favTitle),
+          ListTile(
+            contentPadding: const EdgeInsets.only(left: 16, right: 24),
+            title: Text(tr.favRow, style: style(17, FontWeight.w800)),
+            subtitle: Text(
+              favouriteNames(app.favourites) ?? tr.favRowNone,
+              style: style(14, FontWeight.w600, soft: true),
+            ),
+            trailing: Icon(Icons.chevron_right_rounded, color: p.inkSoft),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => FavouritesPage(sky: widget.sky),
+              ),
+            ),
           ),
           heading(tr.setTipsHeading),
           for (final (kind, title, text) in [

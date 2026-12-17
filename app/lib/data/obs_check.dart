@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import 'app_info.dart';
+import 'favourites.dart';
 
 /// Väderkontrollen: bara i bygget för utvecklarens egen telefon
 /// (`OBS_CHECK=1 scripts/bygg-offentlig.sh`). En notis kl 10 varje dag
@@ -12,6 +13,10 @@ import 'app_info.dart';
 const obsCheck = bool.fromEnvironment('OBS_CHECK');
 
 const _channel = MethodChannel('vader/app');
+
+/// Favoritvädrets rad på prov på startsidan (FavouriteDemo i obs_sheet.dart),
+/// tills appen startas om; null: raden efter det riktiga vädret.
+FavouriteLine? favouriteDemo;
 
 /// Det appen visade senast för platsen just nu (hemskärmen sätter det).
 Map<String, Object?>? obsShown;

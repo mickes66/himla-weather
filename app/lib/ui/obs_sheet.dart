@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../data/app_settings.dart';
+import '../data/favourites.dart';
 import '../data/obs_check.dart';
 import 'look.dart';
+import 'settings_kit.dart';
 
 /// Väderkontrollens fråga (obs_check.dart): vad appen säger nu, stämmer det?
 /// Svarar man nej väljs himlen, nederbörden och solen där man är. Bara på
@@ -160,6 +163,71 @@ class _ObsFormState extends State<_ObsForm> {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Längst ner på sidan Favoritväder i utvecklarens bygge: lägger raderna på
+/// startsidan en i taget utan att vänta på vädret. Bara de valda vädren, eller
+/// alla när inget är valt. Påverkar inte minnet av visade rader.
+class FavouriteDemo extends StatefulWidget {
+  const FavouriteDemo(this.k, {super.key});
+
+  final SettingsKit k;
+
+  @override
+  State<FavouriteDemo> createState() => _FavouriteDemoState();
+}
+
+class _FavouriteDemoState extends State<FavouriteDemo> {
+  static int _next = 0;
+
+  void _show(FavouriteLine? line) {
+    favouriteDemo = line;
+    // Ny instans: startsidan ritas om.
+    AppSettings.current.copyWith().save();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final k = widget.k;
+    final chosen = AppSettings.current.favourites;
+    final lines = [
+      for (final f in Favourite.values)
+        if (chosen.isEmpty || chosen.contains(f)) ...favouriteExamples(f),
+      ...favouritePairExamples(
+        chosen.isEmpty ? Favourite.values.toSet() : chosen,
+      ),
+    ];
+    final demo = favouriteDemo;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        k.heading('Prova (bara ditt bygge)'),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(
+            demo == null
+                ? 'Visa raderna på startsidan en i taget, utan att vänta på vädret.'
+                : 'På startsidan nu: ${demo.text}',
+            style: k.style(14, FontWeight.w600, soft: true),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+          child: Wrap(
+            spacing: 8,
+            children: [
+              k.chip(
+                'Nästa rad (${_next % lines.length + 1} av ${lines.length})',
+                true,
+                () => _show(lines[_next++ % lines.length]),
+              ),
+              if (demo != null) k.chip('Sluta prova', false, () => _show(null)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

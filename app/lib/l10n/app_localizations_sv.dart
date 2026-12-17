@@ -2757,4 +2757,169 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sunCalWinterSolstice => 'Vintersolstånd';
+
+  @override
+  String get favTitle => 'Favoritväder';
+
+  @override
+  String get favRow => 'Väder du tycker om';
+
+  @override
+  String get favRowNone =>
+      'Välj ett eller flera för en egen rad ibland på startsidan';
+
+  @override
+  String get favIntro =>
+      'Tryck på hjärtat för väder du tycker om, ett eller flera. När det verkligen blir sådant väder får du ibland en egen rad på startsidan.';
+
+  @override
+  String get favExample => 'Så kan det se ut';
+
+  @override
+  String get favPrivacy =>
+      'Dina val stannar i telefonen och skickas aldrig någonstans.';
+
+  @override
+  String favNames(String weather) {
+    String _temp0 = intl.Intl.selectLogic(weather, {
+      'sun': 'Sol',
+      'warmth': 'Värme',
+      'cold': 'Kyla',
+      'snow': 'Snöfall',
+      'rain': 'Regn',
+      'wind': 'Blåst',
+      'other': 'Åska',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get favSun1 => 'Ditt favvoväder idag, ut och sola!';
+
+  @override
+  String get favSun2 => 'Din sorts dag: solen skiner från morgon till kväll.';
+
+  @override
+  String get favSun3 => 'Idag får du precis det du gillar, sol hela dagen!';
+
+  @override
+  String get favSun4 => 'Solen skiner hela dagen idag, ta vara på ljuset!';
+
+  @override
+  String favWarmth1(int degrees) {
+    return 'Härlig värme idag, upp mot $degrees°!';
+  }
+
+  @override
+  String get favWarmth2 =>
+      'Riktig sommarvärme idag. En glass i skuggan, kanske?';
+
+  @override
+  String get favWarmth3 => 'Varmt och skönt hela dagen, perfekt för ett dopp!';
+
+  @override
+  String get favCold1 =>
+      'Frisk luft och riktig kyla idag, precis som du gillar det!';
+
+  @override
+  String favCold2(int degrees) {
+    return 'Krispigt kallt idag, ner mot $degrees minus. Ut och njut av den friska luften!';
+  }
+
+  @override
+  String get favCold3 =>
+      'Äntligen kallt på riktigt! Fram med mössan och ta en promenad.';
+
+  @override
+  String get favCold4 =>
+      'Riktig vinterkyla idag. Efteråt smakar en kopp te extra gott!';
+
+  @override
+  String get favSunCold1 => 'Kallt och soligt idag, en härlig vinterdag!';
+
+  @override
+  String get favSunCold2 =>
+      'Sol och frisk kyla hela dagen, två favoriter på en gång!';
+
+  @override
+  String favSunCold3(int degrees) {
+    return 'Solen skiner och det är ner mot $degrees minus. Klä dig varmt och njut!';
+  }
+
+  @override
+  String get favSunWarmth1 => 'Underbart, sol och värme hela dagen idag!';
+
+  @override
+  String get favSunWarmth2 => 'Varmt och soligt idag, en härlig sommardag!';
+
+  @override
+  String favSunWarmth3(int degrees) {
+    return 'Sol från morgon till kväll och upp mot $degrees°, två favoriter på en gång!';
+  }
+
+  @override
+  String get favSnow1 => 'Äntligen massa snö, perfekt för snöänglar och pulka!';
+
+  @override
+  String favSnow2(String when) {
+    String _temp0 = intl.Intl.selectLogic(when, {
+      'evening': 'Ikväll snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!',
+      'night': 'Inatt snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!',
+      'both': 'Ikväll och inatt snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!',
+      'other': 'Imorgon vaknar du upp till ett härligt vinterparadis!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get favSnow3 => 'Vantarna på, idag blir det riktigt med snö.';
+
+  @override
+  String get favRain1 => 'Ditt favoritväder idag, regn hela dagen!';
+
+  @override
+  String get favRain2 => 'Härligt, ett riktigt regn idag!';
+
+  @override
+  String get favRain3 =>
+      'Regn mot rutan hela dagen, precis som du vill ha det.';
+
+  @override
+  String get favRain4 =>
+      'Fram med stövlarna, idag blir det härliga pölar att hoppa i!';
+
+  @override
+  String get favWind1 => 'Äntligen blåser det för fullt idag!';
+
+  @override
+  String get favWind2 =>
+      'Nu blåser det upp ordentligt, precis som du vill ha det!';
+
+  @override
+  String get favWind3 =>
+      'Håll i mössan, idag viner det äntligen runt knutarna!';
+
+  @override
+  String get favWind4 => 'Vilken blåst idag! Skönast är den inifrån.';
+
+  @override
+  String favThunder1(String when) {
+    String _temp0 = intl.Intl.selectLogic(when, {
+      'evening': 'ikväll',
+      'other': 'idag',
+    });
+    return 'Muller och blixtar, ett underbart skådespel $_temp0!';
+  }
+
+  @override
+  String get favThunder2 =>
+      'Åska ikväll! Sätt dig vid fönstret och njut av ljusshowen.';
+
+  @override
+  String get favThunder3 =>
+      'Det drar ihop sig till åska, precis som du gillar det.';
+
+  @override
+  String get favThunder4 =>
+      'Blixt och dunder idag. Bästa platsen är inne vid fönstret.';
 }

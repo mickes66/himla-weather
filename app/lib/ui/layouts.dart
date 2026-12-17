@@ -9,6 +9,9 @@ import 'package:flutter/services.dart'
 import '../data/blend.dart';
 import '../app_name.dart';
 import '../data/app_settings.dart';
+import '../data/favourites.dart';
+import '../data/obs_check.dart';
+import '../data/place_time.dart';
 import '../data/highlights.dart';
 import '../data/home_tiles.dart';
 import '../data/moon.dart';
@@ -40,6 +43,7 @@ import 'notifications_page.dart';
 import 'settings_page.dart';
 import 'sky_scene.dart';
 import 'summary.dart';
+import 'summary_text.dart';
 import '../data/app_info.dart';
 import '../data/language.dart';
 import '../data/links.dart';
@@ -166,20 +170,65 @@ class ScreenData {
 
   /// Meningen räknar med samma moln just nu som rutan (stationens mätning
   /// vägd in, se cloudNow), annars kunde det stå "Stjärnklart" ovanför
-  /// "Grått men torrt." (2026-11-14).
-  String get summaryText {
+  /// "Grått men torrt." (2026-11-14). Bilden hör till favoritvädrets rad.
+  late final ({String text, FavouriteIcon? icon}) summaryLine = () {
     final u0 = upcoming.isEmpty ? null : upcoming.first;
-    return summary(
-      [
-        for (final h in forecast.hours)
-          u0 != null && h.time == u0.time ? h.withCloud(u0.cloud) : h,
-      ],
+    final hours = [
+      for (final h in forecast.hours)
+        u0 != null && h.time == u0.time ? h.withCloud(u0.cloud) : h,
+    ];
+    final line = _favouriteLine(hours);
+    final text = summary(
+      hours,
       now,
       radar: nowcast,
       isNight: (t) => sunFor(t).isNight(t),
+      personal: line == null
+          ? null
+          : (first) => line.short != null && saysAgain(first, line.text)
+                ? line.short
+                : line.text,
+    );
+    return (text: text, icon: line?.icon);
+  }();
+
+  /// Favoritvädrets rad idag, eller null. Aldrig när vädret är allvar:
+  /// orange eller röd varning idag, eller mycket besvärligt väglag.
+  FavouriteLine? _favouriteLine(List<Hour> hours) {
+    if (favouriteDemo case final demo? when obsCheck) return demo;
+    final chosen = AppSettings.current.favourites;
+    if (chosen.isEmpty) return null;
+    final tomorrow = DateTime(now.year, now.month, now.day + 1, 6);
+    if (warnings.any(
+          (w) =>
+              w.level != WarningLevel.yellow &&
+              PlaceTime.of(w.start).isBefore(tomorrow),
+        ) ||
+        (roads?.stretches.any((s) => s.code == 3) ?? false)) {
+      return null;
+    }
+    return FavouriteLog.pick(
+      favouriteMatches(
+        // Radarns regn där den når, som timraden och tipsen.
+        nowcast?.over(hours, now) ?? hours,
+        now,
+        isNight: (t) => sunFor(t).isNight(t),
+        high: today?.high,
+      ),
+      chosen,
+      now,
     );
   }
 }
+
+/// Sammanfattningen, med favoritvädrets bild efter sista ordet.
+Widget _summary(ScreenData v, TextStyle style, {TextAlign? align}) =>
+    SummaryText(
+      v.summaryLine.text,
+      icon: v.summaryLine.icon,
+      style: style,
+      align: align,
+    );
 
 TextStyle textStyle(
   Palette p,
@@ -673,7 +722,7 @@ Widget _openSky(ScreenData v, Palette p) => Builder(
                 style: on(textStyle(p, 16, FontWeight.w600)),
               ),
             const SizedBox(height: 8),
-            Text(v.summaryText, style: on(textStyle(p, 16, FontWeight.w600))),
+            _summary(v, on(textStyle(p, 16, FontWeight.w600))),
           ],
         ),
       ),
@@ -748,7 +797,7 @@ Widget _skyLayout(ScreenData v) {
             const SizedBox(height: 16),
             _heroRow(v, p),
             const SizedBox(height: 16),
-            Text(v.summaryText, style: textStyle(p, 16, FontWeight.w600)),
+            _summary(v, textStyle(p, 16, FontWeight.w600)),
           ],
         ),
       ),
@@ -822,7 +871,7 @@ Widget _cardsLayout(ScreenData v) {
         p,
         title: tr.homeSummary,
         icon: _symbol(Icons.chat_bubble_outline_rounded, p),
-        child: Text(v.summaryText, style: textStyle(p, 16, FontWeight.w600)),
+        child: _summary(v, textStyle(p, 16, FontWeight.w600)),
       ),
       _card(
         p,
@@ -1020,10 +1069,7 @@ Widget _bentoLayout(
                 children: [
                   _heroRow(v, hero, icon: !(glass && skyHasBody(v.look))),
                   const SizedBox(height: 12),
-                  Text(
-                    v.summaryText,
-                    style: textStyle(hero, 16, FontWeight.w600),
-                  ),
+                  _summary(v, textStyle(hero, 16, FontWeight.w600)),
                   // Dagens extra: bara när något händer (högtid, fullmåne …).
                   for (final h in v.highlights.take(2)) ...[
                     const SizedBox(height: 10),
@@ -1268,10 +1314,10 @@ Widget _pastelLayout(ScreenData v) {
         ),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
-        child: Text(
-          v.summaryText,
-          textAlign: TextAlign.center,
-          style: textStyle(p, 16, FontWeight.w600),
+        child: _summary(
+          v,
+          textStyle(p, 16, FontWeight.w600),
+          align: TextAlign.center,
         ),
       ),
       _card(

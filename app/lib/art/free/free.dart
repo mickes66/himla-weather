@@ -4,6 +4,7 @@
 // som bara får innehålla fri grafik (scripts/free-art.sh).
 export 'app_icon.dart' show appIconPainter;
 export 'day_icons.dart' show paintDayIcon;
+export 'favourite_icons.dart' show paintFavouriteIcon;
 export 'shapes.dart' show drawSun;
 export 'sky.dart' show skyPainter;
 export 'weather_icons.dart' show paintWeatherIcon, paintMoonSurface;

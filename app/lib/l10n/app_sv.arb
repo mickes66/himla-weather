@@ -3689,5 +3689,196 @@
   "sunCalWinterSolstice": "Vintersolstånd",
   "@sunCalWinterSolstice": {
     "description": "Kort namn i kalenderbladet för solen, med klockslaget efter (sunCalEvent). Södra halvklotet får det namn som gäller där."
+  },
+  "favTitle": "Favoritväder",
+  "@favTitle": {
+    "description": "Inställningar: rubriken och sidan där man väljer favoritväder."
+  },
+  "favRow": "Väder du tycker om",
+  "@favRow": {
+    "description": "Inställningar: raden som öppnar sidan Favoritväder."
+  },
+  "favRowNone": "Välj ett eller flera för en egen rad ibland på startsidan",
+  "@favRowNone": {
+    "description": "Under raden när inget är valt."
+  },
+  "favIntro": "Tryck på hjärtat för väder du tycker om, ett eller flera. När det verkligen blir sådant väder får du ibland en egen rad på startsidan.",
+  "@favIntro": {
+    "description": "Överst på sidan Favoritväder."
+  },
+  "favExample": "Så kan det se ut",
+  "@favExample": {
+    "description": "Rubrik över ett exempel på raden."
+  },
+  "favPrivacy": "Dina val stannar i telefonen och skickas aldrig någonstans.",
+  "@favPrivacy": {
+    "description": "Under exemplet."
+  },
+  "favNames": "{weather, select, sun{Sol} warmth{Värme} cold{Kyla} snow{Snöfall} rain{Regn} wind{Blåst} other{Åska}}",
+  "@favNames": {
+    "description": "Vädren på sidan Favoritväder.",
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
+  "favSun1": "Ditt favvoväder idag, ut och sola!",
+  "@favSun1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol, minst 20 grader."
+  },
+  "favSun2": "Din sorts dag: solen skiner från morgon till kväll.",
+  "@favSun2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol en lång dag."
+  },
+  "favSun3": "Idag får du precis det du gillar, sol hela dagen!",
+  "@favSun3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol hela dagen."
+  },
+  "favSun4": "Solen skiner hela dagen idag, ta vara på ljuset!",
+  "@favSun4": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol en kort dag (höst och vinter)."
+  },
+  "favWarmth1": "Härlig värme idag, upp mot {degrees}°!",
+  "@favWarmth1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme, {degrees} = dagens högsta.",
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "favWarmth2": "Riktig sommarvärme idag. En glass i skuggan, kanske?",
+  "@favWarmth2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme."
+  },
+  "favWarmth3": "Varmt och skönt hela dagen, perfekt för ett dopp!",
+  "@favWarmth3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme."
+  },
+  "favCold1": "Frisk luft och riktig kyla idag, precis som du gillar det!",
+  "@favCold1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Kyla, minst 10 minus."
+  },
+  "favCold2": "Krispigt kallt idag, ner mot {degrees} minus. Ut och njut av den friska luften!",
+  "@favCold2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Kyla, {degrees} = minusgrader utan minustecken (11).",
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "favCold3": "Äntligen kallt på riktigt! Fram med mössan och ta en promenad.",
+  "@favCold3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Kyla."
+  },
+  "favCold4": "Riktig vinterkyla idag. Efteråt smakar en kopp te extra gott!",
+  "@favCold4": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Kyla."
+  },
+  "favSunCold1": "Kallt och soligt idag, en härlig vinterdag!",
+  "@favSunCold1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och kyla, när man valt båda."
+  },
+  "favSunCold2": "Sol och frisk kyla hela dagen, två favoriter på en gång!",
+  "@favSunCold2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och kyla, när man valt båda."
+  },
+  "favSunCold3": "Solen skiner och det är ner mot {degrees} minus. Klä dig varmt och njut!",
+  "@favSunCold3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och kyla, när man valt båda. {degrees} = minusgrader utan minustecken (12).",
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "favSunWarmth1": "Underbart, sol och värme hela dagen idag!",
+  "@favSunWarmth1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och värme, när man valt båda."
+  },
+  "favSunWarmth2": "Varmt och soligt idag, en härlig sommardag!",
+  "@favSunWarmth2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och värme, när man valt båda."
+  },
+  "favSunWarmth3": "Sol från morgon till kväll och upp mot {degrees}°, två favoriter på en gång!",
+  "@favSunWarmth3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Sol och värme, när man valt båda. {degrees} = dagens högsta.",
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "favSnow1": "Äntligen massa snö, perfekt för snöänglar och pulka!",
+  "@favSnow1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Snöfall."
+  },
+  "favSnow2": "{when, select, evening{Ikväll snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!} night{Inatt snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!} both{Ikväll och inatt snöar det, så imorgon vaknar du upp till ett härligt vinterparadis!} other{Imorgon vaknar du upp till ett härligt vinterparadis!}}",
+  "@favSnow2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Snö till imorgon. {when} = evening, night, both (kvällen och natten) eller said (första meningen har redan sagt när snön kommer).",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "favSnow3": "Vantarna på, idag blir det riktigt med snö.",
+  "@favSnow3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Snöfall."
+  },
+  "favRain1": "Ditt favoritväder idag, regn hela dagen!",
+  "@favRain1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Regn hela dagen."
+  },
+  "favRain2": "Härligt, ett riktigt regn idag!",
+  "@favRain2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Mycket regn."
+  },
+  "favRain3": "Regn mot rutan hela dagen, precis som du vill ha det.",
+  "@favRain3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Regn hela dagen."
+  },
+  "favRain4": "Fram med stövlarna, idag blir det härliga pölar att hoppa i!",
+  "@favRain4": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Mycket regn."
+  },
+  "favWind1": "Äntligen blåser det för fullt idag!",
+  "@favWind1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Blåst."
+  },
+  "favWind2": "Nu blåser det upp ordentligt, precis som du vill ha det!",
+  "@favWind2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Det börjar blåsa inom några timmar."
+  },
+  "favWind3": "Håll i mössan, idag viner det äntligen runt knutarna!",
+  "@favWind3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Blåst."
+  },
+  "favWind4": "Vilken blåst idag! Skönast är den inifrån.",
+  "@favWind4": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Blåst."
+  },
+  "favThunder1": "Muller och blixtar, ett underbart skådespel {when, select, evening{ikväll} other{idag}}!",
+  "@favThunder1": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Åska. {when} = evening eller today.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "favThunder2": "Åska ikväll! Sätt dig vid fönstret och njut av ljusshowen.",
+  "@favThunder2": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Åska på kvällen."
+  },
+  "favThunder3": "Det drar ihop sig till åska, precis som du gillar det.",
+  "@favThunder3": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Åska om några timmar."
+  },
+  "favThunder4": "Blixt och dunder idag. Bästa platsen är inne vid fönstret.",
+  "@favThunder4": {
+    "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Åska på dagen."
   }
 }

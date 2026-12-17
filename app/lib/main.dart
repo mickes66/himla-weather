@@ -8,6 +8,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'app_name.dart';
 import 'data/app_settings.dart';
 import 'data/country.dart';
+import 'data/favourites.dart';
 import 'data/history.dart';
 import 'data/language.dart';
 import 'data/places.dart';
@@ -28,6 +29,7 @@ Future<void> main() async {
   await TipDismissals.load();
   await SeasonFirsts.load();
   await CozyStreaks.load();
+  await FavouriteLog.load();
   // Typsnittets licens på sidan Om appen (paketens lägger Flutter till själv).
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks([

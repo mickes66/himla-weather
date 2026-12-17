@@ -2763,4 +2763,169 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get sunCalWinterSolstice => 'Vintersolverv';
+
+  @override
+  String get favTitle => 'Favorittvær';
+
+  @override
+  String get favRow => 'Vær du liker';
+
+  @override
+  String get favRowNone =>
+      'Velg ett eller flere for en egen linje på startsiden av og til';
+
+  @override
+  String get favIntro =>
+      'Trykk på hjertet for vær du liker, ett eller flere. Når det virkelig blir slikt vær, får du av og til en egen linje på startsiden.';
+
+  @override
+  String get favExample => 'Slik kan det se ut';
+
+  @override
+  String get favPrivacy =>
+      'Valgene dine blir på telefonen og sendes aldri noe sted.';
+
+  @override
+  String favNames(String weather) {
+    String _temp0 = intl.Intl.selectLogic(weather, {
+      'sun': 'Sol',
+      'warmth': 'Varme',
+      'cold': 'Kulde',
+      'snow': 'Snøfall',
+      'rain': 'Regn',
+      'wind': 'Vind',
+      'other': 'Torden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get favSun1 => 'Favorittværet ditt i dag, ut og nyt sola!';
+
+  @override
+  String get favSun2 => 'Din type dag: sola skinner fra morgen til kveld.';
+
+  @override
+  String get favSun3 => 'I dag får du akkurat det du liker, sol hele dagen!';
+
+  @override
+  String get favSun4 => 'Sola skinner hele dagen i dag, benytt deg av lyset!';
+
+  @override
+  String favWarmth1(int degrees) {
+    return 'Deilig varme i dag, opp mot $degrees°!';
+  }
+
+  @override
+  String get favWarmth2 =>
+      'Skikkelig sommervarme i dag. En is i skyggen, kanskje?';
+
+  @override
+  String get favWarmth3 => 'Varmt og deilig hele dagen, perfekt for et bad!';
+
+  @override
+  String get favCold1 =>
+      'Frisk luft og skikkelig kulde i dag, akkurat slik du liker det!';
+
+  @override
+  String favCold2(int degrees) {
+    return 'Skikkelig kaldt i dag, ned mot $degrees minusgrader. Ut og nyt den friske lufta!';
+  }
+
+  @override
+  String get favCold3 => 'Endelig ordentlig kaldt! Fram med lua og ta en tur.';
+
+  @override
+  String get favCold4 =>
+      'Ekte vinterkulde i dag. Etterpå smaker en kopp te ekstra godt!';
+
+  @override
+  String get favSunCold1 => 'Kaldt og sol i dag, en herlig vinterdag!';
+
+  @override
+  String get favSunCold2 =>
+      'Sol og frisk kulde hele dagen, to favoritter på en gang!';
+
+  @override
+  String favSunCold3(int degrees) {
+    return 'Sola skinner og det er ned mot $degrees minusgrader. Kle deg godt og nyt dagen!';
+  }
+
+  @override
+  String get favSunWarmth1 => 'Herlig, sol og varme hele dagen i dag!';
+
+  @override
+  String get favSunWarmth2 => 'Varmt og sol i dag, en herlig sommerdag!';
+
+  @override
+  String favSunWarmth3(int degrees) {
+    return 'Sol fra morgen til kveld og opp mot $degrees°, to favoritter på en gang!';
+  }
+
+  @override
+  String get favSnow1 => 'Endelig masse snø, perfekt for snøengler og aking!';
+
+  @override
+  String favSnow2(String when) {
+    String _temp0 = intl.Intl.selectLogic(when, {
+      'evening': 'I kveld snør det, så i morgen våkner du til et herlig vinterparadis!',
+      'night':
+          'I natt snør det, så i morgen våkner du til et herlig vinterparadis!',
+      'both': 'I kveld og i natt snør det, så i morgen våkner du til et herlig vinterparadis!',
+      'other': 'I morgen våkner du til et herlig vinterparadis!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get favSnow3 => 'På med vottene, i dag blir det skikkelig med snø.';
+
+  @override
+  String get favRain1 => 'Favorittværet ditt i dag, regn hele dagen!';
+
+  @override
+  String get favRain2 => 'Herlig, skikkelig regn i dag!';
+
+  @override
+  String get favRain3 =>
+      'Regn mot ruta hele dagen, akkurat slik du vil ha det.';
+
+  @override
+  String get favRain4 =>
+      'Fram med støvlene, i dag blir det herlige pytter å hoppe i!';
+
+  @override
+  String get favWind1 => 'Endelig blåser det for fullt i dag!';
+
+  @override
+  String get favWind2 =>
+      'Nå blåser det skikkelig opp, akkurat slik du vil ha det!';
+
+  @override
+  String get favWind3 =>
+      'Hold på lua, i dag uler vinden endelig rundt hjørnene!';
+
+  @override
+  String get favWind4 => 'For en vind i dag! Den er finest innenfra.';
+
+  @override
+  String favThunder1(String when) {
+    String _temp0 = intl.Intl.selectLogic(when, {
+      'evening': 'i kveld',
+      'other': 'i dag',
+    });
+    return 'Buldring og lyn, et herlig skuespill $_temp0!';
+  }
+
+  @override
+  String get favThunder2 =>
+      'Torden i kveld! Sett deg ved vinduet og nyt lysshowet.';
+
+  @override
+  String get favThunder3 =>
+      'Det trekker opp til torden, akkurat slik du liker det.';
+
+  @override
+  String get favThunder4 =>
+      'Lyn og torden i dag. Den beste plassen er inne ved vinduet.';
 }
