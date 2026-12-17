@@ -178,11 +178,11 @@ class _GlyphPainter extends CustomPainter {
             ..quadraticBezierTo(62, 36, 71, 52),
           linePaint(Colors.white.withValues(alpha: 0.55), 2.6),
         );
-        canvas.drawArc(
-          const Rect.fromLTRB(18, 26, 60, 70),
-          pi * 1.15,
-          pi * 0.3,
-          false,
+        // Glansen följer dukens kant, en bit innanför.
+        canvas.drawPath(
+          Path()
+            ..moveTo(17.5, 43.5)
+            ..quadraticBezierTo(21.5, 38, 29, 35.3),
           linePaint(Colors.white.withValues(alpha: 0.85), 3.4),
         );
         canvas.drawPath(canopy, linePaint());
