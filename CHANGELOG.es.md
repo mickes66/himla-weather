@@ -11,6 +11,9 @@
   texto corto y el enlace al sitio web con la app que elijas. Himla Tiempo
   no sabe con quién la compartes.
 
+- **Hoy por la noche:** cuando solo quedan unas pocas horas del día, ahora
+  empiezan a la izquierda de la lista y no en el centro.
+
 ## 2.0.7 (2026-12-15)
 
 **Novedades**

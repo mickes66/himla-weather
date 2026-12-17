@@ -11,6 +11,9 @@
   text and the link to the website with the app you choose. Himla Weather
   never knows who you share it with.
 
+- **Today in the evening:** when only a few hours of the day are left, they
+  now start on the left in the list, not in the middle.
+
 ## 2.0.7 (2026-12-15)
 
 **New**
