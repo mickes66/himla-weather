@@ -6,6 +6,9 @@
   och länken till hemsidan med den app du väljer. Himla Väder får inte
   veta vem du delar med.
 
+- **Idag på kvällen:** när bara några timmar av dagen är kvar börjar de nu
+  till vänster i listan, inte mitt i rutan.
+
 ## 2.0.7 (2026-12-15)
 
 **Nytt**

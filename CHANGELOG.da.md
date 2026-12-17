@@ -10,6 +10,9 @@
   linket til hjemmesiden med den app, du vælger. Himla Vejr får ikke at
   vide, hvem du deler med.
 
+- **I dag om aftenen:** når der kun er få timer tilbage af dagen, begynder
+  de nu til venstre i listen, ikke midt i feltet.
+
 ## 2.0.7 (2026-12-15)
 
 **Nyt**

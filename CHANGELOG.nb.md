@@ -10,6 +10,9 @@
   lenken til nettsiden med den appen du velger. Himla Vær får ikke vite
   hvem du deler med.
 
+- **I dag på kvelden:** når bare noen få timer av dagen er igjen, begynner
+  de nå til venstre i listen, ikke midt i ruten.
+
 ## 2.0.7 (2026-12-15)
 
 **Nytt**

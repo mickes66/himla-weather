@@ -65,6 +65,34 @@ void main() {
     expect(normal.any((l) => l.night), isFalse);
   });
 
+  testWidgets('få timmar kvar idag börjar till vänster', (tester) async {
+    await initializeDateFormatting();
+    final late = DateTime(2026, 10, 24, 20, 40);
+    final f = Forecast.parse(
+      File('test/fixtures/eskilstuna.json').readAsStringSync(),
+      late,
+      59.38,
+      16.45,
+    );
+    await tester.pumpWidget(
+      app(
+        DaysList(
+          days: f.days.take(2).toList(),
+          palette: p,
+          sunFor: (_) => const SunTimes(null, null),
+          now: late,
+          animate: false,
+          initiallyOpen: 0,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // 20 till 23: fyra timmar av sex och en halv som får plats.
+    expect(find.text('23'), findsOneWidget);
+    expect(find.text('19'), findsNothing);
+    expect(tester.getCenter(find.text('20')).dx, lessThan(100));
+  });
+
   testWidgets('UV-rutan säger ingen sol när UV-index är nästan noll', (
     tester,
   ) async {

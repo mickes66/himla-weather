@@ -12,6 +12,9 @@
   tekstin ja linkin kotisivulle valitsemallasi sovelluksella. Himla Sää ei
   saa tietää, kenelle jaat.
 
+- **Tänään illalla:** kun päivästä on jäljellä vain muutama tunti, ne
+  alkavat nyt luettelossa vasemmalta eivätkä keskeltä.
+
 ## 2.0.7 (2026-12-15)
 
 **Uutta**

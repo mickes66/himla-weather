@@ -239,7 +239,8 @@ class _HorizonStripState extends State<HorizonStrip> {
     );
     return Column(
       children: [
-        strip,
+        // Få timmar kvar av dagen börjar till vänster, inte mitt i rutan.
+        Align(alignment: Alignment.centerLeft, child: strip),
         const SizedBox(height: 8),
         _ScrollBar(
           controller: _scroll,
