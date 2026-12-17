@@ -31,7 +31,10 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       drawRainStreak(canvas, const Offset(72, 50), 34);
     case FavouriteIcon.bolts || FavouriteIcon.window:
       canvas.drawPath(boltPath(), fillOf(boltYellow));
-    case FavouriteIcon.wind || FavouriteIcon.kite || FavouriteIcon.windWalker:
+    case FavouriteIcon.wind ||
+        FavouriteIcon.kite ||
+        FavouriteIcon.windWalker ||
+        FavouriteIcon.flyingBeanie:
       paintGlyph(canvas, const Size(100, 100), Glyph.wind);
     case FavouriteIcon.sleepingCat ||
         FavouriteIcon.teaCup ||
