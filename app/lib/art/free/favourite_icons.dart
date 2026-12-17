@@ -14,7 +14,7 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
         FavouriteIcon.happySun ||
         FavouriteIcon.beamingSun ||
         FavouriteIcon.iceCream ||
-        FavouriteIcon.swimRing:
+        FavouriteIcon.swim:
       drawSun(canvas, const Offset(50, 50), 25);
     case FavouriteIcon.flake ||
         FavouriteIcon.snowman ||

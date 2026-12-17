@@ -33,8 +33,8 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       _happySun(canvas);
     case FavouriteIcon.beamingSun:
       _beamingSun(canvas);
-    case FavouriteIcon.swimRing:
-      _swimRing(canvas);
+    case FavouriteIcon.swim:
+      _swim(canvas);
     case FavouriteIcon.beanie:
       _beanie(canvas);
     case FavouriteIcon.mittens:
@@ -640,39 +640,26 @@ void _beamingSun(Canvas c) {
   c.drawPath(mouth, linePaint(ink, 3));
 }
 
-void _swimRing(Canvas c) {
-  const at = Offset(50, 50);
-  final ring = Path()
-    ..fillType = PathFillType.evenOdd
-    ..addOval(Rect.fromCircle(center: at, radius: 42))
-    ..addOval(Rect.fromCircle(center: at, radius: 16));
-  c.drawPath(
-    ring,
-    fillPaint(ring.getBounds(), Colors.white, const Color(0xFFDCE8F4)),
-  );
-  c.save();
-  c.clipPath(ring);
-  for (var i = 0; i < 4; i++) {
-    c.drawPath(
-      Path()
-        ..moveTo(50, 50)
-        ..arcTo(
-          Rect.fromCircle(center: at, radius: 44),
-          pi / 2 * i + 0.4,
-          pi / 4,
-          false,
-        )
-        ..close(),
-      fillPaint(
-        ring.getBounds(),
-        const Color(0xFFFF8A80),
-        const Color(0xFFE2493F),
-      ),
+/// Ett dopp: solen högt över vågorna.
+void _swim(Canvas c) {
+  drawSun(c, const Offset(50, 30), 20);
+  for (final (y, light, dark) in [
+    (70.0, const Color(0xFFA8DCFF), const Color(0xFF6BB5F2)),
+    (87.0, const Color(0xFF6BB5F2), const Color(0xFF3F86DB)),
+  ]) {
+    final wave = Path()..moveTo(8, y);
+    for (var x = 8.0; x < 90; x += 28) {
+      wave.cubicTo(x + 9, y - 13, x + 19, y + 13, x + 28, y);
+    }
+    outlinedStroke(
+      c,
+      wave,
+      8.5,
+      Rect.fromLTRB(4, y - 9, 96, y + 9),
+      light,
+      dark,
     );
   }
-  c.restore();
-  glossArc(c, at, 34);
-  c.drawPath(ring, linePaint());
 }
 
 void _beanie(Canvas c) {
@@ -833,6 +820,13 @@ void _happyDrop(Canvas c) {
 }
 
 void _kite(Canvas c) {
+  // Snöret ner till den som håller i draken.
+  c.drawPath(
+    Path()
+      ..moveTo(62, 36)
+      ..cubicTo(60, 62, 88, 70, 76, 96),
+    linePaint(const Color(0xFFE2574C), 3.4),
+  );
   // Svansen med rosetter.
   c.drawPath(
     Path()
@@ -855,9 +849,9 @@ void _kite(Canvas c) {
       c.drawPath(bow, linePaint(outlineColor, 2.4));
     }
   }
-  const tip = Offset(88, 8), tail = Offset(38, 70);
-  const left = Offset(37, 22), right = Offset(84, 56);
-  const mid = Offset(66, 35);
+  const tip = Offset(86, 6), tail = Offset(36, 68);
+  const left = Offset(45.4, 10.1), right = Offset(90.6, 46.5);
+  const mid = Offset(68, 28.3);
   final kite = roundedPolygon(const [tip, right, tail, left], 3);
   c.save();
   c.clipPath(kite);
@@ -876,9 +870,9 @@ void _kite(Canvas c) {
       Paint()..color = color,
     );
   }
-  c.restore();
   c.drawLine(tip, tail, linePaint(outlineColor, 2.8));
   c.drawLine(left, right, linePaint(outlineColor, 2.8));
+  c.restore();
   c.drawPath(kite, linePaint());
 }
 

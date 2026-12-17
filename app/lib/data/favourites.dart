@@ -24,7 +24,7 @@ enum FavouriteIcon {
   teaCup,
   happySun,
   beamingSun,
-  swimRing,
+  swim,
   beanie,
   mittens,
   firTree,
@@ -229,7 +229,7 @@ List<FavouriteMatch> favouriteMatches(
     add(FavouriteKind.warmth, [
       FavouriteLine(1, tr.favWarmth1(top.round()), FavouriteIcon.happySun),
       FavouriteLine(2, tr.favWarmth2, FavouriteIcon.iceCream),
-      FavouriteLine(3, tr.favWarmth3, FavouriteIcon.swimRing),
+      FavouriteLine(3, tr.favWarmth3, FavouriteIcon.swim),
     ]);
   }
 
@@ -274,7 +274,7 @@ List<FavouriteLine> favouriteExamples(Favourite f) => switch (f) {
   Favourite.warmth => [
     FavouriteLine(2, tr.favWarmth2, FavouriteIcon.iceCream),
     FavouriteLine(1, tr.favWarmth1(27), FavouriteIcon.happySun),
-    FavouriteLine(3, tr.favWarmth3, FavouriteIcon.swimRing),
+    FavouriteLine(3, tr.favWarmth3, FavouriteIcon.swim),
   ],
   Favourite.cold => [
     FavouriteLine(1, tr.favCold1, FavouriteIcon.flake),
