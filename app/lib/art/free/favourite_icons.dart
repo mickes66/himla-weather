@@ -29,7 +29,10 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       drawRainStreak(canvas, const Offset(32, 50), 34);
       drawRainStreak(canvas, const Offset(52, 58), 34);
       drawRainStreak(canvas, const Offset(72, 50), 34);
-    case FavouriteIcon.bolts || FavouriteIcon.window:
+    case FavouriteIcon.bolts ||
+        FavouriteIcon.window ||
+        FavouriteIcon.happyThunder ||
+        FavouriteIcon.catWindow:
       canvas.drawPath(boltPath(), fillOf(boltYellow));
     case FavouriteIcon.wind ||
         FavouriteIcon.kite ||

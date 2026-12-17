@@ -35,6 +35,8 @@ enum FavouriteIcon {
   happyDrop,
   kite,
   window,
+  happyThunder,
+  catWindow,
   umbrella,
   wind,
   warmth,
@@ -127,8 +129,8 @@ List<FavouriteMatch> favouriteMatches(
       if (byEvening && !byDay)
         FavouriteLine(2, tr.favThunder2, FavouriteIcon.window),
       if (wait >= 1 && wait <= 6)
-        FavouriteLine(3, tr.favThunder3, FavouriteIcon.bolts),
-      if (byDay) FavouriteLine(4, tr.favThunder4, FavouriteIcon.window),
+        FavouriteLine(3, tr.favThunder3, FavouriteIcon.happyThunder),
+      if (byDay) FavouriteLine(4, tr.favThunder4, FavouriteIcon.catWindow),
     ]);
   }
 
@@ -305,8 +307,8 @@ List<FavouriteLine> favouriteExamples(Favourite f) => switch (f) {
   Favourite.thunder => [
     FavouriteLine(1, tr.favThunder1('evening'), FavouriteIcon.bolts),
     FavouriteLine(2, tr.favThunder2, FavouriteIcon.window),
-    FavouriteLine(3, tr.favThunder3, FavouriteIcon.bolts),
-    FavouriteLine(4, tr.favThunder4, FavouriteIcon.window),
+    FavouriteLine(3, tr.favThunder3, FavouriteIcon.happyThunder),
+    FavouriteLine(4, tr.favThunder4, FavouriteIcon.catWindow),
   ],
 };
 

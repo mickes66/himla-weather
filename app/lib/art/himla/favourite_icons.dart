@@ -55,6 +55,10 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       _kite(canvas);
     case FavouriteIcon.window:
       _window(canvas);
+    case FavouriteIcon.happyThunder:
+      _happyThunder(canvas);
+    case FavouriteIcon.catWindow:
+      _catWindow(canvas);
     case FavouriteIcon.umbrella:
       paintGlyph(canvas, const Size(100, 100), Glyph.umbrella);
     case FavouriteIcon.wind:
@@ -1220,22 +1224,26 @@ void _kite(Canvas c) {
 }
 
 /// Fönstret inifrån: blixten ute i mörkret och gardiner på sidorna.
-void _window(Canvas c) {
+void _window(
+  Canvas c, {
+  Offset bolt = const Offset(50, 46),
+  double boltSize = 1.5,
+}) {
   const glass = Rect.fromLTRB(17, 13, 83, 80);
   c.drawRect(
     glass,
     fillPaint(glass, const Color(0xFF3A4A80), const Color(0xFF6C7FBE)),
   );
   c.save();
-  c.translate(50, 46);
-  c.scale(1.5);
+  c.translate(bolt.dx, bolt.dy);
+  c.scale(boltSize);
   c.translate(-49.5, -73.5);
   _shape(
     c,
     boltShape(),
     const Color(0xFFFFEC6E),
     const Color(0xFFFFA81E),
-    line: 2.2,
+    line: 3.3 / boltSize,
   );
   c.restore();
   const wood = Color(0xFFF6F9FD);
@@ -1261,4 +1269,83 @@ void _window(Canvas c) {
     c.restore();
   }
   _shape(c, _rr(5, 79, 95, 91, 4), Colors.white, const Color(0xFFD5E4F3));
+}
+
+/// Ett glatt åskmoln med två blixtar.
+void _happyThunder(Canvas c) {
+  for (final (at, size) in [
+    (const Offset(36, 79), 1.05),
+    (const Offset(66, 77), 0.85),
+  ]) {
+    c.save();
+    c.translate(at.dx, at.dy);
+    c.scale(size);
+    c.translate(-49.5, -73.5);
+    _shape(
+      c,
+      boltShape(),
+      const Color(0xFFFFEC6E),
+      const Color(0xFFFFA81E),
+      line: outlineWidth / size,
+    );
+    c.restore();
+  }
+  var cloud = Path()
+    ..addRRect(RRect.fromLTRBR(6, 36, 94, 66, const Radius.circular(15)));
+  for (final (x, y, r) in [
+    (28.0, 37.0, 17.0),
+    (55.0, 29.0, 23.0),
+    (77.0, 42.0, 14.0),
+  ]) {
+    cloud = Path.combine(
+      PathOperation.union,
+      cloud,
+      Path()..addOval(Rect.fromCircle(center: Offset(x, y), radius: r)),
+    );
+  }
+  _shape(c, cloud, const Color(0xFFB9C4E6), const Color(0xFF7081BC));
+  c.drawPath(
+    Path()
+      ..moveTo(39, 22)
+      ..quadraticBezierTo(43, 13, 52, 12),
+    linePaint(Colors.white.withValues(alpha: 0.8), 4),
+  );
+  _face(c, const Offset(50, 45), 1.15);
+}
+
+/// Katten i fönstret, bakifrån, som tittar på blixten.
+void _catWindow(Canvas c) {
+  _window(c, bolt: const Offset(55.5, 34), boltSize: 0.8);
+  const light = Color(0xFFFFC078), dark = Color(0xFFF0913A);
+  const stripe = Color(0xFFC9651B);
+  final body = Path()
+    ..moveTo(26, 84)
+    ..cubicTo(25, 66, 33, 58, 41, 58)
+    ..cubicTo(49, 58, 57, 66, 56, 84)
+    ..close();
+  _shape(c, body, light, dark, line: 3);
+  for (final ear in const [
+    [Offset(30, 48), Offset(29, 35), Offset(40, 42)],
+    [Offset(42, 42), Offset(53, 35), Offset(52, 48)],
+  ]) {
+    _shape(c, roundedPolygon(ear, 2), light, dark, line: 3);
+  }
+  _shape(c, _oval(41, 51, 12.5, 11), light, dark, line: 3);
+  for (final x in [36.5, 41.0, 45.5]) {
+    c.drawLine(Offset(x, 43.5), Offset(x, 48), linePaint(stripe, 2.4));
+  }
+  for (final y in [68.0, 75.0]) {
+    c.drawLine(Offset(37, y), Offset(45, y), linePaint(stripe, 2.6));
+  }
+  // Svansen hänger ner över fönsterbrädan.
+  outlinedStroke(
+    c,
+    Path()
+      ..moveTo(51, 81)
+      ..cubicTo(64, 80, 66, 86, 64, 96),
+    5.4,
+    const Rect.fromLTRB(48, 78, 68, 98),
+    light,
+    dark,
+  );
 }
