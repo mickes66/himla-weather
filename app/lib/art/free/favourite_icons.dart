@@ -12,6 +12,7 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
   switch (icon) {
     case FavouriteIcon.coolSun ||
         FavouriteIcon.happySun ||
+        FavouriteIcon.winterSun ||
         FavouriteIcon.beamingSun ||
         FavouriteIcon.iceCream ||
         FavouriteIcon.swim:
@@ -30,9 +31,11 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       drawRainStreak(canvas, const Offset(72, 50), 34);
     case FavouriteIcon.bolts || FavouriteIcon.window:
       canvas.drawPath(boltPath(), fillOf(boltYellow));
-    case FavouriteIcon.wind || FavouriteIcon.kite:
+    case FavouriteIcon.wind || FavouriteIcon.kite || FavouriteIcon.windWalker:
       paintGlyph(canvas, const Size(100, 100), Glyph.wind);
-    case FavouriteIcon.candle || FavouriteIcon.teaCup || FavouriteIcon.hearts:
+    case FavouriteIcon.sleepingCat ||
+        FavouriteIcon.teaCup ||
+        FavouriteIcon.hearts:
       canvas.drawCircle(const Offset(50, 50), 18, fillOf(sunColor));
     case FavouriteIcon.warmth:
       drawFlatThermometer(canvas, color: const Color(0xFFE53935));

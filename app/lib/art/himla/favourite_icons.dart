@@ -21,10 +21,14 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       drawFlake(canvas, const Offset(50, 50), 42);
     case FavouriteIcon.snowman:
       _snowman(canvas);
+    case FavouriteIcon.winterSun:
+      _winterSun(canvas);
+    case FavouriteIcon.windWalker:
+      _windWalker(canvas);
+    case FavouriteIcon.sleepingCat:
+      _sleepingCat(canvas);
     case FavouriteIcon.boots:
       _boots(canvas);
-    case FavouriteIcon.candle:
-      _candle(canvas);
     case FavouriteIcon.bolts:
       _bolts(canvas);
     case FavouriteIcon.teaCup:
@@ -171,121 +175,341 @@ void _iceCream(Canvas c) {
   glossArc(c, const Offset(47, 48), 14);
 }
 
+/// Snögubben från vinterbakgrunden (sky.dart), med en tänd snölykta av
+/// snöbollar bredvid sig. Ansiktet är lite större än där, för textstorleken.
 void _snowman(Canvas c) {
-  const top = Colors.white, low = Color(0xFFC9DDF3), coal = Color(0xFF27324F);
-  for (final (a, b, d, e) in [
-    (27.0, 73.0, 7.0, 60.0),
-    (73.0, 73.0, 93.0, 60.0),
-  ]) {
-    c.drawLine(
-      Offset(a, b),
-      Offset(d, e),
-      linePaint(const Color(0xFF7A5230), 4),
-    );
-    final mid = Offset.lerp(Offset(a, b), Offset(d, e), 0.65)!;
-    c.drawLine(
-      mid,
-      mid + const Offset(0, -9),
-      linePaint(const Color(0xFF7A5230), 3.2),
+  const top = Colors.white, low = Color(0xFFCFDFF3), coal = Color(0xFF26262E);
+  const scarf = Color(0xFFE5532D), scarfDark = Color(0xFFB83E22);
+  const x = 33.0;
+  final dot = Paint()..color = coal;
+  for (final (y, r) in [(75.0, 21.0), (50.5, 16.5), (30.5, 14.5)]) {
+    _shape(
+      c,
+      Path()..addOval(Rect.fromCircle(center: Offset(x, y), radius: r)),
+      top,
+      low,
+      line: 3.4,
     );
   }
-  _shape(c, _oval(50, 79, 27, 18.5), top, low);
-  // Stort huvud, så att ansiktet syns även i textstorlek.
-  _shape(c, _oval(50, 40, 25, 23.5), top, low);
-  c.drawCircle(const Offset(48, 82), 3.2, Paint()..color = coal);
-  // Halsduken.
-  _shape(
-    c,
-    _rr(59, 62, 70, 85, 3),
-    const Color(0xFFFF8A80),
-    const Color(0xFFD83A3A),
-    line: 2.8,
-  );
-  _shape(
-    c,
-    _rr(29, 57, 71, 68, 5.5),
-    const Color(0xFFFF8A80),
-    const Color(0xFFD83A3A),
-    line: 2.8,
-  );
-  // Ansiktet, med näsan in mot meningen.
-  for (final x in [38.5, 57.0]) {
-    c.drawCircle(Offset(x, 33), 3.7, Paint()..color = coal);
+  for (final y in [53.6, 60.0]) {
+    c.drawCircle(Offset(x, y), 2.1, dot);
   }
+  for (final dx in [-5.5, 5.5]) {
+    c.drawCircle(Offset(x + dx, 26.5), 2.5, dot);
+  }
+  c.drawPath(
+    Path()
+      ..moveTo(x - 5.5, 36)
+      ..quadraticBezierTo(x + 1, 41.5, x + 7.5, 35),
+    linePaint(coal, 2.2),
+  );
+  // Morotsnäsan, in mot meningen.
   _shape(
     c,
     Path()
-      ..moveTo(48, 39)
-      ..lineTo(26, 46.5)
-      ..quadraticBezierTo(23.5, 48.5, 26.5, 48.8)
-      ..lineTo(48, 48.8)
-      ..quadraticBezierTo(52.5, 44, 48, 39)
+      ..moveTo(x, 28.5)
+      ..lineTo(x - 15, 33)
+      ..lineTo(x, 34.5)
       ..close(),
     const Color(0xFFFFB35C),
     const Color(0xFFF08A2C),
+    line: 1.8,
+  );
+  // Halsduken med en flik.
+  c.save();
+  c.translate(x + 9, 45);
+  c.rotate(-0.16);
+  _shape(c, _rr(-4, 0, 4, 19, 2), scarf, scarfDark, line: 2.4);
+  c.restore();
+  _shape(
+    c,
+    _rr(x - 15, 41, x + 15, 49, 4),
+    const Color(0xFFF27150),
+    scarf,
     line: 2.4,
   );
-  // Hatten.
-  _shape(
-    c,
-    _rr(34, 2, 66, 20, 3),
-    const Color(0xFF4C5C86),
-    const Color(0xFF27324F),
-  );
-  _shape(
-    c,
-    _rr(25, 17, 75, 24.5, 3.7),
-    const Color(0xFF4C5C86),
-    const Color(0xFF27324F),
-  );
-}
+  // Hatten, lite på sned.
+  c.save();
+  c.translate(x + 1, 19);
+  c.rotate(0.1);
+  const hat = Color(0xFF3A3A48), hatDark = Color(0xFF1C1C24);
+  _shape(c, _rr(-10.5, -17, 10.5, 0, 2.4), hat, hatDark, line: 2.6);
+  c.drawRect(const Rect.fromLTRB(-9.2, -6.5, 9.2, -2), Paint()..color = scarf);
+  _shape(c, _rr(-17, -2.5, 17, 2.5, 2.5), hat, hatDark, line: 2.6);
+  c.restore();
 
-void _candle(Canvas c) {
-  const glow = Rect.fromLTRB(20, -4, 76, 52);
+  // Skenet runt lyktan.
+  const glow = Rect.fromLTRB(45, 45, 107, 107);
   c.drawOval(
     glow,
     Paint()
       ..shader = const RadialGradient(
-        colors: [Color(0xCCFFD65C), Color(0x66FFD65C), Color(0x00FFD65C)],
-        stops: [0.3, 0.6, 1],
+        colors: [Color(0xE6FFD65C), Color(0x80FFD65C), Color(0x00FFD65C)],
+        stops: [0.4, 0.66, 1],
       ).createShader(glow),
   );
-  // Staken med handtag.
-  c.drawOval(const Rect.fromLTRB(70, 66, 94, 88), linePaint(outlineColor, 11));
-  c.drawOval(
-    const Rect.fromLTRB(70, 66, 94, 88),
-    linePaint(const Color(0xFFF2B84B), 4.6),
-  );
-  _shape(c, _rr(36, 42, 60, 84, 5), Colors.white, const Color(0xFFF0DFC8));
-  c.drawLine(
-    const Offset(43, 52),
-    const Offset(43, 70),
-    linePaint(Colors.white, 3.6),
+  final inside = roundedPolygon(const [
+    Offset(76, 56),
+    Offset(95, 94),
+    Offset(57, 94),
+  ], 4);
+  c.drawPath(inside, linePaint(outlineColor, 5));
+  c.drawPath(inside, Paint()..color = const Color(0xFFFFC23D));
+  for (final at in const [
+    Offset(60, 88.5),
+    Offset(92, 88.5),
+    Offset(76, 88.5),
+    Offset(68, 74),
+    Offset(84, 74),
+    Offset(76, 59.5),
+  ]) {
+    _shape(
+      c,
+      Path()..addOval(Rect.fromCircle(center: at, radius: 7.6)),
+      top,
+      low,
+      line: 2.4,
+    );
+  }
+}
+
+/// Solen en kall dag: glad, med mössan på.
+void _winterSun(Canvas c) {
+  drawSun(c, const Offset(50, 63), 23);
+  _face(c, const Offset(50, 67), 0.95, ink: const Color(0xFF8A4B12));
+  c.save();
+  c.translate(50, 53);
+  c.scale(0.62);
+  c.translate(-50, -89);
+  _beanie(c);
+  c.restore();
+}
+
+/// Någon som lutar sig mot vinden och skrattar, med halsduken rakt ut.
+void _windWalker(Canvas c) {
+  for (final path in [
+    Path()
+      ..moveTo(62, 23)
+      ..lineTo(82, 23)
+      ..cubicTo(97, 23, 96, 6, 85, 7)
+      ..cubicTo(80, 7.5, 78, 11, 79, 14),
+    Path()
+      ..moveTo(74, 62)
+      ..lineTo(95, 62),
+  ]) {
+    outlinedStroke(
+      c,
+      path,
+      4.4,
+      const Rect.fromLTRB(55, 5, 98, 65),
+      const Color(0xFFE6F6FF),
+      const Color(0xFF8CCBF7),
+    );
+  }
+  const coat = Color(0xFFFFD65C), coatDark = Color(0xFFF2A52B);
+  const jeans = Color(0xFF6C7FBE), jeansDark = Color(0xFF3A4A80);
+  // Benen mitt i steget.
+  for (final (leg, boot) in [
+    (
+      Path()
+        ..moveTo(57, 72)
+        ..lineTo(70, 89),
+      const Offset(69, 91),
+    ),
+    (
+      Path()
+        ..moveTo(50, 72)
+        ..lineTo(43, 89),
+      const Offset(40, 91),
+    ),
+  ]) {
+    outlinedStroke(
+      c,
+      leg,
+      8,
+      const Rect.fromLTRB(40, 70, 74, 92),
+      jeans,
+      jeansDark,
+    );
+    _shape(
+      c,
+      _rr(boot.dx - 8, boot.dy - 4, boot.dx + 6, boot.dy + 5, 4),
+      const Color(0xFFFF8A80),
+      const Color(0xFFD83A3A),
+      line: 3,
+    );
+  }
+  // Överkroppen och huvudet lutar framåt.
+  c.save();
+  c.translate(54, 74);
+  c.rotate(-0.34);
+  outlinedStroke(
+    c,
+    Path()
+      ..moveTo(6, -29)
+      ..cubicTo(16, -36, 22, -18, 32, -25)
+      ..cubicTo(36, -28, 39, -27, 42, -24),
+    6,
+    const Rect.fromLTRB(4, -36, 44, -16),
+    const Color(0xFFFF8A80),
+    const Color(0xFFD83A3A),
   );
   _shape(
     c,
     Path()
-      ..moveTo(12, 78)
-      ..lineTo(84, 78)
-      ..cubicTo(82, 92, 72, 96, 60, 96)
-      ..lineTo(36, 96)
-      ..cubicTo(24, 96, 14, 92, 12, 78)
+      ..moveTo(-9, -31)
+      ..lineTo(9, -31)
+      ..quadraticBezierTo(15, -14, 16, 2)
+      ..quadraticBezierTo(0, 8, -15, 2)
+      ..quadraticBezierTo(-14, -16, -9, -31)
       ..close(),
-    const Color(0xFFFFD977),
-    const Color(0xFFDD9420),
+    coat,
+    coatDark,
+  );
+  // Armen framåt.
+  outlinedStroke(
+    c,
+    Path()
+      ..moveTo(3, -22)
+      ..quadraticBezierTo(0, -9, -14, -12),
+    6.5,
+    const Rect.fromLTRB(-18, -24, 6, -8),
+    coat,
+    coatDark,
   );
   _shape(
     c,
+    _rr(-11, -35, 11, -27, 4),
+    const Color(0xFFFF8A80),
+    const Color(0xFFD83A3A),
+    line: 2.8,
+  );
+  const at = Offset(-1, -51);
+  _shape(
+    c,
+    Path()..addOval(Rect.fromCircle(center: at, radius: 18)),
+    const Color(0xFFFFDDB8),
+    const Color(0xFFF5B98A),
+  );
+  // Ansiktet, vänt mot vinden.
+  for (final x in [-9.5, 3.5]) {
+    c.drawPath(
+      Path()
+        ..moveTo(x - 3.6, -49)
+        ..quadraticBezierTo(x, -54.5, x + 3.6, -49),
+      linePaint(_ink, 2.8),
+    );
+  }
+  final mouth = Path()
+    ..moveTo(-10, -45)
+    ..lineTo(2, -45)
+    ..cubicTo(2, -35.5, -10, -35.5, -10, -45)
+    ..close();
+  c.drawPath(mouth, Paint()..color = const Color(0xFFD9534A));
+  c.drawPath(mouth, linePaint(_ink, 2));
+  c.drawCircle(
+    const Offset(9, -45.5),
+    3.4,
+    Paint()..color = const Color(0xFFFF8A80).withValues(alpha: 0.75),
+  );
+  // Mössan.
+  _shape(
+    c,
     Path()
-      ..moveTo(48, 4)
-      ..cubicTo(60, 18, 62, 24, 60, 31)
-      ..cubicTo(58, 40, 38, 40, 36, 31)
-      ..cubicTo(34, 24, 38, 18, 48, 4)
+      ..moveTo(-18, -56)
+      ..cubicTo(-17, -76, 15, -78, 17, -56)
       ..close(),
-    const Color(0xFFFFF3A8),
-    const Color(0xFFFF9A2E),
+    const Color(0xFF8C7BE0),
+    const Color(0xFF5A49B8),
+  );
+  _shape(
+    c,
+    _rr(-20.5, -61, 19, -53, 4),
+    const Color(0xFFB0A2F5),
+    const Color(0xFF6A58C8),
     line: 3,
   );
+  _shape(c, _oval(2, -74, 5.5), Colors.white, const Color(0xFFD5E4F3), line: 3);
+  c.restore();
+}
+
+/// En katt som sover gott på en kudde.
+void _sleepingCat(Canvas c) {
+  _shape(
+    c,
+    _rr(4, 70, 96, 94, 12),
+    const Color(0xFF9D8DF0),
+    const Color(0xFF5A49B8),
+  );
+  const light = Color(0xFFFFC078), dark = Color(0xFFF0913A);
+  const stripe = Color(0xFFC9651B);
+  // Kroppen, ihoprullad.
+  final body = Path()
+    ..moveTo(32, 76)
+    ..cubicTo(38, 46, 46, 31, 62, 32)
+    ..cubicTo(84, 34, 94, 56, 89, 74)
+    ..cubicTo(87, 80, 34, 80, 32, 76)
+    ..close();
+  _shape(c, body, light, dark);
+  for (final (a, b) in const [
+    (Offset(60, 33), Offset(60, 43)),
+    (Offset(72, 37), Offset(69, 46)),
+    (Offset(82, 46), Offset(76, 53)),
+  ]) {
+    c.drawLine(a, b, linePaint(stripe, 4));
+  }
+  // Svansen runt om.
+  outlinedStroke(
+    c,
+    Path()
+      ..moveTo(84, 70)
+      ..cubicTo(78, 78, 62, 78, 50, 75),
+    7.5,
+    const Rect.fromLTRB(46, 66, 90, 80),
+    light,
+    dark,
+  );
+  // Huvudet med öronen.
+  for (final ear in const [
+    [Offset(13, 53), Offset(13, 32), Offset(28, 43)],
+    [Offset(34, 43), Offset(47, 31), Offset(50, 53)],
+  ]) {
+    _shape(c, roundedPolygon(ear, 3), light, dark);
+  }
+  _shape(c, _oval(31, 59, 22, 18), const Color(0xFFFFCB8C), dark);
+  c.drawLine(const Offset(31, 43), const Offset(31, 49), linePaint(stripe, 4));
+  for (final x in [22.0, 40.0]) {
+    c.drawPath(
+      Path()
+        ..moveTo(x - 4.5, 57)
+        ..quadraticBezierTo(x, 62.5, x + 4.5, 57),
+      linePaint(_ink, 3),
+    );
+  }
+  c.drawCircle(
+    const Offset(31, 64.5),
+    2.5,
+    Paint()..color = const Color(0xFFE2574C),
+  );
+  for (final side in [-1.0, 1.0]) {
+    c.drawPath(
+      Path()
+        ..moveTo(31, 66.5)
+        ..quadraticBezierTo(31 + side * 2, 71, 31 + side * 6, 69),
+      linePaint(_ink, 2.2),
+    );
+  }
+  // Zzz.
+  for (final (x, y, s) in [(62.0, 22.0, 9.0), (79.0, 14.0, 11.0)]) {
+    c.drawPath(
+      Path()
+        ..moveTo(x, y - s)
+        ..lineTo(x + s, y - s)
+        ..lineTo(x, y)
+        ..lineTo(x + s, y),
+      linePaint(const Color(0xFF5FADF0), 4),
+    );
+  }
 }
 
 void _bolts(Canvas c) {
