@@ -3814,17 +3814,17 @@ abstract class AppLocalizations {
   /// **'Länkar'**
   String get aboutLinksHeading;
 
-  /// Meny: öppnar appens sida på Google Play (bara Play-bygget, efter det stängda testet).
+  /// Om appen, under Länkar: öppnar appens sida på Google Play (bara Play-bygget, efter det stängda testet).
   ///
   /// In sv, this message translates to:
   /// **'Betygsätt appen'**
-  String get menuRate;
+  String get aboutRate;
 
   /// Under Betygsätt appen.
   ///
   /// In sv, this message translates to:
   /// **'Skriv gärna en recension på Google Play'**
-  String get menuRateHint;
+  String get aboutRateHint;
 
   /// Meny: Androids delningsruta med shareText.
   ///

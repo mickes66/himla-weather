@@ -2621,10 +2621,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutLinksHeading => 'Links';
 
   @override
-  String get menuRate => 'Rate the app';
+  String get aboutRate => 'Rate the app';
 
   @override
-  String get menuRateHint => 'Feel free to write a review on Google Play';
+  String get aboutRateHint => 'Feel free to write a review on Google Play';
 
   @override
   String get menuShare => 'Share the app';

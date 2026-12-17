@@ -2610,10 +2610,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get aboutLinksHeading => 'Lenker';
 
   @override
-  String get menuRate => 'Vurder appen';
+  String get aboutRate => 'Vurder appen';
 
   @override
-  String get menuRateHint => 'Skriv gjerne en anmeldelse på Google Play';
+  String get aboutRateHint => 'Skriv gjerne en anmeldelse på Google Play';
 
   @override
   String get menuShare => 'Del appen';

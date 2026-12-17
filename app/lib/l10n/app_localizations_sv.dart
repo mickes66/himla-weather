@@ -2604,10 +2604,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get aboutLinksHeading => 'Länkar';
 
   @override
-  String get menuRate => 'Betygsätt appen';
+  String get aboutRate => 'Betygsätt appen';
 
   @override
-  String get menuRateHint => 'Skriv gärna en recension på Google Play';
+  String get aboutRateHint => 'Skriv gärna en recension på Google Play';
 
   @override
   String get menuShare => 'Dela appen';

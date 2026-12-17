@@ -525,13 +525,6 @@ class MenuButton extends StatelessWidget {
                     tr.menuHelpHint,
                     (BuildContext context) => openLink(supportUrl),
                   ),
-                if (showRating)
-                  (
-                    Icons.star_outline_rounded,
-                    tr.menuRate,
-                    tr.menuRateHint,
-                    (BuildContext context) => openLink(playStoreUrl),
-                  ),
                 (
                   Icons.share_rounded,
                   tr.menuShare,

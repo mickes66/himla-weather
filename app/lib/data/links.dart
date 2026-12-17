@@ -28,7 +28,7 @@ const closedTest = bool.fromEnvironment('CLOSED_TEST', defaultValue: true);
 /// offentliga bygget har Hjälp och support i stället.
 const showFeedback = testerBuild || (playBuild && closedTest);
 
-/// Betygsätt appen: bara i Play-bygget, och först efter det stängda testet
+/// Betygsätt appen på Om appen: bara i Play-bygget, och först efter det stängda testet
 /// (testare kan inte skriva offentliga recensioner).
 const showRating = playBuild && !closedTest;
 

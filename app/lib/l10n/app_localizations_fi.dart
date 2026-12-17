@@ -2624,10 +2624,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get aboutLinksHeading => 'Linkit';
 
   @override
-  String get menuRate => 'Arvioi sovellus';
+  String get aboutRate => 'Arvioi sovellus';
 
   @override
-  String get menuRateHint => 'Kirjoita mielellään arvostelu Google Playhin';
+  String get aboutRateHint => 'Kirjoita mielellään arvostelu Google Playhin';
 
   @override
   String get menuShare => 'Jaa sovellus';
