@@ -1315,7 +1315,12 @@ void _happyThunder(Canvas c) {
 
 /// Katten i fönstret, bakifrån, som tittar på blixten.
 void _catWindow(Canvas c) {
-  _window(c, bolt: const Offset(55.5, 34), boltSize: 0.8);
+  _window(c, bolt: const Offset(55, 40), boltSize: 1.1);
+  // Liten, så att blixten syns.
+  c.save();
+  c.translate(37, 85);
+  c.scale(0.68);
+  c.translate(-41, -84);
   const light = Color(0xFFFFC078), dark = Color(0xFFF0913A);
   const stripe = Color(0xFFC9651B);
   final body = Path()
@@ -1348,4 +1353,5 @@ void _catWindow(Canvas c) {
     light,
     dark,
   );
+  c.restore();
 }
