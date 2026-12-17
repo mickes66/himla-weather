@@ -6,9 +6,21 @@
 
 ## Kommende
 
+**Nytt**
+
+- **Favorittvær:** liker du snø, sol, regn eller kanskje torden? Under
+  Innstillinger → Favorittvær kan du sette hjerte på været du liker. Når
+  været ditt kommer, får du av og til en egen linje på startsiden, med en
+  liten figur, for eksempel "På med vottene, i dag blir det skikkelig med
+  snø." Det er sju slags vær å velge mellom. Linjen kommer alltid første
+  gang på lenge og deretter sjeldnere, og aldri ved oransje eller rødt
+  varsel. Valgene dine blir på telefonen og sendes aldri noe sted.
+
 - **Del appen:** i menyen finnes nå Del appen, som sender en kort tekst og
   lenken til nettsiden med den appen du velger. Himla Vær får ikke vite
   hvem du deler med.
+
+**Rettet**
 
 - **I dag på kvelden:** når bare noen få timer av dagen er igjen, begynner
   de nå til venstre i listen, ikke midt i ruten.

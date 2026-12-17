@@ -8,9 +8,22 @@
 
 ## Tulossa
 
+**Uutta**
+
+- **Lempisää:** pidätkö lumesta, auringosta, sateesta tai ehkä ukkosesta?
+  Kohdassa Asetukset → Lempisää voit antaa sydämen säille, joista pidät.
+  Kun sinun sääsi tulee, saat silloin tällöin etusivulle oman rivin ja
+  pienen piirroksen, esimerkiksi "Lapaset käteen, tänään tulee kunnolla
+  lunta." Valittavana on seitsemän säätä. Rivi näkyy aina ensimmäisellä
+  kerralla pitkään aikaan ja sen jälkeen harvemmin, eikä koskaan oranssin
+  tai punaisen varoituksen aikana. Valintasi pysyvät puhelimessa, eikä
+  niitä lähetetä minnekään.
+
 - **Jaa sovellus:** valikossa on nyt Jaa sovellus, joka lähettää lyhyen
   tekstin ja linkin kotisivulle valitsemallasi sovelluksella. Himla Sää ei
   saa tietää, kenelle jaat.
+
+**Korjattu**
 
 - **Tänään illalla:** kun päivästä on jäljellä vain muutama tunti, ne
   alkavat nyt luettelossa vasemmalta eivätkä keskeltä.

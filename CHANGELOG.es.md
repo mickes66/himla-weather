@@ -7,9 +7,22 @@
 
 ## Próximamente
 
+**Novedades**
+
+- **Tiempo favorito:** ¿te gusta la nieve, el sol, la lluvia o quizá las
+  tormentas? En Ajustes → Tiempo favorito puedes marcar con un corazón el
+  tiempo que te gusta. Cuando llegue, verás a veces una línea propia en la
+  pantalla principal, con un pequeño dibujo, por ejemplo "Ponte los
+  guantes, hoy va a nevar de lo lindo." Hay siete tipos de tiempo para
+  elegir. La línea sale siempre la primera vez en mucho tiempo y después
+  con menos frecuencia, y nunca con un aviso naranja o rojo. Tus
+  elecciones se quedan en el teléfono y nunca se envían a ningún sitio.
+
 - **Comparte la app:** el menú tiene ahora Comparte la app, que envía un
   texto corto y el enlace al sitio web con la app que elijas. Himla Tiempo
   no sabe con quién la compartes.
+
+**Corregido**
 
 - **Hoy por la noche:** cuando solo quedan unas pocas horas del día, ahora
   empiezan a la izquierda de la lista y no en el centro.

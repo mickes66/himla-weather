@@ -2,9 +2,21 @@
 
 ## Kommande
 
+**Nytt**
+
+- **Favoritväder:** tycker du om snö, sol, regn eller kanske åska? Under
+  Inställningar → Favoritväder kan du sätta hjärta på de väder du tycker
+  om. När ditt väder kommer får du ibland en egen rad på startsidan, med
+  en liten figur, till exempel "Vantarna på, idag blir det riktigt med
+  snö." Det finns sju väder att välja bland. Raden kommer alltid första
+  gången på länge och sedan mer sällan, och aldrig vid orange eller röd
+  varning. Dina val stannar i telefonen och skickas aldrig någonstans.
+
 - **Dela appen:** i menyn finns nu Dela appen, som skickar en kort text
   och länken till hemsidan med den app du väljer. Himla Väder får inte
   veta vem du delar med.
+
+**Rättat**
 
 - **Idag på kvällen:** när bara några timmar av dagen är kvar börjar de nu
   till vänster i listan, inte mitt i rutan.

@@ -2786,11 +2786,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get favRowNone =>
-      'Valitse yksi tai useampi, niin saat silloin tällöin oman rivin aloitusnäytölle';
+      'Valitse yksi tai useampi, niin saat silloin tällöin oman rivin etusivulle';
 
   @override
   String get favIntro =>
-      'Napauta sydäntä säissä, joista pidät, yhdessä tai useammassa. Kun sellainen sää todella tulee, saat silloin tällöin oman rivin aloitusnäytölle.';
+      'Napauta sydäntä säissä, joista pidät, yhdessä tai useammassa. Kun sellainen sää todella tulee, saat silloin tällöin oman rivin etusivulle.';
 
   @override
   String get favExample => 'Tältä se voi näyttää';

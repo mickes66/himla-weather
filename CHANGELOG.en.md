@@ -7,9 +7,22 @@
 
 ## Upcoming
 
+**New**
+
+- **Favourite weather:** do you enjoy snow, sunshine, rain or perhaps
+  thunder? Under Settings → Favourite weather you can give a heart to the
+  weather you enjoy. When your weather comes, you'll sometimes get a line
+  of your own on the main screen, with a small drawing, such as "Mittens
+  on, there's plenty of snow coming today." There are seven kinds of
+  weather to choose from. The line always comes the first time in a long
+  while and then less often, and never with an orange or red warning. Your
+  choices stay on the phone and are never sent anywhere.
+
 - **Share the app:** the menu now has Share the app, which sends a short
   text and the link to the website with the app you choose. Himla Weather
   never knows who you share it with.
+
+**Fixed**
 
 - **Today in the evening:** when only a few hours of the day are left, they
   now start on the left in the list, not in the middle.

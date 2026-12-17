@@ -6,9 +6,22 @@
 
 ## Kommende
 
+**Nyt**
+
+- **Yndlingsvejr:** kan du lide sne, sol, regn eller måske torden? Under
+  Indstillinger → Yndlingsvejr kan du sætte hjerte ved det vejr, du kan
+  lide. Når dit vejr kommer, får du en gang imellem en personlig linje på
+  startsiden med en lille figur, for eksempel "Vanterne på, i dag kommer
+  der rigtig meget sne." Der er syv slags vejr at vælge imellem. Linjen
+  kommer altid første gang i lang tid og derefter sjældnere, og aldrig ved
+  orange eller rødt varsel. Dine valg bliver på telefonen og sendes aldrig
+  nogen steder.
+
 - **Del appen:** i menuen findes nu Del appen, som sender en kort tekst og
   linket til hjemmesiden med den app, du vælger. Himla Vejr får ikke at
   vide, hvem du deler med.
+
+**Rettet**
 
 - **I dag om aftenen:** når der kun er få timer tilbage af dagen, begynder
   de nu til venstre i listen, ikke midt i feltet.

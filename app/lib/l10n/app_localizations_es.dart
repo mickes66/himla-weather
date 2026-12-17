@@ -2794,11 +2794,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get favRowNone =>
-      'Elige uno o varios para tener de vez en cuando una línea propia en la pantalla de inicio';
+      'Elige uno o varios para tener de vez en cuando una línea propia en la pantalla principal';
 
   @override
   String get favIntro =>
-      'Toca el corazón del tiempo que te gusta, uno o varios. Cuando de verdad haga ese tiempo, verás a veces una línea propia en la pantalla de inicio.';
+      'Toca el corazón del tiempo que te gusta, uno o varios. Cuando de verdad haga ese tiempo, verás a veces una línea propia en la pantalla principal.';
 
   @override
   String get favExample => 'Así puede verse';
