@@ -2817,8 +2817,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get favWarmth2 =>
-      'Skikkelig sommervarme i dag. En is i skyggen, kanskje?';
+  String get favWarmth2 => 'Skikkelig sommervarme i dag. En is passer perfekt!';
 
   @override
   String get favWarmth3 => 'Varmt og deilig hele dagen, perfekt for et bad!';

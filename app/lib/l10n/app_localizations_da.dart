@@ -2819,7 +2819,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get favWarmth2 => 'Rigtig sommervarme i dag. Måske en is i skyggen?';
+  String get favWarmth2 => 'Rigtig sommervarme i dag. En is passer perfekt!';
 
   @override
   String get favWarmth3 =>

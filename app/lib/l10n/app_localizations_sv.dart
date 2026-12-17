@@ -2811,8 +2811,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get favWarmth2 =>
-      'Riktig sommarvärme idag. En glass i skuggan, kanske?';
+  String get favWarmth2 => 'Riktig sommarvärme idag. En glass passar perfekt!';
 
   @override
   String get favWarmth3 => 'Varmt och skönt hela dagen, perfekt för ett dopp!';

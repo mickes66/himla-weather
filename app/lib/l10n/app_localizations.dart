@@ -4129,7 +4129,7 @@ abstract class AppLocalizations {
   /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme.
   ///
   /// In sv, this message translates to:
-  /// **'Riktig sommarvärme idag. En glass i skuggan, kanske?'**
+  /// **'Riktig sommarvärme idag. En glass passar perfekt!'**
   String get favWarmth2;
 
   /// Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme.

@@ -30,7 +30,7 @@ enum FavouriteIcon {
   swim,
   beanie,
   mittens,
-  firTree,
+  coldWalk,
   hearts,
   happyDrop,
   kite,
@@ -213,7 +213,7 @@ List<FavouriteMatch> favouriteMatches(
     }
     add(FavouriteKind.cold, [
       FavouriteLine(1, tr.favCold1, FavouriteIcon.flake),
-      FavouriteLine(2, tr.favCold2(minus), FavouriteIcon.firTree),
+      FavouriteLine(2, tr.favCold2(minus), FavouriteIcon.coldWalk),
       FavouriteLine(3, tr.favCold3, FavouriteIcon.beanie),
       FavouriteLine(4, tr.favCold4, FavouriteIcon.teaCup),
     ]);
@@ -281,7 +281,7 @@ List<FavouriteLine> favouriteExamples(Favourite f) => switch (f) {
   ],
   Favourite.cold => [
     FavouriteLine(1, tr.favCold1, FavouriteIcon.flake),
-    FavouriteLine(2, tr.favCold2(11), FavouriteIcon.firTree),
+    FavouriteLine(2, tr.favCold2(11), FavouriteIcon.coldWalk),
     FavouriteLine(3, tr.favCold3, FavouriteIcon.beanie),
     FavouriteLine(4, tr.favCold4, FavouriteIcon.teaCup),
   ],

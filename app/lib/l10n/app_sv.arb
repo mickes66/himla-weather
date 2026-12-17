@@ -3748,7 +3748,7 @@
       }
     }
   },
-  "favWarmth2": "Riktig sommarvärme idag. En glass i skuggan, kanske?",
+  "favWarmth2": "Riktig sommarvärme idag. En glass passar perfekt!",
   "@favWarmth2": {
     "description": "Favoritväder: glad rad i sammanfattningen när ett väder man valt verkligen är här. Värme."
   },

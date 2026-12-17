@@ -21,7 +21,7 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
         FavouriteIcon.snowman ||
         FavouriteIcon.beanie ||
         FavouriteIcon.mittens ||
-        FavouriteIcon.firTree:
+        FavouriteIcon.coldWalk:
       drawSnowStar(canvas, const Offset(50, 50), 34);
     case FavouriteIcon.boots ||
         FavouriteIcon.umbrella ||

@@ -2833,7 +2833,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get favWarmth2 =>
-      'Oikea kesäpäivä tänään. Maistuisiko jäätelö varjossa?';
+      'Oikea kesäpäivä tänään. Jäätelö maistuu nyt täydelliseltä!';
 
   @override
   String get favWarmth3 =>

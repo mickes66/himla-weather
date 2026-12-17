@@ -45,8 +45,8 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       _beanie(canvas);
     case FavouriteIcon.mittens:
       _mittens(canvas);
-    case FavouriteIcon.firTree:
-      _firTree(canvas);
+    case FavouriteIcon.coldWalk:
+      _coldWalk(canvas);
     case FavouriteIcon.hearts:
       _hearts(canvas);
     case FavouriteIcon.happyDrop:
@@ -970,50 +970,145 @@ void _mittens(Canvas c) {
   one(const Offset(31, 58), -0.16, 1);
 }
 
-/// En gran med snö på grenarna.
-void _firTree(Canvas c) {
-  _shape(
-    c,
-    _rr(43, 78, 57, 96, 3),
-    const Color(0xFFA8744A),
-    const Color(0xFF7A5230),
-  );
-  for (final (top, bottom, half) in [
-    (40.0, 84.0, 36.0),
-    (22.0, 62.0, 28.0),
-    (4.0, 40.0, 20.0),
+/// Andedräkten som ett litet moln till vänster om [at].
+void _breath(Canvas c, Offset at, double s) {
+  var cloud = Path();
+  for (final (x, y, r) in [
+    (-9.0, 0.0, 5.0),
+    (-17.0, -5.0, 8.0),
+    (-19.0, 4.0, 7.0),
+    (-27.0, 0.0, 6.5),
   ]) {
-    final tier = roundedPolygon([
-      Offset(50, top),
-      Offset(50 + half, bottom),
-      Offset(50 - half, bottom),
-    ], 5);
-    c.drawPath(
-      tier,
-      fillPaint(
-        tier.getBounds(),
-        const Color(0xFF6FBF73),
-        const Color(0xFF1F6E3E),
+    cloud = Path.combine(
+      PathOperation.union,
+      cloud,
+      Path()..addOval(
+        Rect.fromCircle(center: at + Offset(x * s, y * s), radius: r * s),
       ),
     );
-    c.save();
-    c.clipPath(tier);
-    // Snön på toppen av varje våning, med en vågig kant.
-    final w = half * 0.62, y = top + (bottom - top) * 0.52;
+  }
+  c.drawPath(
+    cloud,
+    fillPaint(cloud.getBounds(), Colors.white, const Color(0xFFDDEFFC)),
+  );
+  c.drawPath(cloud, linePaint(const Color(0xFF8CBBE6), 2.4));
+  c.drawCircle(
+    at + Offset(0.5 * s, 0.5 * s),
+    2 * s,
+    Paint()..color = const Color(0xFF8CBBE6),
+  );
+}
+
+/// Någon på promenad i kylan, med andedräkten framför sig. Varken sol eller
+/// snö runt om: bilden ska stämma i båda.
+void _coldWalk(Canvas c) {
+  const coat = Color(0xFFFF8A80), coatDark = Color(0xFFD83A3A);
+  for (final (leg, boot) in [
+    (
+      Path()
+        ..moveTo(67, 72)
+        ..lineTo(76, 88),
+      const Offset(76, 91),
+    ),
+    (
+      Path()
+        ..moveTo(58, 72)
+        ..lineTo(50, 88),
+      const Offset(48, 91),
+    ),
+  ]) {
+    outlinedStroke(
+      c,
+      leg,
+      8,
+      const Rect.fromLTRB(46, 70, 80, 92),
+      const Color(0xFF6C7FBE),
+      const Color(0xFF3A4A80),
+    );
+    _shape(
+      c,
+      _rr(boot.dx - 8, boot.dy - 4, boot.dx + 6, boot.dy + 5, 4),
+      const Color(0xFFB98A5E),
+      const Color(0xFF7A5230),
+      line: 3,
+    );
+  }
+  _shape(
+    c,
+    Path()
+      ..moveTo(53, 44)
+      ..lineTo(71, 44)
+      ..quadraticBezierTo(79, 60, 80, 76)
+      ..quadraticBezierTo(62, 82, 45, 76)
+      ..quadraticBezierTo(46, 58, 53, 44)
+      ..close(),
+    coat,
+    coatDark,
+  );
+  outlinedStroke(
+    c,
+    Path()
+      ..moveTo(65, 53)
+      ..quadraticBezierTo(62, 66, 49, 64),
+    6.5,
+    const Rect.fromLTRB(45, 50, 68, 70),
+    coat,
+    coatDark,
+  );
+  _shape(
+    c,
+    Path()..addOval(Rect.fromCircle(center: const Offset(62, 27), radius: 18)),
+    const Color(0xFFFFDDB8),
+    const Color(0xFFF5B98A),
+  );
+  _shape(
+    c,
+    _rr(50, 41, 74, 49.5, 4),
+    const Color(0xFFFFE08A),
+    const Color(0xFFF2A52B),
+    line: 2.8,
+  );
+  for (final x in [52.5, 65.5]) {
     c.drawPath(
       Path()
-        ..moveTo(50 - w - 6, top - 4)
-        ..lineTo(50 + w + 6, top - 4)
-        ..lineTo(50 + w + 4, y)
-        ..quadraticBezierTo(50 + w * 0.6, y + 8, 50 + w * 0.3, y)
-        ..quadraticBezierTo(50, y + 9, 50 - w * 0.35, y)
-        ..quadraticBezierTo(50 - w * 0.7, y + 8, 50 - w - 4, y)
-        ..close(),
-      fillPaint(tier.getBounds(), Colors.white, const Color(0xFFDCE8F4)),
+        ..moveTo(x - 3.6, 31)
+        ..quadraticBezierTo(x, 25.5, x + 3.6, 31),
+      linePaint(_ink, 2.8),
     );
-    c.restore();
-    c.drawPath(tier, linePaint());
   }
+  c.drawCircle(
+    const Offset(72, 32.5),
+    3.6,
+    Paint()..color = const Color(0xFFFF8A80).withValues(alpha: 0.8),
+  );
+  c.drawOval(
+    Rect.fromCenter(center: const Offset(55, 36), width: 6, height: 5.4),
+    Paint()..color = const Color(0xFFB8413A),
+  );
+  _breath(c, const Offset(38.5, 38), 1.12);
+  _shape(
+    c,
+    Path()
+      ..moveTo(45, 21)
+      ..cubicTo(46, 2, 78, 1, 80, 21)
+      ..close(),
+    const Color(0xFF7DBDF5),
+    const Color(0xFF3F86DB),
+  );
+  _shape(
+    c,
+    _rr(42, 15, 82, 22.5, 4),
+    const Color(0xFFC6ECFF),
+    const Color(0xFF8CCBF7),
+    line: 3,
+  );
+  _shape(
+    c,
+    _oval(63, 4.5, 5.2),
+    const Color(0xFFC6ECFF),
+    const Color(0xFF8CCBF7),
+    line: 3,
+  );
 }
 
 /// Två hjärtan: två favoriter på en gång.

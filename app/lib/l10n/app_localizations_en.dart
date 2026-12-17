@@ -2831,7 +2831,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get favWarmth2 =>
-      'Real summer warmth today. An ice cream in the shade, perhaps?';
+      'Real summer warmth today. Perfect for an ice cream!';
 
   @override
   String get favWarmth3 => 'Warm and lovely all day, perfect for a swim!';
