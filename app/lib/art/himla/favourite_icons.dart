@@ -640,22 +640,23 @@ void _beamingSun(Canvas c) {
   c.drawPath(mouth, linePaint(ink, 3));
 }
 
-/// Ett dopp: solen högt över vågorna.
+/// Ett dopp: solen till höger över tre rader vågor.
 void _swim(Canvas c) {
-  drawSun(c, const Offset(50, 30), 20);
+  drawSun(c, const Offset(72, 24), 15.5);
   for (final (y, light, dark) in [
-    (70.0, const Color(0xFFA8DCFF), const Color(0xFF6BB5F2)),
-    (87.0, const Color(0xFF6BB5F2), const Color(0xFF3F86DB)),
+    (58.0, const Color(0xFFC6ECFF), const Color(0xFF8CCBF7)),
+    (73.0, const Color(0xFF9AD3FB), const Color(0xFF5FADF0)),
+    (88.0, const Color(0xFF6BB5F2), const Color(0xFF3F86DB)),
   ]) {
     final wave = Path()..moveTo(8, y);
     for (var x = 8.0; x < 90; x += 28) {
-      wave.cubicTo(x + 9, y - 13, x + 19, y + 13, x + 28, y);
+      wave.cubicTo(x + 9, y - 12, x + 19, y + 12, x + 28, y);
     }
     outlinedStroke(
       c,
       wave,
-      8.5,
-      Rect.fromLTRB(4, y - 9, 96, y + 9),
+      6.5,
+      Rect.fromLTRB(4, y - 8, 96, y + 8),
       light,
       dark,
     );
@@ -819,39 +820,36 @@ void _happyDrop(Canvas c) {
   _face(c, const Offset(52, 66), 1.15);
 }
 
+/// Draken i luften: linan går spikrak från mitten, där stagen korsas, ner
+/// till den som håller i den.
 void _kite(Canvas c) {
-  // Snöret ner till den som håller i draken.
-  c.drawPath(
-    Path()
-      ..moveTo(62, 36)
-      ..cubicTo(60, 62, 88, 70, 76, 96),
-    linePaint(const Color(0xFFE2574C), 3.4),
-  );
+  const tip = Offset(53, 4), tail = Offset(64, 53);
+  const mid = Offset(57, 21.8);
+  const left = Offset(35.5, 26.6), right = Offset(78.5, 17);
   // Svansen med rosetter.
   c.drawPath(
     Path()
-      ..moveTo(40, 68)
-      ..cubicTo(26, 72, 38, 84, 24, 86)
-      ..cubicTo(14, 87, 14, 94, 8, 95),
+      ..moveTo(tail.dx, tail.dy)
+      ..cubicTo(60, 66, 78, 62, 75, 73)
+      ..cubicTo(72, 83, 90, 78, 87, 88)
+      ..cubicTo(86, 92, 89, 95, 94, 96),
     linePaint(outlineColor, 3.4),
   );
   for (final (at, color) in [
-    (const Offset(31, 79), const Color(0xFFFF7A6B)),
-    (const Offset(17, 90), const Color(0xFF6FBF73)),
+    (const Offset(68, 63.5), const Color(0xFFFF7A6B)),
+    (const Offset(77, 78), const Color(0xFFFFD65C)),
+    (const Offset(88, 92), const Color(0xFF6FBF73)),
   ]) {
     for (final side in [-1.0, 1.0]) {
       final bow = roundedPolygon([
         at,
-        at + Offset(side * 10, -6),
-        at + Offset(side * 10, 6),
+        at + Offset(side * 8.5, -5),
+        at + Offset(side * 8.5, 5),
       ], 2);
       c.drawPath(bow, Paint()..color = color);
       c.drawPath(bow, linePaint(outlineColor, 2.4));
     }
   }
-  const tip = Offset(86, 6), tail = Offset(36, 68);
-  const left = Offset(45.4, 10.1), right = Offset(90.6, 46.5);
-  const mid = Offset(68, 28.3);
   final kite = roundedPolygon(const [tip, right, tail, left], 3);
   c.save();
   c.clipPath(kite);
@@ -874,6 +872,8 @@ void _kite(Canvas c) {
   c.drawLine(left, right, linePaint(outlineColor, 2.8));
   c.restore();
   c.drawPath(kite, linePaint());
+  c.drawLine(mid, const Offset(6, 95), linePaint(const Color(0xFFE2574C), 2));
+  c.drawCircle(mid, 2.6, Paint()..color = const Color(0xFFE2574C));
 }
 
 /// Fönstret inifrån: blixten ute i mörkret och gardiner på sidorna.
