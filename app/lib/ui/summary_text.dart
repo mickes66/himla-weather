@@ -28,6 +28,27 @@ class _IconPainter extends CustomPainter {
   bool shouldRepaint(_IconPainter old) => old.icon != icon;
 }
 
+/// Bilden till höger om ordet, mitt på raden. Den är högre än raden men
+/// ritas utanför den, så att raderna inte flyttas isär.
+class _AfterWordPainter extends CustomPainter {
+  _AfterWordPainter(this.icon);
+
+  static const size = 30.0, gap = 5.0;
+
+  final FavouriteIcon icon;
+
+  @override
+  void paint(Canvas canvas, Size box) {
+    canvas.save();
+    canvas.translate(box.width - size, (box.height - size) / 2);
+    paintFavouriteIcon(canvas, const Size.square(size), icon);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_AfterWordPainter old) => old.icon != icon;
+}
+
 /// Sammanfattningens text, med en liten bild efter sista ordet när
 /// favoritvädret har sin rad.
 class SummaryText extends StatelessWidget {
@@ -56,25 +77,18 @@ class SummaryText extends StatelessWidget {
           // Sista ordet och bilden hör ihop, så att bilden aldrig hamnar
           // ensam på en rad.
           WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
             // WidgetSpan växer redan med telefonens textstorlek.
             child: MediaQuery.withNoTextScaling(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Ett långt ord bryts hellre än sticker ut (stor text).
-                  Flexible(child: Text(text.substring(cut), style: style)),
-                  const SizedBox(width: 5),
-                  // Bilden är högre än raden men får inte flytta isär dem.
-                  SizedBox(
-                    width: 30,
-                    height: 20,
-                    child: OverflowBox(
-                      maxHeight: 30,
-                      child: FavouriteIconView(icon, size: 30),
-                    ),
+              child: CustomPaint(
+                painter: _AfterWordPainter(icon),
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    right: _AfterWordPainter.gap + _AfterWordPainter.size,
                   ),
-                ],
+                  child: Text(text.substring(cut), style: style),
+                ),
               ),
             ),
           ),

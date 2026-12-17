@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../data/favourites.dart';
+import '../../ui/icons.dart' show Glyph, paintGlyph;
 import '../base.dart';
 import 'weather_icons.dart' show boltShape, drawSun;
 
@@ -28,6 +29,30 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       _bolts(canvas);
     case FavouriteIcon.teaCup:
       _teaCup(canvas);
+    case FavouriteIcon.happySun:
+      _happySun(canvas);
+    case FavouriteIcon.sunrise:
+      _sunrise(canvas);
+    case FavouriteIcon.swimRing:
+      _swimRing(canvas);
+    case FavouriteIcon.beanie:
+      _beanie(canvas);
+    case FavouriteIcon.mittens:
+      _mittens(canvas);
+    case FavouriteIcon.firTree:
+      _firTree(canvas);
+    case FavouriteIcon.hearts:
+      _hearts(canvas);
+    case FavouriteIcon.happyDrop:
+      _happyDrop(canvas);
+    case FavouriteIcon.kite:
+      _kite(canvas);
+    case FavouriteIcon.window:
+      _window(canvas);
+    case FavouriteIcon.umbrella:
+      paintGlyph(canvas, const Size(100, 100), Glyph.umbrella);
+    case FavouriteIcon.wind:
+      paintGlyph(canvas, const Size(100, 100), Glyph.wind);
     case FavouriteIcon.warmth:
       _thermo(canvas, warm: true);
     case FavouriteIcon.cold:
@@ -536,4 +561,339 @@ void _boots(Canvas canvas) {
   _dropAt(canvas, const Offset(5.5, 45), 0.62, -0.3);
   _dropAt(canvas, const Offset(91, 78 - 8), 0.6, 0.5);
   canvas.restore();
+}
+
+const _ink = Color(0xFF27324F);
+
+/// Ögon, kinder och ett leende kring [c]; [s] = storleken.
+void _face(Canvas c, Offset at, double s, {Color ink = _ink}) {
+  for (final x in [-1.0, 1.0]) {
+    c.drawCircle(at + Offset(x * 9 * s, -3 * s), 3.1 * s, Paint()..color = ink);
+    c.drawCircle(
+      at + Offset(x * 15.5 * s, 5 * s),
+      3.8 * s,
+      Paint()..color = const Color(0xFFFF8A80).withValues(alpha: 0.75),
+    );
+  }
+  c.drawPath(
+    Path()
+      ..moveTo(at.dx - 8 * s, at.dy + 6 * s)
+      ..quadraticBezierTo(at.dx, at.dy + 15 * s, at.dx + 8 * s, at.dy + 6 * s),
+    linePaint(ink, 3.4 * s),
+  );
+}
+
+void _happySun(Canvas c) {
+  drawSun(c, const Offset(50, 50), 29);
+  _face(c, const Offset(50, 50), 1.1, ink: const Color(0xFF8A4B12));
+}
+
+/// Solen på väg upp ur vattnet.
+void _sunrise(Canvas c) {
+  c.save();
+  c.clipRect(const Rect.fromLTRB(0, 0, 100, 74));
+  drawSun(c, const Offset(50, 60), 30);
+  c.restore();
+  final sea = Path()
+    ..moveTo(5, 68)
+    ..quadraticBezierTo(16, 61, 27.5, 68)
+    ..quadraticBezierTo(39, 75, 50, 68)
+    ..quadraticBezierTo(61, 61, 72.5, 68)
+    ..quadraticBezierTo(84, 75, 95, 68)
+    ..cubicTo(95, 84, 84, 92, 70, 92)
+    ..lineTo(30, 92)
+    ..cubicTo(16, 92, 5, 84, 5, 68)
+    ..close();
+  _shape(c, sea, const Color(0xFFA8DCFF), const Color(0xFF4F9BE8));
+  c.drawLine(
+    const Offset(38, 82),
+    const Offset(62, 82),
+    linePaint(const Color(0xFFFFE08A), 4),
+  );
+}
+
+void _swimRing(Canvas c) {
+  const at = Offset(50, 50);
+  final ring = Path()
+    ..fillType = PathFillType.evenOdd
+    ..addOval(Rect.fromCircle(center: at, radius: 42))
+    ..addOval(Rect.fromCircle(center: at, radius: 16));
+  c.drawPath(
+    ring,
+    fillPaint(ring.getBounds(), Colors.white, const Color(0xFFDCE8F4)),
+  );
+  c.save();
+  c.clipPath(ring);
+  for (var i = 0; i < 4; i++) {
+    c.drawPath(
+      Path()
+        ..moveTo(50, 50)
+        ..arcTo(
+          Rect.fromCircle(center: at, radius: 44),
+          pi / 2 * i + 0.4,
+          pi / 4,
+          false,
+        )
+        ..close(),
+      fillPaint(
+        ring.getBounds(),
+        const Color(0xFFFF8A80),
+        const Color(0xFFE2493F),
+      ),
+    );
+  }
+  c.restore();
+  glossArc(c, at, 34);
+  c.drawPath(ring, linePaint());
+}
+
+void _beanie(Canvas c) {
+  const top = Color(0xFF8C7BE0), bottom = Color(0xFF5A49B8);
+  final dome = Path()
+    ..moveTo(15, 74)
+    ..cubicTo(13, 36, 30, 22, 50, 22)
+    ..cubicTo(70, 22, 87, 36, 85, 74)
+    ..close();
+  c.drawPath(dome, fillPaint(dome.getBounds(), top, bottom));
+  c.save();
+  c.clipPath(dome);
+  // Ett stickat mönster: ett ljust band med prickar.
+  c.drawPath(
+    Path()
+      ..moveTo(12, 52)
+      ..quadraticBezierTo(50, 42, 88, 52),
+    linePaint(const Color(0xFFFFD65C), 8),
+  );
+  c.restore();
+  c.drawPath(dome, linePaint());
+  _shape(c, _oval(50, 16, 12.5), Colors.white, const Color(0xFFD5E4F3));
+  _shape(
+    c,
+    _rr(8, 66, 92, 89, 10),
+    const Color(0xFFB0A2F5),
+    const Color(0xFF6A58C8),
+  );
+  for (final x in [24.0, 37.0, 50.0, 63.0, 76.0]) {
+    c.drawLine(
+      Offset(x, 72),
+      Offset(x, 83),
+      linePaint(Colors.white.withValues(alpha: 0.5), 3.2),
+    );
+  }
+}
+
+void _mittens(Canvas c) {
+  void one(Offset at, double turn, double flip) {
+    c.save();
+    c.translate(at.dx, at.dy);
+    c.rotate(turn);
+    c.scale(flip, 1);
+    final hand = Path()
+      ..moveTo(-15, 18)
+      ..lineTo(-17, -14)
+      ..cubicTo(-18, -38, 15, -38, 15, -14)
+      ..lineTo(15, -6)
+      ..cubicTo(19, -14, 31, -13, 29, -3)
+      ..cubicTo(27, 6, 20, 11, 15, 18)
+      ..close();
+    _shape(c, hand, const Color(0xFFFF8A80), const Color(0xFFD83A3A));
+    drawFlake(c, const Offset(-1, -10), 8.5);
+    _shape(c, _rr(-19, 15, 18, 30, 6), Colors.white, const Color(0xFFD5E4F3));
+    c.restore();
+  }
+
+  one(const Offset(70, 46), 0.22, -1);
+  one(const Offset(31, 58), -0.16, 1);
+}
+
+/// En gran med snö på grenarna.
+void _firTree(Canvas c) {
+  _shape(
+    c,
+    _rr(43, 78, 57, 96, 3),
+    const Color(0xFFA8744A),
+    const Color(0xFF7A5230),
+  );
+  for (final (top, bottom, half) in [
+    (40.0, 84.0, 36.0),
+    (22.0, 62.0, 28.0),
+    (4.0, 40.0, 20.0),
+  ]) {
+    final tier = roundedPolygon([
+      Offset(50, top),
+      Offset(50 + half, bottom),
+      Offset(50 - half, bottom),
+    ], 5);
+    c.drawPath(
+      tier,
+      fillPaint(
+        tier.getBounds(),
+        const Color(0xFF6FBF73),
+        const Color(0xFF1F6E3E),
+      ),
+    );
+    c.save();
+    c.clipPath(tier);
+    // Snön på toppen av varje våning, med en vågig kant.
+    final w = half * 0.62, y = top + (bottom - top) * 0.52;
+    c.drawPath(
+      Path()
+        ..moveTo(50 - w - 6, top - 4)
+        ..lineTo(50 + w + 6, top - 4)
+        ..lineTo(50 + w + 4, y)
+        ..quadraticBezierTo(50 + w * 0.6, y + 8, 50 + w * 0.3, y)
+        ..quadraticBezierTo(50, y + 9, 50 - w * 0.35, y)
+        ..quadraticBezierTo(50 - w * 0.7, y + 8, 50 - w - 4, y)
+        ..close(),
+      fillPaint(tier.getBounds(), Colors.white, const Color(0xFFDCE8F4)),
+    );
+    c.restore();
+    c.drawPath(tier, linePaint());
+  }
+}
+
+/// Två hjärtan: två favoriter på en gång.
+void _hearts(Canvas c) {
+  void one(Offset at, double s, double turn) {
+    c.save();
+    c.translate(at.dx, at.dy);
+    c.rotate(turn);
+    c.scale(s);
+    final heart = Path()
+      ..moveTo(0, 30)
+      ..cubicTo(-14, 18, -33, 6, -33, -11)
+      ..cubicTo(-33, -33, -7, -35, 0, -16)
+      ..cubicTo(7, -35, 33, -33, 33, -11)
+      ..cubicTo(33, 6, 14, 18, 0, 30)
+      ..close();
+    _shape(
+      c,
+      heart,
+      const Color(0xFFFF9FB4),
+      const Color(0xFFE23D62),
+      line: outlineWidth / s,
+    );
+    c.drawPath(
+      Path()
+        ..moveTo(-23, -9)
+        ..quadraticBezierTo(-22, -19, -14, -20),
+      linePaint(Colors.white.withValues(alpha: 0.85), 4),
+    );
+    c.restore();
+  }
+
+  one(const Offset(70, 32), 0.72, 0.22);
+  one(const Offset(38, 58), 1.05, -0.16);
+}
+
+void _happyDrop(Canvas c) {
+  final drop = Path()
+    ..moveTo(50, 5)
+    ..cubicTo(62, 26, 85, 44, 85, 63)
+    ..cubicTo(85, 83, 69, 95, 50, 95)
+    ..cubicTo(31, 95, 15, 83, 15, 63)
+    ..cubicTo(15, 44, 38, 26, 50, 5)
+    ..close();
+  _shape(c, drop, const Color(0xFFBDE6FF), const Color(0xFF4F9BE8));
+  c.drawPath(
+    Path()
+      ..moveTo(25, 62)
+      ..quadraticBezierTo(27, 50, 35, 42),
+    linePaint(Colors.white.withValues(alpha: 0.85), 4.5),
+  );
+  _face(c, const Offset(52, 66), 1.15);
+}
+
+void _kite(Canvas c) {
+  // Svansen med rosetter.
+  c.drawPath(
+    Path()
+      ..moveTo(40, 68)
+      ..cubicTo(26, 72, 38, 84, 24, 86)
+      ..cubicTo(14, 87, 14, 94, 8, 95),
+    linePaint(outlineColor, 3.4),
+  );
+  for (final (at, color) in [
+    (const Offset(31, 79), const Color(0xFFFF7A6B)),
+    (const Offset(17, 90), const Color(0xFF6FBF73)),
+  ]) {
+    for (final side in [-1.0, 1.0]) {
+      final bow = roundedPolygon([
+        at,
+        at + Offset(side * 10, -6),
+        at + Offset(side * 10, 6),
+      ], 2);
+      c.drawPath(bow, Paint()..color = color);
+      c.drawPath(bow, linePaint(outlineColor, 2.4));
+    }
+  }
+  const tip = Offset(88, 8), tail = Offset(38, 70);
+  const left = Offset(37, 22), right = Offset(84, 56);
+  const mid = Offset(66, 35);
+  final kite = roundedPolygon(const [tip, right, tail, left], 3);
+  c.save();
+  c.clipPath(kite);
+  for (final (a, b, color) in [
+    (tip, left, const Color(0xFFFFD65C)),
+    (tip, right, const Color(0xFFFF8A80)),
+    (tail, left, const Color(0xFF6BB5F2)),
+    (tail, right, const Color(0xFF7CCB80)),
+  ]) {
+    c.drawPath(
+      Path()
+        ..moveTo(mid.dx, mid.dy)
+        ..lineTo(a.dx, a.dy)
+        ..lineTo(b.dx, b.dy)
+        ..close(),
+      Paint()..color = color,
+    );
+  }
+  c.restore();
+  c.drawLine(tip, tail, linePaint(outlineColor, 2.8));
+  c.drawLine(left, right, linePaint(outlineColor, 2.8));
+  c.drawPath(kite, linePaint());
+}
+
+/// Fönstret inifrån: blixten ute i mörkret och gardiner på sidorna.
+void _window(Canvas c) {
+  const glass = Rect.fromLTRB(17, 13, 83, 80);
+  c.drawRect(
+    glass,
+    fillPaint(glass, const Color(0xFF3A4A80), const Color(0xFF6C7FBE)),
+  );
+  c.save();
+  c.translate(50, 46);
+  c.scale(1.5);
+  c.translate(-49.5, -73.5);
+  _shape(
+    c,
+    boltShape(),
+    const Color(0xFFFFEC6E),
+    const Color(0xFFFFA81E),
+    line: 2.2,
+  );
+  c.restore();
+  const wood = Color(0xFFF6F9FD);
+  c.drawRect(glass, linePaint(outlineColor, 11));
+  c.drawRect(glass, linePaint(wood, 5));
+  for (final side in [-1.0, 1.0]) {
+    c.save();
+    c.translate(50, 0);
+    c.scale(side, 1);
+    _shape(
+      c,
+      Path()
+        ..moveTo(44, 8)
+        ..lineTo(14, 8)
+        ..cubicTo(16, 34, 24, 50, 36, 58)
+        ..lineTo(36, 80)
+        ..lineTo(44, 80)
+        ..close(),
+      const Color(0xFFFF9C8F),
+      const Color(0xFFD9534A),
+      line: 3,
+    );
+    c.restore();
+  }
+  _shape(c, _rr(5, 79, 95, 91, 4), Colors.white, const Color(0xFFD5E4F3));
 }

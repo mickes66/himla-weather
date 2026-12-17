@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/favourites.dart';
+import '../../ui/icons.dart' show Glyph, paintGlyph;
 import 'shapes.dart';
 
 /// Favoritvädrens bilder i den fria grafiken: vädrets egen symbol i stället
@@ -9,17 +10,29 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
   canvas.save();
   canvas.scale(size.width / 100);
   switch (icon) {
-    case FavouriteIcon.coolSun || FavouriteIcon.iceCream:
+    case FavouriteIcon.coolSun ||
+        FavouriteIcon.happySun ||
+        FavouriteIcon.sunrise ||
+        FavouriteIcon.iceCream ||
+        FavouriteIcon.swimRing:
       drawSun(canvas, const Offset(50, 50), 25);
-    case FavouriteIcon.flake || FavouriteIcon.snowman:
+    case FavouriteIcon.flake ||
+        FavouriteIcon.snowman ||
+        FavouriteIcon.beanie ||
+        FavouriteIcon.mittens ||
+        FavouriteIcon.firTree:
       drawSnowStar(canvas, const Offset(50, 50), 34);
-    case FavouriteIcon.boots:
+    case FavouriteIcon.boots ||
+        FavouriteIcon.umbrella ||
+        FavouriteIcon.happyDrop:
       drawRainStreak(canvas, const Offset(32, 50), 34);
       drawRainStreak(canvas, const Offset(52, 58), 34);
       drawRainStreak(canvas, const Offset(72, 50), 34);
-    case FavouriteIcon.bolts:
+    case FavouriteIcon.bolts || FavouriteIcon.window:
       canvas.drawPath(boltPath(), fillOf(boltYellow));
-    case FavouriteIcon.candle || FavouriteIcon.teaCup:
+    case FavouriteIcon.wind || FavouriteIcon.kite:
+      paintGlyph(canvas, const Size(100, 100), Glyph.wind);
+    case FavouriteIcon.candle || FavouriteIcon.teaCup || FavouriteIcon.hearts:
       canvas.drawCircle(const Offset(50, 50), 18, fillOf(sunColor));
     case FavouriteIcon.warmth:
       drawFlatThermometer(canvas, color: const Color(0xFFE53935));

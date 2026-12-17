@@ -22,6 +22,18 @@ enum FavouriteIcon {
   candle,
   bolts,
   teaCup,
+  happySun,
+  sunrise,
+  swimRing,
+  beanie,
+  mittens,
+  firTree,
+  hearts,
+  happyDrop,
+  kite,
+  window,
+  umbrella,
+  wind,
   warmth,
   cold,
 }
@@ -46,14 +58,14 @@ enum FavouriteKind {
   final Set<Favourite> needs;
 }
 
-/// En rad, med en bild efter sista ordet eller ingen.
+/// En rad, med en liten bild efter sista ordet.
 class FavouriteLine {
-  const FavouriteLine(this.id, this.text, [this.icon, this.short]);
+  const FavouriteLine(this.id, this.text, this.icon, [this.short]);
 
   /// Radens nummer bland vädrets rader, fast mellan versionerna.
   final int id;
   final String text;
-  final FavouriteIcon? icon;
+  final FavouriteIcon icon;
 
   /// Formen när första meningen redan sagt när vädret kommer.
   final String? short;
@@ -109,10 +121,11 @@ List<FavouriteMatch> favouriteMatches(
         tr.favThunder1(byDay ? 'today' : 'evening'),
         FavouriteIcon.bolts,
       ),
-      if (byEvening && !byDay) FavouriteLine(2, tr.favThunder2),
+      if (byEvening && !byDay)
+        FavouriteLine(2, tr.favThunder2, FavouriteIcon.window),
       if (wait >= 1 && wait <= 6)
         FavouriteLine(3, tr.favThunder3, FavouriteIcon.bolts),
-      if (byDay) FavouriteLine(4, tr.favThunder4),
+      if (byDay) FavouriteLine(4, tr.favThunder4, FavouriteIcon.window),
     ]);
   }
 
@@ -122,9 +135,10 @@ List<FavouriteMatch> favouriteMatches(
     final byDay = windy.any((h) => h.time.hour < 18);
     final wait = windy.first.time.difference(thisHour).inHours;
     add(FavouriteKind.wind, [
-      if (byDay) FavouriteLine(1, tr.favWind1),
-      if (wait >= 1 && wait <= 3) FavouriteLine(2, tr.favWind2),
-      if (byDay) FavouriteLine(3, tr.favWind3),
+      if (byDay) FavouriteLine(1, tr.favWind1, FavouriteIcon.wind),
+      if (wait >= 1 && wait <= 3)
+        FavouriteLine(2, tr.favWind2, FavouriteIcon.kite),
+      if (byDay) FavouriteLine(3, tr.favWind3, FavouriteIcon.beanie),
       if (byDay) FavouriteLine(4, tr.favWind4, FavouriteIcon.candle),
     ]);
   }
@@ -142,7 +156,8 @@ List<FavouriteMatch> favouriteMatches(
   if (plenty(snowDay) && left(snowDay).length >= 2) {
     add(FavouriteKind.snow, [
       FavouriteLine(1, tr.favSnow1, FavouriteIcon.flake),
-      if (left(snowDay).length >= 3) FavouriteLine(3, tr.favSnow3),
+      if (left(snowDay).length >= 3)
+        FavouriteLine(3, tr.favSnow3, FavouriteIcon.mittens),
     ]);
   } else if (plenty(left(snowNight)) &&
       // Snön ska ligga kvar på morgonen.
@@ -189,14 +204,14 @@ List<FavouriteMatch> favouriteMatches(
     if (sunny) {
       add(FavouriteKind.sunCold, [
         FavouriteLine(1, tr.favSunCold1, FavouriteIcon.coolSun),
-        FavouriteLine(2, tr.favSunCold2),
-        FavouriteLine(3, tr.favSunCold3(minus)),
+        FavouriteLine(2, tr.favSunCold2, FavouriteIcon.hearts),
+        FavouriteLine(3, tr.favSunCold3(minus), FavouriteIcon.mittens),
       ]);
     }
     add(FavouriteKind.cold, [
       FavouriteLine(1, tr.favCold1, FavouriteIcon.flake),
-      FavouriteLine(2, tr.favCold2(minus)),
-      FavouriteLine(3, tr.favCold3),
+      FavouriteLine(2, tr.favCold2(minus), FavouriteIcon.firTree),
+      FavouriteLine(3, tr.favCold3, FavouriteIcon.beanie),
       FavouriteLine(4, tr.favCold4, FavouriteIcon.teaCup),
     ]);
   }
@@ -208,13 +223,13 @@ List<FavouriteMatch> favouriteMatches(
       add(FavouriteKind.sunWarmth, [
         FavouriteLine(1, tr.favSunWarmth1, FavouriteIcon.coolSun),
         FavouriteLine(2, tr.favSunWarmth2, FavouriteIcon.iceCream),
-        FavouriteLine(3, tr.favSunWarmth3(top.round())),
+        FavouriteLine(3, tr.favSunWarmth3(top.round()), FavouriteIcon.hearts),
       ]);
     }
     add(FavouriteKind.warmth, [
-      FavouriteLine(1, tr.favWarmth1(top.round()), FavouriteIcon.coolSun),
+      FavouriteLine(1, tr.favWarmth1(top.round()), FavouriteIcon.happySun),
       FavouriteLine(2, tr.favWarmth2, FavouriteIcon.iceCream),
-      FavouriteLine(3, tr.favWarmth3),
+      FavouriteLine(3, tr.favWarmth3, FavouriteIcon.swimRing),
     ]);
   }
 
@@ -226,8 +241,8 @@ List<FavouriteMatch> favouriteMatches(
       now.hour < 19) {
     final allDay = rain.length >= 10;
     add(FavouriteKind.rain, [
-      if (allDay) FavouriteLine(1, tr.favRain1),
-      FavouriteLine(2, tr.favRain2),
+      if (allDay) FavouriteLine(1, tr.favRain1, FavouriteIcon.umbrella),
+      FavouriteLine(2, tr.favRain2, FavouriteIcon.happyDrop),
       if (allDay) FavouriteLine(3, tr.favRain3, FavouriteIcon.teaCup),
       if (now.hour < 17) FavouriteLine(4, tr.favRain4, FavouriteIcon.boots),
     ]);
@@ -239,9 +254,9 @@ List<FavouriteMatch> favouriteMatches(
     add(FavouriteKind.sun, [
       if (top >= 19.5 && now.hour < 17)
         FavouriteLine(1, tr.favSun1, FavouriteIcon.coolSun),
-      if (long) FavouriteLine(2, tr.favSun2),
-      FavouriteLine(3, tr.favSun3, FavouriteIcon.coolSun),
-      if (!long) FavouriteLine(4, tr.favSun4),
+      if (long) FavouriteLine(2, tr.favSun2, FavouriteIcon.sunrise),
+      FavouriteLine(3, tr.favSun3, FavouriteIcon.happySun),
+      if (!long) FavouriteLine(4, tr.favSun4, FavouriteIcon.sunrise),
     ]);
   }
   return matches;
@@ -252,43 +267,43 @@ List<FavouriteMatch> favouriteMatches(
 List<FavouriteLine> favouriteExamples(Favourite f) => switch (f) {
   Favourite.sun => [
     FavouriteLine(1, tr.favSun1, FavouriteIcon.coolSun),
-    FavouriteLine(2, tr.favSun2),
-    FavouriteLine(3, tr.favSun3, FavouriteIcon.coolSun),
-    FavouriteLine(4, tr.favSun4),
+    FavouriteLine(2, tr.favSun2, FavouriteIcon.sunrise),
+    FavouriteLine(3, tr.favSun3, FavouriteIcon.happySun),
+    FavouriteLine(4, tr.favSun4, FavouriteIcon.sunrise),
   ],
   Favourite.warmth => [
     FavouriteLine(2, tr.favWarmth2, FavouriteIcon.iceCream),
-    FavouriteLine(1, tr.favWarmth1(27), FavouriteIcon.coolSun),
-    FavouriteLine(3, tr.favWarmth3),
+    FavouriteLine(1, tr.favWarmth1(27), FavouriteIcon.happySun),
+    FavouriteLine(3, tr.favWarmth3, FavouriteIcon.swimRing),
   ],
   Favourite.cold => [
     FavouriteLine(1, tr.favCold1, FavouriteIcon.flake),
-    FavouriteLine(2, tr.favCold2(11)),
-    FavouriteLine(3, tr.favCold3),
+    FavouriteLine(2, tr.favCold2(11), FavouriteIcon.firTree),
+    FavouriteLine(3, tr.favCold3, FavouriteIcon.beanie),
     FavouriteLine(4, tr.favCold4, FavouriteIcon.teaCup),
   ],
   Favourite.snow => [
     FavouriteLine(1, tr.favSnow1, FavouriteIcon.flake),
     FavouriteLine(2, tr.favSnow2('both'), FavouriteIcon.snowman),
-    FavouriteLine(3, tr.favSnow3),
+    FavouriteLine(3, tr.favSnow3, FavouriteIcon.mittens),
   ],
   Favourite.rain => [
     FavouriteLine(4, tr.favRain4, FavouriteIcon.boots),
-    FavouriteLine(1, tr.favRain1),
-    FavouriteLine(2, tr.favRain2),
+    FavouriteLine(1, tr.favRain1, FavouriteIcon.umbrella),
+    FavouriteLine(2, tr.favRain2, FavouriteIcon.happyDrop),
     FavouriteLine(3, tr.favRain3, FavouriteIcon.teaCup),
   ],
   Favourite.wind => [
     FavouriteLine(4, tr.favWind4, FavouriteIcon.candle),
-    FavouriteLine(1, tr.favWind1),
-    FavouriteLine(2, tr.favWind2),
-    FavouriteLine(3, tr.favWind3),
+    FavouriteLine(1, tr.favWind1, FavouriteIcon.wind),
+    FavouriteLine(2, tr.favWind2, FavouriteIcon.kite),
+    FavouriteLine(3, tr.favWind3, FavouriteIcon.beanie),
   ],
   Favourite.thunder => [
     FavouriteLine(1, tr.favThunder1('evening'), FavouriteIcon.bolts),
-    FavouriteLine(2, tr.favThunder2),
+    FavouriteLine(2, tr.favThunder2, FavouriteIcon.window),
     FavouriteLine(3, tr.favThunder3, FavouriteIcon.bolts),
-    FavouriteLine(4, tr.favThunder4),
+    FavouriteLine(4, tr.favThunder4, FavouriteIcon.window),
   ],
 };
 
@@ -296,13 +311,13 @@ List<FavouriteLine> favouriteExamples(Favourite f) => switch (f) {
 List<FavouriteLine> favouritePairExamples(Set<Favourite> chosen) => [
   if (chosen.containsAll(FavouriteKind.sunCold.needs)) ...[
     FavouriteLine(1, tr.favSunCold1, FavouriteIcon.coolSun),
-    FavouriteLine(2, tr.favSunCold2),
-    FavouriteLine(3, tr.favSunCold3(12)),
+    FavouriteLine(2, tr.favSunCold2, FavouriteIcon.hearts),
+    FavouriteLine(3, tr.favSunCold3(12), FavouriteIcon.mittens),
   ],
   if (chosen.containsAll(FavouriteKind.sunWarmth.needs)) ...[
     FavouriteLine(1, tr.favSunWarmth1, FavouriteIcon.coolSun),
     FavouriteLine(2, tr.favSunWarmth2, FavouriteIcon.iceCream),
-    FavouriteLine(3, tr.favSunWarmth3(27)),
+    FavouriteLine(3, tr.favSunWarmth3(27), FavouriteIcon.hearts),
   ],
 ];
 
