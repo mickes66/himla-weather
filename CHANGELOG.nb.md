@@ -4,6 +4,12 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## Kommende
+
+- **Del appen:** i menyen finnes nå Del appen, som sender en kort tekst og
+  lenken til nettsiden med den appen du velger. Himla Vær får ikke vite
+  hvem du deler med.
+
 ## 2.0.7 (2026-12-15)
 
 **Nytt**

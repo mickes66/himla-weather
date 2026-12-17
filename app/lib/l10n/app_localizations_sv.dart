@@ -2604,6 +2604,23 @@ class AppLocalizationsSv extends AppLocalizations {
   String get aboutLinksHeading => 'Länkar';
 
   @override
+  String get menuRate => 'Betygsätt appen';
+
+  @override
+  String get menuRateHint => 'Skriv gärna en recension på Google Play';
+
+  @override
+  String get menuShare => 'Dela appen';
+
+  @override
+  String get menuShareHint => 'Skicka en länk till en vän';
+
+  @override
+  String shareText(Object app, Object url) {
+    return '$app, en gratis väderapp utan reklam, med regnradar, vädervarningar och widgetar: $url';
+  }
+
+  @override
   String get aboutWebsite => 'Hemsidan';
 
   @override

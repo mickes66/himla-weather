@@ -30,6 +30,16 @@ Future<void> openLink(String url) async {
   }
 }
 
+/// Androids delningsruta med [text]; användaren väljer själv app och
+/// mottagare där. Appen får inte veta vad som valdes.
+Future<void> shareText(String text) async {
+  try {
+    await _channel.invokeMethod('share', {'text': text});
+  } on MissingPluginException {
+    // Ingen delningsruta i testerna.
+  }
+}
+
 /// Appikonen i appmenyn: "light" eller "dark"; null utan Android (då visas
 /// inget val).
 Future<String?> appIcon() async {

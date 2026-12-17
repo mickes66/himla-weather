@@ -2624,6 +2624,23 @@ class AppLocalizationsFi extends AppLocalizations {
   String get aboutLinksHeading => 'Linkit';
 
   @override
+  String get menuRate => 'Arvioi sovellus';
+
+  @override
+  String get menuRateHint => 'Kirjoita mielellään arvostelu Google Playhin';
+
+  @override
+  String get menuShare => 'Jaa sovellus';
+
+  @override
+  String get menuShareHint => 'Lähetä linkki ystävälle';
+
+  @override
+  String shareText(Object app, Object url) {
+    return '$app, ilmainen sääsovellus ilman mainoksia: sadetutka, säävaroitukset ja widgetit: $url';
+  }
+
+  @override
   String get aboutWebsite => 'Kotisivu';
 
   @override

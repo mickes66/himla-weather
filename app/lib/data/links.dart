@@ -16,13 +16,21 @@ export 'app_update.dart' show testerBuild;
 ///   kaffelänken (Googles regler för betalningar) och med Feedback i menyn.
 const playBuild = bool.fromEnvironment('PLAY');
 
+/// Googles stängda test pågår. Vid släppet på Play: byt till false här, så
+/// försvinner Feedback ur Play-bygget och Betygsätt appen kommer fram
+/// (`--dart-define=CLOSED_TEST=false` visar det i förväg).
+const closedTest = bool.fromEnvironment('CLOSED_TEST', defaultValue: true);
+
 /// Feedback i menyn: hos testarna, och i Play-bygget, som under Googles
 /// stängda test har testare som inte når oss på annat sätt (2026-12-05:
 /// inlägget och testtjänsten hänvisade dem till Feedback, som bara fanns i
-/// testarnas bygge). Bara under det stängda testet: stäng av det i
-/// Play-bygget innan det går till produktion (TODO i vader). Det offentliga
-/// bygget har Hjälp och support i stället.
-const showFeedback = testerBuild || playBuild;
+/// testarnas bygge). Bara under det stängda testet ([closedTest]). Det
+/// offentliga bygget har Hjälp och support i stället.
+const showFeedback = testerBuild || (playBuild && closedTest);
+
+/// Betygsätt appen: bara i Play-bygget, och först efter det stängda testet
+/// (testare kan inte skriva offentliga recensioner).
+const showRating = playBuild && !closedTest;
 
 /// Kaffelänken: inte i Play-bygget.
 const showCoffee = !playBuild;
@@ -53,6 +61,10 @@ String get supportUrl => _page('sv/support/', 'support/');
 String get privacyUrl => _page('sv/integritet/', 'privacy/');
 
 const sourceUrl = 'https://github.com/mickes66/himla-weather';
+
+/// Appens sida på Google Play, där betyget sätts; öppnas i Play-appen.
+const playStoreUrl =
+    'https://play.google.com/store/apps/details?id=com.himlaweather.app';
 const coffeeUrl = 'https://buymeacoffee.com/himlaweather';
 
 /// Bakom versionsnumret på Om appen och längst ner, så att det alltid syns

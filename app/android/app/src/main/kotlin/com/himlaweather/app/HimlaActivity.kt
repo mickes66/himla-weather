@@ -60,6 +60,7 @@ import io.flutter.plugin.common.MethodChannel
  *   version    → appens versionsnamn ("0.5.0-alpha")
  *   newInstall → sant om appen installerats men aldrig uppdaterats
  *   open       → öppnar länken (url) i webbläsaren
+ *   share      → Androids delningsruta med texten (text)
  *   obsEnable, obsPending, obsSave → väderkontrollen (ObsCheck.kt)
  *   icon       → appikonen ("light" eller "dark", AppIcon)
  *   setIcon    → byter appikon (icon)
@@ -138,6 +139,13 @@ class HimlaActivity : FlutterActivity() {
                     "newInstall" -> result.success(info.firstInstallTime == info.lastUpdateTime)
                     "open" -> {
                         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(call.argument<String>("url"))))
+                        result.success(null)
+                    }
+                    "share" -> {
+                        val send = Intent(Intent.ACTION_SEND)
+                            .setType("text/plain")
+                            .putExtra(Intent.EXTRA_TEXT, call.argument<String>("text"))
+                        startActivity(Intent.createChooser(send, null))
                         result.success(null)
                     }
                     // Väderkontrollen (ObsCheck.kt), bara i bygget med OBS_CHECK.

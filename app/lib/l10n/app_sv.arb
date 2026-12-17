@@ -3445,6 +3445,30 @@
   "@aboutLinksHeading": {
     "description": "Rubrik på Om appen: hemsidan, support, integritet, källkoden, kaffe."
   },
+  "menuRate": "Betygsätt appen",
+  "@menuRate": {
+    "description": "Meny: öppnar appens sida på Google Play (bara Play-bygget, efter det stängda testet)."
+  },
+  "menuRateHint": "Skriv gärna en recension på Google Play",
+  "@menuRateHint": {
+    "description": "Under Betygsätt appen."
+  },
+  "menuShare": "Dela appen",
+  "@menuShare": {
+    "description": "Meny: Androids delningsruta med shareText."
+  },
+  "menuShareHint": "Skicka en länk till en vän",
+  "@menuShareHint": {
+    "description": "Under Dela appen."
+  },
+  "shareText": "{app}, en gratis väderapp utan reklam, med regnradar, vädervarningar och widgetar: {url}",
+  "@shareText": {
+    "description": "Texten som delas, med länken till hemsidan sist.",
+    "placeholders": {
+      "app": {},
+      "url": {}
+    }
+  },
   "aboutWebsite": "Hemsidan",
   "@aboutWebsite": {
     "description": "Länk till himlaweather.com."

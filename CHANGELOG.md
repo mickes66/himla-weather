@@ -1,5 +1,11 @@
 # Ändringar
 
+## Kommande
+
+- **Dela appen:** i menyn finns nu Dela appen, som skickar en kort text
+  och länken till hemsidan med den app du väljer. Himla Väder får inte
+  veta vem du delar med.
+
 ## 2.0.7 (2026-12-15)
 
 **Nytt**

@@ -2631,6 +2631,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutLinksHeading => 'Enlaces';
 
   @override
+  String get menuRate => 'Valora la app';
+
+  @override
+  String get menuRateHint => 'Puedes escribir una reseña en Google Play';
+
+  @override
+  String get menuShare => 'Comparte la app';
+
+  @override
+  String get menuShareHint => 'Envía un enlace a un amigo';
+
+  @override
+  String shareText(Object app, Object url) {
+    return '$app, una app del tiempo gratuita y sin anuncios, con radar de lluvia, avisos meteorológicos y widgets: $url';
+  }
+
+  @override
   String get aboutWebsite => 'Sitio web';
 
   @override

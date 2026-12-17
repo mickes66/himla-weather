@@ -5,6 +5,12 @@
      el español (después de 2.0.4). Cada versión nueva va en todos los
      archivos de idioma; app/test/changelog_test.dart lo comprueba. -->
 
+## Próximamente
+
+- **Comparte la app:** el menú tiene ahora Comparte la app, que envía un
+  texto corto y el enlace al sitio web con la app que elijas. Himla Tiempo
+  no sabe con quién la compartes.
+
 ## 2.0.7 (2026-12-15)
 
 **Novedades**

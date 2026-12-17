@@ -6,6 +6,12 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## Tulossa
+
+- **Jaa sovellus:** valikossa on nyt Jaa sovellus, joka lähettää lyhyen
+  tekstin ja linkin kotisivulle valitsemallasi sovelluksella. Himla Sää ei
+  saa tietää, kenelle jaat.
+
 ## 2.0.7 (2026-12-15)
 
 **Uutta**

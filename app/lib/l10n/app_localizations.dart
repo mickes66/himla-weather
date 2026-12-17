@@ -3814,6 +3814,36 @@ abstract class AppLocalizations {
   /// **'Länkar'**
   String get aboutLinksHeading;
 
+  /// Meny: öppnar appens sida på Google Play (bara Play-bygget, efter det stängda testet).
+  ///
+  /// In sv, this message translates to:
+  /// **'Betygsätt appen'**
+  String get menuRate;
+
+  /// Under Betygsätt appen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Skriv gärna en recension på Google Play'**
+  String get menuRateHint;
+
+  /// Meny: Androids delningsruta med shareText.
+  ///
+  /// In sv, this message translates to:
+  /// **'Dela appen'**
+  String get menuShare;
+
+  /// Under Dela appen.
+  ///
+  /// In sv, this message translates to:
+  /// **'Skicka en länk till en vän'**
+  String get menuShareHint;
+
+  /// Texten som delas, med länken till hemsidan sist.
+  ///
+  /// In sv, this message translates to:
+  /// **'{app}, en gratis väderapp utan reklam, med regnradar, vädervarningar och widgetar: {url}'**
+  String shareText(Object app, Object url);
+
   /// Länk till himlaweather.com.
   ///
   /// In sv, this message translates to:

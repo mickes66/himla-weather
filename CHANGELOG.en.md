@@ -5,6 +5,12 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## Upcoming
+
+- **Share the app:** the menu now has Share the app, which sends a short
+  text and the link to the website with the app you choose. Himla Weather
+  never knows who you share it with.
+
 ## 2.0.7 (2026-12-15)
 
 **New**

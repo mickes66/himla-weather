@@ -4,6 +4,12 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## Kommende
+
+- **Del appen:** i menuen findes nu Del appen, som sender en kort tekst og
+  linket til hjemmesiden med den app, du vælger. Himla Vejr får ikke at
+  vide, hvem du deler med.
+
 ## 2.0.7 (2026-12-15)
 
 **Nyt**
