@@ -176,7 +176,8 @@ class _AboutPageState extends State<AboutPage> {
               tr.aboutFeedbackText,
             ),
           feature(Icons.tune_rounded, tr.aboutSettings, tr.aboutSettingsText),
-          // Hemsidan, support, integritet, källkoden och (inte i Play) kaffet.
+          // Betyget (bara i Play), hemsidan, support, integritet, källkoden
+          // och (inte i Play) kaffet.
           if (showSiteLinks || showCoffee)
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
@@ -186,6 +187,13 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
           for (final (icon, title, hint, url) in [
+            if (showRating)
+              (
+                Icons.star_outline_rounded,
+                tr.aboutRate,
+                tr.aboutRateHint,
+                playStoreUrl,
+              ),
             if (showSiteLinks)
               (
                 Icons.public_rounded,

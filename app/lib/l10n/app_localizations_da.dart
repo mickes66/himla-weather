@@ -2612,10 +2612,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get aboutLinksHeading => 'Links';
 
   @override
-  String get menuRate => 'Bedøm appen';
+  String get aboutRate => 'Bedøm appen';
 
   @override
-  String get menuRateHint => 'Skriv gerne en anmeldelse på Google Play';
+  String get aboutRateHint => 'Skriv gerne en anmeldelse på Google Play';
 
   @override
   String get menuShare => 'Del appen';

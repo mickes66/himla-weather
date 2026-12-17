@@ -2631,10 +2631,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutLinksHeading => 'Enlaces';
 
   @override
-  String get menuRate => 'Valora la app';
+  String get aboutRate => 'Valora la app';
 
   @override
-  String get menuRateHint => 'Puedes escribir una reseña en Google Play';
+  String get aboutRateHint => 'Puedes escribir una reseña en Google Play';
 
   @override
   String get menuShare => 'Comparte la app';

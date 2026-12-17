@@ -3445,12 +3445,12 @@
   "@aboutLinksHeading": {
     "description": "Rubrik på Om appen: hemsidan, support, integritet, källkoden, kaffe."
   },
-  "menuRate": "Betygsätt appen",
-  "@menuRate": {
-    "description": "Meny: öppnar appens sida på Google Play (bara Play-bygget, efter det stängda testet)."
+  "aboutRate": "Betygsätt appen",
+  "@aboutRate": {
+    "description": "Om appen, under Länkar: öppnar appens sida på Google Play (bara Play-bygget, efter det stängda testet)."
   },
-  "menuRateHint": "Skriv gärna en recension på Google Play",
-  "@menuRateHint": {
+  "aboutRateHint": "Skriv gärna en recension på Google Play",
+  "@aboutRateHint": {
     "description": "Under Betygsätt appen."
   },
   "menuShare": "Dela appen",

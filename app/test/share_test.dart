@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:vader/app_name.dart';
 import 'package:vader/data/language.dart';
 import 'package:vader/data/links.dart';
 import 'package:vader/l10n/app_localizations.dart';
+import 'package:vader/ui/about.dart';
 import 'package:vader/ui/layouts.dart';
 import 'package:vader/ui/look.dart';
 
-/// Dela appen och Betygsätt appen i menyn. Betyget syns bara i Play-bygget
+/// Dela appen i menyn och Betygsätt appen på Om appen. Betyget syns bara i Play-bygget
 /// efter det stängda testet; kör testet så också:
 ///
 ///   flutter test --dart-define=PLAY=true --dart-define=CLOSED_TEST=false \
@@ -60,16 +62,25 @@ void main() {
   testWidgets('Betygsätt appen bara på Play efter det stängda testet', (
     tester,
   ) async {
+    // Om appen bygger bara det som syns: hela sidan på en gång.
+    tester.view.physicalSize = const Size(1200, 12000);
+    addTearDown(tester.view.reset);
     await openMenu(tester);
-    final rate = find.text(tr.menuRate);
-    expect(rate, showRating ? findsOneWidget : findsNothing);
     expect(
       find.text(tr.menuFeedback),
       showFeedback ? findsOneWidget : findsNothing,
     );
-    if (!showRating) return;
-    await tester.ensureVisible(rate);
+    final about = find.text(tr.aboutTitle(appName));
+    await tester.ensureVisible(about);
     await tester.pumpAndSettle();
+    await tester.tap(about);
+    await tester.pumpAndSettle();
+    expect(find.byType(AboutPage), findsOneWidget);
+    expect(find.text(tr.aboutWebsite), findsOneWidget);
+    final rate = find.text(tr.aboutRate);
+    expect(rate, showRating ? findsOneWidget : findsNothing);
+    if (!showRating) return;
+    calls.clear();
     await tester.tap(rate);
     await tester.pumpAndSettle();
     expect(calls.single.method, 'open');
