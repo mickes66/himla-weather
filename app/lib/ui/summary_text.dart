@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../art/art.dart' show paintFavouriteIcon;
@@ -28,25 +30,27 @@ class _IconPainter extends CustomPainter {
   bool shouldRepaint(_IconPainter old) => old.icon != icon;
 }
 
-/// Bilden till höger om ordet, mitt på raden. Den är högre än raden men
-/// ritas utanför den, så att raderna inte flyttas isär.
+/// Bilden till höger om ordet, mitt på raden. Den är högre än raden: [above]
+/// är luften ovanför ordet, så att bilden inte går upp i raden över.
 class _AfterWordPainter extends CustomPainter {
-  _AfterWordPainter(this.icon);
+  _AfterWordPainter(this.icon, this.above);
 
   static const size = 30.0, gap = 5.0;
 
   final FavouriteIcon icon;
+  final double above;
 
   @override
   void paint(Canvas canvas, Size box) {
     canvas.save();
-    canvas.translate(box.width - size, (box.height - size) / 2);
+    canvas.translate(box.width - size, above + (box.height - above - size) / 2);
     paintFavouriteIcon(canvas, const Size.square(size), icon);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_AfterWordPainter old) => old.icon != icon;
+  bool shouldRepaint(_AfterWordPainter old) =>
+      old.icon != icon || old.above != above;
 }
 
 /// Sammanfattningens text, med en liten bild efter sista ordet när
@@ -70,6 +74,8 @@ class SummaryText extends StatelessWidget {
     final icon = this.icon;
     if (icon == null) return Text(text, style: style, textAlign: align);
     final cut = text.lastIndexOf(' ') + 1;
+    final line = (style.fontSize ?? 14) * (style.height ?? 1.36);
+    final above = max(0.0, (_AfterWordPainter.size - line) / 2);
     return Text.rich(
       TextSpan(
         children: [
@@ -82,9 +88,10 @@ class SummaryText extends StatelessWidget {
             // WidgetSpan växer redan med telefonens textstorlek.
             child: MediaQuery.withNoTextScaling(
               child: CustomPaint(
-                painter: _AfterWordPainter(icon),
+                painter: _AfterWordPainter(icon, above),
                 child: Padding(
-                  padding: const EdgeInsets.only(
+                  padding: EdgeInsets.only(
+                    top: above,
                     right: _AfterWordPainter.gap + _AfterWordPainter.size,
                   ),
                   child: Text(text.substring(cut), style: style),
