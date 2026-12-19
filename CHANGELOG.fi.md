@@ -15,6 +15,11 @@
 - **Tänään illalla:** kun päivästä on jäljellä vain muutama tunti, ne
   alkavat nyt luettelossa vasemmalta eivätkä keskeltä.
 
+- **Viimeinen rivi näkyy taas:** kun puhelimen alareunassa on kolme
+  painiketta, viimeinen rivi saattoi jäädä niiden taakse, esimerkiksi
+  tuulessa tunti tunnilta. Nyt kaikki ruudut ja sivut päättyvät
+  painikkeiden yläpuolelle.
+
 ## 2.0.7 (2026-12-15)
 
 **Uutta**

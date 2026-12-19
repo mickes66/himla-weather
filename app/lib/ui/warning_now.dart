@@ -4,6 +4,7 @@ import '../data/warnings.dart';
 import 'icons.dart';
 import 'look.dart';
 import '../data/language.dart';
+import 'insets.dart';
 
 Clock get _clock => const Clock();
 
@@ -202,7 +203,7 @@ void showWarning(BuildContext context, Warning w, DateTime now, Palette p) {
       maxChildSize: 0.92,
       builder: (context, scroll) => ListView(
         controller: scroll,
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        padding: EdgeInsets.fromLTRB(24, 0, 24, bottomRoom(context)),
         children: [
           Row(
             children: [

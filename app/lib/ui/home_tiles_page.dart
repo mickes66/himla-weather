@@ -6,6 +6,7 @@ import '../data/language.dart';
 import 'icons.dart';
 import 'look.dart';
 import 'settings_kit.dart';
+import 'insets.dart';
 
 /// Rutans namn, samma som rubriken i rutan på startsidan.
 String homeTileName(HomeTile t) => switch (t) {
@@ -93,7 +94,7 @@ class _HomeTilesPageState extends State<HomeTilesPage> {
         // Greppen ritas här (till höger, stora nog att träffa); utan dem
         // flyttas en rad med ett långt tryck var som helst på raden.
         buildDefaultDragHandles: false,
-        padding: const EdgeInsets.only(bottom: 32),
+        padding: EdgeInsets.only(bottom: bottomRoom(context)),
         header: Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
           child: Text(

@@ -14,6 +14,11 @@
 - **Today in the evening:** when only a few hours of the day are left, they
   now start on the left in the list, not in the middle.
 
+- **The last row is visible again:** with the three navigation buttons at
+  the bottom of the phone, the last row could end up behind them, for
+  example in the wind hour by hour. Now every sheet and page ends above
+  the buttons.
+
 ## 2.0.7 (2026-12-15)
 
 **New**

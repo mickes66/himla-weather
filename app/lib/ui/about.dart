@@ -9,6 +9,7 @@ import 'welcome.dart';
 import 'whats_new.dart';
 import '../data/language.dart';
 import '../data/links.dart';
+import 'insets.dart';
 
 /// Licenserna för typsnittet och de öppna paketen appen bygger på
 /// (Flutters egen sida), med ikonen, namn, version och upphov överst.
@@ -114,7 +115,7 @@ class _AboutPageState extends State<AboutPage> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 32),
+        padding: EdgeInsets.only(bottom: bottomRoom(context)),
         children: [
           const SizedBox(height: 12),
           Center(

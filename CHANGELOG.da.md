@@ -13,6 +13,10 @@
 - **I dag om aftenen:** når der kun er få timer tilbage af dagen, begynder
   de nu til venstre i listen, ikke midt i feltet.
 
+- **Den sidste række kan ses igen:** med de tre knapper nederst på
+  telefonen kunne den sidste række havne bag dem, for eksempel i vinden
+  time for time. Nu slutter alle felter og sider over knapperne.
+
 ## 2.0.7 (2026-12-15)
 
 **Nyt**

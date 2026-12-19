@@ -13,6 +13,10 @@
 - **I dag på kvelden:** når bare noen få timer av dagen er igjen, begynner
   de nå til venstre i listen, ikke midt i ruten.
 
+- **Den siste raden synes igjen:** med de tre knappene nederst på
+  telefonen kunne den siste raden havne bak dem, for eksempel i vinden
+  time for time. Nå slutter alle ruter og sider over knappene.
+
 ## 2.0.7 (2026-12-15)
 
 **Nytt**

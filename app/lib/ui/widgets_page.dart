@@ -7,6 +7,7 @@ import 'home_widgets.dart';
 import 'look.dart';
 import 'settings_page.dart';
 import '../data/language.dart';
+import 'insets.dart';
 
 /// Sidan Widgetar (menyn): widgetarnas utseende och de fem widgetarna med
 /// storlek och innehåll, och Lägg till som ber hemskärmen lägga ut dem. Går
@@ -127,7 +128,7 @@ class _WidgetsPageState extends State<WidgetsPage> {
         title: Text(tr.menuWidgets, style: style(20, FontWeight.w800)),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+        padding: EdgeInsets.fromLTRB(20, 4, 20, bottomRoom(context)),
         children: [
           Text(tr.widgetIntro, style: style(15, FontWeight.w600, soft: true)),
           // Var widgetarna gäller, och vägen till Följ med i bakgrunden.

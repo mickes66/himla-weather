@@ -14,6 +14,11 @@
 - **Hoy por la noche:** cuando solo quedan unas pocas horas del día, ahora
   empiezan a la izquierda de la lista y no en el centro.
 
+- **La última fila se ve de nuevo:** con los tres botones en la parte
+  inferior del teléfono, la última fila podía quedar detrás de ellos, por
+  ejemplo en el viento hora por hora. Ahora todos los recuadros y páginas
+  terminan por encima de los botones.
+
 ## 2.0.7 (2026-12-15)
 
 **Novedades**

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/obs_check.dart';
 import 'look.dart';
+import 'insets.dart';
 
 /// Väderkontrollens fråga (obs_check.dart): vad appen säger nu, stämmer det?
 /// Svarar man nej väljs himlen, nederbörden och solen där man är. Bara på
@@ -107,7 +108,7 @@ class _ObsFormState extends State<_ObsForm> {
   Widget build(BuildContext context) {
     final complete = _sky != null && _fall != null && _sun != null;
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, bottomRoom(context)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

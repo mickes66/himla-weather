@@ -4,6 +4,7 @@ import '../data/app_settings.dart';
 import '../data/feedback.dart';
 import 'look.dart';
 import '../data/language.dart';
+import 'insets.dart';
 
 /// Sidan Feedback (menyn): en tom ruta att skriva i och Sänd, sedan ett tack.
 class FeedbackPage extends StatefulWidget {
@@ -83,7 +84,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
               ),
             )
           : ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+              padding: EdgeInsets.fromLTRB(20, 12, 20, bottomRoom(context)),
               children: [
                 TextField(
                   controller: _text,
