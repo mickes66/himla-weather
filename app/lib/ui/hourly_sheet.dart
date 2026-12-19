@@ -10,6 +10,7 @@ import 'details.dart' show PollenBlock, uvLevel, uvValue;
 import 'icons.dart';
 import 'look.dart';
 import '../data/language.dart';
+import 'insets.dart';
 
 Clock get _hour => const Clock.hours();
 
@@ -118,7 +119,7 @@ void showHourly(
       maxChildSize: 0.92,
       builder: (context, scroll) => ListView(
         controller: scroll,
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        padding: EdgeInsets.fromLTRB(24, 0, 24, bottomRoom(context)),
         children: [
           Row(
             children: [
@@ -607,7 +608,7 @@ void showPollen(BuildContext context, Pollen pollen, DateTime now, Palette p) {
       maxChildSize: 0.92,
       builder: (context, scroll) => ListView(
         controller: scroll,
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        padding: EdgeInsets.fromLTRB(24, 0, 24, bottomRoom(context)),
         children: [
           Row(
             children: [

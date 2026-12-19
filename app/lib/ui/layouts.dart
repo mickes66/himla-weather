@@ -47,6 +47,7 @@ import 'summary_text.dart';
 import '../data/app_info.dart';
 import '../data/language.dart';
 import '../data/links.dart';
+import 'insets.dart';
 
 /// Gränssnitten att välja mellan (samma data, samma ikoner).
 enum Layout {
@@ -990,6 +991,7 @@ Widget _bento(ScreenData v, {bool open = false, bool glass = false}) => Builder(
     open: open,
     glass: glass,
     stacked: MediaQuery.textScalerOf(context).scale(10) > 14,
+    bottom: bottomRoom(context),
   ),
 );
 
@@ -998,6 +1000,7 @@ Widget _bentoLayout(
   bool open = false,
   bool glass = false,
   bool stacked = false,
+  double bottom = 32,
 }) {
   // Rutorna efter inställningen Ljust/mörkt; det som står direkt på himlen
   // (ortnamnet, glasrutan, texten längst ner) efter himlen.
@@ -1028,7 +1031,7 @@ Widget _bentoLayout(
     // Alla rutor byggs och ritas direkt (de är få): annars ritades varje
     // ruta första gången när den rullade in, och just den bilden blev sen.
     scrollCacheExtent: const ScrollCacheExtent.pixels(4000),
-    padding: const EdgeInsets.fromLTRB(14, 14, 14, 32),
+    padding: EdgeInsets.fromLTRB(14, 14, 14, bottom),
     children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(10, 8, 10, 14),

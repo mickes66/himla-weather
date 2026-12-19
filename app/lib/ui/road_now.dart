@@ -5,6 +5,7 @@ import '../data/roads.dart';
 import 'icons.dart';
 import 'look.dart';
 import '../data/language.dart';
+import 'insets.dart';
 
 TextStyle _style(Palette p, double size, FontWeight w, {bool soft = false}) =>
     TextStyle(
@@ -168,7 +169,7 @@ void showRoads(
       maxChildSize: 0.92,
       builder: (context, scroll) => ListView(
         controller: scroll,
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+        padding: EdgeInsets.fromLTRB(24, 0, 24, bottomRoom(context)),
         children: [
           _headline(report, p, 40, 20),
           for (final s in report.stretchesFrom(place)) ...[

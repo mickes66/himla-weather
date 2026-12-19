@@ -5,6 +5,7 @@ import '../data/favourites.dart';
 import '../data/language.dart';
 import '../data/obs_check.dart';
 import 'icons.dart';
+import 'insets.dart';
 import 'look.dart';
 import 'obs_sheet.dart';
 import 'settings_kit.dart';
@@ -106,7 +107,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
       backgroundColor: k.background,
       appBar: k.appBar(tr.favTitle),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: 32),
+        padding: EdgeInsets.only(bottom: bottomRoom(context)),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),

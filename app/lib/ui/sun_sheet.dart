@@ -11,6 +11,7 @@ import '../data/sun_calendar.dart';
 import 'details.dart' show MoonPainter;
 import 'icons.dart';
 import 'look.dart';
+import 'insets.dart';
 
 /// Gör sol- och månrutan [child] tryckbar: kalendern med soluppgång och
 /// solnedgång dag för dag.
@@ -153,7 +154,12 @@ void showSunCalendar(
                 Expanded(
                   child: ListView.builder(
                     controller: scroll,
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+                    padding: EdgeInsets.fromLTRB(
+                      16,
+                      0,
+                      16,
+                      bottomRoom(context),
+                    ),
                     itemCount: rows.length,
                     itemBuilder: (context, i) => SizedBox(
                       height: height(rows[i]),
