@@ -19,9 +19,8 @@
   tai punaisen varoituksen aikana. Valintasi pysyvät puhelimessa, eikä
   niitä lähetetä minnekään.
 
-- **Jaa sovellus:** valikossa on nyt Jaa sovellus, joka lähettää lyhyen
-  tekstin ja linkin kotisivulle valitsemallasi sovelluksella. Himla Sää ei
-  saa tietää, kenelle jaat.
+- **Jaa sovellus:** valikon kohdasta Jaa sovellus voit lähettää lyhyen
+  tekstin ja kotisivun osoitteen valitsemallesi henkilölle.
 
 **Korjattu**
 

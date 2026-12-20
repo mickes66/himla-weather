@@ -12,9 +12,8 @@
   gången på länge och sedan mer sällan, och aldrig vid orange eller röd
   varning. Dina val stannar i telefonen och skickas aldrig någonstans.
 
-- **Dela appen:** i menyn finns nu Dela appen, som skickar en kort text
-  och länken till hemsidan med den app du väljer. Himla Väder får inte
-  veta vem du delar med.
+- **Dela appen:** med Dela appen i menyn kan du skicka en kort text och
+  hemsidans adress till den person du väljer.
 
 **Rättat**
 

@@ -18,9 +18,8 @@
   while and then less often, and never with an orange or red warning. Your
   choices stay on the phone and are never sent anywhere.
 
-- **Share the app:** the menu now has Share the app, which sends a short
-  text and the link to the website with the app you choose. Himla Weather
-  never knows who you share it with.
+- **Share the app:** with Share the app in the menu you can send a short
+  text and the website address to the person you choose.
 
 **Fixed**
 

@@ -18,9 +18,8 @@
   con menos frecuencia, y nunca con un aviso naranja o rojo. Tus
   elecciones se quedan en el teléfono y nunca se envían a ningún sitio.
 
-- **Comparte la app:** el menú tiene ahora Comparte la app, que envía un
-  texto corto y el enlace al sitio web con la app que elijas. Himla Tiempo
-  no sabe con quién la compartes.
+- **Comparte la app:** con Comparte la app, en el menú, puedes enviar un
+  texto corto y la dirección del sitio web a la persona que elijas.
 
 **Corregido**
 

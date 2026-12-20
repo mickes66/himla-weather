@@ -16,9 +16,8 @@
   gang på lenge og deretter sjeldnere, og aldri ved oransje eller rødt
   varsel. Valgene dine blir på telefonen og sendes aldri noe sted.
 
-- **Del appen:** i menyen finnes nå Del appen, som sender en kort tekst og
-  lenken til nettsiden med den appen du velger. Himla Vær får ikke vite
-  hvem du deler med.
+- **Del appen:** med Del appen i menyen kan du sende en kort tekst og
+  nettsidens adresse til den personen du velger.
 
 **Rettet**
 

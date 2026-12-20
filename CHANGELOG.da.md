@@ -17,9 +17,8 @@
   orange eller rødt varsel. Dine valg bliver på telefonen og sendes aldrig
   nogen steder.
 
-- **Del appen:** i menuen findes nu Del appen, som sender en kort tekst og
-  linket til hjemmesiden med den app, du vælger. Himla Vejr får ikke at
-  vide, hvem du deler med.
+- **Del appen:** med Del appen i menuen kan du sende en kort tekst og
+  hjemmesidens adresse til den person, du vælger.
 
 **Rettet**
 
