@@ -57,6 +57,7 @@ What's new is in the [changelog](CHANGELOG.en.md) ([in Swedish](CHANGELOG.md)).
 - 🔔 **Notifications:** warnings, rain on its way, rain stopping soon, the day's weather in the morning, at midday and in the evening, with quiet nights
 - 🚗 **Road weather** in Sweden, Finland, Denmark and Norway (Trafikverket, Fintraffic, Vejdirektoratet, Statens vegvesen): slippery roads nearby
 - 💡 **Everyday tips:** when to change tyres, frost, aurora, mushroom weather
+- ❤️ **Favourite weather:** give a heart to the weather you enjoy, and now and then get a line of your own when it comes
 - 🎄 **Today's extras:** holidays, full moon, meteor showers, eclipses, the first frost
 - 🌸 **Pollen, UV index**, feels-like temperature, humidity, and a calendar of sunrise, sunset and the moon's phases day by day
 - ☕ **A friendly summary** with tips that fit the weather

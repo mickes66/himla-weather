@@ -6,7 +6,7 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
-## Tulossa
+## 2.1.0 (2026-12-20)
 
 **Uutta**
 

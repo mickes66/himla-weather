@@ -4,7 +4,7 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
-## Kommende
+## 2.1.0 (2026-12-20)
 
 **Nytt**
 

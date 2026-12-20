@@ -5,7 +5,7 @@
      el español (después de 2.0.4). Cada versión nueva va en todos los
      archivos de idioma; app/test/changelog_test.dart lo comprueba. -->
 
-## Próximamente
+## 2.1.0 (2026-12-20)
 
 **Novedades**
 

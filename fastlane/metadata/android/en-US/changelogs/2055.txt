@@ -1,0 +1,4 @@
+• New: Favourite weather. Give a heart to weather you enjoy in Settings, and sometimes get a line of your own with a small drawing when it comes
+• New: Share the app in the menu
+• Fixed: the last row no longer ends up behind the navigation buttons
+• Fixed: today's last hours start on the left in the list

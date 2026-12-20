@@ -56,6 +56,7 @@ Vad som är nytt står i [ändringsloggen](CHANGELOG.md).
 - 🔔 **Notiser:** varningar, regn på väg, regnet slutar snart, dagens väder på morgonen, mitt på dagen och på kvällen, med tysta nätter
 - 🚗 **Väglag** i Sverige, Finland, Danmark och Norge (Trafikverket, Fintraffic, Vejdirektoratet, Statens vegvesen): halka i närheten
 - 💡 **Vardagstips:** när det är dags att byta däck, frost, norrsken, svampväder
+- ❤️ **Favoritväder:** sätt hjärta på väder du tycker om och få ibland en egen rad när det kommer
 - 🎄 **Dagens extra:** högtider, fullmåne, meteorskurar, förmörkelser, första frosten
 - 🌸 **Pollen, UV-index**, känns som, luftfuktighet och en kalender med soluppgång, solnedgång och månens faser dag för dag
 - ☕ **En vänlig sammanfattning** med tips som passar vädret

@@ -588,6 +588,14 @@
   "@aboutTipsText": {
     "description": "Fortsättning."
   },
+  "aboutFavourites": "Favoritväder",
+  "@aboutFavourites": {
+    "description": "Om appen, rubrik i listan över vad appen kan. Samma namn som i Inställningar (favTitle)."
+  },
+  "aboutFavouritesText": "sätt hjärta på väder du tycker om, så får du ibland en egen rad på startsidan när det kommer.",
+  "@aboutFavouritesText": {
+    "description": "Fortsättning."
+  },
   "aboutExtra": "Dagens extra",
   "@aboutExtra": {
     "description": "Funktion: fet början av meningen."

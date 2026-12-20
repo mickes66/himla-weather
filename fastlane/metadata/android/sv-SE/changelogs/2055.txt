@@ -1,0 +1,4 @@
+• Nytt: Favoritväder. Sätt hjärta på väder du tycker om i Inställningar, så får du ibland en egen rad med en liten figur när det kommer
+• Nytt: Dela appen i menyn
+• Rättat: sista raden hamnar inte längre bakom knapparna längst ner i telefonen
+• Rättat: dagens sista timmar börjar till vänster i listan

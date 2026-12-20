@@ -162,6 +162,11 @@ class _AboutPageState extends State<AboutPage> {
             tr.aboutRoadsText,
           ),
           feature(Icons.lightbulb_rounded, tr.aboutTips, tr.aboutTipsText),
+          feature(
+            Icons.favorite_rounded,
+            tr.aboutFavourites,
+            tr.aboutFavouritesText,
+          ),
           feature(Icons.celebration_rounded, tr.aboutExtra, tr.aboutExtraText),
           feature(
             Icons.thermostat_rounded,

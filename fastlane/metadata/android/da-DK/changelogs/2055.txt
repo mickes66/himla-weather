@@ -1,0 +1,4 @@
+• Nyt: Yndlingsvejr. Sæt hjerte ved vejr, du kan lide, under Indstillinger, så får du en gang imellem en personlig linje med en lille figur, når det kommer
+• Nyt: Del appen i menuen
+• Rettet: den sidste række havner ikke længere bag knapperne nederst på telefonen
+• Rettet: dagens sidste timer begynder til venstre i listen

@@ -497,6 +497,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'that show up when they fit: winter and summer tyres, pruning the apple trees, covering the plants, northern lights and mushroom weather.';
 
   @override
+  String get aboutFavourites => 'Favourite weather';
+
+  @override
+  String get aboutFavouritesText =>
+      'give a heart to weather you enjoy, and sometimes get a line of your own on the main screen when it comes.';
+
+  @override
   String get aboutExtra => 'Today\'s extra';
 
   @override

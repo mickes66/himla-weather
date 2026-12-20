@@ -5,7 +5,7 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
-## Upcoming
+## 2.1.0 (2026-12-20)
 
 **New**
 

@@ -916,6 +916,18 @@ abstract class AppLocalizations {
   /// **'som dyker upp när de passar: vinterdäck och sommardäck, beskära äppelträden, täcka plantorna, norrsken och svampväder.'**
   String get aboutTipsText;
 
+  /// Om appen, rubrik i listan över vad appen kan. Samma namn som i Inställningar (favTitle).
+  ///
+  /// In sv, this message translates to:
+  /// **'Favoritväder'**
+  String get aboutFavourites;
+
+  /// Fortsättning.
+  ///
+  /// In sv, this message translates to:
+  /// **'sätt hjärta på väder du tycker om, så får du ibland en egen rad på startsidan när det kommer.'**
+  String get aboutFavouritesText;
+
   /// Funktion: fet början av meningen.
   ///
   /// In sv, this message translates to:

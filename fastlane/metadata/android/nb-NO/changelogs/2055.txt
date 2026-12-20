@@ -1,0 +1,4 @@
+• Nytt: Favorittvær. Sett hjerte på vær du liker i Innstillinger, så får du av og til en egen linje med en liten figur når det kommer
+• Nytt: Del appen i menyen
+• Rettet: den siste raden havner ikke lenger bak knappene nederst på telefonen
+• Rettet: dagens siste timer begynner til venstre i listen

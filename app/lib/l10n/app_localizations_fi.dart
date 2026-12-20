@@ -497,6 +497,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'jotka tulevat esiin silloin, kun ne sopivat: talvi- ja kesärenkaat, omenapuiden leikkaus, taimien peittäminen, revontulet ja sienisää.';
 
   @override
+  String get aboutFavourites => 'Lempisää';
+
+  @override
+  String get aboutFavouritesText =>
+      'anna sydän säille, joista pidät, niin saat silloin tällöin etusivulle oman rivin, kun sellainen sää tulee.';
+
+  @override
   String get aboutExtra => 'Päivän erikoiset';
 
   @override

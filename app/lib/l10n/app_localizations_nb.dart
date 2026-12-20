@@ -497,6 +497,13 @@ class AppLocalizationsNb extends AppLocalizations {
       'som dukker opp når de passer: vinterdekk og sommerdekk, beskjære epletrærne, dekke til plantene, nordlys og soppvær.';
 
   @override
+  String get aboutFavourites => 'Favorittvær';
+
+  @override
+  String get aboutFavouritesText =>
+      'sett hjerte på vær du liker, så får du av og til en egen linje på startsiden når det kommer.';
+
+  @override
   String get aboutExtra => 'Dagens ekstra';
 
   @override

@@ -1,0 +1,4 @@
+• Uutta: Lempisää. Anna asetuksissa sydän säille, joista pidät, niin saat silloin tällöin oman rivin ja pienen piirroksen, kun sellainen sää tulee
+• Uutta: Jaa sovellus valikossa
+• Korjattu: viimeinen rivi ei enää jää puhelimen alareunan painikkeiden taakse
+• Korjattu: päivän viimeiset tunnit alkavat luettelossa vasemmalta
