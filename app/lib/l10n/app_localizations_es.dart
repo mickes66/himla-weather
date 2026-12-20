@@ -500,7 +500,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'que aparecen cuando vienen al caso: neumáticos de invierno y de verano, podar los manzanos, tapar las plantas, auroras boreales y tiempo de setas.';
 
   @override
-  String get aboutFavourites => 'Tiempo favorito';
+  String get aboutFavourites => 'Tiempo favorito:';
 
   @override
   String get aboutFavouritesText =>

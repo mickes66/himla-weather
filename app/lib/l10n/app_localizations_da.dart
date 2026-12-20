@@ -497,7 +497,7 @@ class AppLocalizationsDa extends AppLocalizations {
       'der dukker op, når de passer: vinterdæk og sommerdæk, beskære æbletræerne, dække planterne til, nordlys og svampevejr.';
 
   @override
-  String get aboutFavourites => 'Yndlingsvejr';
+  String get aboutFavourites => 'Yndlingsvejr:';
 
   @override
   String get aboutFavouritesText =>

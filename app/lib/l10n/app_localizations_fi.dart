@@ -497,7 +497,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'jotka tulevat esiin silloin, kun ne sopivat: talvi- ja kesärenkaat, omenapuiden leikkaus, taimien peittäminen, revontulet ja sienisää.';
 
   @override
-  String get aboutFavourites => 'Lempisää';
+  String get aboutFavourites => 'Lempisää:';
 
   @override
   String get aboutFavouritesText =>

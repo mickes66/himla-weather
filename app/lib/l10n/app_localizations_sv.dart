@@ -496,7 +496,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'som dyker upp när de passar: vinterdäck och sommardäck, beskära äppelträden, täcka plantorna, norrsken och svampväder.';
 
   @override
-  String get aboutFavourites => 'Favoritväder';
+  String get aboutFavourites => 'Favoritväder:';
 
   @override
   String get aboutFavouritesText =>

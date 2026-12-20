@@ -916,10 +916,10 @@ abstract class AppLocalizations {
   /// **'som dyker upp när de passar: vinterdäck och sommardäck, beskära äppelträden, täcka plantorna, norrsken och svampväder.'**
   String get aboutTipsText;
 
-  /// Om appen, rubrik i listan över vad appen kan. Samma namn som i Inställningar (favTitle).
+  /// Om appen, rubrik i listan över vad appen kan. Samma namn som i Inställningar (favTitle), med kolon.
   ///
   /// In sv, this message translates to:
-  /// **'Favoritväder'**
+  /// **'Favoritväder:'**
   String get aboutFavourites;
 
   /// Fortsättning.
