@@ -47,8 +47,8 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       _mittens(canvas);
     case FavouriteIcon.coldWalk:
       _coldWalk(canvas);
-    case FavouriteIcon.hearts:
-      _hearts(canvas);
+    case FavouriteIcon.happyHeart:
+      _happyHeart(canvas);
     case FavouriteIcon.happyDrop:
       _happyDrop(canvas);
     case FavouriteIcon.kite:
@@ -818,13 +818,14 @@ void _boots(Canvas canvas) {
 const _ink = Color(0xFF27324F);
 
 /// Ögon, kinder och ett leende kring [c]; [s] = storleken.
-void _face(Canvas c, Offset at, double s, {Color ink = _ink}) {
+void _face(Canvas c, Offset at, double s, {Color ink = _ink, Color? cheeks}) {
   for (final x in [-1.0, 1.0]) {
     c.drawCircle(at + Offset(x * 9 * s, -3 * s), 3.1 * s, Paint()..color = ink);
     c.drawCircle(
       at + Offset(x * 15.5 * s, 5 * s),
       3.8 * s,
-      Paint()..color = const Color(0xFFFF8A80).withValues(alpha: 0.75),
+      Paint()
+        ..color = cheeks ?? const Color(0xFFFF8A80).withValues(alpha: 0.75),
     );
   }
   c.drawPath(
@@ -1115,38 +1116,42 @@ void _coldWalk(Canvas c) {
   );
 }
 
-/// Två hjärtan: två favoriter på en gång.
-void _hearts(Canvas c) {
-  void one(Offset at, double s, double turn) {
-    c.save();
-    c.translate(at.dx, at.dy);
-    c.rotate(turn);
-    c.scale(s);
-    final heart = Path()
-      ..moveTo(0, 30)
-      ..cubicTo(-14, 18, -33, 6, -33, -11)
-      ..cubicTo(-33, -33, -7, -35, 0, -16)
-      ..cubicTo(7, -35, 33, -33, 33, -11)
-      ..cubicTo(33, 6, 14, 18, 0, 30)
-      ..close();
-    _shape(
-      c,
-      heart,
-      const Color(0xFFFF9FB4),
-      const Color(0xFFE23D62),
-      line: outlineWidth / s,
-    );
-    c.drawPath(
-      Path()
-        ..moveTo(-23, -9)
-        ..quadraticBezierTo(-22, -19, -14, -20),
-      linePaint(Colors.white.withValues(alpha: 0.85), 4),
-    );
-    c.restore();
-  }
-
-  one(const Offset(70, 32), 0.72, 0.22);
-  one(const Offset(38, 58), 1.05, -0.16);
+/// Ett glatt hjärta: två favoriter på en gång. Ett, inte två, som såg
+/// romantiskt ut (användaren 2026-12-20).
+void _happyHeart(Canvas c) {
+  const s = 1.3;
+  c.save();
+  c.translate(50, 53);
+  c.scale(s);
+  final heart = Path()
+    ..moveTo(0, 30)
+    ..cubicTo(-14, 18, -33, 6, -33, -11)
+    ..cubicTo(-33, -33, -7, -35, 0, -16)
+    ..cubicTo(7, -35, 33, -33, 33, -11)
+    ..cubicTo(33, 6, 14, 18, 0, 30)
+    ..close();
+  _shape(
+    c,
+    heart,
+    const Color(0xFFFF9FB4),
+    const Color(0xFFE23D62),
+    line: outlineWidth / s,
+  );
+  c.drawPath(
+    Path()
+      ..moveTo(-25, -10)
+      ..quadraticBezierTo(-24, -19, -16, -21),
+    linePaint(Colors.white.withValues(alpha: 0.85), 3.4),
+  );
+  // Ljusa kinder: de vanliga syns inte på det röda.
+  _face(
+    c,
+    const Offset(0, -3),
+    0.92,
+    ink: const Color(0xFF5A1730),
+    cheeks: const Color(0xFFFFD0D0).withValues(alpha: 0.6),
+  );
+  c.restore();
 }
 
 void _happyDrop(Canvas c) {

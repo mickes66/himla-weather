@@ -31,7 +31,7 @@ enum FavouriteIcon {
   beanie,
   mittens,
   coldWalk,
-  hearts,
+  happyHeart,
   happyDrop,
   kite,
   window,
@@ -209,7 +209,7 @@ List<FavouriteMatch> favouriteMatches(
     if (sunny) {
       add(FavouriteKind.sunCold, [
         FavouriteLine(1, tr.favSunCold1, FavouriteIcon.winterSun),
-        FavouriteLine(2, tr.favSunCold2, FavouriteIcon.hearts),
+        FavouriteLine(2, tr.favSunCold2, FavouriteIcon.happyHeart),
         FavouriteLine(3, tr.favSunCold3(minus), FavouriteIcon.mittens),
       ]);
     }
@@ -228,7 +228,11 @@ List<FavouriteMatch> favouriteMatches(
       add(FavouriteKind.sunWarmth, [
         FavouriteLine(1, tr.favSunWarmth1, FavouriteIcon.coolSun),
         FavouriteLine(2, tr.favSunWarmth2, FavouriteIcon.iceCream),
-        FavouriteLine(3, tr.favSunWarmth3(top.round()), FavouriteIcon.hearts),
+        FavouriteLine(
+          3,
+          tr.favSunWarmth3(top.round()),
+          FavouriteIcon.happyHeart,
+        ),
       ]);
     }
     add(FavouriteKind.warmth, [
@@ -316,13 +320,13 @@ List<FavouriteLine> favouriteExamples(Favourite f) => switch (f) {
 List<FavouriteLine> favouritePairExamples(Set<Favourite> chosen) => [
   if (chosen.containsAll(FavouriteKind.sunCold.needs)) ...[
     FavouriteLine(1, tr.favSunCold1, FavouriteIcon.winterSun),
-    FavouriteLine(2, tr.favSunCold2, FavouriteIcon.hearts),
+    FavouriteLine(2, tr.favSunCold2, FavouriteIcon.happyHeart),
     FavouriteLine(3, tr.favSunCold3(12), FavouriteIcon.mittens),
   ],
   if (chosen.containsAll(FavouriteKind.sunWarmth.needs)) ...[
     FavouriteLine(1, tr.favSunWarmth1, FavouriteIcon.coolSun),
     FavouriteLine(2, tr.favSunWarmth2, FavouriteIcon.iceCream),
-    FavouriteLine(3, tr.favSunWarmth3(27), FavouriteIcon.hearts),
+    FavouriteLine(3, tr.favSunWarmth3(27), FavouriteIcon.happyHeart),
   ],
 ];
 

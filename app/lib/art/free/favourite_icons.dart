@@ -41,7 +41,7 @@ void paintFavouriteIcon(Canvas canvas, Size size, FavouriteIcon icon) {
       paintGlyph(canvas, const Size(100, 100), Glyph.wind);
     case FavouriteIcon.sleepingCat ||
         FavouriteIcon.teaCup ||
-        FavouriteIcon.hearts:
+        FavouriteIcon.happyHeart:
       canvas.drawCircle(const Offset(50, 50), 18, fillOf(sunColor));
     case FavouriteIcon.warmth:
       drawFlatThermometer(canvas, color: const Color(0xFFE53935));
