@@ -21,8 +21,8 @@
 
 **Rettet**
 
-- **I dag på kvelden:** når bare noen få timer av dagen er igjen, begynner
-  de nå til venstre i listen, ikke midt i ruten.
+- **Dagens siste timer til venstre:** når bare noen få timer av dagen er
+  igjen, begynner de ikke lenger midt i ruten.
 
 - **Den siste raden synes igjen:** med de tre knappene nederst på
   telefonen kunne den siste raden havne bak dem, for eksempel i vinden

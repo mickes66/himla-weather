@@ -22,8 +22,8 @@
 
 **Rettet**
 
-- **I dag om aftenen:** når der kun er få timer tilbage af dagen, begynder
-  de nu til venstre i listen, ikke midt i feltet.
+- **Dagens sidste timer til venstre:** når der kun er få timer tilbage af
+  dagen, begynder de ikke længere midt i feltet.
 
 - **Den sidste række kan ses igen:** med de tre knapper nederst på
   telefonen kunne den sidste række havne bag dem, for eksempel i vinden

@@ -24,8 +24,8 @@
 
 **Korjattu**
 
-- **Tänään illalla:** kun päivästä on jäljellä vain muutama tunti, ne
-  alkavat nyt luettelossa vasemmalta eivätkä keskeltä.
+- **Päivän viimeiset tunnit vasemmalla:** kun päivästä on jäljellä vain
+  muutama tunti, ne eivät enää ala keskeltä luetteloa.
 
 - **Viimeinen rivi näkyy taas:** kun puhelimen alareunassa on kolme
   painiketta, viimeinen rivi saattoi jäädä niiden taakse, esimerkiksi

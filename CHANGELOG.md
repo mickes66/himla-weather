@@ -17,8 +17,8 @@
 
 **Rättat**
 
-- **Idag på kvällen:** när bara några timmar av dagen är kvar börjar de nu
-  till vänster i listan, inte mitt i rutan.
+- **Dagens sista timmar till vänster:** när bara några timmar av dagen är
+  kvar börjar de inte längre mitt i rutan.
 
 - **Sista raden syns igen:** med de tre knapparna längst ner i telefonen
   kunde sista raden hamna bakom dem, till exempel i vinden timme för

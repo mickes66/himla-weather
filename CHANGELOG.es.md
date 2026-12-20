@@ -23,8 +23,8 @@
 
 **Corregido**
 
-- **Hoy por la noche:** cuando solo quedan unas pocas horas del día, ahora
-  empiezan a la izquierda de la lista y no en el centro.
+- **Las últimas horas del día, a la izquierda:** cuando solo quedan unas
+  pocas horas del día, ya no empiezan en el centro de la lista.
 
 - **La última fila se ve de nuevo:** con los tres botones en la parte
   inferior del teléfono, la última fila podía quedar detrás de ellos, por
