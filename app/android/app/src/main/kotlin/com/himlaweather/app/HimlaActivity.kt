@@ -84,11 +84,19 @@ class HimlaActivity : FlutterActivity() {
         demoFrom(intent)
     }
 
-    /** Tillbaka från telefonens inställningar: kanske får appen nu ställa exakta larm. */
+    /**
+     * Tillbaka från telefonens inställningar eller en behörighetsruta: kanske
+     * får appen nu ställa exakta larm, eller läsa platsen. Lyssningen på
+     * andra appars positioner (Follow.listen) misslyckas tyst utan
+     * platsbehörighet och ställdes annars om först vid nästa larm, upp till
+     * 15 minuter senare (OnePlus-test 2026-12-21). En lyssning som redan
+     * finns väcker Android själv när behörigheten kommer tillbaka.
+     */
     override fun onResume() {
         super.onResume()
         runCatching { DailyNotice.schedule(this) }
         runCatching { ObsCheck.schedule(this) }
+        runCatching { Follow.listen(applicationContext) }
     }
 
     override fun onNewIntent(intent: Intent) {
