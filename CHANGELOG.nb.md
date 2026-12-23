@@ -8,10 +8,16 @@
 
 **Nytt**
 
-- **Appen er på Google Play:** nå kan alle hente den der. I versjonen fra
-  Google Play finner du Vurder appen på Om-siden, hvis du vil skrive en
-  anmeldelse. Tilbakemelding i menyen var der for testen på Google Play og
-  er borte i den versjonen. Hjelp og brukerstøtte er fortsatt i menyen.
+- **Himla Vær er nå på Google Play! 🎉** Nå kan alle hente appen der.
+
+- **Tusen takk til alle som har testet!** Dere har funnet feil, kommet med
+  ideer og gjort appen så mye bedre. Har du testet på Google Play, får du
+  nå appen derfra som vanlig, uten å gjøre noe.
+
+- **Vurder appen:** i versjonen fra Google Play finner du den på Om-siden,
+  hvis du vil skrive en anmeldelse. Tilbakemelding i menyen var der for
+  testen og er borte i den versjonen. Hjelp og brukerstøtte er fortsatt i
+  menyen.
 
 **Rettet**
 

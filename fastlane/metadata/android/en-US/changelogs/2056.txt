@@ -1,4 +1,6 @@
-• New: Himla Weather is now on Google Play for everyone
+Himla Weather is now on Google Play! 🎉
+A big thank you to everyone who has tested!
+
 • New: Rate the app, on the About page
 • Fixed: the umbrella tip only comes when rain is likely or noticeable
 • Fixed: "a little rain may arrive" when the rain is uncertain

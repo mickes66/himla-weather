@@ -4,10 +4,15 @@
 
 **Nytt**
 
-- **Appen finns på Google Play:** nu kan alla hämta den där. I versionen
-  från Google Play finns Betygsätt appen på sidan Om appen, om du vill
-  skriva en recension. Feedback i menyn var till för testet på Google Play
-  och är borta där. Hjälp och support i menyn finns kvar.
+- **Himla Väder finns nu på Google Play! 🎉** Nu kan alla hämta appen där.
+
+- **Stort tack till alla som har testat!** Ni har hittat fel, kommit med
+  idéer och gjort appen så mycket bättre. Från och med nu får du som
+  testat på Google Play appen därifrån som vanligt, utan att göra något.
+
+- **Betygsätt appen:** i versionen från Google Play finns den på sidan Om
+  appen, om du vill skriva en recension. Feedback i menyn var till för
+  testet och är borta där. Hjälp och support i menyn finns kvar.
 
 **Rättat**
 

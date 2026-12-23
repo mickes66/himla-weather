@@ -1186,32 +1186,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get testerThanksTitle => '¡Gracias por probar la app!';
+  String get playMoveTitle => '¡Gracias por todo el viaje! 🎉';
 
   @override
-  String testerThanksText(String app) {
-    return '¡Muchas gracias por ayudar a probar $app! La app ya está publicada para todos en GitHub y himlaweather.com, y pronto estará también en IzzyOnDroid y F-Droid.\n\nHay una versión para Google Play en camino. Para que la aprueben allí, la app tiene que probarse primero durante un tiempo en la prueba de Google, y nos alegraría mucho que participaras. Te daremos más información cuando llegue el momento.\n\nNo tienes que hacer nada ahora. Tu app se sigue actualizando como siempre.';
+  String playMoveText(String app) {
+    return '$app ya está en Google Play, y en gran parte es gracias a ti. ¡Mil gracias por acompañarnos todo el camino, encontrar errores, compartir ideas y probar versión tras versión!\n\nEsta es la última versión de prueba. A partir de ahora recibirás las nuevas versiones automáticamente a través de Google Play. Haz esto, solo una vez:\n\n1. Toca Abrir Google Play aquí abajo.\n2. Si pone Actualizar o Instalar, tócalo. Si pone Abrir, ya está.\n\nTus lugares y ajustes se conservan.';
   }
 
   @override
-  String get playTestTitle => 'Únete a la prueba de Google Play';
+  String get playMoveOpen => 'Abrir Google Play';
 
   @override
-  String playTestText(String app) {
-    return '$app va a llegar a Google Play. Antes de que Google apruebe la app, al menos 12 personas tienen que probarla allí durante 14 días, y nos encantaría que fueras una de ellas.\n\n1. Únete al grupo de prueba con la cuenta de Google que usa Play Store en tu teléfono.\n2. Abre la página de la prueba y toca Convertirse en tester.\n3. En Play Store pone Abrir, porque ya tienes la app. Entonces ya está. Si pone Instalar, tócalo: sustituye a la app que tienes ahora, y tus lugares y ajustes se conservan.\n\nConserva la app al menos 14 días. Después, las actualizaciones llegan a través de Play.\n\nCuando te unes al grupo vemos tu dirección de correo electrónico, pero nadie más del grupo la ve.';
-  }
+  String get menuPlayMove => 'Himla en Google Play';
 
   @override
-  String get playTestGroup => '1. Únete al grupo de prueba';
-
-  @override
-  String get playTestJoin => '2. Convertirse en tester';
-
-  @override
-  String get menuPlayTest => 'La prueba de Google Play';
-
-  @override
-  String get menuPlayTestHint => 'Ayuda a que aprueben la app en Play';
+  String get menuPlayMoveHint => 'Recibe las nuevas versiones automáticamente';
 
   @override
   String get later => 'Más tarde';

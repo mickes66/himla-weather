@@ -10,10 +10,17 @@
 
 **Uutta**
 
-- **Sovellus on Google Playssa:** nyt kaikki voivat ladata sen sieltä.
-  Google Playn versiossa on Tietoja-sivulla Arvioi sovellus, jos haluat
-  kirjoittaa arvostelun. Valikon Palaute oli Google Playn testiä varten, ja
-  se on poistunut siitä versiosta. Ohjeet ja tuki on yhä valikossa.
+- **Himla Sää on nyt Google Playssa! 🎉** Nyt kaikki voivat ladata
+  sovelluksen sieltä.
+
+- **Suuri kiitos kaikille testaajille!** Olette löytäneet virheitä,
+  antaneet ideoita ja tehneet sovelluksesta paljon paremman. Jos olet
+  testannut Google Playssa, saat sovelluksen nyt sieltä tavalliseen tapaan
+  ilman, että sinun tarvitsee tehdä mitään.
+
+- **Arvioi sovellus:** Google Playn versiossa se on Tietoja-sivulla, jos
+  haluat kirjoittaa arvostelun. Valikon Palaute oli testiä varten, ja se
+  on poistunut siitä versiosta. Ohjeet ja tuki on yhä valikossa.
 
 **Korjattu**
 

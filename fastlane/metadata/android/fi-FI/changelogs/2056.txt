@@ -1,4 +1,6 @@
-• Uutta: Himla Sää on nyt kaikkien saatavilla Google Playssa
+Himla Sää on nyt Google Playssa! 🎉
+Suuri kiitos kaikille testaajille!
+
 • Uutta: Arvioi sovellus, Tietoja-sivulla
 • Korjattu: sateenvarjovinkki näkyy vain, kun sade on todennäköinen tai tuntuva
 • Korjattu: "hieman sadetta voi tulla", kun sade on epävarma

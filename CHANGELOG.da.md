@@ -8,10 +8,15 @@
 
 **Nyt**
 
-- **Appen er på Google Play:** nu kan alle hente den der. I versionen fra
-  Google Play finder du Bedøm appen på Om-siden, hvis du vil skrive en
-  anmeldelse. Feedback i menuen var der til testen på Google Play og er
-  væk i den version. Hjælp og support er stadig i menuen.
+- **Himla Vejr er nu på Google Play! 🎉** Nu kan alle hente appen der.
+
+- **Tusind tak til alle, der har testet!** I har fundet fejl, kommet med
+  idéer og gjort appen så meget bedre. Har du testet på Google Play, får
+  du nu appen derfra som normalt, uden at gøre noget.
+
+- **Bedøm appen:** i versionen fra Google Play finder du den på Om-siden,
+  hvis du vil skrive en anmeldelse. Feedback i menuen var der til testen
+  og er væk i den version. Hjælp og support er stadig i menuen.
 
 **Rettet**
 

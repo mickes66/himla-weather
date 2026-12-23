@@ -27,7 +27,7 @@ import 'details.dart';
 import 'feedback_page.dart';
 import 'home_tiles_page.dart';
 import 'sun_sheet.dart';
-import 'play_test.dart';
+import 'play_move.dart';
 import 'horizon.dart';
 import 'icons.dart';
 import 'about.dart';
@@ -546,13 +546,13 @@ class MenuButton extends StatelessWidget {
                     ),
                   ),
                 ),
-                // Testarnas bygge: Googles test inför Play (play_test.dart).
+                // Testarnas bygge: flytten till Google Play (play_move.dart).
                 if (testerBuild)
                   (
                     Icons.shop_outlined,
-                    tr.menuPlayTest,
-                    tr.menuPlayTestHint,
-                    (BuildContext context) => showPlayTest(context),
+                    tr.menuPlayMove,
+                    tr.menuPlayMoveHint,
+                    (BuildContext context) => showPlayMove(context),
                   ),
                 // Feedback hos testarna och i Play (links.dart showFeedback);
                 // hemsidans supportsida överallt utom hos testarna.

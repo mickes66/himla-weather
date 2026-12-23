@@ -1180,32 +1180,21 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get testerThanksTitle => 'Kiitos testaamisesta!';
+  String get playMoveTitle => 'Kiitos koko matkasta! 🎉';
 
   @override
-  String testerThanksText(String app) {
-    return 'Suuri kiitos, että olet ollut mukana testaamassa sovellusta $app! Nyt sovellus on julkaistu kaikille GitHubissa ja sivulla himlaweather.com, ja pian se löytyy myös IzzyOnDroidista ja F-Droidista.\n\nGoogle Play -versio on tulossa. Jotta se hyväksytään sinne, sovellusta on ensin testattava jonkin aikaa Googlen omassa testissä, ja olisimme iloisia, jos haluat olla mukana. Lisätietoa tulee, kun on sen aika.\n\nSinun ei tarvitse tehdä nyt mitään. Sovelluksesi päivittyy tavalliseen tapaan.';
+  String playMoveText(String app) {
+    return '$app on nyt Google Playssa, ja se on suurelta osin sinun ansiotasi. Valtavan suuri kiitos, että olet ollut mukana koko matkan, löytänyt virheitä, antanut ideoita ja testannut versiota toisensa jälkeen!\n\nTämä on viimeinen testiversio. Tästä lähtien saat uudet versiot automaattisesti Google Playn kautta. Tee näin, vain kerran:\n\n1. Napauta alta Avaa Google Play.\n2. Jos siinä lukee Päivitä tai Asenna, napauta sitä. Jos siinä lukee Avaa, olet jo valmis.\n\nPaikkasi ja asetuksesi säilyvät.';
   }
 
   @override
-  String get playTestTitle => 'Osallistu Google Play -testiin';
+  String get playMoveOpen => 'Avaa Google Play';
 
   @override
-  String playTestText(String app) {
-    return '$app on tulossa Google Playhin. Ennen kuin Google hyväksyy sovelluksen, vähintään 12 ihmisen täytyy testata sitä siellä 14 päivän ajan, ja olisimme todella iloisia, jos haluat olla yksi heistä.\n\n1. Liity testiryhmään sillä Google-tilillä, jota puhelimesi Play Kauppa käyttää.\n2. Avaa testisivu ja napauta Ryhdy testaajaksi.\n3. Play Kaupassa lukee Avaa, koska sovellus on jo puhelimessasi. Silloin olet valmis. Jos siinä lukee Asenna, napauta sitä: se korvaa nykyisen sovelluksesi, ja paikkasi ja asetuksesi säilyvät.\n\nPidä sovellus vähintään 14 päivää. Päivitykset tulevat sen jälkeen Playn kautta.\n\nKun liityt ryhmään, näemme sähköpostiosoitteesi, mutta muut ryhmän jäsenet eivät näe sitä.';
-  }
+  String get menuPlayMove => 'Himla Google Playssa';
 
   @override
-  String get playTestGroup => '1. Liity testiryhmään';
-
-  @override
-  String get playTestJoin => '2. Ryhdy testaajaksi';
-
-  @override
-  String get menuPlayTest => 'Google Play -testi';
-
-  @override
-  String get menuPlayTestHint => 'Auta sovellusta pääsemään Google Playhin';
+  String get menuPlayMoveHint => 'Saat uudet versiot automaattisesti';
 
   @override
   String get later => 'Myöhemmin';

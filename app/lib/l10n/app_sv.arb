@@ -1531,47 +1531,30 @@
       }
     }
   },
-  "testerThanksTitle": "Tack för att du har testat!",
-  "@testerThanksTitle": {
-    "description": "Dialog efter Nytt i 2.0.0, bara i testarnas bygge: tack för testet."
+  "playMoveTitle": "Tack för hela resan! 🎉",
+  "@playMoveTitle": {
+    "description": "Ruta i testarnas bygge (efter Nytt, och från menyn): tack, och flytta till Google Play."
   },
-  "testerThanksText": "Stort tack för att du har varit med och testat {app}! Nu är appen släppt för alla på GitHub och himlaweather.com, och snart finns den också i IzzyOnDroid och F-Droid.\n\nEn version för Google Play är på gång. För att bli godkänd där måste appen först testas en tid i Googles eget test, och vi blir glada om du vill vara med. Mer information kommer när det är dags.\n\nDu behöver inte göra något nu. Din app uppdateras som vanligt.",
-  "@testerThanksText": {
-    "description": "Dialog, se testerThanksTitle.",
+  "playMoveText": "{app} finns nu på Google Play, och det är till stor del din förtjänst. Ett jättestort tack för att du har varit med hela vägen, hittat fel, kommit med idéer och testat version efter version!\n\nDet här är den sista testversionen. Från och med nu får du de nya versionerna automatiskt via Google Play. Gör så här, en enda gång:\n\n1. Tryck på Öppna Google Play här under.\n2. Står det Uppdatera eller Installera, tryck på det. Står det Öppna är du redan klar.\n\nDina platser och inställningar finns kvar.",
+  "@playMoveText": {
+    "description": "Dialog, se playMoveTitle. {app} = appens namn. 'Uppdatera', 'Installera' och 'Öppna' är knapparna i Play Butik.",
     "placeholders": {
       "app": {
         "type": "String"
       }
     }
   },
-  "playTestTitle": "Var med i Google Play-testet",
-  "@playTestTitle": {
-    "description": "Ruta i testarnas bygge (en gång, och från menyn): bjuder in till Googles slutna test inför Play."
+  "playMoveOpen": "Öppna Google Play",
+  "@playMoveOpen": {
+    "description": "Knapp i playMoveTitle-rutan: öppnar appens sida i Play Butik."
   },
-  "playTestText": "{app} ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. I Play Butik står det Öppna, eftersom du redan har appen. Då är du klar. Står det Installera, tryck på det: den ersätter appen du har nu, och dina platser och inställningar finns kvar.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.",
-  "@playTestText": {
-    "description": "Dialog, se playTestTitle. {app} = appens namn. 'Bli testare' är knappen på Googles testsida, 'Öppna' och 'Installera' knapparna i Play Butik (testarna har redan samma version, så där står Öppna); Play Butik som i telefonen.",
-    "placeholders": {
-      "app": {
-        "type": "String"
-      }
-    }
+  "menuPlayMove": "Himla på Google Play",
+  "@menuPlayMove": {
+    "description": "Menyrad i testarnas bygge, öppnar playMoveTitle-rutan."
   },
-  "playTestGroup": "1. Gå med i testgruppen",
-  "@playTestGroup": {
-    "description": "Knapp i playTestTitle-rutan: öppnar Google-gruppen."
-  },
-  "playTestJoin": "2. Bli testare",
-  "@playTestJoin": {
-    "description": "Knapp i playTestTitle-rutan: öppnar Googles testsida."
-  },
-  "menuPlayTest": "Google Play-testet",
-  "@menuPlayTest": {
-    "description": "Menyrad i testarnas bygge, öppnar playTestTitle-rutan."
-  },
-  "menuPlayTestHint": "Hjälp appen att bli godkänd på Play",
-  "@menuPlayTestHint": {
-    "description": "Undertext till menuPlayTest."
+  "menuPlayMoveHint": "Få nya versioner automatiskt",
+  "@menuPlayMoveHint": {
+    "description": "Undertext till menuPlayMove."
   },
   "later": "Senare",
   "@later": {

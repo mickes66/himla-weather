@@ -1,4 +1,6 @@
-• Nyt: Himla Vejr er nu på Google Play for alle
+Himla Vejr er nu på Google Play! 🎉
+Tusind tak til alle, der har testet!
+
 • Nyt: Bedøm appen, på Om-siden
 • Rettet: tippet om paraplyen kommer kun, når regnen er sandsynlig eller kan mærkes
 • Rettet: "lidt regn kan komme", når regnen er usikker

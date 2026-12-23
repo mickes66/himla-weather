@@ -9,10 +9,16 @@
 
 **Novedades**
 
-- **La app está en Google Play:** ahora cualquiera puede descargarla allí.
-  La versión de Google Play tiene Valora la app en la página de
-  información, por si quieres escribir una reseña. Comentarios, en el menú,
-  era para la prueba en Google Play y ya no está en esa versión. Ayuda y soporte
+- **¡Himla Tiempo ya está en Google Play! 🎉** Ahora cualquiera puede
+  descargar la app allí.
+
+- **¡Muchas gracias a todos los que la habéis probado!** Habéis encontrado
+  errores, compartido ideas y mejorado muchísimo la app. Si la probabas en
+  Google Play, ahora la recibes desde allí como siempre, sin hacer nada.
+
+- **Valora la app:** en la versión de Google Play está en la página de
+  información, por si quieres escribir una reseña. Comentarios, en el
+  menú, era para la prueba y ya no está en esa versión. Ayuda y soporte
   sigue en el menú.
 
 **Corregido**

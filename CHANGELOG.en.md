@@ -9,10 +9,17 @@
 
 **New**
 
-- **The app is on Google Play:** now everyone can get it there. The Google
-  Play version has Rate the app on the About page, if you'd like to write a
-  review. Feedback in the menu was there for the test on Google Play and is
-  gone from that version. Help and support is still in the menu.
+- **Himla Weather is now on Google Play! 🎉** Now everyone can get the app
+  there.
+
+- **A big thank you to everyone who has tested!** You found bugs, shared
+  ideas and made the app so much better. If you tested on Google Play, you
+  now get the app from there as usual, without doing anything.
+
+- **Rate the app:** the Google Play version has it on the About page, if
+  you'd like to write a review. Feedback in the menu was there for the
+  test and is gone from that version. Help and support is still in the
+  menu.
 
 **Fixed**
 

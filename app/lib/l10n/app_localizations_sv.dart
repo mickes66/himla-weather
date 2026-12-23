@@ -1178,32 +1178,21 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get testerThanksTitle => 'Tack för att du har testat!';
+  String get playMoveTitle => 'Tack för hela resan! 🎉';
 
   @override
-  String testerThanksText(String app) {
-    return 'Stort tack för att du har varit med och testat $app! Nu är appen släppt för alla på GitHub och himlaweather.com, och snart finns den också i IzzyOnDroid och F-Droid.\n\nEn version för Google Play är på gång. För att bli godkänd där måste appen först testas en tid i Googles eget test, och vi blir glada om du vill vara med. Mer information kommer när det är dags.\n\nDu behöver inte göra något nu. Din app uppdateras som vanligt.';
+  String playMoveText(String app) {
+    return '$app finns nu på Google Play, och det är till stor del din förtjänst. Ett jättestort tack för att du har varit med hela vägen, hittat fel, kommit med idéer och testat version efter version!\n\nDet här är den sista testversionen. Från och med nu får du de nya versionerna automatiskt via Google Play. Gör så här, en enda gång:\n\n1. Tryck på Öppna Google Play här under.\n2. Står det Uppdatera eller Installera, tryck på det. Står det Öppna är du redan klar.\n\nDina platser och inställningar finns kvar.';
   }
 
   @override
-  String get playTestTitle => 'Var med i Google Play-testet';
+  String get playMoveOpen => 'Öppna Google Play';
 
   @override
-  String playTestText(String app) {
-    return '$app ska ut på Google Play. Innan Google godkänner appen måste minst 12 personer testa den där i 14 dagar, och vi blir jätteglada om du vill vara en av dem.\n\n1. Gå med i testgruppen med det Google-konto som Play Butik på telefonen använder.\n2. Öppna testsidan och tryck Bli testare.\n3. I Play Butik står det Öppna, eftersom du redan har appen. Då är du klar. Står det Installera, tryck på det: den ersätter appen du har nu, och dina platser och inställningar finns kvar.\n\nBehåll appen i minst 14 dagar. Uppdateringarna kommer sedan via Play.\n\nNär du går med i gruppen ser vi din e-postadress, men ingen annan i gruppen gör det.';
-  }
+  String get menuPlayMove => 'Himla på Google Play';
 
   @override
-  String get playTestGroup => '1. Gå med i testgruppen';
-
-  @override
-  String get playTestJoin => '2. Bli testare';
-
-  @override
-  String get menuPlayTest => 'Google Play-testet';
-
-  @override
-  String get menuPlayTestHint => 'Hjälp appen att bli godkänd på Play';
+  String get menuPlayMoveHint => 'Få nya versioner automatiskt';
 
   @override
   String get later => 'Senare';

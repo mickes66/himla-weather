@@ -1180,32 +1180,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get testerThanksTitle => 'Thank you for testing!';
+  String get playMoveTitle => 'Thank you for the whole journey! 🎉';
 
   @override
-  String testerThanksText(String app) {
-    return 'A big thank you for helping test $app! The app is now released for everyone on GitHub and himlaweather.com, and it will soon be on IzzyOnDroid and F-Droid too.\n\nA version for Google Play is on the way. To be approved there, the app first has to be tested for a while in Google\'s own test, and we would be glad if you want to take part. More information will follow when it is time.\n\nYou don\'t need to do anything now. Your app keeps updating as usual.';
+  String playMoveText(String app) {
+    return '$app is now on Google Play, and much of that is thanks to you. A huge thank you for being with us all the way, finding bugs, sharing ideas and testing version after version!\n\nThis is the last test version. From now on you get new versions automatically through Google Play. Do this, just once:\n\n1. Tap Open Google Play below.\n2. If it shows Update or Install, tap it. If it shows Open, you\'re already done.\n\nYour places and settings are kept.';
   }
 
   @override
-  String get playTestTitle => 'Join the Google Play test';
+  String get playMoveOpen => 'Open Google Play';
 
   @override
-  String playTestText(String app) {
-    return '$app is coming to Google Play. Before Google approves the app, at least 12 people have to test it there for 14 days, and we would be really glad if you want to be one of them.\n\n1. Join the test group with the Google account that the Play Store on your phone uses.\n2. Open the test page and tap Become a tester.\n3. The Play Store shows Open, because you already have the app. Then you\'re done. If it shows Install, tap it: it replaces the app you have now, and your places and settings are kept.\n\nKeep the app for at least 14 days. Updates then come through Play.\n\nWhen you join the group we see your email address, but no one else in the group does.';
-  }
+  String get menuPlayMove => 'Himla on Google Play';
 
   @override
-  String get playTestGroup => '1. Join the test group';
-
-  @override
-  String get playTestJoin => '2. Become a tester';
-
-  @override
-  String get menuPlayTest => 'The Google Play test';
-
-  @override
-  String get menuPlayTestHint => 'Help get the app approved on Play';
+  String get menuPlayMoveHint => 'Get new versions automatically';
 
   @override
   String get later => 'Later';

@@ -5,7 +5,7 @@ import '../data/app_info.dart';
 import '../data/app_update.dart';
 import '../data/changelog.dart';
 import 'daily_ask.dart';
-import 'play_test.dart';
+import 'play_move.dart';
 import '../data/language.dart';
 
 /// Vid start: rutan med det som är nytt efter en uppdatering, annars
@@ -15,14 +15,13 @@ Future<void> announce(BuildContext context) async {
   if (!context.mounted) return;
   if (news.isNotEmpty) {
     await showWhatsNew(context, news);
-    if (context.mounted && thankTesters(news)) await showTesterThanks(context);
     if (context.mounted) await askDailyOnce(context);
-    if (context.mounted) await invitePlayTestOnce(context);
+    if (context.mounted) await thankAndMove(context);
     return;
   }
   await askDailyOnce(context);
   if (!context.mounted) return;
-  await invitePlayTestOnce(context);
+  await thankAndMove(context);
   if (!context.mounted) return;
   await announceUpdate(context);
 }
@@ -123,30 +122,6 @@ Future<bool?> _news(
           ),
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('OK'),
-        ),
-      ],
-    ),
-  );
-}
-
-/// Testarna får tack efter Nytt i 2.0.0 (det offentliga släppet), en gång:
-/// rutan Nytt visas bara en gång per version, och 2.0.0 finns med också för
-/// den som hoppar direkt till en senare version.
-bool thankTesters(List<ChangeEntry> news, {bool tester = testerBuild}) =>
-    tester && news.any((e) => e.version == '2.0.0');
-
-/// Tack till testarna: appen är släppt, Play är på gång.
-Future<void> showTesterThanks(BuildContext context) {
-  return showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (context) => AlertDialog(
-      title: Text(tr.testerThanksTitle),
-      content: SingleChildScrollView(child: Text(tr.testerThanksText(appName))),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
           child: const Text('OK'),
         ),
       ],
