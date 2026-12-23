@@ -417,7 +417,17 @@ String? _tip(List<Hour> next, DateTime now, bool Function(Hour) wet) {
     return night ? tr.tipWindyNight(when, up) : tr.tipWindy(when, up);
   }
   // Paraplyet och regnkvällen bara för regn, inte för enstaka snötimmar.
-  final daytimeRain = rain
+  // Paraplyet när regnet är troligt och märks, samma gräns som notisen
+  // Dagens väder (DailyNotice.kt wet): 0,1 mm med 20–30 % risk kl. 14–16
+  // räckte förut till "Lägg fram paraplyet" (Eskilstuna 2026-12-23).
+  final umbrella = rain
+      .where(
+        (h) =>
+            h.precipitation >= 0.2 && h.rainChance >= 0.4 ||
+            h.precipitation >= 0.5,
+      )
+      .toList();
+  final daytimeRain = umbrella
       .where((h) => h.time.hour >= 8 && h.time.hour < 19)
       .toList();
   // Paraplyet till imorgon först från kl. 17, som en påminnelse innan man
@@ -435,12 +445,17 @@ String? _tip(List<Hour> next, DateTime now, bool Function(Hour) wet) {
         ? _cozyEvening(now)
         : _ofTheDay(now, rainAgain);
   }
-  final morning = rain.where((h) => h.time.hour >= 6 && h.time.hour < 8);
+  final morning = umbrella.where((h) => h.time.hour >= 6 && h.time.hour < 8);
   if (morning.isNotEmpty) {
     if (morning.first.time.day == now.day) return tr.tipUmbrellaMorning;
     if (evening) return tr.tipUmbrellaTomorrowMorning;
   }
-  if (rainy.any((h) => h.time.hour < 6)) {
+  // "Det mesta" bara när det stämmer: inte när lika mycket faller på dagen
+  // (eller ikväll). Till kl. 8, som paraplyets morgon.
+  double water(Iterable<Hour> hs) =>
+      hs.fold(0.0, (sum, h) => sum + h.precipitation);
+  if (rainy.any((h) => h.time.hour < 6) &&
+      water(rainy.where((h) => h.time.hour < 8)) > 0.6 * water(rainy)) {
     return tr.tipWhileYouSleep;
   }
   if (hottest != null && hottest >= 24.5) {

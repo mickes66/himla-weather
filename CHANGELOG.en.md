@@ -14,6 +14,12 @@
   review. Feedback in the menu was there for the test on Google Play and is
   gone from that version. Help and support is still in the menu.
 
+**Fixed**
+
+- **The umbrella only when you need it:** the app could suggest an umbrella
+  for tomorrow because of a few drops that were hardly likely. Now the rain
+  has to be likely or heavy enough to notice.
+
 ## 2.1.0 (2026-12-20)
 
 **New**

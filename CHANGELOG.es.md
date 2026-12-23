@@ -15,6 +15,12 @@
   era para la prueba en Google Play y ya no está en esa versión. Ayuda y soporte
   sigue en el menú.
 
+**Corregido**
+
+- **El paraguas, solo cuando hace falta:** la app podía recomendar el
+  paraguas para mañana por unas gotas poco probables. Ahora la lluvia tiene
+  que ser probable o lo bastante fuerte como para notarse.
+
 ## 2.1.0 (2026-12-20)
 
 **Novedades**

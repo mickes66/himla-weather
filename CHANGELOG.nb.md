@@ -13,6 +13,12 @@
   anmeldelse. Tilbakemelding i menyen var der for testen på Google Play og
   er borte i den versjonen. Hjelp og brukerstøtte er fortsatt i menyen.
 
+**Rettet**
+
+- **Paraplyen bare når den trengs:** appen kunne tipse om paraplyen til i
+  morgen på grunn av noen dråper som knapt var sannsynlige. Nå må regnet
+  være sannsynlig eller merkes ordentlig.
+
 ## 2.1.0 (2026-12-20)
 
 **Nytt**

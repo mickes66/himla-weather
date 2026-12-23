@@ -455,6 +455,31 @@ void main() {
     expect(summary(drizzle, at), contains('Paraplyet'));
   });
 
+  test('paraplyet bara när regnet är troligt (Eskilstuna 2026-12-23)', () {
+    final at = DateTime(2026, 12, 23, 17, 36);
+    // Timmarna från 17: regn kl. 1–3 inatt och kl. 14–16 imorgon.
+    String text(double mm, double chance, {bool night = true}) => summary([
+      for (final h in hours(
+        [
+          for (var i = 0; i < 24; i++)
+            (night && i >= 8 && i <= 10) || (i >= 21 && i <= 23) ? mm : 0,
+        ],
+        temperature: 2,
+        from: DateTime(2026, 12, 23, 17),
+      ))
+        h.precipitation > 0 ? h.withRain(mm, chance) : h,
+    ], at);
+    const umbrella = 'Lägg fram paraplyet till imorgon.';
+    // Knappt duggregn med 20 % risk: varken paraplyet eller "det mesta
+    // faller medan du sover" (lika mycket på dagen).
+    expect(text(0.1, 0.23), 'Regnet kommer inatt runt kl. 1.');
+    expect(text(0.1, 0.23, night: false), isNot(contains('paraplyet')));
+    // Mycket osäkert men mer, eller svagt men troligt: paraplyet.
+    expect(text(0.2, 0.4), endsWith(umbrella));
+    expect(text(0.5, 0.25), endsWith(umbrella));
+    expect(text(0.2, 0.3), isNot(contains('paraplyet')));
+  });
+
   test('snö på radarn när modellerna var torra (Eskilstuna 2026-12-12)', () {
     final at = DateTime(2026, 12, 12, 12, 51);
     // Modellerna: torrt och -3 hela dagen, så ingen snöandel alls.

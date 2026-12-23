@@ -15,6 +15,12 @@
   kirjoittaa arvostelun. Valikon Palaute oli Google Playn testiä varten, ja
   se on poistunut siitä versiosta. Ohjeet ja tuki on yhä valikossa.
 
+**Korjattu**
+
+- **Sateenvarjo vain tarpeeseen:** sovellus saattoi ehdottaa sateenvarjoa
+  huomiseksi muutaman pisaran takia, vaikka sade oli epätodennäköinen. Nyt
+  sateen pitää olla todennäköinen tai selvästi tuntuva.
+
 ## 2.1.0 (2026-12-20)
 
 **Uutta**

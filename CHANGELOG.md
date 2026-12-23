@@ -9,6 +9,12 @@
   skriva en recension. Feedback i menyn var till för testet på Google Play
   och är borta där. Hjälp och support i menyn finns kvar.
 
+**Rättat**
+
+- **Paraplyet bara när det behövs:** appen kunde tipsa om paraplyet till
+  imorgon för några droppar som knappt var troliga. Nu krävs att regnet är
+  troligt eller märks ordentligt.
+
 ## 2.1.0 (2026-12-20)
 
 **Nytt**
