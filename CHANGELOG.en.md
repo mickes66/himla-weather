@@ -5,6 +5,15 @@
      app was Swedish only before). Every new version goes in both files;
      app/test/changelog_test.dart checks it. -->
 
+## 2.1.1 (2026-12-23)
+
+**New**
+
+- **The app is on Google Play:** now everyone can get it there. The Google
+  Play version has Rate the app on the About page, if you'd like to write a
+  review. Feedback in the menu was there for the test on Google Play and is
+  gone from that version. Help and support is still in the menu.
+
 ## 2.1.0 (2026-12-20)
 
 **New**

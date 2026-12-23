@@ -1,4 +1,4 @@
-Himla Väder är en väderapp med väderprognos för Sverige, Norge, Finland, Danmark och resten av Europa. I stället för att lita på en enda vädermodell väger den ihop upp till 13 och stämmer av vädret just nu mot väderstationer i närheten. Den tecknade himlen följer vädret, tiden på dygnet och årstiderna.
+Himla Väder är en personlig och mysig väderapp med väderprognos för Sverige, Norge, Finland, Danmark och resten av Europa. I stället för att lita på en enda vädermodell väger den ihop upp till 13 och stämmer av vädret just nu mot väderstationer i närheten. Den tecknade himlen följer vädret, tiden på dygnet och årstiderna.
 
 Gratis och öppen källkod. Ingen reklam, inget konto, ingen spårning.
 

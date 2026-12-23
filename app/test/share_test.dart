@@ -12,8 +12,7 @@ import 'package:vader/ui/look.dart';
 /// Dela appen i menyn och Betygsätt appen på Om appen. Betyget syns bara i Play-bygget
 /// efter det stängda testet; kör testet så också:
 ///
-///   flutter test --dart-define=PLAY=true --dart-define=CLOSED_TEST=false \
-///     test/share_test.dart
+///   flutter test --dart-define=PLAY=true test/share_test.dart
 void main() {
   final calls = <MethodCall>[];
 

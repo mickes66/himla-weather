@@ -4,6 +4,15 @@
      norsk. Begynner med versjonen der norsk kom. Hver ny versjon går inn i
      alle språkfilene; app/test/changelog_test.dart sjekker det. -->
 
+## 2.1.1 (2026-12-23)
+
+**Nytt**
+
+- **Appen er på Google Play:** nå kan alle hente den der. I versjonen fra
+  Google Play finner du Vurder appen på Om-siden, hvis du vil skrive en
+  anmeldelse. Tilbakemelding i menyen var der for testen på Google Play og
+  er borte i den versjonen. Hjelp og brukerstøtte er fortsatt i menyen.
+
 ## 2.1.0 (2026-12-20)
 
 **Nytt**

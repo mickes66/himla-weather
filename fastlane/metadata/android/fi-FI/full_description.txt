@@ -1,4 +1,4 @@
-Himla Sää on sääsovellus, joka antaa sääennusteen Suomeen, Ruotsiin, Norjaan, Tanskaan ja muualle Eurooppaan. Se ei luota yhteen säämalliin, vaan yhdistää jopa 13 mallia ja vertaa tämänhetkistä säätä lähistön sääasemien mittauksiin. Piirretty taivas seuraa säätä, vuorokaudenaikaa ja vuodenaikoja.
+Himla Sää on persoonallinen ja kodikas sääsovellus, joka antaa sääennusteen Suomeen, Ruotsiin, Norjaan, Tanskaan ja muualle Eurooppaan. Se ei luota yhteen säämalliin, vaan yhdistää jopa 13 mallia ja vertaa tämänhetkistä säätä lähistön sääasemien mittauksiin. Piirretty taivas seuraa säätä, vuorokaudenaikaa ja vuodenaikoja.
 
 Ilmainen ja avoimen lähdekoodin sovellus. Ei mainoksia, ei tiliä, ei seurantaa.
 

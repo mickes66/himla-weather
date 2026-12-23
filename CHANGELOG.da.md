@@ -4,6 +4,15 @@
      dansk. Begynder med versionen, hvor dansk kom. Hver ny version skrives
      i alle sprogfilerne; app/test/changelog_test.dart tjekker det. -->
 
+## 2.1.1 (2026-12-23)
+
+**Nyt**
+
+- **Appen er på Google Play:** nu kan alle hente den der. I versionen fra
+  Google Play finder du Bedøm appen på Om-siden, hvis du vil skrive en
+  anmeldelse. Feedback i menuen var der til testen på Google Play og er
+  væk i den version. Hjælp og support er stadig i menuen.
+
 ## 2.1.0 (2026-12-20)
 
 **Nyt**

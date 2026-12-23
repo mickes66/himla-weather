@@ -1,5 +1,14 @@
 # Ändringar
 
+## 2.1.1 (2026-12-23)
+
+**Nytt**
+
+- **Appen finns på Google Play:** nu kan alla hämta den där. I versionen
+  från Google Play finns Betygsätt appen på sidan Om appen, om du vill
+  skriva en recension. Feedback i menyn var till för testet på Google Play
+  och är borta där. Hjälp och support i menyn finns kvar.
+
 ## 2.1.0 (2026-12-20)
 
 **Nytt**

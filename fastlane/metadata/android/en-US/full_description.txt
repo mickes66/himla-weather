@@ -1,4 +1,4 @@
-Himla Weather is a weather forecast app for Sweden, Norway, Finland, Denmark and the rest of Europe. Instead of trusting a single weather model, it blends up to 13 and checks the weather right now against nearby weather stations. Its illustrated sky follows the weather, the time of day and the seasons.
+Himla Weather is a personal and cosy weather app with weather forecasts for Sweden, Norway, Finland, Denmark and the rest of Europe. Instead of trusting a single weather model, it blends up to 13 and checks the weather right now against nearby weather stations. Its illustrated sky follows the weather, the time of day and the seasons.
 
 Free and open source. No ads, no account, no tracking.
 

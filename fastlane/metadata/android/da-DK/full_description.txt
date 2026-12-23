@@ -1,4 +1,4 @@
-Himla Vejr er en vejrapp med vejrudsigt for Danmark, Sverige, Norge, Finland og resten af Europa. I stedet for at stole på én enkelt vejrmodel kombinerer den op til 13 og tjekker vejret lige nu mod vejrstationer i nærheden. Den tegnede himmel følger vejret, tiden på døgnet og årstiderne.
+Himla Vejr er en personlig og hyggelig vejrapp med vejrudsigt for Danmark, Sverige, Norge, Finland og resten af Europa. I stedet for at stole på én enkelt vejrmodel kombinerer den op til 13 og tjekker vejret lige nu mod vejrstationer i nærheden. Den tegnede himmel følger vejret, tiden på døgnet og årstiderne.
 
 Gratis og open source. Ingen reklamer, ingen konto, ingen sporing.
 

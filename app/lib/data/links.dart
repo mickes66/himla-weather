@@ -13,13 +13,14 @@ export 'app_update.dart' show testerBuild;
 ///   uppdateringskoll och ingen Feedback; i stället Hjälp och support
 ///   (hemsidans supportsida) och länkarna på Om appen.
 /// - **Play** (`--dart-define=PLAY=true`): som den offentliga, men utan
-///   kaffelänken (Googles regler för betalningar) och med Feedback i menyn.
+///   kaffelänken (Googles regler för betalningar) och med Betygsätt appen på
+///   Om appen.
 const playBuild = bool.fromEnvironment('PLAY');
 
-/// Googles stängda test pågår. Vid släppet på Play: byt till false här, så
-/// försvinner Feedback ur Play-bygget och Betygsätt appen kommer fram
-/// (`--dart-define=CLOSED_TEST=false` visar det i förväg).
-const closedTest = bool.fromEnvironment('CLOSED_TEST', defaultValue: true);
+/// Googles stängda test pågår: Feedback i Play-bygget och inget Betygsätt
+/// appen. Av sedan 2.1.1, den första för alla på Google Play
+/// (`--dart-define=CLOSED_TEST=true` slår på det igen).
+const closedTest = bool.fromEnvironment('CLOSED_TEST');
 
 /// Feedback i menyn: hos testarna, och i Play-bygget, som under Googles
 /// stängda test har testare som inte når oss på annat sätt (2026-12-05:

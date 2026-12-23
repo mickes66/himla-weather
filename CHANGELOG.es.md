@@ -5,6 +5,16 @@
      el español (después de 2.0.4). Cada versión nueva va en todos los
      archivos de idioma; app/test/changelog_test.dart lo comprueba. -->
 
+## 2.1.1 (2026-12-23)
+
+**Novedades**
+
+- **La app está en Google Play:** ahora cualquiera puede descargarla allí.
+  La versión de Google Play tiene Valora la app en la página de
+  información, por si quieres escribir una reseña. Comentarios, en el menú,
+  era para la prueba en Google Play y ya no está en esa versión. Ayuda y soporte
+  sigue en el menú.
+
 ## 2.1.0 (2026-12-20)
 
 **Novedades**

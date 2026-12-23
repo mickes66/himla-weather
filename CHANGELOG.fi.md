@@ -6,6 +6,15 @@
      jälkeen. Jokainen uusi versio kirjoitetaan kaikkiin kielitiedostoihin;
      app/test/changelog_test.dart tarkistaa sen. -->
 
+## 2.1.1 (2026-12-23)
+
+**Uutta**
+
+- **Sovellus on Google Playssa:** nyt kaikki voivat ladata sen sieltä.
+  Google Playn versiossa on Tietoja-sivulla Arvioi sovellus, jos haluat
+  kirjoittaa arvostelun. Valikon Palaute oli Google Playn testiä varten, ja
+  se on poistunut siitä versiosta. Ohjeet ja tuki on yhä valikossa.
+
 ## 2.1.0 (2026-12-20)
 
 **Uutta**

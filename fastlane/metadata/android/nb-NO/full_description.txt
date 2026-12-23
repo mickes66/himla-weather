@@ -1,4 +1,4 @@
-Himla Vær er en værapp med værvarsel for Norge, Sverige, Finland, Danmark og resten av Europa. I stedet for å stole på én enkelt værmodell kombinerer den opptil 13 og sjekker været akkurat nå mot værstasjoner i nærheten. Den tegnede himmelen følger været, tiden på døgnet og årstidene.
+Himla Vær er en personlig og koselig værapp med værvarsel for Norge, Sverige, Finland, Danmark og resten av Europa. I stedet for å stole på én enkelt værmodell kombinerer den opptil 13 og sjekker været akkurat nå mot værstasjoner i nærheten. Den tegnede himmelen følger været, tiden på døgnet og årstidene.
 
 Gratis og åpen kildekode. Ingen reklame, ingen konto, ingen sporing.
 
