@@ -54,18 +54,12 @@ String summary(
   } else {
     final i = next.indexWhere(wet);
     if (i >= 0) {
-      var total = 0.0;
-      for (var j = i, gap = 0; j < next.length && gap <= 1; j++) {
-        if (wet(next[j])) {
-          total += next[j].precipitation;
-          gap = 0;
-        } else {
-          gap++;
-        }
-      }
+      final (total, unsure) = _spell(next, i, wet);
       final when = _when(next[i].time, now);
       first = dryDay(next[i].time)
-          ? tr.sumDryDayThen(kind, when)
+          ? (unsure ? tr.sumDryDayMaybe : tr.sumDryDayThen)(kind, when)
+          : unsure
+          ? tr.sumMaybe(kind, when)
           : total >= 1
           ? tr.sumComesAmount(kind, when, total.round())
           : tr.sumComes(kind, when);
@@ -158,6 +152,24 @@ String _dry(List<Hour> next, DateTime now, bool Function(DateTime) night) {
   };
 }
 
+/// Regnet som börjar timmen [i] (högst en torr timme emellan): hur mycket,
+/// och om det är osäkert, alltså under 1 mm och ingen timme med minst 40 %
+/// risk. Då "lite regn kan komma", inte "regnet kommer" (20 % risk för
+/// 0,1 mm, Eskilstuna 2026-12-23).
+(double, bool) _spell(List<Hour> hs, int i, bool Function(Hour) wet) {
+  var total = 0.0, chance = 0.0;
+  for (var j = i, gap = 0; j < hs.length && gap <= 1; j++) {
+    if (wet(hs[j])) {
+      total += hs[j].precipitation;
+      chance = max(chance, hs[j].rainChance);
+      gap = 0;
+    } else {
+      gap++;
+    }
+  }
+  return (total, total < 1 && chance < 0.4);
+}
+
 /// Första meningen när regnradarn täcker platsen: radarn för de närmaste
 /// [steps] (5-min steg), modellernas timmar efter dem.
 String _withRadar(
@@ -173,9 +185,10 @@ String _withRadar(
   final radarEnd = steps.last.$1.add(const Duration(minutes: 5));
   final later = next.where((h) => !h.time.isBefore(radarEnd)).toList();
   final laterWet = later.indexWhere(wet);
+  final unsure = laterWet >= 0 && _spell(later, laterWet, wet).$2;
   final more = laterWet < 0
       ? ''
-      : ' ${tr.sumMore(kind, _when(later[laterWet].time, now))}';
+      : ' ${(unsure ? tr.sumMoreMaybe : tr.sumMore)(kind, _when(later[laterWet].time, now))}';
   final event = rainEvent(steps);
 
   if (event == null) {
@@ -187,9 +200,9 @@ String _withRadar(
       return radar.wetBefore ? tr.sumJustWet(kind) : _dry(next, now, night);
     }
     final at = later[laterWet].time;
-    return dryDay(at)
-        ? tr.sumDryDayThen(kind, _when(at, now))
-        : tr.sumDryThen(kind, _when(at, now));
+    return (dryDay(at)
+        ? (unsure ? tr.sumDryDayMaybe : tr.sumDryDayThen)
+        : (unsure ? tr.sumDryMaybe : tr.sumDryThen))(kind, _when(at, now));
   }
   final (start, end) = event;
   // Kommer det mer på radarn efter uppehållet säger den när, inte

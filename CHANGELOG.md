@@ -15,6 +15,10 @@
   imorgon för några droppar som knappt var troliga. Nu krävs att regnet är
   troligt eller märks ordentligt.
 
+- **"Kan komma" när regnet är osäkert:** när risken är liten och det bara
+  gäller några droppar säger sammanfattningen nu att lite regn eller snö
+  kan komma, inte att det kommer.
+
 ## 2.1.0 (2026-12-20)
 
 **Nytt**

@@ -1,3 +1,4 @@
 • Uutta: Himla Sää on nyt kaikkien saatavilla Google Playssa
 • Uutta: Arvioi sovellus, Tietoja-sivulla
 • Korjattu: sateenvarjovinkki näkyy vain, kun sade on todennäköinen tai tuntuva
+• Korjattu: "hieman sadetta voi tulla", kun sade on epävarma

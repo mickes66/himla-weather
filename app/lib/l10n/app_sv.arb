@@ -2144,6 +2144,54 @@
       }
     }
   },
+  "sumMaybe": "{kind, select, snow{Lite snö} other{Lite regn}} kan komma {when}.",
+  "@sumMaybe": {
+    "description": "Som sumComes, men osäkert (under 40 %) och under 1 mm.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumDryMaybe": "Uppehåll de närmaste timmarna, men {kind, select, snow{lite snö} other{lite regn}} kan komma {when}.",
+  "@sumDryMaybe": {
+    "description": "Som sumDryThen, men osäkert (under 40 %) och under 1 mm.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumDryDayMaybe": "Uppehåll hela dagen, men {kind, select, snow{lite snö} other{lite regn}} kan komma {when}.",
+  "@sumDryDayMaybe": {
+    "description": "Som sumDryDayThen, men osäkert (under 40 %) och under 1 mm.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sumMoreMaybe": "Lite mer {kind, select, snow{snö} other{regn}} kan komma {when}.",
+  "@sumMoreMaybe": {
+    "description": "Som sumMore, men osäkert (under 40 %) och under 1 mm.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "sumMore": "Mer {kind, select, snow{snö} other{regn}} {when}.",
   "@sumMore": {
     "description": "Efter radarns mening.",

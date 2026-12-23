@@ -19,6 +19,10 @@
   til i morgen på grund af et par dråber, der knap nok var sandsynlige. Nu
   skal regnen være sandsynlig eller kunne mærkes ordentligt.
 
+- **"Kan komme", når regnen er usikker:** når risikoen er lille, og det kun
+  gælder et par dråber, siger opsummeringen nu, at lidt regn eller sne kan
+  komme, ikke at det kommer.
+
 ## 2.1.0 (2026-12-20)
 
 **Nyt**

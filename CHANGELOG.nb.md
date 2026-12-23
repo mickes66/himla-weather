@@ -19,6 +19,10 @@
   morgen på grunn av noen dråper som knapt var sannsynlige. Nå må regnet
   være sannsynlig eller merkes ordentlig.
 
+- **"Kan komme" når regnet er usikkert:** når sjansen er liten og det bare
+  gjelder noen dråper, sier sammendraget nå at litt regn eller snø kan
+  komme, ikke at det kommer.
+
 ## 2.1.0 (2026-12-20)
 
 **Nytt**

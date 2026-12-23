@@ -21,6 +21,10 @@
   paraguas para mañana por unas gotas poco probables. Ahora la lluvia tiene
   que ser probable o lo bastante fuerte como para notarse.
 
+- **"Puede caer" cuando la lluvia es incierta:** si la probabilidad es baja
+  y solo se trata de unas gotas, el resumen dice ahora que puede caer algo
+  de lluvia o nieve, no que llegará.
+
 ## 2.1.0 (2026-12-20)
 
 **Novedades**

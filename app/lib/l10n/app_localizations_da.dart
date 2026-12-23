@@ -1583,6 +1583,42 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String sumMaybe(String kind, String when) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'snow': 'sne',
+      'other': 'regn',
+    });
+    return 'Lidt $_temp0 kan komme $when.';
+  }
+
+  @override
+  String sumDryMaybe(String kind, String when) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'snow': 'sne',
+      'other': 'regn',
+    });
+    return 'Tørvejr de næste timer, men lidt $_temp0 kan komme $when.';
+  }
+
+  @override
+  String sumDryDayMaybe(String kind, String when) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'snow': 'sne',
+      'other': 'regn',
+    });
+    return 'Tørvejr hele dagen, men lidt $_temp0 kan komme $when.';
+  }
+
+  @override
+  String sumMoreMaybe(String kind, String when) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'snow': 'sne',
+      'other': 'regn',
+    });
+    return 'Lidt mere $_temp0 kan komme $when.';
+  }
+
+  @override
   String sumMore(String kind, String when) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'snow': 'sne',

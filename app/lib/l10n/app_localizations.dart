@@ -2572,6 +2572,30 @@ abstract class AppLocalizations {
   /// **'Uppehåll hela dagen, men {kind, select, snow{snön} other{regnet}} kommer {when}.'**
   String sumDryDayThen(String kind, String when);
 
+  /// Som sumComes, men osäkert (under 40 %) och under 1 mm.
+  ///
+  /// In sv, this message translates to:
+  /// **'{kind, select, snow{Lite snö} other{Lite regn}} kan komma {when}.'**
+  String sumMaybe(String kind, String when);
+
+  /// Som sumDryThen, men osäkert (under 40 %) och under 1 mm.
+  ///
+  /// In sv, this message translates to:
+  /// **'Uppehåll de närmaste timmarna, men {kind, select, snow{lite snö} other{lite regn}} kan komma {when}.'**
+  String sumDryMaybe(String kind, String when);
+
+  /// Som sumDryDayThen, men osäkert (under 40 %) och under 1 mm.
+  ///
+  /// In sv, this message translates to:
+  /// **'Uppehåll hela dagen, men {kind, select, snow{lite snö} other{lite regn}} kan komma {when}.'**
+  String sumDryDayMaybe(String kind, String when);
+
+  /// Som sumMore, men osäkert (under 40 %) och under 1 mm.
+  ///
+  /// In sv, this message translates to:
+  /// **'Lite mer {kind, select, snow{snö} other{regn}} kan komma {when}.'**
+  String sumMoreMaybe(String kind, String when);
+
   /// Efter radarns mening.
   ///
   /// In sv, this message translates to:

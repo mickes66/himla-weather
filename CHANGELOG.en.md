@@ -20,6 +20,10 @@
   for tomorrow because of a few drops that were hardly likely. Now the rain
   has to be likely or heavy enough to notice.
 
+- **"May arrive" when the rain is uncertain:** when the chance is small and
+  it's only about a few drops, the summary now says that a little rain or
+  snow may arrive, not that it will.
+
 ## 2.1.0 (2026-12-20)
 
 **New**

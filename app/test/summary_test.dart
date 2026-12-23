@@ -458,21 +458,42 @@ void main() {
   test('paraplyet bara när regnet är troligt (Eskilstuna 2026-12-23)', () {
     final at = DateTime(2026, 12, 23, 17, 36);
     // Timmarna från 17: regn kl. 1–3 inatt och kl. 14–16 imorgon.
-    String text(double mm, double chance, {bool night = true}) => summary([
-      for (final h in hours(
-        [
-          for (var i = 0; i < 24; i++)
-            (night && i >= 8 && i <= 10) || (i >= 21 && i <= 23) ? mm : 0,
-        ],
-        temperature: 2,
-        from: DateTime(2026, 12, 23, 17),
-      ))
-        h.precipitation > 0 ? h.withRain(mm, chance) : h,
-    ], at);
+    String text(
+      double mm,
+      double chance, {
+      bool night = true,
+      Nowcast? radar,
+    }) => summary(
+      [
+        for (final h in hours(
+          [
+            for (var i = 0; i < 24; i++)
+              (night && i >= 8 && i <= 10) || (i >= 21 && i <= 23) ? mm : 0,
+          ],
+          temperature: 2,
+          from: DateTime(2026, 12, 23, 17),
+        ))
+          h.precipitation > 0 ? h.withRain(mm, chance) : h,
+      ],
+      at,
+      radar: radar,
+    );
     const umbrella = 'Lägg fram paraplyet till imorgon.';
     // Knappt duggregn med 20 % risk: varken paraplyet eller "det mesta
     // faller medan du sover" (lika mycket på dagen).
-    expect(text(0.1, 0.23), 'Regnet kommer inatt runt kl. 1.');
+    expect(text(0.1, 0.23), 'Lite regn kan komma inatt runt kl. 1.');
+    // Som på skärmbilden, med torr radar.
+    final dry = Nowcast(at, [
+      for (var i = 0; i < 24; i++)
+        (DateTime(2026, 12, 23, 17, 40).add(Duration(minutes: 5 * i)), 0.0),
+    ], temperature: 2);
+    expect(
+      text(0.1, 0.23, radar: dry),
+      'Uppehåll de närmaste timmarna, men lite regn kan komma inatt runt kl. 1.',
+    );
+    // Troligt, eller minst 1 mm: regnet kommer.
+    expect(text(0.1, 0.4), startsWith('Regnet kommer inatt runt kl. 1.'));
+    expect(text(0.4, 0.23), startsWith('Regnet kommer inatt runt kl. 1, runt'));
     expect(text(0.1, 0.23, night: false), isNot(contains('paraplyet')));
     // Mycket osäkert men mer, eller svagt men troligt: paraplyet.
     expect(text(0.2, 0.4), endsWith(umbrella));
@@ -678,6 +699,11 @@ void main() {
         isTrue,
       );
       expect(saysAgain(tr.sumComes('rain', evening), tr.tipRainAgain2), isTrue);
+      expect(saysAgain(tr.sumMaybe('rain', evening), tr.tipRainAgain2), isTrue);
+      expect(
+        saysAgain(tr.sumDryMaybe('snow', evening), tr.tipSnowAgain1),
+        isTrue,
+      );
       expect(saysAgain(tr.sumRestOfDay('rain'), tr.tipRainAgain1), isTrue);
       expect(saysAgain(tr.sumComes('snow', evening), tr.tipSnowAgain1), isTrue);
       // Uppehållet ikväll är inte regn ikväll.
@@ -723,12 +749,19 @@ void main() {
                         for (var i = 0; i < 24; i++)
                           i >= start && i < start + len ? 1.5 : 0.0,
                       ];
-                      final h = hours(
+                      var h = hours(
                         rain,
                         snow: snow ? 1 : 0,
                         temperature: snow ? -3 : 6,
                         from: from,
                       );
+                      // Varannan start osäkert och lite ("kan komma").
+                      if (start % 4 == 2) {
+                        h = [
+                          for (final x in h)
+                            x.precipitation > 0 ? x.withRain(0.15, 0.25) : x,
+                        ];
+                      }
                       final r = withRadar
                           ? Nowcast(at, [
                               for (var i = 0; i < 24; i++)

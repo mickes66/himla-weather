@@ -21,6 +21,10 @@
   huomiseksi muutaman pisaran takia, vaikka sade oli epätodennäköinen. Nyt
   sateen pitää olla todennäköinen tai selvästi tuntuva.
 
+- **"Voi tulla", kun sade on epävarma:** kun todennäköisyys on pieni ja
+  kyse on vain muutamasta pisarasta, yhteenveto kertoo nyt, että hieman
+  sadetta tai lunta voi tulla, eikä että sade alkaa.
+
 ## 2.1.0 (2026-12-20)
 
 **Uutta**
