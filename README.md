@@ -38,6 +38,7 @@ Himla Weather blends up to 13 weather models instead of trusting a single one, a
 
 ## Download
 
+<a href="https://play.google.com/store/apps/details?id=com.himlaweather.app"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
 <a href="https://github.com/mickes66/himla-weather/releases/latest"><img src="https://user-images.githubusercontent.com/69304392/148696068-0cfea65d-b18f-4685-82b5-329a330b1c0d.png" alt="Get it on GitHub" height="80"></a>
 <a href="https://github.com/ImranR98/Obtainium"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54"></a>
 
